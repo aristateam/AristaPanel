@@ -1,6 +1,6 @@
 // COMBINED - Port 9443
-// Updated: 2026-12-24 16:35:49
-// Count: 7
+// Updated: 2026-12-24 17:05:56
+// Count: 8
 
 {
   "log": {
@@ -105,6 +105,24 @@
       "flow": "xtls-rprx-vision"
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #4",
+      "server": "acorn-shelf-l14.misty-pasture.org",
+      "server_port": 9443,
+      "uuid": "b9bdda19-3edc-45ed-aadb-4ceca6b1f77f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "uyut.dombyt.uk",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -118,7 +136,8 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3"
+        "ARISTA #3",
+        "ARISTA #4"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
