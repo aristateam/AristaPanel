@@ -1,6 +1,6 @@
 # COMBINED - ALL - Tier 100
-# Updated: 2026-12-24 22:33:39
-# Count: 89
+# Updated: 2026-12-24 23:06:28
+# Count: 90
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,21 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
+  server: 104.18.32.47
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.multiplydose.com
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.multiplydose.com
+- name: 'ARISTA #2'
+  type: trojan
   server: sclass-c2.catcat321.com
   port: 20003
   password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
@@ -59,19 +74,22 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: hk.catxstar.com
-- name: 'ARISTA #2'
+- name: 'ARISTA #3'
   type: trojan
-  server: ipfaast2.kingmna.com
-  port: 443
-  password: q40A_5jyfqg8X1i__GcNfA
-  network: xhttp
+  server: lm10.ehsanazizi-speed-server.com
+  port: 2127
+  password: zvRKizLDqZZZ%2BBIwkIua50o%2BBQ3w2OLzk1tXIaGTjwk%3D
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: office.net
+  servername: lm10.ehsanazizi-speed-server.com
   client-fingerprint: chrome
-- name: 'ARISTA #3'
+  alpn:
+  - h2
+  - http/1.1
+- name: 'ARISTA #4'
   type: trojan
   server: 6684c82b33301f686684c82b33301f686684c82b33301f68.valfena.ir
   port: 4075
@@ -82,18 +100,23 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: e2295065d9dfa0c4.valfena.ir
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
   type: trojan
-  server: 66.163.112.121
+  server: 188.42.145.180
   port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  network: tcp
+  password: humanity
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.unlockyourfuturefindyourperfectcareer.com
-- name: 'ARISTA #5'
+  servername: www.volumeroot.com
+  client-fingerprint: edge
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'ARISTA #6'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -110,7 +133,18 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'ARISTA #6'
+- name: 'ARISTA #7'
+  type: trojan
+  server: 193.123.160.109
+  port: 8443
+  password: F3NzMNuYnG7akU2mSlBY
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 193.123.160.109
+- name: 'ARISTA #8'
   type: trojan
   server: zhilegelian444.bpca2026.top
   port: 443
@@ -121,36 +155,6 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: zhilegelian444.bpca2026.top
-- name: 'ARISTA #7'
-  type: trojan
-  server: www.wto.org
-  port: 8443
-  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: jiangjc.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: jiangjc.pages.dev
-- name: 'ARISTA #8'
-  type: trojan
-  server: 104.18.32.47
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.multiplydose.com
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.multiplydose.com
 - name: 'ARISTA #9'
   type: trojan
   server: 87.121.33.113
@@ -175,6 +179,17 @@ proxies:
   servername: peaceful-lamprey.otter826.click
 - name: 'ARISTA #11'
   type: trojan
+  server: 66.163.112.121
+  port: 443
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.unlockyourfuturefindyourperfectcareer.com
+- name: 'ARISTA #12'
+  type: trojan
   server: sclass-c2.catcat321.com
   port: 20003
   password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
@@ -184,7 +199,19 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: hk.catxstar.com
-- name: 'ARISTA #12'
+- name: 'ARISTA #13'
+  type: trojan
+  server: 43.156.36.253
+  port: 443
+  password: WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 43.156.36.253
+  client-fingerprint: chrome
+- name: 'ARISTA #14'
   type: trojan
   server: 477947b25dceb583477947b25dceb583477947b25dceb583.valfena.ir
   port: 4075
@@ -195,7 +222,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 6e777d2b43907513.valfena.ir
-- name: 'T.ME: @aristapanel #13'
+- name: 'T.ME: @aristapanel #15'
   type: trojan
   server: 45.129.228.124
   port: 20003
@@ -206,7 +233,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: hk.catxstar.com
-- name: 'T.ME: @aristapanel #14'
+- name: 'T.ME: @aristapanel #16'
   type: trojan
   server: proxy.csctvawtfagent.com
   port: 443
@@ -221,7 +248,7 @@ proxies:
     path: /trojan-cf
     headers:
       Host: proxy.csctvawtfagent.com
-- name: 'T.ME: @aristapanel #15'
+- name: 'T.ME: @aristapanel #17'
   type: trojan
   server: 188.114.99.0
   port: 443
@@ -239,7 +266,7 @@ proxies:
     path: /trojan-cf
     headers:
       Host: proxy.csctvawtfagent.com
-- name: 'T.ME: @aristapanel #16'
+- name: 'T.ME: @aristapanel #18'
   type: trojan
   server: ali-panel-1.terhav.workers.dev
   port: 443
@@ -255,7 +282,7 @@ proxies:
     path: /vertex
     headers:
       Host: ali-panel-1.terhav.workers.dev
-- name: 'T.ME: @aristapanel #17'
+- name: 'T.ME: @aristapanel #19'
   type: trojan
   server: 104.16.72.101
   port: 443
@@ -270,7 +297,7 @@ proxies:
     path: /us-gllc@ThePackageCom
     headers:
       Host: space.byu.id.yxls.eu.cc
-- name: 'T.ME: @aristapanel #18'
+- name: 'T.ME: @aristapanel #20'
   type: trojan
   server: 199.232.78.160
   port: 443
@@ -287,7 +314,7 @@ proxies:
     path: '@mehrosaboran'
     headers:
       Host: mitivpn---ss--s---mitivpn-44.global.ssl.fastly.net
-- name: 'T.ME: @aristapanel #19'
+- name: 'T.ME: @aristapanel #21'
   type: trojan
   server: 66.23.203.21
   port: 59689
@@ -298,7 +325,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 66.23.203.21
-- name: 'T.ME: @aristapanel #20'
+- name: 'T.ME: @aristapanel #22'
   type: trojan
   server: 172.66.47.199
   port: 443
@@ -316,7 +343,7 @@ proxies:
     path: /tr/0iOTFlYl1jA9mVIlhO8?ed=2560
     headers:
       Host: ulp3tyormve1zvo8uvtvwecwg.pages.dev
-- name: 'T.ME: @aristapanel #21'
+- name: 'T.ME: @aristapanel #23'
   type: trojan
   server: 188.114.97.6
   port: 443
@@ -331,7 +358,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: 'T.ME: @aristapanel #22'
+- name: 'T.ME: @aristapanel #24'
   type: trojan
   server: 188.114.98.0
   port: 443
@@ -349,7 +376,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: 'T.ME: @aristapanel #23'
+- name: 'T.ME: @aristapanel #25'
   type: trojan
   server: 188.42.145.180
   port: 443
@@ -367,57 +394,17 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumerOot.coM.
-- name: 'T.ME: @aristapanel #24'
-  type: trojan
-  server: 188.42.145.180
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'T.ME: @aristapanel #25'
-  type: trojan
-  server: 46.62.230.149
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: 'ARISTA #27'
+- name: 'ARISTA #32'
   type: ss
-  server: 82.38.31.198
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #28'
-  type: ss
-  server: 82.38.31.200
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 178.83.209.36
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #35'
   type: ss
-  server: 84.20.4.84
+  server: 142.202.49.98
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -425,7 +412,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #36'
   type: ss
-  server: 95.177.109.35
+  server: 216.106.178.211
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -433,15 +420,31 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #37'
   type: ss
-  server: 13.140.198.99
-  port: 7341
-  cipher: chacha20-ietf-poly1305
-  password: xncV7u7I9d4RH22tGv_cisjitXez8003
+  server: 167.17.69.231
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #38'
+  type: ss
+  server: 141.98.101.179
+  port: 443
+  cipher: aes-128-gcm
+  password: shadowsocks
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #41'
+  type: ss
+  server: 84.20.4.84
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #42'
   type: ss
-  server: 91.134.82.254
+  server: 95.177.109.35
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -449,69 +452,103 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #43'
   type: ss
-  server: 172.99.190.209
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  server: 13.140.198.99
+  port: 7341
+  cipher: chacha20-ietf-poly1305
+  password: xncV7u7I9d4RH22tGv_cisjitXez8003
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #44'
   type: ss
-  server: 5.188.181.201
-  port: 9005
-  cipher: aes-256-cfb
-  password: ZET59LF6DvCC8KVt
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #45'
-  type: ss
-  server: 82.38.31.205
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #46'
-  type: ss
-  server: 82.38.31.184
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #47'
-  type: ss
-  server: 82.38.31.219
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #48'
-  type: ss
-  server: 82.38.31.157
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #49'
-  type: ss
-  server: 82.38.31.179
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #50'
-  type: ss
-  server: 149.50.214.2
+  server: 186.190.215.25
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
+- name: 'ARISTA #45'
+  type: ss
+  server: 158.173.199.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #46'
+  type: ss
+  server: 93.177.115.99
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #47'
+  type: ss
+  server: 186.190.215.60
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #48'
+  type: ss
+  server: 82.153.233.81
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #49'
+  type: ss
+  server: 8.216.6.223
+  port: 5555
+  cipher: aes-256-gcm
+  password: "123456"
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #50'
+  type: ss
+  server: 3.253.38.129
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 66oGOgf8zxDKsARlppaE0UkSane1gZBdd8CsLIZtzdg=
+  udp: true
+  tcp-fast-open: true
 - name: 'ARISTA #51'
+  type: vmess
+  server: fly-consortium-coalition-source.trycloudflare.com
+  port: 443
+  uuid: 2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: fly-consortium-coalition-source.trycloudflare.com
+  ws-opts:
+    path: /2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm
+    headers:
+      Host: fly-consortium-coalition-source.trycloudflare.com
+- name: 'ARISTA #52'
+  type: vmess
+  server: brochures-weblog-ends-ashley.trycloudflare.com
+  port: 443
+  uuid: 430a785b-5eaf-42a8-83c0-7f08aa42639a
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: brochures-weblog-ends-ashley.trycloudflare.com
+  ws-opts:
+    path: /430a785b-5eaf-42a8-83c0-7f08aa42639a-vm
+    headers:
+      Host: brochures-weblog-ends-ashley.trycloudflare.com
+- name: 'ARISTA #53'
   type: vmess
   server: 217.217.212.51
   port: 11371
@@ -524,7 +561,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'ARISTA #52'
+- name: 'ARISTA #54'
   type: vmess
   server: 172.111.38.232
   port: 1270
@@ -537,7 +574,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'ARISTA #53'
+- name: 'ARISTA #55'
   type: vmess
   server: 38.68.134.232
   port: 1270
@@ -550,7 +587,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'ARISTA #54'
+- name: 'ARISTA #56'
   type: vmess
   server: 151.247.78.35
   port: 1270
@@ -563,7 +600,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'ARISTA #55'
+- name: 'ARISTA #57'
   type: vmess
   server: 188.208.48.8
   port: 1270
@@ -576,7 +613,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'ARISTA #56'
+- name: 'ARISTA #58'
   type: vmess
   server: 68.67.199.44
   port: 1270
@@ -589,82 +626,48 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 68.67.199.44
-- name: 'ARISTA #57'
-  type: vmess
-  server: 38.91.107.49
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 38.91.107.49
-- name: 'ARISTA #58'
-  type: vmess
-  server: TR.SwagVip.sbs
-  port: 11652
-  uuid: a98a1e56-1e67-41a8-854d-1fab53760019
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: TR.SwagVip.sbs
-  ws-opts:
-    path: SwagMeli
-    headers:
-      Host: SwagMeli
 - name: 'ARISTA #59'
   type: vmess
-  server: 38.91.107.49
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  server: 185.122.130.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   network: tcp
-  tls: false
+  tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 38.91.107.49
+  servername: xmfhlpy.com
 - name: 'ARISTA #60'
   type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  server: 64.204.147.249
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
   network: tcp
-  tls: false
+  tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: learn.healthcarejobshubenhancemedicalprofessionalskillstoday.com
+  servername: xmfhlpy.com
 - name: 'ARISTA #61'
   type: vmess
-  server: www.windowssearchtools.com
-  port: 443
-  uuid: ba1116e2-8c2f-4e3d-8e50-c954360cf970
+  server: 151.242.31.53
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  network: ws
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.windowssearchtools.com
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.windowssearchtools.com
+  servername: xmfhlpy.com
 - name: 'ARISTA #62'
   type: vmess
-  server: 64.204.147.89
+  server: 178.93.212.206
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -674,29 +677,24 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: xmfhlpy.com
+  servername: 178.93.212.206
 - name: 'ARISTA #63'
   type: vmess
-  server: 172.67.156.121
-  port: 443
-  uuid: e70a5b70-f63c-4450-af8b-94990cdf80c0
+  server: 188.191.111.58
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  network: ws
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.gptcloudai.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.gptcloudai.com
+  servername: xmfhlpy.com
 - name: 'ARISTA #64'
   type: vmess
-  server: 217.216.242.6
-  port: 11371
+  server: 212.60.154.17
+  port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
@@ -705,55 +703,10 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: xmfhlpy.com
+  servername: 212.60.154.17
 - name: 'ARISTA #65'
   type: vmess
-  server: www.gptcloudai.com
-  port: 443
-  uuid: e70a5b70-f63c-4450-af8b-94990cdf80c0
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.gptcloudai.com
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.gptcloudai.com
-- name: 'ARISTA #66'
-  type: vmess
-  server: www.gptcloudai.com
-  port: 443
-  uuid: e70a5b70-f63c-4450-af8b-94990cdf80c0
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.gptcloudai.com
-  ws-opts:
-    path: /truth
-- name: 'ARISTA #67'
-  type: vmess
-  server: hl33.thugiping.com
-  port: 443
-  uuid: ffa7b2ef-fffe-4643-b67c-f9fb9fa65766
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: hl33.thugiping.com
-- name: 'ARISTA #68'
-  type: vmess
-  server: 151.242.31.105
+  server: 207.210.125.33
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -763,47 +716,8 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'ARISTA #69'
-  type: vmess
-  server: 64.204.147.71
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'ARISTA #70'
-  type: vmess
-  server: 217.216.243.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'ARISTA #71'
-  type: vmess
-  server: 82.153.62.71
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'ARISTA #72'
+  servername: 207.210.125.33
+- name: 'ARISTA #66'
   type: vmess
   server: 38.110.1.246
   port: 18000
@@ -816,175 +730,142 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 38.110.1.246
+- name: 'ARISTA #67'
+  type: vmess
+  server: 38.110.1.246
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 38.110.1.246
+- name: 'ARISTA #68'
+  type: vmess
+  server: 84.17.41.2
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 84.17.41.2
+- name: 'ARISTA #69'
+  type: vmess
+  server: 149.88.23.202
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 149.88.23.202
+- name: 'ARISTA #70'
+  type: vmess
+  server: 84.17.41.2
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 84.17.41.2
+- name: 'ARISTA #71'
+  type: vmess
+  server: 217.216.243.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'ARISTA #72'
+  type: vmess
+  server: 82.153.62.71
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
 - name: 'ARISTA #73'
   type: vmess
-  server: 104.21.3.99
-  port: 443
-  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
+  server: 172.99.189.60
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  network: ws
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 104.21.3.99
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.windowsmsidownloads.com
+  servername: 172.99.189.60
 - name: 'ARISTA #74'
   type: vmess
-  server: 188.114.96.1
-  port: 443
-  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
+  server: 66.163.114.233
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  network: ws
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.windowsmsidownloads.com
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.windowsmsidownloads.com
+  servername: 66.163.114.233
 - name: 'ARISTA #75'
   type: vmess
-  server: 188.114.96.2
-  port: 443
-  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
+  server: 172.252.128.42
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
   cipher: auto
-  network: ws
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.windowsmsidownloads.com
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.windowsmsidownloads.com
+  servername: 172.252.128.42
 - name: 'ARISTA #76'
   type: vless
-  server: zibanabz.jonsonvip.ir
-  port: 3939
-  uuid: 09f985f1-ce18-4aca-b524-9ec55f089e04
+  server: 35.177.158.16
+  port: 22223
+  uuid: e4514801-0d5a-42ba-869f-39bd605aef9e
   network: tcp
-  tls: true
+  tls: false
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: ai.android
-  reality-opts:
-    public-key: dnnN66V_xqEbGoG5P8E_Zqk3TaZt2lM4SI9N7Ana7FA
-    short-id: "d9a2600fdecd7be2"
 - name: 'ARISTA #77'
   type: vless
-  server: 51.158.206.34
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  server: 35.177.158.16
+  port: 22222
+  uuid: e4514801-0d5a-42ba-869f-39bd605aef9e
   network: tcp
-  tls: true
+  tls: false
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: fuck.rkn
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: "01"
 - name: 'ARISTA #78'
-  type: vless
-  server: 51.158.206.26
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: fuck.rkn
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: "01"
-- name: 'ARISTA #79'
-  type: vless
-  server: connect.vexvpn.dynv6.net
-  port: 443
-  uuid: cb8fd472-0929-41de-90f4-96da14bd3347
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: www.samsung.com
-  reality-opts:
-    public-key: xGIjhzZ-t-Jat1UobCUXsttv27RClKQoFXSgTn-GoSk
-    short-id: "3ff00334"
-- name: 'ARISTA #80'
-  type: vless
-  server: 51.158.206.26
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: fuck.rkn
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: "01"
-- name: 'ARISTA #81'
-  type: vless
-  server: 62.210.91.10
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: fuck.rkn
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: "01"
-- name: 'ARISTA #82'
-  type: vless
-  server: 51.158.206.26
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: fuck.rkn
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-- name: 'ARISTA #83'
-  type: vless
-  server: 62.210.91.2
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: fuck.rkn
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: "01"
-- name: 'ARISTA #84'
   type: vless
   server: 62.41.37.7
   port: 52014
@@ -998,7 +879,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'ARISTA #85'
+- name: 'ARISTA #79'
   type: vless
   server: 147.90.31.25
   port: 52014
@@ -1012,7 +893,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'ARISTA #86'
+- name: 'ARISTA #80'
   type: vless
   server: 79.182.70.232
   port: 443
@@ -1025,7 +906,7 @@ proxies:
   reality-opts:
     public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
     short-id: "361d0dd59c70516f"
-- name: 'ARISTA #87'
+- name: 'ARISTA #81'
   type: vless
   server: 151.242.31.16
   port: 52014
@@ -1039,7 +920,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'ARISTA #88'
+- name: 'ARISTA #82'
   type: vless
   server: 164.37.224.51
   port: 443
@@ -1052,7 +933,7 @@ proxies:
   reality-opts:
     public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
     short-id: "361d0dd59c70516f"
-- name: 'ARISTA #89'
+- name: 'ARISTA #83'
   type: vless
   server: 178.83.209.106
   port: 52014
@@ -1066,21 +947,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'ARISTA #90'
-  type: vless
-  server: 155.254.35.151
-  port: 443
-  uuid: 52e7885a-48e3-49cf-9dbc-c6eccffcdb6b
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: dl.google.com
-  reality-opts:
-    public-key: VcDy9P0ADqhnoVqFH2g4TpcsLMqGt_IxkOhlY-e2zDU
-    short-id: "feb3ad46"
-- name: 'ARISTA #91'
+- name: 'ARISTA #84'
   type: vless
   server: 195.123.221.36
   port: 443
@@ -1094,7 +961,7 @@ proxies:
   reality-opts:
     public-key: VipZwLaadvfQx9wOY2H7YdTInaxy51QW56Bmfe2KQ24
     short-id: "946d06b6b1377d54"
-- name: 'ARISTA #92'
+- name: 'ARISTA #85'
   type: vless
   server: wdefrer.iddns.ir
   port: 2087
@@ -1108,7 +975,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: wdefrer.iddns.ir
-- name: 'ARISTA #93'
+- name: 'ARISTA #86'
   type: vless
   server: static.237.152.62.46.clients.your-server.de
   port: 8009
@@ -1119,7 +986,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: edge
   servername: hy.cksurge.ir
-- name: 'ARISTA #94'
+- name: 'ARISTA #87'
   type: vless
   server: 45.144.112.55
   port: 443
@@ -1133,7 +1000,63 @@ proxies:
   reality-opts:
     public-key: e2RLf57Li_-MDZGE9ss1BWPgP54mqRb5PfXhW2jcVVg
     short-id: "c39cc7310a"
-- name: 'ARISTA #95'
+- name: 'ARISTA #88'
+  type: vless
+  server: bcg43igc-rkfbqtc4nlzsmtxetkae8epfajbpzeu5hy.maniraniam051.ir
+  port: 60416
+  uuid: dacbd6a8-027b-45ea-9ed6-aa4eef840cc1
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: google1.slamiran1.ir
+  reality-opts:
+    public-key: ouixdQfznDBT_RcLQl6sEFQH2Ytz6Tfz4c7yjN3UxFs
+    short-id: "d3fef2066307aa41"
+- name: 'ARISTA #89'
+  type: vless
+  server: 178.208.186.7
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'ARISTA #90'
+  type: vless
+  server: 178.107.58.13
+  port: 443
+  uuid: 0464cd00-392d-4c5e-8fbc-f11b28110892
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: gb01.importmsk.org
+  reality-opts:
+    public-key: tApd-0KLGjOb1mUQcYJfMkvlI1av0mhva-yHkLji1BQ
+- name: 'ARISTA #91'
+  type: vless
+  server: 162.19.82.57
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'ARISTA #92'
   type: vless
   server: daa92e0e9a3f276b529e6a07.excloud.fun
   port: 25012
@@ -1148,7 +1071,7 @@ proxies:
   servername: daa92e0e9a3f276b529e6a07.excloud.fun
   grpc-opts:
     grpc-service-name: grpc
-- name: 'ARISTA #96'
+- name: 'ARISTA #93'
   type: vless
   server: 45.43.206.79
   port: 52014
@@ -1163,58 +1086,104 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
+- name: 'ARISTA #94'
+  type: vless
+  server: durov.sky-vault.top
+  port: 8443
+  uuid: c53ea5e9-ed8b-4990-805d-7f1d6451426c
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: durov.sky-vault.top
+  reality-opts:
+    public-key: fSVfR9NB-6J6smrZlavi0GWd8JfDh0aXuEkKbtuFzUI
+    short-id: "3cbc3d737fb9c4af"
+- name: 'ARISTA #95'
+  type: vless
+  server: 166.0.132.251
+  port: 443
+  uuid: 04bceda2-98aa-4de4-bdf5-868773e552bb
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cdn.external.exit60.eclipsecore.is
+  reality-opts:
+    public-key: ukYEDFS-0UaevIhqxz3hySWbRi3_gecSwfXnUfb-FC0
+    short-id: "4d5f27a11c2c1247"
+- name: 'ARISTA #96'
+  type: vless
+  server: 162.159.13.71
+  port: 443
+  uuid: 659a9075-d5ab-4fd2-bf34-b37043fae832
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: nbhhh.mrcool.kdns.fr
+  ws-opts:
+    path: /@ThePackageCom
+    headers:
+      Host: nbhhh.mrcool.kdns.fr
 - name: 'ARISTA #97'
   type: vless
-  server: 45.15.155.221
-  port: 880
-  uuid: 004f2313-d484-48f6-9434-f8191d34a5bd
+  server: 15.175.80.35
+  port: 443
+  uuid: 7ef2cdb8-c2c2-48d3-aa4a-614eb0b02d72
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: aws75-bc96.ir-learn.com
+  ws-opts:
+    path: /Cpanel/Api/Logs/key=foex3y6v75h90k6t2m7swvtgs29gu2ujk7vyr18sj26qj3oyx1vb8qyx58bw9yu6
+- name: 'ARISTA #98'
+  type: vless
+  server: zibanabz.jonsonvip.ir
+  port: 8080
+  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
   network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #98'
-  type: vless
-  server: 130.78.31.143
-  port: 443
-  uuid: 61e35d06-e0a2-4088-bc62-cd0433cc3ff1
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: pl2.wlvpn.store
-  reality-opts:
-    public-key: 43VFJrLFJ70ULVO_i4mG3zrlCgOCVpPhKFqwdhdacEU
 - name: 'ARISTA #99'
   type: vless
-  server: 67.219.151.14
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  server: zibanabz.jonsonvip.ir
+  port: 8080
+  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
   client-fingerprint: firefox
-  servername: cloudflare.com
+  servername: ssh.webdade.com
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
+    public-key: aiFPeLurQNAOYZhwdXsYwxCxBgw6qg8rt0UvdrdNPTY
+    short-id: "ed516450fce897dd"
 - name: 'ARISTA #100'
   type: vless
-  server: mych.lostgaming.ir
-  port: 2626
-  uuid: c31cbb83-4d28-4725-bcc6-b65812bdf3f2
-  network: xhttp
+  server: zibanabz.jonsonvip.ir
+  port: 3939
+  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: Aparat.com
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: ai.android
   reality-opts:
-    public-key: 3ie1FxvUVye5Vxv5dPjiGSbkVELMvUVJ_NrPdSB2SAU
-    short-id: "d730b1113d638b44"
+    public-key: dnnN66V_xqEbGoG5P8E_Zqk3TaZt2lM4SI9N7Ana7FA
+    short-id: "d9a2600fdecd7be2"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -1236,8 +1205,8 @@ proxy-groups:
   - 'ARISTA #10'
   - 'ARISTA #11'
   - 'ARISTA #12'
-  - 'T.ME: @aristapanel #13'
-  - 'T.ME: @aristapanel #14'
+  - 'ARISTA #13'
+  - 'ARISTA #14'
   - 'T.ME: @aristapanel #15'
   - 'T.ME: @aristapanel #16'
   - 'T.ME: @aristapanel #17'
@@ -1249,11 +1218,12 @@ proxy-groups:
   - 'T.ME: @aristapanel #23'
   - 'T.ME: @aristapanel #24'
   - 'T.ME: @aristapanel #25'
-  - 'ARISTA #27'
-  - 'ARISTA #28'
+  - 'ARISTA #32'
   - 'ARISTA #35'
   - 'ARISTA #36'
   - 'ARISTA #37'
+  - 'ARISTA #38'
+  - 'ARISTA #41'
   - 'ARISTA #42'
   - 'ARISTA #43'
   - 'ARISTA #44'
