@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-24 23:06:40
-# Count: 8
+# Updated: 2026-12-24 23:32:51
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -62,22 +62,18 @@ proxies:
   tcp-fast-open: true
   servername: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
 - name: 'ARISTA #2'
-  type: vless
-  server: dlfrgh1.asssgaryanshop.ir
+  type: vmess
+  server: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
   port: 2053
-  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
-  network: ws
-  tls: true
+  uuid: ee76cde6-d68b-4ab1-a40b-50358b190810
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
   udp: true
   skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: dlfrgh1.asssgaryanshop.ir
-  ws-opts:
-    path: /ws
-    headers:
-      Host: dlfrgh1.asssgaryanshop.ir
+  tcp-fast-open: true
+  servername: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
 - name: 'ARISTA #3'
   type: vless
   server: dlfrgh1.asssgaryanshop.ir
@@ -147,23 +143,6 @@ proxies:
     headers:
       Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #7'
-  type: vless
-  server: dlfrgh1.asssgaryanshop.ir
-  port: 2053
-  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: dlfrgh1.asssgaryanshop.ir
-  ws-opts:
-    path: /ws
-    headers:
-      Host: dlfrgh1.asssgaryanshop.ir
-- name: 'ARISTA #8'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -196,7 +175,6 @@ proxy-groups:
   - 'ARISTA #5'
   - 'ARISTA #6'
   - 'ARISTA #7'
-  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

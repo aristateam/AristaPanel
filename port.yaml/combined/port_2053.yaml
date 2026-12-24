@@ -1,5 +1,5 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-24 23:06:31
+# Updated: 2026-12-24 23:32:46
 # Count: 25
 
 mixed-port: 7890
@@ -169,22 +169,18 @@ proxies:
   tcp-fast-open: true
   servername: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
 - name: 'ARISTA #10'
-  type: vless
-  server: dlfrgh1.asssgaryanshop.ir
+  type: vmess
+  server: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
   port: 2053
-  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
-  network: ws
-  tls: true
+  uuid: ee76cde6-d68b-4ab1-a40b-50358b190810
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
   udp: true
   skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: dlfrgh1.asssgaryanshop.ir
-  ws-opts:
-    path: /ws
-    headers:
-      Host: dlfrgh1.asssgaryanshop.ir
+  tcp-fast-open: true
+  servername: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
 - name: 'ARISTA #11'
   type: vless
   server: dlfrgh1.asssgaryanshop.ir
