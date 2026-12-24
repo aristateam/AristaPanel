@@ -1,5 +1,5 @@
 # COMBINED - Port 2096
-# Updated: 2026-12-24 19:37:21
+# Updated: 2026-12-24 20:04:57
 # Count: 8
 
 mixed-port: 7890
@@ -116,6 +116,23 @@ proxies:
       Host: frosty-clover-b8ea-df1f0206.pages.dev
 - name: 'T.ME: @aristapanel #5'
   type: vless
+  server: news.zoom.us
+  port: 2096
+  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: specialforces.asia
+  ws-opts:
+    path: /
+    headers:
+      Host: specialforces.asia
+- name: 'T.ME: @aristapanel #6'
+  type: vless
   server: 172.67.143.56
   port: 2096
   uuid: 3804296d-167f-4c1b-8734-147f80473590
@@ -131,7 +148,7 @@ proxies:
     path: /eyJqdW5rIjoiTGFDWG90NVpxV1B1d3B0IiwicHJvdG9jb2wiOiJ2bCIsIm1vZGUiOiJwcmVmaXgiLCJwYW5lbElQcyI6WyJbMjYwMjpmYzU5OmIwOjY0OjpdIiwiWzI2MDI6ZmM1OToxMTo2NDo6XSJdfQ==?ed=2560
     headers:
       Host: telegram.freepersianland1.workers.dev
-- name: 'T.ME: @aristapanel #6'
+- name: 'T.ME: @aristapanel #7'
   type: vless
   server: 172.66.40.229
   port: 2096
@@ -148,23 +165,6 @@ proxies:
     path: /
     headers:
       Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'ARISTA #7'
-  type: vless
-  server: 104.19.222.91
-  port: 2096
-  uuid: 5a87dc2f-3673-4a0f-a2f4-5e3bb90cda56
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: c1.arvnovin.cv
-  ws-opts:
-    path: /assets/v2/sync
-    headers:
-      Host: c1.arvnovin.cv
 - name: 'ARISTA #8'
   type: vless
   server: 104.19.222.91
@@ -197,7 +197,7 @@ proxy-groups:
   - 'T.ME: @aristapanel #4'
   - 'T.ME: @aristapanel #5'
   - 'T.ME: @aristapanel #6'
-  - 'ARISTA #7'
+  - 'T.ME: @aristapanel #7'
   - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
