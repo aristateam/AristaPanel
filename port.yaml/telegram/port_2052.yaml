@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2052
-# Updated: 2026-12-24 22:05:10
-# Count: 1
+# Updated: 2026-12-24 22:33:47
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -57,6 +57,24 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
+- name: 'ARISTA #2'
+  type: vless
+  server: img.tworiverssoftware.com
+  port: 2052
+  uuid: 01-TELEGRAM-ID-%40conf0088
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #3'
+  type: vless
+  server: img.tworiverssoftware.com
+  port: 2052
+  uuid: 01-TELEGRAM-ID-%40conf0088
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -67,6 +85,8 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
+  - 'ARISTA #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
