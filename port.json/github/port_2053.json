@@ -1,6 +1,6 @@
 // GITHUB - Port 2053
-// Updated: 2026-12-24 21:34:43
-// Count: 6
+// Updated: 2026-12-24 22:05:20
+// Count: 14
 
 {
   "log": {
@@ -62,6 +62,50 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
+      "server": "144.31.172.78",
+      "server_port": 2053,
+      "uuid": "556e2606-da67-46eb-9eef-d484a71b46bd",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "179.254.130.147",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "185.86.145.118",
+      "server_port": 2053,
+      "uuid": "ecf8ecaa-2a11-43ac-93fb-8b02a11f4668",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "smallyak.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "safari"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/api/v2/events",
+        "headers": {
+          "Host": "smallyak.com"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #4",
       "server": "177.202.71.199",
       "server_port": 2053,
       "uuid": "6cc640c4-6c30-47a0-92bb-e9b8251d188e",
@@ -86,35 +130,8 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "ARISTA #3",
-      "server": "185.86.145.118",
-      "server_port": 2053,
-      "uuid": "ecf8ecaa-2a11-43ac-93fb-8b02a11f4668",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "smallyak.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "edge"
-        },
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/api/v2/events",
-        "headers": {
-          "Host": "smallyak.com"
-        }
-      }
-    },
-    {
       "type": "trojan",
-      "tag": "ARISTA #4",
+      "tag": "ARISTA #5",
       "server": "167.68.4.199",
       "server_port": 2053,
       "password": "Aimer",
@@ -142,7 +159,8 @@
         "ARISTA #1",
         "ARISTA #2",
         "ARISTA #3",
-        "ARISTA #4"
+        "ARISTA #4",
+        "ARISTA #5"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

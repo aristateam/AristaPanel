@@ -1,6 +1,6 @@
 // GITHUB - Port 9443
-// Updated: 2026-12-24 21:34:43
-// Count: 6
+// Updated: 2026-12-24 22:05:20
+// Count: 17
 
 {
   "log": {
@@ -40,6 +40,50 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
+      "server": "pl1.alif-proxy.ru",
+      "server_port": 9443,
+      "uuid": "4fa99947-1d0a-4b57-a299-3295f9b4143f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "pl1.alif-proxy.ru",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8",
+          "short_id": "3bb8ad98a8920ec7"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "195.133.80.217",
+      "server_port": 9443,
+      "uuid": "4fa99947-1d0a-4b57-a299-3295f9b4143f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "pl1.alif-proxy.ru",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8",
+          "short_id": "3bb8ad98a8920ec7"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
       "server": "anycast-download.msemse.ru",
       "server_port": 9443,
       "uuid": "06285b43-b428-4512-9e49-715154406d4a",
@@ -72,7 +116,9 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2",
+        "ARISTA #3"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
