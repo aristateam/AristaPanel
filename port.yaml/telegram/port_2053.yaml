@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-24 17:05:48
-# Count: 1
+# Updated: 2026-12-24 17:34:04
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -61,6 +61,19 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
+- name: 'ARISTA #2'
+  type: vmess
+  server: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
+  port: 2053
+  uuid: ee76cde6-d68b-4ab1-a40b-50358b190810
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -71,6 +84,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
