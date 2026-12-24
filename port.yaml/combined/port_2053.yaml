@@ -1,5 +1,5 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-24 16:05:24
+# Updated: 2026-12-24 16:26:34
 # Count: 16
 
 mixed-port: 7890
@@ -74,19 +74,22 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
-- name: 'ARISTA #3'
+- name: 'T.ME: @aristapanel #3'
   type: vmess
-  server: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
+  server: node-uk.connectsuite.org
   port: 2053
-  uuid: ee76cde6-d68b-4ab1-a40b-50358b190810
+  uuid: 72f2cbe4-2874-45b7-b6aa-b93077c10c72
   alterId: 0
   cipher: auto
   network: tcp
-  tls: false
+  tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
+  servername: node-uk.connectsuite.org
+  alpn:
+  - h2
+  - http/1.1
 - name: 'ARISTA #4'
   type: vmess
   server: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
@@ -126,22 +129,19 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
-- name: 'T.ME: @aristapanel #7'
+- name: 'ARISTA #7'
   type: vmess
-  server: node-uk.connectsuite.org
+  server: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
   port: 2053
-  uuid: 72f2cbe4-2874-45b7-b6aa-b93077c10c72
+  uuid: ee76cde6-d68b-4ab1-a40b-50358b190810
   alterId: 0
   cipher: auto
   network: tcp
-  tls: true
+  tls: false
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: node-uk.connectsuite.org
-  alpn:
-  - h2
-  - http/1.1
+  servername: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
 - name: 'ARISTA #8'
   type: vmess
   server: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
@@ -279,11 +279,11 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
-  - 'ARISTA #3'
+  - 'T.ME: @aristapanel #3'
   - 'ARISTA #4'
   - 'ARISTA #5'
   - 'ARISTA #6'
-  - 'T.ME: @aristapanel #7'
+  - 'ARISTA #7'
   - 'ARISTA #8'
   - 'ARISTA #9'
   - 'ARISTA #10'
