@@ -1,6 +1,6 @@
 # GITHUB - Port 2096
-# Updated: 2026-12-24 21:03:42
-# Count: 4
+# Updated: 2026-12-24 21:34:37
+# Count: 1
 
 mixed-port: 7890
 allow-lan: false
@@ -50,38 +50,6 @@ rules:
 proxies:
 - name: 'T.ME: @aristapanel #1'
   type: vless
-  server: 8.39.125.92
-  port: 2096
-  uuid: a6ba51de-d50a-407f-a8bb-5dc8b3073ec1
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: frosty-clover-b8ea-df1f0206.pages.dev
-  ws-opts:
-    path: /7f0776a02fac
-    headers:
-      Host: frosty-clover-b8ea-df1f0206.pages.dev
-- name: 'T.ME: @aristapanel #2'
-  type: vless
-  server: news.zoom.us
-  port: 2096
-  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: specialforces.asia
-  ws-opts:
-    path: /
-    headers:
-      Host: specialforces.asia
-- name: 'T.ME: @aristapanel #3'
-  type: vless
   server: 172.67.143.56
   port: 2096
   uuid: 3804296d-167f-4c1b-8734-147f80473590
@@ -97,23 +65,6 @@ proxies:
     path: /eyJqdW5rIjoiTGFDWG90NVpxV1B1d3B0IiwicHJvdG9jb2wiOiJ2bCIsIm1vZGUiOiJwcmVmaXgiLCJwYW5lbElQcyI6WyJbMjYwMjpmYzU5OmIwOjY0OjpdIiwiWzI2MDI6ZmM1OToxMTo2NDo6XSJdfQ==?ed=2560
     headers:
       Host: telegram.freepersianland1.workers.dev
-- name: 'T.ME: @aristapanel #4'
-  type: vless
-  server: 172.66.40.229
-  port: 2096
-  uuid: 4574ff5c-01b6-4eb2-a32a-aaaef69a3d62
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: freenettunneling.sahanwickraramasinghe.tech
-  ws-opts:
-    path: /
-    headers:
-      Host: freenettunneling.sahanwickraramasinghe.tech
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -124,9 +75,6 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'T.ME: @aristapanel #1'
-  - 'T.ME: @aristapanel #2'
-  - 'T.ME: @aristapanel #3'
-  - 'T.ME: @aristapanel #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

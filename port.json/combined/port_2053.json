@@ -1,6 +1,6 @@
 // COMBINED - Port 2053
-// Updated: 2026-12-24 21:03:50
-// Count: 26
+// Updated: 2026-12-24 21:34:42
+// Count: 22
 
 {
   "log": {
@@ -98,73 +98,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #4",
-      "server": "144.31.172.78",
-      "server_port": 2053,
-      "uuid": "556e2606-da67-46eb-9eef-d484a71b46bd",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "179.254.130.147",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #5",
-      "server": "185.86.145.118",
-      "server_port": 2053,
-      "uuid": "ecf8ecaa-2a11-43ac-93fb-8b02a11f4668",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "smallyak.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "safari"
-        },
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/api/v2/events",
-        "headers": {
-          "Host": "smallyak.com"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #6",
-      "server": "178.20.46.61",
-      "server_port": 2053,
-      "uuid": "ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "spbu.ru",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "qq"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ",
-          "short_id": "be6f7f3b9e3a816c"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #7",
       "server": "177.202.71.199",
       "server_port": 2053,
       "uuid": "6cc640c4-6c30-47a0-92bb-e9b8251d188e",
@@ -189,8 +122,35 @@
       }
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #5",
+      "server": "185.86.145.118",
+      "server_port": 2053,
+      "uuid": "ecf8ecaa-2a11-43ac-93fb-8b02a11f4668",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "smallyak.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "edge"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/api/v2/events",
+        "headers": {
+          "Host": "smallyak.com"
+        }
+      }
+    },
+    {
       "type": "trojan",
-      "tag": "ARISTA #8",
+      "tag": "ARISTA #6",
       "server": "159.69.25.32",
       "server_port": 2053,
       "password": "790c6741-ea40-4af2-99e5-8eaf193d8acc",
@@ -205,7 +165,7 @@
     },
     {
       "type": "trojan",
-      "tag": "ARISTA #9",
+      "tag": "ARISTA #7",
       "server": "167.68.4.199",
       "server_port": 2053,
       "password": "Aimer",
@@ -236,9 +196,7 @@
         "ARISTA #4",
         "ARISTA #5",
         "ARISTA #6",
-        "ARISTA #7",
-        "ARISTA #8",
-        "ARISTA #9"
+        "ARISTA #7"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
