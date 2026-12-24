@@ -1,0 +1,140 @@
+// COMBINED - Port 9443
+// Updated: 2026-12-24 14:52:28
+// Count: 4
+
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "udp",
+        "tag": "google",
+        "server": "8.8.8.8"
+      },
+      {
+        "type": "udp",
+        "tag": "cloudflare",
+        "server": "1.1.1.1"
+      }
+    ],
+    "rules": [],
+    "final": "google"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "singbox-tun",
+      "address": [
+        "172.19.0.1/30"
+      ],
+      "auto_route": true,
+      "strict_route": true,
+      "sniff": false
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "vless",
+      "tag": "ARISTA #1",
+      "server": "195.133.80.217",
+      "server_port": 9443,
+      "uuid": "4fa99947-1d0a-4b57-a299-3295f9b4143f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "pl1.alif-proxy.ru",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8",
+          "short_id": "3bb8ad98a8920ec7"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "anycast-download.msemse.ru",
+      "server_port": 9443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "anycast-download.msemse.ru",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY",
+          "short_id": "089727d3"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "acorn-shelf-l14.misty-pasture.org",
+      "server_port": 9443,
+      "uuid": "b9bdda19-3edc-45ed-aadb-4ceca6b1f77f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "uyut.dombyt.uk",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    },
+    {
+      "type": "urltest",
+      "tag": "🚀 ARISTA AUTO BEST",
+      "outbounds": [
+        "ARISTA #1",
+        "ARISTA #2",
+        "ARISTA #3"
+      ],
+      "url": "http://www.gstatic.com/generate_204",
+      "interval": "2m",
+      "tolerance": 30,
+      "idle_timeout": "20m",
+      "interrupt_exist_connections": true
+    }
+  ],
+  "route": {
+    "auto_detect_interface": true,
+    "default_domain_resolver": "google",
+    "final": "🚀 ARISTA AUTO BEST",
+    "rules": [
+      {
+        "protocol": "dns",
+        "outbound": "direct"
+      }
+    ]
+  }
+}
