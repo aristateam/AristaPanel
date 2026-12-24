@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2086
-# Updated: 2026-12-24 14:52:17
-# Count: 5
+# Updated: 2026-12-24 15:52:54
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -63,7 +63,7 @@ proxies:
   type: vless
   server: img.tworiverssoftware.com
   port: 2086
-  uuid: 01-TELEGRAM-ID-%40conf0088
+  uuid: '%40%2399-TELEGRAM-ID-%40conf0088'
   network: grpc
   tls: false
   udp: true
@@ -74,7 +74,7 @@ proxies:
   type: vless
   server: img.tworiverssoftware.com
   port: 2086
-  uuid: '%40%2399-TELEGRAM-ID-%40conf0088'
+  uuid: 01-TELEGRAM-ID-%40conf0088
   network: grpc
   tls: false
   udp: true
@@ -85,7 +85,7 @@ proxies:
   type: vless
   server: img.tworiverssoftware.com
   port: 2086
-  uuid: 01-TELEGRAM-ID-%40conf0088
+  uuid: '%40%2399-TELEGRAM-ID-%40conf0088'
   network: grpc
   tls: false
   udp: true
@@ -93,6 +93,17 @@ proxies:
   grpc-opts:
     grpc-service-name: galerie.shotbox.events
 - name: 'ARISTA #5'
+  type: vless
+  server: img.tworiverssoftware.com
+  port: 2086
+  uuid: 01-TELEGRAM-ID-%40conf0088
+  network: grpc
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  grpc-opts:
+    grpc-service-name: galerie.shotbox.events
+- name: 'ARISTA #6'
   type: vless
   server: img.tworiverssoftware.com
   port: 2086
@@ -117,6 +128,7 @@ proxy-groups:
   - 'ARISTA #3'
   - 'ARISTA #4'
   - 'ARISTA #5'
+  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

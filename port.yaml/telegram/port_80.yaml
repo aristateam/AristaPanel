@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-24 14:52:17
-# Count: 7
+# Updated: 2026-12-24 15:52:54
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -49,22 +49,18 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vmess
-  server: 188.114.96.145
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
   port: 80
-  uuid: 43dcdce1-3cea-4193-bc8d-90b92071d779
-  alterId: 0
-  cipher: auto
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 188.114.96.145
   ws-opts:
-    path: /?BIA_TELEGRAM@AZARBAYJAB1_AZARBAYJAB1_AZARBAYJAB1_AZARBAYJAB1
+    path: /vless/
     headers:
-      Host: tr1-smart.adelping.com
+      Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #2'
   type: vless
   server: sc-thenetherlands1.09vpn.com
@@ -78,71 +74,6 @@ proxies:
     path: /vless/
     headers:
       Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #3'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #4'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #5'
-  type: vless
-  server: smarty.co.uk.smarty.uk.faresbazedsmarty.co.uk
-  port: 80
-  uuid: d964cd56-8b23-4af9-9dba-34e0ea8c4fa9
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /ragnar-vless
-    headers:
-      Host: 2F
-- name: 'ARISTA #6'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #7'
-  type: vless
-  server: smarty.co.uk.smarty.uk.faresbazedsmarty.co.uk
-  port: 80
-  uuid: d964cd56-8b23-4af9-9dba-34e0ea8c4fa9
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /ragnar-vless
-    headers:
-      Host: 2F
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -154,11 +85,6 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
-  - 'ARISTA #3'
-  - 'ARISTA #4'
-  - 'ARISTA #5'
-  - 'ARISTA #6'
-  - 'ARISTA #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
