@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-24 20:05:07
-# Count: 32
+# Updated: 2026-12-24 20:37:12
+# Count: 26
 
 mixed-port: 7890
 allow-lan: false
@@ -50,18 +50,21 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 94.103.168.210
+  server: wdefrer.iddns.ir
   port: 2087
   uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
   client-fingerprint: chrome
-  servername: yutrtgb.localip.ir
+  servername: wdefrer.iddns.ir
 - name: 'ARISTA #2'
   type: vless
-  server: wdefrer.iddns.ir
+  server: 94.103.168.210
   port: 2087
   uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
   network: tcp
@@ -72,97 +75,8 @@ proxies:
   - h2
   - http/1.1
   client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
+  servername: yutrtgb.localip.ir
 - name: 'ARISTA #3'
-  type: vless
-  server: wdefrer.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
-- name: 'ARISTA #4'
-  type: vless
-  server: 94.103.168.210
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: yutrtgb.localip.ir
-- name: 'ARISTA #5'
-  type: vless
-  server: 94.103.168.210
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: yutrtgb.localip.ir
-- name: 'ARISTA #6'
-  type: vless
-  server: wdefrer.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
-- name: 'ARISTA #7'
-  type: vless
-  server: wdefrer.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
-- name: 'ARISTA #8'
-  type: vless
-  server: 94.103.168.210
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: yutrtgb.localip.ir
-- name: 'ARISTA #9'
-  type: vless
-  server: 94.103.168.62
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: r4rer3.iddns.ir
-- name: 'ARISTA #10'
   type: vless
   server: r4rer3.iddns.ir
   port: 2087
@@ -176,18 +90,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: r4rer3.iddns.ir
-- name: 'ARISTA #11'
-  type: vless
-  server: 94.103.168.210
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: yutrtgb.localip.ir
-- name: 'ARISTA #12'
+- name: 'ARISTA #4'
   type: vless
   server: wdefrer.iddns.ir
   port: 2087
@@ -201,18 +104,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: wdefrer.iddns.ir
-- name: 'ARISTA #13'
-  type: vless
-  server: wdefrer.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
-- name: 'ARISTA #14'
+- name: 'ARISTA #5'
   type: vless
   server: 94.103.168.210
   port: 2087
@@ -226,7 +118,21 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: yutrtgb.localip.ir
-- name: 'ARISTA #15'
+- name: 'ARISTA #6'
+  type: vless
+  server: r4rer3.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: r4rer3.iddns.ir
+- name: 'ARISTA #7'
   type: vless
   server: 94.103.168.62
   port: 2087
@@ -240,6 +146,112 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: r4rer3.iddns.ir
+- name: 'ARISTA #8'
+  type: vless
+  server: wdefrer.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: wdefrer.iddns.ir
+- name: 'ARISTA #9'
+  type: vless
+  server: 94.103.168.210
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: yutrtgb.localip.ir
+- name: 'ARISTA #10'
+  type: vless
+  server: wdefrer.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: wdefrer.iddns.ir
+- name: 'ARISTA #11'
+  type: vless
+  server: 94.103.168.210
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: yutrtgb.localip.ir
+- name: 'ARISTA #12'
+  type: vless
+  server: r4rer3.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: r4rer3.iddns.ir
+- name: 'ARISTA #13'
+  type: vless
+  server: 94.103.168.62
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: r4rer3.iddns.ir
+- name: 'ARISTA #14'
+  type: vless
+  server: wdefrer.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: wdefrer.iddns.ir
+- name: 'ARISTA #15'
+  type: vless
+  server: 94.103.168.210
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: yutrtgb.localip.ir
 - name: 'ARISTA #16'
   type: vless
   server: r4rer3.iddns.ir
@@ -256,56 +268,6 @@ proxies:
   servername: r4rer3.iddns.ir
 - name: 'ARISTA #17'
   type: vless
-  server: 94.103.168.210
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: yutrtgb.localip.ir
-- name: 'ARISTA #18'
-  type: vless
-  server: wdefrer.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
-- name: 'ARISTA #19'
-  type: vless
-  server: wdefrer.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
-- name: 'ARISTA #20'
-  type: vless
-  server: 94.103.168.210
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: yutrtgb.localip.ir
-- name: 'ARISTA #21'
-  type: vless
   server: 94.103.168.62
   port: 2087
   uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
@@ -318,6 +280,56 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: r4rer3.iddns.ir
+- name: 'ARISTA #18'
+  type: vless
+  server: wdefrer.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: wdefrer.iddns.ir
+- name: 'ARISTA #19'
+  type: vless
+  server: 94.103.168.210
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: yutrtgb.localip.ir
+- name: 'ARISTA #20'
+  type: vless
+  server: wdefrer.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: wdefrer.iddns.ir
+- name: 'ARISTA #21'
+  type: vless
+  server: 94.103.168.210
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: yutrtgb.localip.ir
 - name: 'ARISTA #22'
   type: vless
   server: r4rer3.iddns.ir
@@ -334,67 +346,6 @@ proxies:
   servername: r4rer3.iddns.ir
 - name: 'ARISTA #23'
   type: vless
-  server: uuyjnfbv.localip.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: uuyjnfbv.localip.ir
-- name: 'ARISTA #24'
-  type: vless
-  server: 94.103.168.210
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: yutrtgb.localip.ir
-- name: 'ARISTA #25'
-  type: vless
-  server: wdefrer.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
-- name: 'ARISTA #26'
-  type: vless
-  server: wdefrer.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
-- name: 'ARISTA #27'
-  type: vless
-  server: 94.103.168.210
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: yutrtgb.localip.ir
-- name: 'ARISTA #28'
-  type: vless
   server: 94.103.168.62
   port: 2087
   uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
@@ -407,23 +358,9 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: r4rer3.iddns.ir
-- name: 'ARISTA #29'
+- name: 'ARISTA #24'
   type: vless
-  server: r4rer3.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: r4rer3.iddns.ir
-- name: 'ARISTA #30'
-  type: vless
-  server: uuyjnfbv.localip.ir
+  server: wdefrer.iddns.ir
   port: 2087
   uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
   network: tcp
@@ -431,8 +368,8 @@ proxies:
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: uuyjnfbv.localip.ir
-- name: 'ARISTA #31'
+  servername: wdefrer.iddns.ir
+- name: 'ARISTA #25'
   type: vless
   server: 94.103.168.210
   port: 2087
@@ -443,7 +380,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: yutrtgb.localip.ir
-- name: 'ARISTA #32'
+- name: 'ARISTA #26'
   type: vless
   server: wdefrer.iddns.ir
   port: 2087
@@ -492,12 +429,6 @@ proxy-groups:
   - 'ARISTA #24'
   - 'ARISTA #25'
   - 'ARISTA #26'
-  - 'ARISTA #27'
-  - 'ARISTA #28'
-  - 'ARISTA #29'
-  - 'ARISTA #30'
-  - 'ARISTA #31'
-  - 'ARISTA #32'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
