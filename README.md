@@ -243,18 +243,6 @@
 
 ## 🌐 پنل‌ها
 
-### 🌍 پنل عمومی
-
-برای **شخصی‌سازی خروجی‌ها**، **فیلتر بر اساس پروتکل، پورت و منبع** و **دریافت سابسکریپشن‌های سفارشی** از پنل عمومی استفاده کنید.
-
-<p align="center">
-  <a href="https://arista-panel.arista-panel.workers.dev/">
-    <img src="Arista/assets/images/panel.png" alt="AristaPanel Public Panel">
-  </a>
-</p>
-
----
-
 ### 🔐 پنل اختصاصی
 
 برای ساخت **پنل اختصاصی شخصی بر بستر Cloudflare**، ابتدا فایل **`worker.js`** را از مخزن دریافت کنید. 
