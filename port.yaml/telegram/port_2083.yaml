@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2083
-# Updated: 2026-12-24 15:52:54
-# Count: 39
+# Updated: 2026-12-24 16:05:30
+# Count: 14
 
 mixed-port: 7890
 allow-lan: false
@@ -50,34 +50,20 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 104.17.145.43
+  server: tajomk.co.uk
   port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
+  uuid: b56a7590-d6fc-461f-8bbf-bbaa02e33747
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: edge
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: tajomk.co.uk
+  reality-opts:
+    public-key: 5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU
+    short-id: "8f1672adae6b9a11"
 - name: 'ARISTA #2'
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #3'
   type: vless
   server: tajomk.co.uk
   port: 2083
@@ -92,24 +78,93 @@ proxies:
   reality-opts:
     public-key: 5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU
     short-id: "8f1672adae6b9a11"
-- name: 'ARISTA #4'
+- name: 'ARISTA #3'
   type: vless
-  server: de.ketabkhan24.ir
+  server: 91.107.188.129
   port: 2083
-  uuid: a1468217-178d-4775-bea1-793531e1e9a2
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: edge
-  servername: tl.ketabkhan24.ir
+  client-fingerprint: chrome
+  servername: site.check-looks.space
   ws-opts:
-    path: /live/stream
+    path: /
+- name: 'ARISTA #4'
+  type: vless
+  server: 104.17.145.43
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: edge
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
     headers:
-      Host: tl.ketabkhan24.ir
+      Host: site.check-looks.space
 - name: 'ARISTA #5'
+  type: vless
+  server: tajomk.co.uk
+  port: 2083
+  uuid: b56a7590-d6fc-461f-8bbf-bbaa02e33747
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: tajomk.co.uk
+  reality-opts:
+    public-key: 5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU
+    short-id: "8f1672adae6b9a11"
+- name: 'ARISTA #6'
+  type: vless
+  server: tajomk.co.uk
+  port: 2083
+  uuid: b56a7590-d6fc-461f-8bbf-bbaa02e33747
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: tajomk.co.uk
+  reality-opts:
+    public-key: 5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU
+    short-id: "8f1672adae6b9a11"
+- name: 'ARISTA #7'
+  type: vless
+  server: 91.107.188.129
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+- name: 'ARISTA #8'
+  type: vless
+  server: 104.17.145.43
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: edge
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #9'
   type: vless
   server: 188.114.99.137
   port: 2083
@@ -123,7 +178,7 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: 'ARISTA #6'
+- name: 'ARISTA #10'
   type: vless
   server: 188.114.97.6
   port: 2083
@@ -138,74 +193,16 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: 'ARISTA #7'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #8'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #9'
-  type: vless
-  server: 91.107.188.129
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-- name: 'ARISTA #10'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: site.check-looks.space
 - name: 'ARISTA #11'
   type: vless
-  server: 104.17.145.43
+  server: 188.114.99.137
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: edge
+  client-fingerprint: qq
   servername: site.check-looks.space
   ws-opts:
     path: /
@@ -213,13 +210,14 @@ proxies:
       Host: site.check-looks.space
 - name: 'ARISTA #12'
   type: vless
-  server: 188.114.97.6
+  server: 188.114.99.137
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: qq
   servername: site.check-looks.space
   ws-opts:
     path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
@@ -227,271 +225,19 @@ proxies:
       Host: site.check-looks.space
 - name: 'ARISTA #13'
   type: vless
-  server: 104.17.145.43
+  server: 188.114.97.6
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: edge
   servername: site.check-looks.space
   ws-opts:
-    path: /
+    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
 - name: 'ARISTA #14'
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #15'
-  type: vless
-  server: tajomk.co.uk
-  port: 2083
-  uuid: b56a7590-d6fc-461f-8bbf-bbaa02e33747
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: tajomk.co.uk
-  reality-opts:
-    public-key: 5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU
-    short-id: "8f1672adae6b9a11"
-- name: 'ARISTA #16'
-  type: vless
-  server: de.ketabkhan24.ir
-  port: 2083
-  uuid: a1468217-178d-4775-bea1-793531e1e9a2
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: edge
-  servername: tl.ketabkhan24.ir
-  ws-opts:
-    path: /live/stream
-    headers:
-      Host: tl.ketabkhan24.ir
-- name: 'ARISTA #17'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #18'
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #19'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #20'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #21'
-  type: vless
-  server: 91.107.188.129
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-- name: 'ARISTA #22'
-  type: vless
-  server: 104.17.145.43
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: edge
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #23'
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #24'
-  type: vless
-  server: tajomk.co.uk
-  port: 2083
-  uuid: b56a7590-d6fc-461f-8bbf-bbaa02e33747
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: tajomk.co.uk
-  reality-opts:
-    public-key: 5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU
-    short-id: "8f1672adae6b9a11"
-- name: 'ARISTA #25'
-  type: vless
-  server: de.ketabkhan24.ir
-  port: 2083
-  uuid: a1468217-178d-4775-bea1-793531e1e9a2
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: edge
-  servername: tl.ketabkhan24.ir
-  ws-opts:
-    path: /live/stream
-    headers:
-      Host: tl.ketabkhan24.ir
-- name: 'ARISTA #26'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #27'
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #28'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #29'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #30'
-  type: vless
-  server: 91.107.188.129
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-- name: 'ARISTA #31'
   type: vless
   server: 188.114.99.137
   port: 2083
@@ -506,128 +252,6 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: site.check-looks.space
-- name: 'ARISTA #32'
-  type: vless
-  server: 104.17.145.43
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: edge
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #33'
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #34'
-  type: vless
-  server: tajomk.co.uk
-  port: 2083
-  uuid: b56a7590-d6fc-461f-8bbf-bbaa02e33747
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: tajomk.co.uk
-  reality-opts:
-    public-key: 5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU
-    short-id: "8f1672adae6b9a11"
-- name: 'ARISTA #35'
-  type: vless
-  server: de.ketabkhan24.ir
-  port: 2083
-  uuid: a1468217-178d-4775-bea1-793531e1e9a2
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: edge
-  servername: tl.ketabkhan24.ir
-  ws-opts:
-    path: /live/stream
-    headers:
-      Host: tl.ketabkhan24.ir
-- name: 'ARISTA #36'
-  type: vless
-  server: 104.17.145.43
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: edge
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #37'
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #38'
-  type: vless
-  server: tajomk.co.uk
-  port: 2083
-  uuid: b56a7590-d6fc-461f-8bbf-bbaa02e33747
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: tajomk.co.uk
-  reality-opts:
-    public-key: 5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU
-    short-id: "8f1672adae6b9a11"
-- name: 'ARISTA #39'
-  type: vless
-  server: de.ketabkhan24.ir
-  port: 2083
-  uuid: a1468217-178d-4775-bea1-793531e1e9a2
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: edge
-  servername: tl.ketabkhan24.ir
-  ws-opts:
-    path: /live/stream
-    headers:
-      Host: tl.ketabkhan24.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -651,31 +275,6 @@ proxy-groups:
   - 'ARISTA #12'
   - 'ARISTA #13'
   - 'ARISTA #14'
-  - 'ARISTA #15'
-  - 'ARISTA #16'
-  - 'ARISTA #17'
-  - 'ARISTA #18'
-  - 'ARISTA #19'
-  - 'ARISTA #20'
-  - 'ARISTA #21'
-  - 'ARISTA #22'
-  - 'ARISTA #23'
-  - 'ARISTA #24'
-  - 'ARISTA #25'
-  - 'ARISTA #26'
-  - 'ARISTA #27'
-  - 'ARISTA #28'
-  - 'ARISTA #29'
-  - 'ARISTA #30'
-  - 'ARISTA #31'
-  - 'ARISTA #32'
-  - 'ARISTA #33'
-  - 'ARISTA #34'
-  - 'ARISTA #35'
-  - 'ARISTA #36'
-  - 'ARISTA #37'
-  - 'ARISTA #38'
-  - 'ARISTA #39'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

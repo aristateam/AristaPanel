@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-24 15:52:54
-# Count: 6
+# Updated: 2026-12-24 16:05:30
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -63,52 +63,6 @@ proxies:
       Host: c.82313369.xyz
 - name: 'ARISTA #2'
   type: vless
-  server: img.tworiverssoftware.com
-  port: 8880
-  uuid: '%40%2399-TELEGRAM-ID-%40conf0088'
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-- name: 'ARISTA #3'
-  type: vless
-  server: 185.207.196.13
-  port: 8880
-  uuid: 9f3c4ab7-ea26-4d96-91a9-c85ff64ad9a0
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
-    headers:
-      Host: c.82313369.xyz
-- name: 'ARISTA #4'
-  type: vless
-  server: 185.207.196.13
-  port: 8880
-  uuid: 9f3c4ab7-ea26-4d96-91a9-c85ff64ad9a0
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
-    headers:
-      Host: c.82313369.xyz
-- name: 'ARISTA #5'
-  type: vless
-  server: img.tworiverssoftware.com
-  port: 8880
-  uuid: '%40%2399-TELEGRAM-ID-%40conf0088'
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-- name: 'ARISTA #6'
-  type: vless
   server: 185.207.196.13
   port: 8880
   uuid: 9f3c4ab7-ea26-4d96-91a9-c85ff64ad9a0
@@ -131,10 +85,6 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
-  - 'ARISTA #3'
-  - 'ARISTA #4'
-  - 'ARISTA #5'
-  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
