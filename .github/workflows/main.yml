@@ -375,6 +375,32 @@ jobs:
       - name: Convert to JSON (Sing-Box)
         run: python Arista/to_json.py
 
+      - name: Validate SmartConfigMixer JSON and YAML outputs
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+
+          sources = ["combined", "github", "telegram"]
+          categories = ["ALL", "hysteria2", "ss", "trojan", "vless", "vmess"]
+          tiers = {"50", "100", "150", "200", "250", "300", "400", "500", "ALL"}
+
+          for root, extension in [("SmartConfigMixer.json", ".json"), ("SmartConfigMixer.yaml", ".yaml")]:
+              for source in sources:
+                  for category in categories:
+                      directory = os.path.join(root, source, category)
+                      if not os.path.isdir(directory):
+                          print(f"::error::Missing converted directory: {directory}")
+                          sys.exit(1)
+                      for filename in os.listdir(directory):
+                          stem, suffix = os.path.splitext(filename)
+                          if suffix != extension or stem not in tiers:
+                              print(f"::error::Unexpected converted output: {directory}/{filename}")
+                              sys.exit(1)
+
+          print("SmartConfigMixer JSON and YAML validation passed.")
+          PY
+
       - name: Process Best IPs
         run: python Arista/best_ip.py
         timeout-minutes: 10
