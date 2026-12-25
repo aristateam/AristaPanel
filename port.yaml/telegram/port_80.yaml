@@ -1,5 +1,5 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-25 03:33:02
+# Updated: 2026-12-25 04:05:31
 # Count: 10
 
 mixed-port: 7890
@@ -67,23 +67,6 @@ proxies:
       Host: kr02.a0a.xyz
 - name: 'ARISTA #2'
   type: vmess
-  server: 172.111.146.64
-  port: 80
-  uuid: 05b8c783-7f59-47f9-9923-06a465679f6a
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 172.111.146.64
-  ws-opts:
-    path: /vmess/
-    headers:
-      Host: zoom.us
-- name: 'ARISTA #3'
-  type: vmess
   server: 132.145.80.230
   port: 80
   uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
@@ -99,19 +82,24 @@ proxies:
     path: /cctv13.m3u8
     headers:
       Host: kr02.a0a.xyz
-- name: 'ARISTA #4'
+- name: 'ARISTA #3'
   type: vless
-  server: 172.67.136.116
+  server: lak.treqis.ir
   port: 80
-  uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
-  network: ws
+  uuid: 0be2a8a5-4f28-4944-d196-799559e02469
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /Telegram@V2ray_Alpha/?ed=2560
-    headers:
-      Host: entezar.loseyourself.dpdns.org
+- name: 'ARISTA #4'
+  type: vless
+  server: lak.treqis.ir
+  port: 80
+  uuid: 0be2a8a5-4f28-4944-d196-799559e02469
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'ARISTA #5'
   type: vless
   server: 172.67.136.116
@@ -127,40 +115,45 @@ proxies:
       Host: entezar.loseyourself.dpdns.org
 - name: 'ARISTA #6'
   type: vless
-  server: 172.67.136.116
+  server: lak.treqis.ir
   port: 80
-  uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
-  network: ws
+  uuid: 0be2a8a5-4f28-4944-d196-799559e02469
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /Telegram@V2ray_Alpha/?ed=2560
-    headers:
-      Host: entezar.loseyourself.dpdns.org
 - name: 'ARISTA #7'
   type: vless
-  server: 172.67.136.116
+  server: lak.treqis.ir
   port: 80
-  uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
-  network: ws
+  uuid: 0be2a8a5-4f28-4944-d196-799559e02469
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /Telegram@V2ray_Alpha/?ed=2560
-    headers:
-      Host: entezar.loseyourself.dpdns.org
 - name: 'ARISTA #8'
   type: vless
-  server: 213.176.17.26
+  server: 172.67.136.116
   port: 80
-  uuid: 2cbf569e-c8f6-4ffb-bf17-495c8d7f1ea2
-  network: tcp
+  uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  ws-opts:
+    path: /Telegram@V2ray_Alpha/?ed=2560
+    headers:
+      Host: entezar.loseyourself.dpdns.org
 - name: 'ARISTA #9'
+  type: vless
+  server: lak.treqis.ir
+  port: 80
+  uuid: 0be2a8a5-4f28-4944-d196-799559e02469
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #10'
   type: vless
   server: 172.67.136.116
   port: 80
@@ -173,15 +166,6 @@ proxies:
     path: /Telegram@V2ray_Alpha/?ed=2560
     headers:
       Host: entezar.loseyourself.dpdns.org
-- name: 'ARISTA #10'
-  type: vless
-  server: 213.176.17.26
-  port: 80
-  uuid: 2cbf569e-c8f6-4ffb-bf17-495c8d7f1ea2
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
