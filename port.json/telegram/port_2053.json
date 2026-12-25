@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2053
-// Updated: 2026-12-25 08:36:02
-// Count: 12
+// Updated: 2026-12-25 09:06:48
+// Count: 16
 
 {
   "log": {
@@ -67,27 +67,17 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
-      "server": "dlfrgh1.asssgaryanshop.ir",
+      "server": "144.31.172.78",
       "server_port": 2053,
-      "uuid": "a8d5923c-03f1-44c1-859d-57e9cdacaaa7",
+      "uuid": "556e2606-da67-46eb-9eef-d484a71b46bd",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "dlfrgh1.asssgaryanshop.ir",
+        "server_name": "179.254.130.147",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
-        },
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "dlfrgh1.asssgaryanshop.ir"
         }
       }
     },
@@ -115,6 +105,57 @@
       "flow": "xtls-rprx-vision"
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #4",
+      "server": "chatgpt.com",
+      "server_port": 2053,
+      "uuid": "50414e45-4c5f-5a45-5553-90fcde9a4337",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "72z7fleyuybs.pages.dev",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/stream/PANEL_ZEUS/90fcde9a4337",
+        "headers": {
+          "Host": "72z7fleyuybs.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #5",
+      "server": "dlfrgh1.asssgaryanshop.ir",
+      "server_port": 2053,
+      "uuid": "a8d5923c-03f1-44c1-859d-57e9cdacaaa7",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "dlfrgh1.asssgaryanshop.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "dlfrgh1.asssgaryanshop.ir"
+        }
+      }
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -128,7 +169,9 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3"
+        "ARISTA #3",
+        "ARISTA #4",
+        "ARISTA #5"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
