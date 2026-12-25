@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-25 08:04:24
+# Updated: 2026-12-25 08:35:52
 # Count: 12
 
 mixed-port: 7890
@@ -49,33 +49,39 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vmess
-  server: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
-  port: 2053
-  uuid: ee76cde6-d68b-4ab1-a40b-50358b190810
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
-- name: 'ARISTA #2'
   type: vless
-  server: 45.92.161.22
+  server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: 4b0f681b-16c7-449e-a9f3-e2fda6690633
-  network: tcp
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: addons.mozilla.org
-  reality-opts:
-    public-key: ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo
-    short-id: "4761ff99"
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
+- name: 'ARISTA #2'
+  type: vless
+  server: dlfrgh1.asssgaryanshop.ir
+  port: 2053
+  uuid: a8d5923c-03f1-44c1-859d-57e9cdacaaa7
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #3'
   type: vless
   server: 45.92.161.22
@@ -110,34 +116,38 @@ proxies:
       Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #5'
   type: vless
-  server: 45.92.161.22
+  server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: 4b0f681b-16c7-449e-a9f3-e2fda6690633
-  network: tcp
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: addons.mozilla.org
-  reality-opts:
-    public-key: ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo
-    short-id: "4761ff99"
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #6'
   type: vless
-  server: 45.92.161.22
+  server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: 4b0f681b-16c7-449e-a9f3-e2fda6690633
-  network: tcp
+  uuid: a8d5923c-03f1-44c1-859d-57e9cdacaaa7
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: addons.mozilla.org
-  reality-opts:
-    public-key: ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo
-    short-id: "4761ff99"
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #7'
   type: vless
   server: dlfrgh1.asssgaryanshop.ir
@@ -223,19 +233,21 @@ proxies:
       Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #12'
   type: vless
-  server: 45.92.161.22
+  server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: 4b0f681b-16c7-449e-a9f3-e2fda6690633
-  network: tcp
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: addons.mozilla.org
-  reality-opts:
-    public-key: ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo
-    short-id: "4761ff99"
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test

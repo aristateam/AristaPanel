@@ -1,5 +1,5 @@
 // TELEGRAM - Port 2053
-// Updated: 2026-12-25 08:04:35
+// Updated: 2026-12-25 08:36:02
 // Count: 12
 
 {
@@ -38,40 +38,8 @@
   ],
   "outbounds": [
     {
-      "type": "vmess",
+      "type": "vless",
       "tag": "ARISTA #1",
-      "server": "27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org",
-      "server_port": 2053,
-      "uuid": "ee76cde6-d68b-4ab1-a40b-50358b190810",
-      "security": "auto",
-      "domain_resolver": "google"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #2",
-      "server": "45.92.161.22",
-      "server_port": 2053,
-      "uuid": "4b0f681b-16c7-449e-a9f3-e2fda6690633",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "addons.mozilla.org",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo",
-          "short_id": "4761ff99"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #3",
       "server": "dlfrgh1.asssgaryanshop.ir",
       "server_port": 2053,
       "uuid": "9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37",
@@ -98,7 +66,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #4",
+      "tag": "ARISTA #2",
       "server": "dlfrgh1.asssgaryanshop.ir",
       "server_port": 2053,
       "uuid": "a8d5923c-03f1-44c1-859d-57e9cdacaaa7",
@@ -124,6 +92,29 @@
       }
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "45.92.161.22",
+      "server_port": 2053,
+      "uuid": "4b0f681b-16c7-449e-a9f3-e2fda6690633",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "addons.mozilla.org",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo",
+          "short_id": "4761ff99"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -137,8 +128,7 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3",
-        "ARISTA #4"
+        "ARISTA #3"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
