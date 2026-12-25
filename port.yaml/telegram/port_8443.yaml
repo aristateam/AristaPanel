@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8443
-# Updated: 2026-12-25 15:56:24
-# Count: 34
+# Updated: 2026-12-25 16:07:27
+# Count: 16
 
 mixed-port: 7890
 allow-lan: false
@@ -64,36 +64,54 @@ proxies:
   ws-opts:
     path: /lMnsZUN4/
 - name: 'ARISTA #2'
-  type: vmess
-  server: 104.21.91.53
+  type: vless
+  server: 104.17.70.206
   port: 8443
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
-  alterId: 0
-  cipher: auto
+  uuid: bb92a111-892e-48a9-ab64-18e263edd643
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: v2ray1.dozapp.xyz
+  alpn:
+  - http/1.1
+  client-fingerprint: "360"
+  servername: freenettunneling.sahanwickraramasinghe.tech
   ws-opts:
-    path: /lMnsZUN4/
+    path: /
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
 - name: 'ARISTA #3'
   type: vless
-  server: 179.253.160.51
+  server: 104.17.70.206
   port: 8443
-  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
-  network: tcp
+  uuid: bb92a111-892e-48a9-ab64-18e263edd643
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: nl20.zelviroi.org
-  reality-opts:
-    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
-    short-id: "d81829213f791f06"
+  alpn:
+  - http/1.1
+  client-fingerprint: "360"
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  ws-opts:
+    path: /
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
 - name: 'ARISTA #4'
+  type: vless
+  server: 104.18.13.149
+  port: 8443
+  uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: sni.111000.dynv6.net
+  ws-opts:
+    path: /?Telegram🇨🇳 @WangCai2
+    headers:
+      Host: sni.111000.dynv6.net
+- name: 'ARISTA #5'
   type: vless
   server: 45.86.86.145
   port: 8443
@@ -107,52 +125,7 @@ proxies:
   - http/1.1
   client-fingerprint: firefox
   servername: alvetris.shtoralink.com
-- name: 'ARISTA #5'
-  type: vless
-  server: 104.26.14.111
-  port: 8443
-  uuid: 75689fde-9424-4005-aece-5718bb202b8a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: lfk45ky1.zibayeman.com
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: lfk45ky1.zibayeman.com
 - name: 'ARISTA #6'
-  type: vless
-  server: 150.251.142.38
-  port: 8443
-  uuid: ca4edf7b-ae98-46c3-8e80-43aa87e10481
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: ligastavok.ru
-  reality-opts:
-    public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
-    short-id: "f28145401b4f633a"
-- name: 'ARISTA #7'
-  type: vless
-  server: 104.17.70.206
-  port: 8443
-  uuid: bb92a111-892e-48a9-ab64-18e263edd643
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: "360"
-  servername: freenettunneling.sahanwickraramasinghe.tech
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'ARISTA #8'
   type: vless
   server: 179.253.160.51
   port: 8443
@@ -167,6 +140,37 @@ proxies:
   reality-opts:
     public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
     short-id: "d81829213f791f06"
+- name: 'ARISTA #7'
+  type: vless
+  server: 104.17.70.206
+  port: 8443
+  uuid: bb92a111-892e-48a9-ab64-18e263edd643
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: "360"
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  ws-opts:
+    path: /
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
+- name: 'ARISTA #8'
+  type: vless
+  server: 104.18.13.149
+  port: 8443
+  uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: sni.111000.dynv6.net
+  ws-opts:
+    path: /?Telegram🇨🇳 @WangCai2
+    headers:
+      Host: sni.111000.dynv6.net
 - name: 'ARISTA #9'
   type: vless
   server: 45.86.86.145
@@ -183,35 +187,20 @@ proxies:
   servername: alvetris.shtoralink.com
 - name: 'ARISTA #10'
   type: vless
-  server: 104.26.14.111
+  server: 179.253.160.51
   port: 8443
-  uuid: 75689fde-9424-4005-aece-5718bb202b8a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: lfk45ky1.zibayeman.com
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: lfk45ky1.zibayeman.com
-- name: 'ARISTA #11'
-  type: vless
-  server: 150.251.142.38
-  port: 8443
-  uuid: ca4edf7b-ae98-46c3-8e80-43aa87e10481
+  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: ligastavok.ru
+  client-fingerprint: edge
+  servername: nl20.zelviroi.org
   reality-opts:
-    public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
-    short-id: "f28145401b4f633a"
-- name: 'ARISTA #12'
+    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
+    short-id: "d81829213f791f06"
+- name: 'ARISTA #11'
   type: vless
   server: 104.17.70.206
   port: 8443
@@ -220,27 +209,15 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - http/1.1
   client-fingerprint: "360"
   servername: freenettunneling.sahanwickraramasinghe.tech
   ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    path: /
     headers:
       Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'ARISTA #13'
-  type: vless
-  server: 87.58.201.152
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: nl1.relayhub.icu
-- name: 'ARISTA #14'
+- name: 'ARISTA #12'
   type: vless
   server: 104.18.13.149
   port: 8443
@@ -254,6 +231,35 @@ proxies:
     path: /?Telegram🇨🇳 @WangCai2
     headers:
       Host: sni.111000.dynv6.net
+- name: 'ARISTA #13'
+  type: vless
+  server: 45.86.86.145
+  port: 8443
+  uuid: 1c34f8b9-7be0-49ed-a14d-c68ead03fd31
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: alvetris.shtoralink.com
+- name: 'ARISTA #14'
+  type: vless
+  server: 179.253.160.51
+  port: 8443
+  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: nl20.zelviroi.org
+  reality-opts:
+    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
+    short-id: "d81829213f791f06"
 - name: 'ARISTA #15'
   type: vless
   server: 104.17.70.206
@@ -263,90 +269,14 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - http/1.1
   client-fingerprint: "360"
   servername: freenettunneling.sahanwickraramasinghe.tech
   ws-opts:
-    path: /
+    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: freenettunneling.sahanwickraramasinghe.tech
 - name: 'ARISTA #16'
   type: vless
-  server: 179.253.160.51
-  port: 8443
-  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: nl20.zelviroi.org
-  reality-opts:
-    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
-    short-id: "d81829213f791f06"
-- name: 'ARISTA #17'
-  type: vless
-  server: 45.86.86.145
-  port: 8443
-  uuid: 1c34f8b9-7be0-49ed-a14d-c68ead03fd31
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  servername: alvetris.shtoralink.com
-- name: 'ARISTA #18'
-  type: vless
-  server: 104.26.14.111
-  port: 8443
-  uuid: 75689fde-9424-4005-aece-5718bb202b8a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: lfk45ky1.zibayeman.com
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: lfk45ky1.zibayeman.com
-- name: 'ARISTA #19'
-  type: vless
-  server: 150.251.142.38
-  port: 8443
-  uuid: ca4edf7b-ae98-46c3-8e80-43aa87e10481
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: ligastavok.ru
-  reality-opts:
-    public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
-    short-id: "f28145401b4f633a"
-- name: 'ARISTA #20'
-  type: vless
-  server: 104.17.70.206
-  port: 8443
-  uuid: bb92a111-892e-48a9-ab64-18e263edd643
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: "360"
-  servername: freenettunneling.sahanwickraramasinghe.tech
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'ARISTA #21'
-  type: vless
   server: 87.58.201.152
   port: 8443
   uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
@@ -359,192 +289,6 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: nl1.relayhub.icu
-- name: 'ARISTA #22'
-  type: vless
-  server: 104.18.13.149
-  port: 8443
-  uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: sni.111000.dynv6.net
-  ws-opts:
-    path: /?Telegram🇨🇳 @WangCai2
-    headers:
-      Host: sni.111000.dynv6.net
-- name: 'ARISTA #23'
-  type: vless
-  server: 179.253.160.51
-  port: 8443
-  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: nl20.zelviroi.org
-  reality-opts:
-    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
-    short-id: "d81829213f791f06"
-- name: 'ARISTA #24'
-  type: vless
-  server: 45.86.86.145
-  port: 8443
-  uuid: 1c34f8b9-7be0-49ed-a14d-c68ead03fd31
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  servername: alvetris.shtoralink.com
-- name: 'ARISTA #25'
-  type: vless
-  server: 104.26.14.111
-  port: 8443
-  uuid: 75689fde-9424-4005-aece-5718bb202b8a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: lfk45ky1.zibayeman.com
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: lfk45ky1.zibayeman.com
-- name: 'ARISTA #26'
-  type: vless
-  server: 150.251.142.38
-  port: 8443
-  uuid: ca4edf7b-ae98-46c3-8e80-43aa87e10481
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: ligastavok.ru
-  reality-opts:
-    public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
-    short-id: "f28145401b4f633a"
-- name: 'ARISTA #27'
-  type: vless
-  server: 104.17.70.206
-  port: 8443
-  uuid: bb92a111-892e-48a9-ab64-18e263edd643
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: "360"
-  servername: freenettunneling.sahanwickraramasinghe.tech
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'ARISTA #28'
-  type: vless
-  server: 87.58.201.152
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: nl1.relayhub.icu
-- name: 'ARISTA #29'
-  type: vless
-  server: 104.18.13.149
-  port: 8443
-  uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: sni.111000.dynv6.net
-  ws-opts:
-    path: /?Telegram🇨🇳 @WangCai2
-    headers:
-      Host: sni.111000.dynv6.net
-- name: 'ARISTA #30'
-  type: vless
-  server: 104.17.70.206
-  port: 8443
-  uuid: bb92a111-892e-48a9-ab64-18e263edd643
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: "360"
-  servername: freenettunneling.sahanwickraramasinghe.tech
-  ws-opts:
-    path: /
-    headers:
-      Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'ARISTA #31'
-  type: vless
-  server: lfk45ky1.zibayeman.com
-  port: 8443
-  uuid: 75689fde-9424-4005-aece-5718bb202b8a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: lfk45ky1.zibayeman.com
-  ws-opts:
-    path: /
-    headers:
-      Host: lfk45ky1.zibayeman.com
-- name: 'ARISTA #32'
-  type: vless
-  server: tr.subscriptionservice.ir
-  port: 8443
-  uuid: 1a7f0bc2-ffcd-4782-b340-d8495ebd9544
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #33'
-  type: vless
-  server: 179.253.160.51
-  port: 8443
-  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: nl20.zelviroi.org
-  reality-opts:
-    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
-    short-id: "d81829213f791f06"
-- name: 'ARISTA #34'
-  type: vless
-  server: 45.86.86.145
-  port: 8443
-  uuid: 1c34f8b9-7be0-49ed-a14d-c68ead03fd31
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  servername: alvetris.shtoralink.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -570,24 +314,6 @@ proxy-groups:
   - 'ARISTA #14'
   - 'ARISTA #15'
   - 'ARISTA #16'
-  - 'ARISTA #17'
-  - 'ARISTA #18'
-  - 'ARISTA #19'
-  - 'ARISTA #20'
-  - 'ARISTA #21'
-  - 'ARISTA #22'
-  - 'ARISTA #23'
-  - 'ARISTA #24'
-  - 'ARISTA #25'
-  - 'ARISTA #26'
-  - 'ARISTA #27'
-  - 'ARISTA #28'
-  - 'ARISTA #29'
-  - 'ARISTA #30'
-  - 'ARISTA #31'
-  - 'ARISTA #32'
-  - 'ARISTA #33'
-  - 'ARISTA #34'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
