@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2086
-# Updated: 2026-12-25 06:36:00
-# Count: 4
+# Updated: 2026-12-25 07:02:52
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -49,39 +49,23 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vmess
-  server: 104.19.21.71
+  type: vless
+  server: 104.27.39.172
   port: 2086
-  uuid: e9e3cc13-db48-4cc1-8c24-7626439a5339
-  alterId: 0
-  cipher: auto
-  network: ws
+  uuid: d6ff470b-51b3-4fe3-b4db-419f101adc85
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 104.19.21.71
-  ws-opts:
-    path: github.com/Alvin9999
-    headers:
-      Host: ip14.freegradely.xyz
 - name: 'ARISTA #2'
-  type: vmess
-  server: 104.19.21.71
+  type: vless
+  server: 104.27.39.172
   port: 2086
-  uuid: e9e3cc13-db48-4cc1-8c24-7626439a5339
-  alterId: 0
-  cipher: auto
-  network: ws
+  uuid: d6ff470b-51b3-4fe3-b4db-419f101adc85
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 104.19.21.71
-  ws-opts:
-    path: github.com/Alvin9999
-    headers:
-      Host: ip14.freegradely.xyz
 - name: 'ARISTA #3'
   type: vless
   server: 104.27.39.172
@@ -92,6 +76,24 @@ proxies:
   udp: true
   skip-cert-verify: true
 - name: 'ARISTA #4'
+  type: vless
+  server: 104.27.39.172
+  port: 2086
+  uuid: d6ff470b-51b3-4fe3-b4db-419f101adc85
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #5'
+  type: vless
+  server: 104.27.39.172
+  port: 2086
+  uuid: d6ff470b-51b3-4fe3-b4db-419f101adc85
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #6'
   type: vless
   server: 104.27.39.172
   port: 2086
@@ -113,6 +115,8 @@ proxy-groups:
   - 'ARISTA #2'
   - 'ARISTA #3'
   - 'ARISTA #4'
+  - 'ARISTA #5'
+  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
