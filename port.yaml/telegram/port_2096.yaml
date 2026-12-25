@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2096
-# Updated: 2026-12-25 12:04:38
+# Updated: 2026-12-25 12:37:09
 # Count: 6
 
 mixed-port: 7890
@@ -67,19 +67,21 @@ proxies:
       Host: c1.arvnovin.cv
 - name: 'ARISTA #2'
   type: vless
-  server: 191.217.215.228
+  server: 104.19.222.91
   port: 2096
-  uuid: fbe22815-0718-4eae-816f-e91c67d15b54
+  uuid: 5a87dc2f-3673-4a0f-a2f4-5e3bb90cda56
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: st3b6e5.rumedia-cdn.com
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: c1.arvnovin.cv
   ws-opts:
-    path: /cdn/v3/live
+    path: /assets/v2/sync
     headers:
-      Host: st3b6e5.rumedia-cdn.com
+      Host: c1.arvnovin.cv
 - name: 'ARISTA #3'
   type: vless
   server: 104.19.222.91
