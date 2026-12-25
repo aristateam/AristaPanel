@@ -31,6 +31,51 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests beautifulsoup4 pyyaml aiohttp
 
+      - name: Validate Python modules and SmartConfigMixer
+        run: |
+          python - <<'PY'
+          import ast
+          import importlib.util
+          from pathlib import Path
+
+          modules = [
+              "Arista/SmartConfigMixer.py",
+              "Arista/to_json.py",
+              "Arista/to_yaml.py",
+              "Arista/combine.py"
+          ]
+
+          for filename in modules:
+              ast.parse(Path(filename).read_text(encoding="utf-8"), filename=filename)
+
+          spec = importlib.util.spec_from_file_location("smart_config_mixer", modules[0])
+          module = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          mixer = module.SmartConfigMixer
+
+          samples = {
+              "vless": {"server": "example.com", "port": "443", "user": "123e4567-e89b-12d3-a456-426614174000", "tls": "tls", "sni": "example.com", "network": "tcp"},
+              "vmess": {"server": "example.com", "port": "443", "user": "123e4567-e89b-12d3-a456-426614174000", "tls": "tls", "sni": "example.com", "network": "tcp"},
+              "trojan": {"server": "example.com", "port": "443", "user": "test-password", "tls": "tls", "sni": "example.com", "network": "tcp"},
+              "ss": {"server": "example.com", "port": "8388", "method": "aes-128-gcm", "password": "test-password"},
+              "hysteria2": {"server": "example.com", "port": "443", "user": "test-password"}
+          }
+
+          for protocol, values in samples.items():
+              config = mixer.normalize_input({"protocol": protocol, **values})
+              if not config or not mixer.is_eligible(config):
+                  raise SystemExit(f"Invalid test configuration: {protocol}")
+              output = mixer.build(config)
+              if not output or not mixer.validate_output(output):
+                  raise SystemExit(f"Invalid generated output: {protocol}")
+              count = mixer.PROFILES[protocol]["sources"]
+              result = mixer.mix([dict(config) for _ in range(count)], {"source": "telegram", "sources": ["telegram"]})
+              if not result["configs"]:
+                  raise SystemExit(f"Mixing test failed: {protocol}")
+
+          print("Python syntax and SmartConfigMixer protocol tests passed.")
+          PY
+
       - name: Clean old config files
         run: |
           rm -rf configs.txt/
