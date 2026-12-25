@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-25 05:37:28
-# Count: 10
+# Updated: 2026-12-25 06:04:10
+# Count: 14
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,23 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vmess
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 132.145.80.230
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: kr02.a0a.xyz
+- name: 'ARISTA #2'
+  type: vmess
   server: 104.21.7.133
   port: 80
   uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
@@ -65,7 +82,7 @@ proxies:
     path: /ws
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 'ARISTA #2'
+- name: 'ARISTA #3'
   type: vmess
   server: 188.114.97.6
   port: 80
@@ -82,7 +99,7 @@ proxies:
     path: /ws?ed
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 'ARISTA #3'
+- name: 'ARISTA #4'
   type: vmess
   server: 188.114.99.137
   port: 80
@@ -99,7 +116,7 @@ proxies:
     path: /ws
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
   type: vmess
   server: 132.145.80.230
   port: 80
@@ -116,7 +133,7 @@ proxies:
     path: /cctv13.m3u8
     headers:
       Host: kr02.a0a.xyz
-- name: 'ARISTA #5'
+- name: 'ARISTA #6'
   type: vmess
   server: 104.21.7.133
   port: 80
@@ -133,7 +150,7 @@ proxies:
     path: /ws
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 'ARISTA #6'
+- name: 'ARISTA #7'
   type: vmess
   server: 188.114.97.6
   port: 80
@@ -150,7 +167,7 @@ proxies:
     path: /ws?ed
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 'ARISTA #7'
+- name: 'ARISTA #8'
   type: vmess
   server: 188.114.99.137
   port: 80
@@ -167,19 +184,6 @@ proxies:
     path: /ws
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 'ARISTA #8'
-  type: vless
-  server: 172.67.136.116
-  port: 80
-  uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /Telegram@V2ray_Alpha/?ed=2560
-    headers:
-      Host: entezar.loseyourself.dpdns.org
 - name: 'ARISTA #9'
   type: vless
   server: 172.67.136.116
@@ -194,6 +198,58 @@ proxies:
     headers:
       Host: entezar.loseyourself.dpdns.org
 - name: 'ARISTA #10'
+  type: vless
+  server: 172.67.136.116
+  port: 80
+  uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /Telegram@V2ray_Alpha/?ed=2560
+    headers:
+      Host: entezar.loseyourself.dpdns.org
+- name: 'ARISTA #11'
+  type: vless
+  server: 172.67.136.116
+  port: 80
+  uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /Telegram@V2ray_Alpha/?ed=2560
+    headers:
+      Host: entezar.loseyourself.dpdns.org
+- name: 'ARISTA #12'
+  type: vless
+  server: 172.67.136.116
+  port: 80
+  uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /Telegram@V2ray_Alpha/?ed=2560
+    headers:
+      Host: entezar.loseyourself.dpdns.org
+- name: 'ARISTA #13'
+  type: vless
+  server: 172.67.136.116
+  port: 80
+  uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /Telegram@V2ray_Alpha/?ed=2560
+    headers:
+      Host: entezar.loseyourself.dpdns.org
+- name: 'ARISTA #14'
   type: vless
   server: 172.67.136.116
   port: 80
@@ -225,6 +281,10 @@ proxy-groups:
   - 'ARISTA #8'
   - 'ARISTA #9'
   - 'ARISTA #10'
+  - 'ARISTA #11'
+  - 'ARISTA #12'
+  - 'ARISTA #13'
+  - 'ARISTA #14'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
