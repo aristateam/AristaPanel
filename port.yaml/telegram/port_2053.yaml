@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-25 00:07:21
+# Updated: 2026-12-25 00:34:36
 # Count: 13
 
 mixed-port: 7890
@@ -62,46 +62,56 @@ proxies:
   tcp-fast-open: true
   servername: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
 - name: 'ARISTA #2'
-  type: vmess
-  server: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
+  type: vless
+  server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: ee76cde6-d68b-4ab1-a40b-50358b190810
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 27987a0fb75f059d27987a0fb75f059d27987a0fb75f059d.drwsh.org
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #3'
   type: vless
-  server: p1tun0.greewebservices.ir
+  server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: 32cd100a-bc53-41c9-a2e4-ffa553ce9509
-  network: tcp
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: ios
-  servername: www.aparat.com
-  reality-opts:
-    public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
-    short-id: "fac9ca37589c58de"
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #4'
   type: vless
-  server: p1tun0.greewebservices.ir
+  server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: 32cd100a-bc53-41c9-a2e4-ffa553ce9509
-  network: tcp
+  uuid: a8d5923c-03f1-44c1-859d-57e9cdacaaa7
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: ios
-  servername: www.aparat.com
-  reality-opts:
-    public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
-    short-id: "fac9ca37589c58de"
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #5'
   type: vless
   server: dlfrgh1.asssgaryanshop.ir
@@ -121,18 +131,21 @@ proxies:
       Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #6'
   type: vless
-  server: p1tun0.greewebservices.ir
+  server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: 32cd100a-bc53-41c9-a2e4-ffa553ce9509
-  network: tcp
+  uuid: a8d5923c-03f1-44c1-859d-57e9cdacaaa7
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: ios
-  servername: www.aparat.com
-  reality-opts:
-    public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
-    short-id: "fac9ca37589c58de"
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #7'
   type: vless
   server: dlfrgh1.asssgaryanshop.ir
@@ -152,6 +165,23 @@ proxies:
       Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #8'
   type: vless
+  server: dlfrgh1.asssgaryanshop.ir
+  port: 2053
+  uuid: a8d5923c-03f1-44c1-859d-57e9cdacaaa7
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
+- name: 'ARISTA #9'
+  type: vless
   server: p1tun0.greewebservices.ir
   port: 2053
   uuid: 32cd100a-bc53-41c9-a2e4-ffa553ce9509
@@ -164,7 +194,7 @@ proxies:
   reality-opts:
     public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
     short-id: "fac9ca37589c58de"
-- name: 'ARISTA #9'
+- name: 'ARISTA #10'
   type: vless
   server: dlfrgh1.asssgaryanshop.ir
   port: 2053
@@ -181,25 +211,11 @@ proxies:
     path: /ws
     headers:
       Host: dlfrgh1.asssgaryanshop.ir
-- name: 'ARISTA #10'
-  type: vless
-  server: p1tun0.greewebservices.ir
-  port: 2053
-  uuid: 32cd100a-bc53-41c9-a2e4-ffa553ce9509
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: ios
-  servername: www.aparat.com
-  reality-opts:
-    public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
-    short-id: "fac9ca37589c58de"
 - name: 'ARISTA #11'
   type: vless
   server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  uuid: a8d5923c-03f1-44c1-859d-57e9cdacaaa7
   network: ws
   tls: true
   udp: true
@@ -214,18 +230,21 @@ proxies:
       Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #12'
   type: vless
-  server: p1tun0.greewebservices.ir
+  server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: 32cd100a-bc53-41c9-a2e4-ffa553ce9509
-  network: tcp
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: ios
-  servername: www.aparat.com
-  reality-opts:
-    public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
-    short-id: "fac9ca37589c58de"
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #13'
   type: trojan
   server: 159.69.25.32
