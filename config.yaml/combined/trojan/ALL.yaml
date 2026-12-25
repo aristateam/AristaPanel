@@ -1,5 +1,5 @@
 # COMBINED - TROJAN - Tier ALL
-# Updated: 2026-12-25 14:35:14
+# Updated: 2026-12-25 15:04:49
 # Count: 92
 
 mixed-port: 7890
@@ -50,7 +50,19 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: 146.75.59.186
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: hk.catxstar.com
+  client-fingerprint: chrome
+- name: 'ARISTA #2'
+  type: trojan
+  server: ipfast.kingmna.com
   port: 443
   password: lDU6Jpl4nSXA-x4sWmb1LQ
   network: ws
@@ -62,8 +74,8 @@ proxies:
   ws-opts:
     path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
     headers:
-      Host: copy_az_channel_NUFiLTER_6i.global.ssl.fastly.net.
-- name: 'ARISTA #2'
+      Host: copy_az_channel_NUFiLTER_7i.global.ssl.fastly.net.
+- name: 'ARISTA #3'
   type: trojan
   server: lm10.ehsanazizi-speed-server.com
   port: 2127
@@ -78,7 +90,7 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 'ARISTA #3'
+- name: 'ARISTA #4'
   type: trojan
   server: 43.156.36.253
   port: 443
@@ -89,18 +101,6 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 43.156.36.253
-  client-fingerprint: chrome
-- name: 'ARISTA #4'
-  type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: hk.catxstar.com
   client-fingerprint: chrome
 - name: 'T.ME: @aristapanel #5'
   type: trojan
