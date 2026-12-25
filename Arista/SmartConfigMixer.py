@@ -170,7 +170,7 @@ class SmartConfigMixer:
                 "port": data.get("port") or "",
                 "user": data.get("id") or "",
                 "tls": data.get("tls") or "",
-                "sni": data.get("sni") or data.get("host") if str(data.get("tls") or "").lower() == "tls" else data.get("sni") or "",
+                "sni": data.get("sni") or "",
                 "fingerprint": data.get("fp") or "chrome",
                 "network": data.get("net") or "tcp",
                 "type": data.get("type") or "none",
@@ -378,6 +378,10 @@ class SmartConfigMixer:
         elif protocol == "hysteria2":
             if not config.get("user"):
                 return False
+            if config.get("sni") and not cls.is_valid_sni(config.get("sni")):
+                return False
+            if config.get("obfs") and str(config.get("obfs")).lower() != "salamander":
+                return False
         return True
 
     @classmethod
@@ -476,7 +480,7 @@ class SmartConfigMixer:
 
     @staticmethod
     def get_popularity_value(config):
-        for key in ("popularity", "usage", "count", "frequency", "score"):
+        for key in ("popularity", "popularityScore", "usageCount", "usage", "count", "frequency", "score"):
             try:
                 value = float(config.get(key))
                 if math.isfinite(value) and value > 0:
@@ -487,18 +491,26 @@ class SmartConfigMixer:
 
     @classmethod
     def build_sni_pools(cls, configs, settings):
-        pools = defaultdict(Counter)
+        pools = defaultdict(dict)
         for config in configs:
-            if config.get("protocol") not in {"vless", "vmess", "trojan"} or config.get("allowInsecure") is not True or config.get("tls") != "tls" or not cls.is_valid_sni(config.get("sni")):
+            if config.get("protocol") not in {"vless", "vmess", "trojan"} or config.get("allowInsecure") is not True or cls.normalize_tls(config.get("tls")) != "tls":
+                continue
+            if not config.get("sni") or not cls.is_valid_sni(config.get("sni")):
                 continue
             key = cls.get_sni_pool_key(config)
-            if key:
-                pools[key][config["sni"].strip().lower()] += cls.get_popularity_value(config)
+            if not key:
+                continue
+            sni = config["sni"].strip().lower()
+            entry = pools[key].setdefault(sni, {"sni": sni, "count": 0, "score": 0})
+            entry["count"] += 1
+            entry["score"] += cls.get_popularity_value(config)
         result = {}
+        max_size = max(1, int(settings.get("sniMaxPoolSize", 16)))
+        minimum = max(1, float(settings.get("sniMinPopularity", 1)))
         for key, entries in pools.items():
-            ordered = sorted(entries.items(), key=lambda item: item[1], reverse=True)[:int(settings.get("sniMaxPoolSize", 16))]
-            if len(ordered) >= 2:
-                result[key] = [{"sni": name, "score": score, "count": score} for name, score in ordered]
+            ordered = sorted((entry for entry in entries.values() if entry["score"] >= minimum), key=lambda entry: (entry["score"], entry["count"]), reverse=True)[:max_size]
+            if ordered:
+                result[key] = ordered
         return result
 
     @classmethod
@@ -507,7 +519,7 @@ class SmartConfigMixer:
             return ""
         clone = dict(config)
         clone["sni"] = ""
-        return "|".join([str(clone.get("protocol")), str(clone.get("port")), str(clone.get("network")), cls.get_transport_compatibility_key(clone), str(clone.get("fingerprint")), str(clone.get("alpn"))])
+        return "|".join([str(clone.get("protocol") or "").strip().lower(), str(clone.get("port") or "").strip(), cls.normalize_tls(clone.get("tls")), str(clone.get("network") or "tcp").strip().lower(), str(clone.get("fingerprint") or "").strip().lower(), str(clone.get("alpn") or "").strip().lower(), cls.get_transport_compatibility_key(clone)])
 
     @classmethod
     def select_popular_sni(cls, entries, current, settings):
@@ -541,7 +553,6 @@ class SmartConfigMixer:
         entries = settings.get("_sniPools", {}).get(key, [])
         if len(entries) < 2:
             return candidate
-        stats["sniEligible"] += len(entries)
         if random.random() > float(settings.get("sniRotationProbability", 0.75)):
             stats["sniUnchanged"] += 1
             return candidate
@@ -581,7 +592,7 @@ class SmartConfigMixer:
         for index in range(max(0, limit - required + 1)):
             add(group[index:index + required])
         if len(result) < max_candidates and len(group) > required:
-            attempts = min(10000 if math.isinf(max_candidates) else int(max_candidates) * 3, len(group) * len(group))
+            attempts = min(int(max_candidates) * 3 if not math.isinf(max_candidates) else len(group) * len(group), len(group) * len(group))
             for _ in range(attempts):
                 if len(result) >= max_candidates:
                     break
@@ -629,6 +640,11 @@ class SmartConfigMixer:
         else:
             authentication, security, obfs = sources[1], sources[2], sources[3]
             result = {"protocol": protocol, "server": endpoint["server"], "port": endpoint["port"], "user": authentication.get("user") or "", "sni": security.get("sni") or authentication.get("sni") or endpoint.get("sni") or "", "pinSHA256": security.get("pinSHA256") or authentication.get("pinSHA256") or endpoint.get("pinSHA256") or "", "obfs": obfs.get("obfs") or security.get("obfs") or endpoint.get("obfs") or "", "obfsPassword": obfs.get("obfsPassword") or security.get("obfsPassword") or endpoint.get("obfsPassword") or ""}
+        if protocol in {"vless", "vmess", "trojan"} and len({source.get("allowInsecure") is True for source in sources}) != 1:
+            return None
+        if protocol == "vless":
+            if len({cls.get_vless_security_type(source) for source in sources}) != 1 or len({str(source.get("network") or "tcp").strip().lower() for source in sources}) != 1 or len({str(source.get("flow") or "").strip().lower() for source in sources}) != 1:
+                return None
         if not cls.validate(result):
             return None
         return cls.apply_lineage(result, sources)
@@ -780,6 +796,7 @@ class SmartConfigMixer:
         pools = cls.build_sni_pools(eligible, options) if options["sniRotationEnabled"] else {}
         options["_sniPools"] = pools
         stats["sniPools"] = len(pools)
+        stats["sniEligible"] = sum(len(entries) for entries in pools.values())
         groups = cls.group_by_compatibility(eligible)
         stats["groups"] = len(groups)
         generated = []
