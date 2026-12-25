@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - Tier ALL
-# Updated: 2026-12-25 02:02:57
-# Count: 10
+# Updated: 2026-12-25 02:36:09
+# Count: 12
 
 mixed-port: 7890
 allow-lan: false
@@ -50,17 +50,31 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  server: 185.14.47.138
+  port: 443
+  password: UX82473651
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: hk.catxstar.com
-  client-fingerprint: chrome
+  servername: peaceful-lamprey.otter826.click
 - name: 'ARISTA #2'
+  type: trojan
+  server: proxy.csctvawtfagent.com
+  port: 443
+  password: SvCfTrojanbcdd0a945ddc
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: proxy.csctvawtfagent.com
+  ws-opts:
+    path: /trojan-cf
+    headers:
+      Host: proxy.csctvawtfagent.com
+- name: 'ARISTA #3'
   type: trojan
   server: 43.156.36.253
   port: 443
@@ -72,7 +86,7 @@ proxies:
   tcp-fast-open: true
   servername: 43.156.36.253
   client-fingerprint: chrome
-- name: 'ARISTA #3'
+- name: 'ARISTA #4'
   type: trojan
   server: 188.114.98.0
   port: 443
@@ -87,31 +101,9 @@ proxies:
     path: /assignment
     headers:
       Host: www.calmlunch.com
-- name: 'ARISTA #4'
-  type: trojan
-  server: 185.14.47.138
-  port: 443
-  password: UX82473651
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: peaceful-lamprey.otter826.click
 - name: 'ARISTA #5'
   type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: hk.catxstar.com
-- name: 'ARISTA #6'
-  type: trojan
-  server: 6684c82b33301f686684c82b33301f686684c82b33301f68.valfena.ir
+  server: 477947b25dceb583477947b25dceb583477947b25dceb583.valfena.ir
   port: 4075
   password: mI7wiFfe88IJluAcsjrTeA
   network: tcp
@@ -119,7 +111,22 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: e2295065d9dfa0c4.valfena.ir
+  servername: 6e777d2b43907513.valfena.ir
+- name: 'ARISTA #6'
+  type: trojan
+  server: 188.114.98.0
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.creationlong.org
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.creationlong.org
 - name: 'ARISTA #7'
   type: trojan
   server: 104.18.32.47
@@ -137,32 +144,6 @@ proxies:
       Host: www.multiplydose.com
 - name: 'ARISTA #8'
   type: trojan
-  server: 477947b25dceb583477947b25dceb583477947b25dceb583.valfena.ir
-  port: 4075
-  password: mI7wiFfe88IJluAcsjrTeA
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 6e777d2b43907513.valfena.ir
-- name: 'ARISTA #9'
-  type: trojan
-  server: proxy.csctvawtfagent.com
-  port: 443
-  password: SvCfTrojanbcdd0a945ddc
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: proxy.csctvawtfagent.com
-  ws-opts:
-    path: /trojan-cf
-    headers:
-      Host: proxy.csctvawtfagent.com
-- name: 'ARISTA #10'
-  type: trojan
   server: www.wto.org
   port: 8443
   password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
@@ -176,6 +157,51 @@ proxies:
     path: /
     headers:
       Host: jiangjc.pages.dev
+- name: 'ARISTA #9'
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: hk.catxstar.com
+- name: 'ARISTA #10'
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: hk.catxstar.com
+  client-fingerprint: chrome
+- name: 'ARISTA #11'
+  type: trojan
+  server: 6684c82b33301f686684c82b33301f686684c82b33301f68.valfena.ir
+  port: 4075
+  password: mI7wiFfe88IJluAcsjrTeA
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: e2295065d9dfa0c4.valfena.ir
+- name: 'ARISTA #12'
+  type: trojan
+  server: 193.123.160.109
+  port: 8443
+  password: F3NzMNuYnG7akU2mSlBY
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 193.123.160.109
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -195,6 +221,8 @@ proxy-groups:
   - 'ARISTA #8'
   - 'ARISTA #9'
   - 'ARISTA #10'
+  - 'ARISTA #11'
+  - 'ARISTA #12'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
