@@ -36,6 +36,11 @@ jobs:
           rm -rf configs.txt/
           mkdir -p configs.txt/telegram configs.txt/github configs.txt/combined
 
+      - name: Clean SmartConfigMixer outputs
+        run: |
+          rm -rf SmartConfigMixer.txt/ SmartConfigMixer.json/ SmartConfigMixer.yaml/
+          mkdir -p SmartConfigMixer.txt/combined SmartConfigMixer.txt/github SmartConfigMixer.txt/telegram
+
       - name: Clean old yaml files
         run: |
           rm -rf config.yaml/
@@ -290,6 +295,34 @@ jobs:
 
       - name: Combine Configs
         run: python Arista/combine.py
+
+      - name: Run SmartConfigMixer
+        run: python Arista/SmartConfigMixer.py
+        timeout-minutes: 15
+
+      - name: Validate SmartConfigMixer structure
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+
+          sources = ["combined", "github", "telegram"]
+          categories = ["ALL", "hysteria2", "ss", "trojan", "vless", "vmess"]
+          tiers = ["50", "100", "150", "200", "250", "300", "400", "500", "ALL"]
+
+          for source in sources:
+              for category in categories:
+                  directory = os.path.join("SmartConfigMixer.txt", source, category)
+                  if not os.path.isdir(directory):
+                      print(f"::error::Missing SmartConfigMixer directory: {directory}")
+                      sys.exit(1)
+                  for tier in os.listdir(directory):
+                      if not tier.endswith(".txt") or tier[:-4] not in tiers:
+                          print(f"::error::Unexpected SmartConfigMixer output: {directory}/{tier}")
+                          sys.exit(1)
+
+          print("SmartConfigMixer structure validation passed.")
+          PY
 
       - name: Convert to YAML (Clash Meta)
         run: python Arista/to_yaml.py
