@@ -171,7 +171,7 @@ class SmartConfigMixer:
                 "user": data.get("id") or "",
                 "tls": data.get("tls") or "",
                 "sni": data.get("sni") or "",
-                "fingerprint": data.get("fp") or "chrome",
+                "fingerprint": data.get("fp") or "",
                 "network": data.get("net") or "tcp",
                 "type": data.get("type") or "none",
                 "host": data.get("host") or "",
@@ -279,9 +279,9 @@ class SmartConfigMixer:
             "network": network,
             "sni": str(config.get("sni") or config.get("serverName") or security.get("sni") or "").strip(),
             "host": str(config.get("host") or config.get("hostHeader") or transport.get("host") or "").strip(),
-            "path": cls.normalize_path(config.get("path") or transport.get("path") or "/"),
+            "path": str(config.get("path") or transport.get("path") or "").strip(),
             "serviceName": str(config.get("serviceName") or config.get("service_name") or transport.get("serviceName") or transport.get("service_name") or "").strip(),
-            "fingerprint": str(config.get("fingerprint") or config.get("fp") or security.get("fingerprint") or "chrome").strip().lower(),
+            "fingerprint": str(config.get("fingerprint") or config.get("fp") or security.get("fingerprint") or "").strip().lower(),
             "flow": str(config.get("flow") or security.get("flow") or "").strip(),
             "alpn": ",".join(config.get("alpn")) if isinstance(config.get("alpn"), list) else str(config.get("alpn") or security.get("alpn") or "").strip(),
             "headerType": str(config.get("headerType") or config.get("header_type") or transport.get("headerType") or "").strip(),
@@ -303,6 +303,8 @@ class SmartConfigMixer:
             normalized["fingerprint"] = "chrome"
         if normalized["network"] == "http":
             normalized["network"] = "tcp"
+        if normalized["network"] in {"ws", "httpupgrade", "splithttp"}:
+            normalized["path"] = cls.normalize_path(normalized["path"] or "/")
         return normalized
 
     @classmethod
@@ -326,7 +328,7 @@ class SmartConfigMixer:
             "host": transport.get("host") or data.get("host") or data.get("hostHeader") or "",
             "path": transport.get("path") or data.get("path") or "/",
             "serviceName": transport.get("serviceName") or transport.get("service_name") or data.get("serviceName") or "",
-            "fingerprint": security.get("fingerprint") or data.get("fingerprint") or data.get("fp") or "chrome",
+            "fingerprint": security.get("fingerprint") or data.get("fingerprint") or data.get("fp") or "",
             "flow": security.get("flow") or data.get("flow") or "",
             "alpn": security.get("alpn") or data.get("alpn") or "",
             "headerType": transport.get("headerType") or data.get("headerType") or "",
