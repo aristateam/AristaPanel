@@ -602,6 +602,24 @@ class GitHubConfigExtractor:
                 return None
 
         return protocol
+
+    def is_tcp_health_exempt(self, config):
+        """Keep UDP/QUIC profiles without treating a TCP probe as a failure."""
+        obj = self.normalize_config(config)
+        if not obj:
+            return False
+
+        protocol = str(obj.get("scheme") or "").lower()
+        if protocol in ("hysteria2", "hy2"):
+            return True
+
+        alpn = obj.get("alpn")
+        if isinstance(alpn, str) and alpn.strip():
+            values = [value.strip().lower() for value in alpn.split(",")]
+            return bool(values) and all(value.startswith("h3") for value in values)
+
+        return False
+
     def get_config_endpoint(self, config):
         obj = self.normalize_config(config)
 
@@ -808,6 +826,7 @@ class GitHubConfigExtractor:
         unstable = []
         dead = []
         unchecked = 0
+        unchecked_candidates = []
         checked = 0
 
         for config, result in zip(
@@ -850,6 +869,8 @@ class GitHubConfigExtractor:
 
             if success is None:
                 unchecked += 1
+                if self.is_tcp_health_exempt(config):
+                    unchecked_candidates.append(config)
 
                 entry["status"] = "unchecked"
                 entry["protocol"] = protocol
@@ -929,6 +950,7 @@ class GitHubConfigExtractor:
             "unstable": unstable,
             "dead": dead,
             "unchecked": unchecked,
+            "unchecked_configs": unchecked_candidates,
             "checked": checked,
             "health_state": cleaned_state
         }
@@ -1063,7 +1085,9 @@ class GitHubConfigExtractor:
         healthy_configs = health["healthy"]
         unstable_configs = health["unstable"]
         dead_configs = health["dead"]
-        unchecked_configs = health["unchecked"]
+        unchecked_count = health["unchecked"]
+        udp_exempt_configs = health["unchecked_configs"]
+        output_configs = healthy_configs + udp_exempt_configs
 
         print(
             f"Health checked: {health['checked']}"
@@ -1081,13 +1105,17 @@ class GitHubConfigExtractor:
             f"Dead configs removed: {len(dead_configs)}"
         )
 
-        if unchecked_configs > 0:
+        if unchecked_count > 0:
             print(
-                f"Configs without TCP health check: {unchecked_configs}"
+                f"Configs without TCP health check: {unchecked_count}"
             )
 
+        print(
+            f"UDP/QUIC configs retained without TCP test: {len(udp_exempt_configs)}"
+        )
+
         categories = self.categorize(
-            healthy_configs
+            output_configs
         )
 
         self.health_stats = {
@@ -1095,7 +1123,7 @@ class GitHubConfigExtractor:
             "healthy": len(healthy_configs),
             "unstable": len(unstable_configs),
             "dead": len(dead_configs),
-            "unchecked": unchecked_configs,
+            "unchecked": unchecked_count,
             "max_failures": self.health_max_failures,
             "timeout": self.health_timeout,
             "concurrency": self.health_concurrency
@@ -1103,7 +1131,7 @@ class GitHubConfigExtractor:
 
         return (
             categories,
-            len(healthy_configs),
+            len(output_configs),
             len(failed_sources),
             failed_configs
         )

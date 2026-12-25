@@ -1091,6 +1091,24 @@ class TelegramConfigExtractor:
                 return None
 
         return protocol
+
+    def is_tcp_health_exempt(self, config):
+        """Keep UDP/QUIC profiles without treating a TCP probe as a failure."""
+        obj = self.normalize_config(config)
+        if not obj:
+            return False
+
+        protocol = str(obj.get("scheme") or "").lower()
+        if protocol in ("hysteria2", "hy2"):
+            return True
+
+        alpn = obj.get("alpn")
+        if isinstance(alpn, str) and alpn.strip():
+            values = [value.strip().lower() for value in alpn.split(",")]
+            return bool(values) and all(value.startswith("h3") for value in values)
+
+        return False
+
     def get_config_endpoint(self, config):
         obj = self.normalize_config(
             config
@@ -1625,7 +1643,13 @@ class TelegramConfigExtractor:
             "unchecked_protocols": unchecked_protocols
         }
 
-        output_configs = healthy_configs
+        udp_exempt_configs = [
+            config
+            for config in unchecked_configs
+            if self.is_tcp_health_exempt(config)
+        ]
+
+        output_configs = healthy_configs + udp_exempt_configs
 
         return (
             output_configs,
