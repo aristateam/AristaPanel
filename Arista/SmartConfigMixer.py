@@ -269,6 +269,11 @@ class SmartConfigMixer:
         authentication = config.get("authentication") if isinstance(config.get("authentication"), dict) else {}
         options = config.get("options") if isinstance(config.get("options"), dict) else {}
         network = str(config.get("network") or config.get("net") or transport.get("type") or config.get("transport") if isinstance(config.get("transport"), str) else config.get("network") or config.get("net") or transport.get("type") or "tcp").strip().lower()
+        allow_insecure = False
+        for candidate in (config.get("allowInsecure"), config.get("allow_insecure"), security.get("allowInsecure"), security.get("allow_insecure"), options.get("allowInsecure"), options.get("allow_insecure"), config.get("skipCertVerify"), config.get("skip-cert-verify"), security.get("skipCertVerify"), security.get("skip-cert-verify"), options.get("skipCertVerify"), options.get("skip-cert-verify")):
+            if candidate is not None:
+                allow_insecure = candidate
+                break
         normalized = dict(config)
         normalized.update({
             "protocol": protocol,
@@ -295,7 +300,7 @@ class SmartConfigMixer:
             "pinSHA256": str(config.get("pinSHA256") or config.get("pin_sha256") or options.get("pinSHA256") or options.get("pin_sha256") or "").strip(),
             "publicKey": str(config.get("publicKey") or config.get("public_key") or security.get("publicKey") or security.get("public_key") or config.get("pbk") or "").strip(),
             "shortId": str(config.get("shortId") or config.get("short_id") or security.get("shortId") or security.get("short_id") or config.get("sid") or "").strip(),
-            "allowInsecure": cls.normalize_boolean(config.get("allowInsecure", config.get("allow_insecure", security.get("allowInsecure", security.get("allow_insecure", options.get("allowInsecure", options.get("allow_insecure", config.get("skipCertVerify", config.get("skip-cert-verify", security.get("skipCertVerify", security.get("skip-cert-verify", options.get("skipCertVerify", options.get("skip-cert-verify", False)))))))))))),
+"allowInsecure": cls.normalize_boolean(allow_insecure),
             "source": cls.normalize_source(config.get("source")),
             "sources": cls.normalize_sources(config.get("sources") or config.get("source"))
         })
