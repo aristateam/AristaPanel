@@ -338,41 +338,73 @@ class SmartConfigMixer:
     def from_parsed_config(cls, parsed):
         if not isinstance(parsed, dict) or parsed.get("valid") is False:
             return None
-        data = dict(parsed)
-        transport = data.get("transport") if isinstance(data.get("transport"), dict) else {}
-        security = data.get("security") if isinstance(data.get("security"), dict) else {}
-        authentication = data.get("authentication") if isinstance(data.get("authentication"), dict) else {}
-        options = data.get("options") if isinstance(data.get("options"), dict) else {}
-        protocol = data.get("protocol") or (data.get("type") if data.get("type") in cls.PROFILES else "")
-        data.update({
+        transport = parsed.get("transport") if isinstance(parsed.get("transport"), dict) else {}
+        security = parsed.get("security") if isinstance(parsed.get("security"), dict) else {}
+        authentication = parsed.get("authentication") if isinstance(parsed.get("authentication"), dict) else {}
+        options = parsed.get("options") if isinstance(parsed.get("options"), dict) else {}
+        protocol = str(parsed.get("protocol") or (parsed.get("type") if parsed.get("type") in cls.PROFILES else "") or "").strip().lower()
+        uuid_value = parsed.get("uuid")
+        user = uuid_value.get("value", "") if isinstance(uuid_value, dict) else ""
+        user = user or parsed.get("user") or parsed.get("id") or ""
+        tls = ""
+        if security.get("reality") is True or str(security.get("type") or "").lower() == "reality" or str(security.get("security") or "").lower() == "reality" or str(parsed.get("securityType") or "").lower() == "reality":
+            tls = "reality"
+        elif security.get("tls") is True or str(security.get("type") or "").lower() == "tls" or str(security.get("security") or "").lower() == "tls":
+            tls = "tls"
+        elif isinstance(parsed.get("tls"), str):
+            tls = cls.normalize_tls(parsed.get("tls"))
+        alpn = security.get("alpn") if security.get("alpn") is not None else parsed.get("alpn") or ""
+        if isinstance(alpn, (list, tuple)):
+            alpn = ",".join(str(item) for item in alpn)
+        allow_insecure = False
+        for candidate in (
+            parsed.get("allowInsecure"),
+            parsed.get("allow_insecure"),
+            security.get("allowInsecure"),
+            security.get("allow_insecure"),
+            options.get("allowInsecure"),
+            options.get("allow_insecure"),
+            parsed.get("skipCertVerify"),
+            parsed.get("skip-cert-verify"),
+            security.get("skipCertVerify"),
+            security.get("skip-cert-verify"),
+            options.get("skipCertVerify"),
+            options.get("skip-cert-verify")
+        ):
+            if candidate is not None:
+                allow_insecure = candidate
+                break
+        result = dict(parsed)
+        result.update({
             "protocol": protocol,
-            "server": data.get("server") or data.get("hostname") or data.get("address") or "",
-            "port": data.get("port") or "",
-            "user": data.get("user") or (data.get("uuid") or {}).get("value", "") if isinstance(data.get("uuid"), dict) else data.get("user") or data.get("uuid") or data.get("id") or "",
-            "tls": "reality" if security.get("reality") else "tls" if security.get("tls") else data.get("tls", ""),
-            "network": transport.get("type") or transport.get("network") or data.get("network") or data.get("net") or "tcp",
-            "sni": security.get("sni") or data.get("sni") or data.get("serverName") or "",
-            "host": transport.get("host") or data.get("host") or data.get("hostHeader") or "",
-            "path": transport.get("path") or data.get("path") or "/",
-            "serviceName": transport.get("serviceName") or transport.get("service_name") or data.get("serviceName") or "",
-            "fingerprint": security.get("fingerprint") or data.get("fingerprint") or data.get("fp") or "",
-            "flow": security.get("flow") or data.get("flow") or "",
-            "alpn": security.get("alpn") or data.get("alpn") or "",
-            "headerType": transport.get("headerType") or data.get("headerType") or "",
-            "method": authentication.get("method") or data.get("method") or options.get("method") or "",
-            "password": authentication.get("password") or data.get("password") or options.get("password") or "",
-            "plugin": options.get("plugin") or data.get("plugin") or "",
-            "pluginOpts": options.get("pluginOpts") or options.get("plugin_opts") or data.get("pluginOpts") or "",
-            "obfs": options.get("obfs") or data.get("obfs") or "",
-            "obfsPassword": options.get("obfsPassword") or options.get("obfs-password") or data.get("obfsPassword") or "",
-            "pinSHA256": options.get("pinSHA256") or data.get("pinSHA256") or "",
-            "publicKey": security.get("publicKey") or security.get("public_key") or data.get("publicKey") or data.get("pbk") or "",
-            "shortId": security.get("shortId") or security.get("short_id") or data.get("shortId") or data.get("sid") or "",
-            "allowInsecure": data.get("allowInsecure", security.get("allowInsecure", options.get("allowInsecure", False))),
-            "source": data.get("source", ""),
-            "sources": data.get("sources") or data.get("source", [])
+            "server": parsed.get("server") or parsed.get("hostname") or parsed.get("address") or "",
+            "port": parsed.get("port") or "",
+            "user": user,
+            "tls": tls,
+            "network": transport.get("type") or transport.get("network") or (parsed.get("network") if isinstance(parsed.get("network"), str) else "") or parsed.get("net") or "tcp",
+            "sni": security.get("sni") or parsed.get("sni") or parsed.get("serverName") or "",
+            "host": transport.get("host") or parsed.get("host") or parsed.get("hostHeader") or "",
+            "path": transport.get("path") or parsed.get("path") or "",
+            "serviceName": transport.get("serviceName") or transport.get("service_name") or parsed.get("serviceName") or parsed.get("service_name") or "",
+            "fingerprint": security.get("fingerprint") or parsed.get("fingerprint") or parsed.get("fp") or "",
+            "flow": security.get("flow") or parsed.get("flow") or "",
+            "alpn": alpn,
+            "headerType": transport.get("headerType") or transport.get("header_type") or parsed.get("headerType") or parsed.get("header_type") or "",
+            "type": transport.get("type") or (parsed.get("type") if isinstance(parsed.get("type"), str) and parsed.get("type").lower() not in cls.PROFILES else ""),
+            "method": authentication.get("method") or parsed.get("method") or options.get("method") or "",
+            "password": authentication.get("password") or parsed.get("password") or options.get("password") or "",
+            "plugin": options.get("plugin") or parsed.get("plugin") or "",
+            "pluginOpts": options.get("pluginOpts") or options.get("plugin_opts") or parsed.get("pluginOpts") or parsed.get("plugin_opts") or "",
+            "obfs": options.get("obfs") or parsed.get("obfs") or "",
+            "obfsPassword": options.get("obfsPassword") or options.get("obfs-password") or parsed.get("obfsPassword") or parsed.get("obfs-password") or "",
+            "pinSHA256": options.get("pinSHA256") or options.get("pin_sha256") or parsed.get("pinSHA256") or parsed.get("pin_sha256") or "",
+            "publicKey": security.get("publicKey") or security.get("public_key") or parsed.get("publicKey") or parsed.get("public_key") or parsed.get("pbk") or parsed.get("public-key") or "",
+            "shortId": security.get("shortId") or security.get("short_id") or parsed.get("shortId") or parsed.get("short_id") or parsed.get("sid") or parsed.get("short-id") or "",
+            "allowInsecure": allow_insecure,
+            "source": parsed.get("source", ""),
+            "sources": parsed.get("sources") or parsed.get("source", [])
         })
-        return cls.normalize_input(data)
+        return cls.normalize_input(result)
 
     @classmethod
     def is_eligible(cls, config):
