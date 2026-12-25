@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-24 23:32:51
-# Count: 11
+# Updated: 2026-12-25 00:07:21
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,19 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
+  server: 185.207.196.13
+  port: 8880
+  uuid: 9f3c4ab7-ea26-4d96-91a9-c85ff64ad9a0
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
+    headers:
+      Host: c.82313369.xyz
+- name: 'ARISTA #2'
+  type: vless
   server: lord.ehsanazizi-speed-server.com
   port: 8880
   uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
@@ -57,7 +70,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #2'
+- name: 'ARISTA #3'
   type: vless
   server: 185.207.196.13
   port: 8880
@@ -70,16 +83,6 @@ proxies:
     path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
     headers:
       Host: c.82313369.xyz
-- name: 'ARISTA #3'
-  type: vless
-  server: img.tworiverssoftware.com
-  port: 8880
-  uuid: 01-TELEGRAM-ID-%40conf0088
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
 - name: 'ARISTA #4'
   type: vless
   server: lord.ehsanazizi-speed-server.com
@@ -91,51 +94,29 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #5'
   type: vless
-  server: 185.207.196.13
+  server: img.tworiverssoftware.com
   port: 8880
-  uuid: 9f3c4ab7-ea26-4d96-91a9-c85ff64ad9a0
-  network: ws
+  uuid: 01-TELEGRAM-ID-%40conf0088
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
-    headers:
-      Host: c.82313369.xyz
+  flow: xtls-rprx-vision
 - name: 'ARISTA #6'
   type: vless
-  server: lord.ehsanazizi-speed-server.com
+  server: 185.207.196.13
   port: 8880
-  uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
-  network: httpupgrade
+  uuid: 9f3c4ab7-ea26-4d96-91a9-c85ff64ad9a0
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  ws-opts:
+    path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
+    headers:
+      Host: c.82313369.xyz
 - name: 'ARISTA #7'
   type: vless
-  server: 185.207.196.13
-  port: 8880
-  uuid: 9f3c4ab7-ea26-4d96-91a9-c85ff64ad9a0
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
-    headers:
-      Host: c.82313369.xyz
-- name: 'ARISTA #8'
-  type: vless
-  server: img.tworiverssoftware.com
-  port: 8880
-  uuid: 01-TELEGRAM-ID-%40conf0088
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-- name: 'ARISTA #9'
-  type: vless
   server: lord.ehsanazizi-speed-server.com
   port: 8880
   uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
@@ -143,29 +124,6 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #10'
-  type: vless
-  server: 185.207.196.13
-  port: 8880
-  uuid: 9f3c4ab7-ea26-4d96-91a9-c85ff64ad9a0
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
-    headers:
-      Host: c.82313369.xyz
-- name: 'ARISTA #11'
-  type: vless
-  server: img.tworiverssoftware.com
-  port: 8880
-  uuid: 01-TELEGRAM-ID-%40conf0088
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -182,10 +140,6 @@ proxy-groups:
   - 'ARISTA #5'
   - 'ARISTA #6'
   - 'ARISTA #7'
-  - 'ARISTA #8'
-  - 'ARISTA #9'
-  - 'ARISTA #10'
-  - 'ARISTA #11'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
