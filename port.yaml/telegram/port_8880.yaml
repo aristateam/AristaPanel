@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-25 19:06:15
-# Count: 2
+# Updated: 2026-12-25 19:40:05
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,15 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
+  server: lite-gr2.zivoryx.ir
+  port: 8880
+  uuid: bdfee175-0644-47d0-ac5a-1b10a42629d2
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #2'
+  type: vless
   server: 185.207.198.254
   port: 8880
   uuid: 34c01e61-f4f3-4afb-a83b-406caf8caa33
@@ -61,7 +70,16 @@ proxies:
     path: /Telegram🇨🇳
     headers:
       Host: yg.bantony199.top
-- name: 'ARISTA #2'
+- name: 'ARISTA #3'
+  type: vless
+  server: lite-gr2.zivoryx.ir
+  port: 8880
+  uuid: bdfee175-0644-47d0-ac5a-1b10a42629d2
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #4'
   type: vless
   server: 185.207.198.254
   port: 8880
@@ -85,6 +103,8 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
+  - 'ARISTA #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

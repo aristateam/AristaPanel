@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - Tier ALL
-# Updated: 2026-12-25 19:06:14
-# Count: 7
+# Updated: 2026-12-25 19:40:04
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -50,44 +50,20 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: sclass-b1.catcat321.com
-  port: 20028
-  password: d7563108-615c-4338-a7bd-77f359869a4a
-  network: tcp
+  server: 172.67.180.92
+  port: 443
+  password: humanity
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: hk.catxstar.com
-  client-fingerprint: chrome
+  servername: www.multiplydose.com
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.multiplydose.com
 - name: 'ARISTA #2'
-  type: trojan
-  server: lm10.ehsanazizi-speed-server.com
-  port: 2127
-  password: zvRKizLDqZZZ%2BBIwkIua50o%2BBQ3w2OLzk1tXIaGTjwk%3D
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: lm10.ehsanazizi-speed-server.com
-  client-fingerprint: chrome
-  alpn:
-  - h2
-  - http/1.1
-- name: 'ARISTA #3'
-  type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: hk.catxstar.com
-  client-fingerprint: chrome
-- name: 'ARISTA #4'
   type: trojan
   server: 188.114.98.0
   port: 443
@@ -102,6 +78,29 @@ proxies:
     path: /assignment
     headers:
       Host: www.calmlunch.com
+- name: 'ARISTA #3'
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: hk.catxstar.com
+  client-fingerprint: chrome
+- name: 'ARISTA #4'
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: sclass-c2.catcat321.com
 - name: 'ARISTA #5'
   type: trojan
   server: 43.156.36.253
@@ -114,36 +113,6 @@ proxies:
   tcp-fast-open: true
   servername: 43.156.36.253
   client-fingerprint: chrome
-- name: 'ARISTA #6'
-  type: trojan
-  server: ipfaast3.kingmna.com
-  port: 443
-  password: uAr_Uq9D-o_fL-WLtpNPJA
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: office.net
-  client-fingerprint: chrome
-- name: 'ARISTA #7'
-  type: trojan
-  server: 188.114.97.6
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -158,8 +127,6 @@ proxy-groups:
   - 'ARISTA #3'
   - 'ARISTA #4'
   - 'ARISTA #5'
-  - 'ARISTA #6'
-  - 'ARISTA #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
