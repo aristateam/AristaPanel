@@ -687,8 +687,6 @@ class ConfigToJSONConverter:
         other_ports = []
 
         for category in self.categories:
-            if not include_auxiliary:
-                os.makedirs(os.path.join(output_dir, category), exist_ok=True)
             cat_dir = os.path.join(source_dir, category)
             if not os.path.exists(cat_dir):
                 continue
@@ -756,7 +754,10 @@ class ConfigToJSONConverter:
     def convert_source_configs(self, source_dir, output_dir, source_name, include_auxiliary=True):
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         os.makedirs(output_dir, exist_ok=True)
-        for category in self.categories:
+        categories = self.categories if include_auxiliary else ['hysteria2', 'ss', 'trojan', 'vless', 'vmess']
+        for category in categories:
+            if not include_auxiliary:
+                os.makedirs(os.path.join(output_dir, category), exist_ok=True)
             cat_dir = os.path.join(source_dir, category)
             if not os.path.exists(cat_dir):
                 continue
