@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - Tier ALL
-# Updated: 2026-12-25 10:35:47
-# Count: 4
+# Updated: 2026-12-25 11:07:46
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -50,7 +50,7 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: 188.114.98.0
+  server: 172.67.180.92
   port: 443
   password: humanity
   network: ws
@@ -58,24 +58,12 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.calmlunch.com
+  servername: www.multiplydose.com
   ws-opts:
     path: /assignment
     headers:
-      Host: www.calmlunch.com
+      Host: www.multiplydose.com
 - name: 'ARISTA #2'
-  type: trojan
-  server: 43.156.36.253
-  port: 443
-  password: WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 43.156.36.253
-  client-fingerprint: chrome
-- name: 'ARISTA #3'
   type: trojan
   server: ja262.magiclampcloud.cn
   port: 59443
@@ -86,7 +74,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: ja262.magiclampcloud.cn
-- name: 'ARISTA #4'
+- name: 'ARISTA #3'
   type: trojan
   server: lm10.ehsanazizi-speed-server.com
   port: 2127
@@ -101,6 +89,59 @@ proxies:
   alpn:
   - h2
   - http/1.1
+- name: 'ARISTA #4'
+  type: trojan
+  server: 6684c82b33301f686684c82b33301f686684c82b33301f68.valfena.ir
+  port: 4075
+  password: mI7wiFfe88IJluAcsjrTeA
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 6684c82b33301f686684c82b33301f686684c82b33301f68.valfena.ir
+- name: 'ARISTA #5'
+  type: trojan
+  server: 43.156.36.253
+  port: 443
+  password: WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 43.156.36.253
+  client-fingerprint: chrome
+- name: 'ARISTA #6'
+  type: trojan
+  server: ipfast.kingmna.com
+  port: 443
+  password: Z-jckziI1rW4yrUMorrv0Q
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: cdn.akamai.steamstatic.com
+  ws-opts:
+    path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
+    headers:
+      Host: looasaaa2boijji.global.ssl.fastly.net
+- name: 'ARISTA #7'
+  type: trojan
+  server: 188.114.98.0
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.calmlunch.com
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.calmlunch.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -114,6 +155,9 @@ proxy-groups:
   - 'ARISTA #2'
   - 'ARISTA #3'
   - 'ARISTA #4'
+  - 'ARISTA #5'
+  - 'ARISTA #6'
+  - 'ARISTA #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
