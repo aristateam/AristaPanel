@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2095
-# Updated: 2026-12-25 17:35:09
+# Updated: 2026-12-25 18:04:13
 # Count: 5
 
 mixed-port: 7890
@@ -66,6 +66,23 @@ proxies:
     headers:
       Host: ssrsub.v03.ssrsub.com
 - name: 'ARISTA #2'
+  type: vmess
+  server: 104.26.4.57
+  port: 2095
+  uuid: 6658a3a6-225a-4d33-a5d2-82cfde565b4e
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.26.4.57
+  ws-opts:
+    path: /api/v3/download.getFile
+    headers:
+      Host: ssrsub.v03.ssrsub.com
+- name: 'ARISTA #7'
   type: ss
   server: octpus.qavmuk.ir
   port: 2095
@@ -73,7 +90,7 @@ proxies:
   password: fM7FbD8TRu89TswAjpsK6yh8OXK8t8y_
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #3'
+- name: 'ARISTA #9'
   type: ss
   server: octpus.qavmuk.ir
   port: 2095
@@ -81,15 +98,7 @@ proxies:
   password: fM7FbD8TRu89TswAjpsK6yh8OXK8t8y_
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #4'
-  type: ss
-  server: octpus.qavmuk.ir
-  port: 2095
-  cipher: chacha20-ietf-poly1305
-  password: fM7FbD8TRu89TswAjpsK6yh8OXK8t8y_
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #5'
+- name: 'ARISTA #11'
   type: ss
   server: octpus.qavmuk.ir
   port: 2095
@@ -108,9 +117,9 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
-  - 'ARISTA #3'
-  - 'ARISTA #4'
-  - 'ARISTA #5'
+  - 'ARISTA #7'
+  - 'ARISTA #9'
+  - 'ARISTA #11'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
