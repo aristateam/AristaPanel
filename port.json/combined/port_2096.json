@@ -1,6 +1,6 @@
 // COMBINED - Port 2096
-// Updated: 2026-12-25 21:43:46
-// Count: 22
+// Updated: 2026-12-25 22:10:34
+// Count: 24
 
 {
   "log": {
@@ -189,6 +189,33 @@
     {
       "type": "vless",
       "tag": "ARISTA #7",
+      "server": "172.66.40.229",
+      "server_port": 2096,
+      "uuid": "4574ff5c-01b6-4eb2-a32a-aaaef69a3d62",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "freenettunneling.sahanwickraramasinghe.tech",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "freenettunneling.sahanwickraramasinghe.tech"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #8",
       "server": "172.67.143.56",
       "server_port": 2096,
       "uuid": "3804296d-167f-4c1b-8734-147f80473590",
@@ -231,7 +258,8 @@
         "ARISTA #4",
         "ARISTA #5",
         "ARISTA #6",
-        "ARISTA #7"
+        "ARISTA #7",
+        "ARISTA #8"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

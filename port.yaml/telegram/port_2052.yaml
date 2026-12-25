@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2052
-# Updated: 2026-12-25 21:43:13
-# Count: 12
+# Updated: 2026-12-25 22:10:10
+# Count: 14
 
 mixed-port: 7890
 allow-lan: false
@@ -50,20 +50,16 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: eu02.123450908.xyz
+  server: s.vnexjet.ir
   port: 2052
-  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
-  network: ws
+  uuid: c890cd6d-45dc-4389-bffd-d1e8fe4d2852
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /rain1226
-    headers:
-      Host: eu02.123450908.xyz
 - name: 'ARISTA #2'
   type: vless
-  server: 104.26.0.1
+  server: eu02.123450908.xyz
   port: 2052
   uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
   network: ws
@@ -76,20 +72,16 @@ proxies:
       Host: eu02.123450908.xyz
 - name: 'ARISTA #3'
   type: vless
-  server: eu02.123450908.xyz
+  server: s.vnexjet.ir
   port: 2052
-  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
-  network: ws
+  uuid: c890cd6d-45dc-4389-bffd-d1e8fe4d2852
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /rain1226
-    headers:
-      Host: eu02.123450908.xyz
 - name: 'ARISTA #4'
   type: vless
-  server: 104.26.0.1
+  server: eu02.123450908.xyz
   port: 2052
   uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
   network: ws
@@ -102,7 +94,7 @@ proxies:
       Host: eu02.123450908.xyz
 - name: 'ARISTA #5'
   type: vless
-  server: eu02.123450908.xyz
+  server: 104.26.0.1
   port: 2052
   uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
   network: ws
@@ -115,17 +107,13 @@ proxies:
       Host: eu02.123450908.xyz
 - name: 'ARISTA #6'
   type: vless
-  server: 104.26.0.1
+  server: s.vnexjet.ir
   port: 2052
-  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
-  network: ws
+  uuid: c890cd6d-45dc-4389-bffd-d1e8fe4d2852
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /rain1226
-    headers:
-      Host: eu02.123450908.xyz
 - name: 'ARISTA #7'
   type: vless
   server: eu02.123450908.xyz
@@ -141,17 +129,13 @@ proxies:
       Host: eu02.123450908.xyz
 - name: 'ARISTA #8'
   type: vless
-  server: 104.26.0.1
+  server: s.vnexjet.ir
   port: 2052
-  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
-  network: ws
+  uuid: c890cd6d-45dc-4389-bffd-d1e8fe4d2852
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /rain1226
-    headers:
-      Host: eu02.123450908.xyz
 - name: 'ARISTA #9'
   type: vless
   server: eu02.123450908.xyz
@@ -180,6 +164,15 @@ proxies:
       Host: eu02.123450908.xyz
 - name: 'ARISTA #11'
   type: vless
+  server: s.vnexjet.ir
+  port: 2052
+  uuid: c890cd6d-45dc-4389-bffd-d1e8fe4d2852
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #12'
+  type: vless
   server: eu02.123450908.xyz
   port: 2052
   uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
@@ -191,7 +184,7 @@ proxies:
     path: /rain1226
     headers:
       Host: eu02.123450908.xyz
-- name: 'ARISTA #12'
+- name: 'ARISTA #13'
   type: vless
   server: 104.26.0.1
   port: 2052
@@ -204,6 +197,15 @@ proxies:
     path: /rain1226
     headers:
       Host: eu02.123450908.xyz
+- name: 'ARISTA #14'
+  type: vless
+  server: s.vnexjet.ir
+  port: 2052
+  uuid: c890cd6d-45dc-4389-bffd-d1e8fe4d2852
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -225,6 +227,8 @@ proxy-groups:
   - 'ARISTA #10'
   - 'ARISTA #11'
   - 'ARISTA #12'
+  - 'ARISTA #13'
+  - 'ARISTA #14'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
