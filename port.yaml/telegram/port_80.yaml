@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-25 19:40:05
-# Count: 12
+# Updated: 2026-12-25 20:10:32
+# Count: 15
 
 mixed-port: 7890
 allow-lan: false
@@ -49,39 +49,31 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vmess
-  server: 54.37.131.126
+  type: vless
+  server: 3h-unitedstates1.09vpn.com
   port: 80
-  uuid: d6f852a4-7eee-4d79-bca6-824e52193ba1
-  alterId: 0
-  cipher: auto
+  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 54.37.131.126
   ws-opts:
-    path: /
+    path: /vless/
     headers:
-      Host: google.whatsapp.snapp.torob.basalam.hesanid8.ir.
+      Host: 3h-unitedstates1.09vpn.com
 - name: 'ARISTA #2'
-  type: vmess
-  server: 54.37.131.126
+  type: vless
+  server: 172.67.136.116
   port: 80
-  uuid: d6f852a4-7eee-4d79-bca6-824e52193ba1
-  alterId: 0
-  cipher: auto
+  uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 54.37.131.126
   ws-opts:
-    path: /
+    path: /Telegram@V2ray_Alpha/?ed=2560
     headers:
-      Host: google.whatsapp.snapp.torob.basalam.hesanid8.ir.
+      Host: entezar.loseyourself.dpdns.org
 - name: 'ARISTA #3'
   type: vless
   server: 3h-unitedstates1.09vpn.com
@@ -97,6 +89,19 @@ proxies:
       Host: 3h-unitedstates1.09vpn.com
 - name: 'ARISTA #4'
   type: vless
+  server: 172.67.136.116
+  port: 80
+  uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /Telegram@V2ray_Alpha/?ed=2560
+    headers:
+      Host: entezar.loseyourself.dpdns.org
+- name: 'ARISTA #5'
+  type: vless
   server: sc-thenetherlands1.09vpn.com
   port: 80
   uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
@@ -108,19 +113,6 @@ proxies:
     path: /vless/
     headers:
       Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #5'
-  type: vless
-  server: 3h-unitedstates1.09vpn.com
-  port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: 3h-unitedstates1.09vpn.com
 - name: 'ARISTA #6'
   type: vless
   server: 3h-unitedstates1.09vpn.com
@@ -136,19 +128,6 @@ proxies:
       Host: 3h-unitedstates1.09vpn.com
 - name: 'ARISTA #7'
   type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #8'
-  type: vless
   server: 172.67.136.116
   port: 80
   uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
@@ -160,20 +139,7 @@ proxies:
     path: /Telegram@V2ray_Alpha/?ed=2560
     headers:
       Host: entezar.loseyourself.dpdns.org
-- name: 'ARISTA #9'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #10'
+- name: 'ARISTA #8'
   type: vless
   server: 3h-unitedstates1.09vpn.com
   port: 80
@@ -186,6 +152,32 @@ proxies:
     path: /vless/
     headers:
       Host: 3h-unitedstates1.09vpn.com
+- name: 'ARISTA #9'
+  type: vless
+  server: 172.67.136.116
+  port: 80
+  uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /Telegram@V2ray_Alpha/?ed=2560
+    headers:
+      Host: entezar.loseyourself.dpdns.org
+- name: 'ARISTA #10'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #11'
   type: vless
   server: sc-thenetherlands1.09vpn.com
@@ -201,6 +193,19 @@ proxies:
       Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #12'
   type: vless
+  server: 3h-unitedstates1.09vpn.com
+  port: 80
+  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: 3h-unitedstates1.09vpn.com
+- name: 'ARISTA #13'
+  type: vless
   server: 172.67.136.116
   port: 80
   uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
@@ -212,6 +217,32 @@ proxies:
     path: /Telegram@V2ray_Alpha/?ed=2560
     headers:
       Host: entezar.loseyourself.dpdns.org
+- name: 'ARISTA #14'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: sc-thenetherlands1.09vpn.com
+- name: 'ARISTA #15'
+  type: vless
+  server: 3h-unitedstates1.09vpn.com
+  port: 80
+  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: 3h-unitedstates1.09vpn.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -233,6 +264,9 @@ proxy-groups:
   - 'ARISTA #10'
   - 'ARISTA #11'
   - 'ARISTA #12'
+  - 'ARISTA #13'
+  - 'ARISTA #14'
+  - 'ARISTA #15'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
