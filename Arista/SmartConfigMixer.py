@@ -959,8 +959,6 @@ class SmartConfigMixer:
             summaries[source] = cls.generate_source(source, input_root, output_root)
             total = sum(len(items) for items in summaries[source].values())
             print(f"{source}: {total} generated configurations")
-        with open(os.path.join(output_root, "stats.json"), "w", encoding="utf-8") as handle:
-            json.dump({source: {protocol: len(configs) for protocol, configs in values.items()} for source, values in summaries.items()}, handle, ensure_ascii=False, indent=2)
         return summaries
 
 def main():
