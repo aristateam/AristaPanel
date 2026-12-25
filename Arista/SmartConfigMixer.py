@@ -264,33 +264,55 @@ class SmartConfigMixer:
         protocol = {"shadowsocks": "ss", "hy2": "hysteria2"}.get(protocol, protocol)
         if protocol not in cls.PROFILES:
             return None
-        transport = config.get("transport") if isinstance(config.get("transport"), dict) else {}
+        transport_value = config.get("transport")
+        transport = transport_value if isinstance(transport_value, dict) else {}
         security = config.get("security") if isinstance(config.get("security"), dict) else {}
         authentication = config.get("authentication") if isinstance(config.get("authentication"), dict) else {}
         options = config.get("options") if isinstance(config.get("options"), dict) else {}
-        network = str(config.get("network") or config.get("net") or transport.get("type") or config.get("transport") if isinstance(config.get("transport"), str) else config.get("network") or config.get("net") or transport.get("type") or "tcp").strip().lower()
+        network_value = config.get("network") or config.get("net")
+        if not network_value:
+            network_value = transport_value if isinstance(transport_value, str) else transport.get("type") or transport.get("network") or "tcp"
+        uuid_value = config.get("uuid")
+        if isinstance(uuid_value, dict):
+            uuid_value = uuid_value.get("value", "")
         allow_insecure = False
-        for candidate in (config.get("allowInsecure"), config.get("allow_insecure"), security.get("allowInsecure"), security.get("allow_insecure"), options.get("allowInsecure"), options.get("allow_insecure"), config.get("skipCertVerify"), config.get("skip-cert-verify"), security.get("skipCertVerify"), security.get("skip-cert-verify"), options.get("skipCertVerify"), options.get("skip-cert-verify")):
+        for candidate in (
+            config.get("allowInsecure"),
+            config.get("allow_insecure"),
+            security.get("allowInsecure"),
+            security.get("allow_insecure"),
+            options.get("allowInsecure"),
+            options.get("allow_insecure"),
+            config.get("skipCertVerify"),
+            config.get("skip-cert-verify"),
+            security.get("skipCertVerify"),
+            security.get("skip-cert-verify"),
+            options.get("skipCertVerify"),
+            options.get("skip-cert-verify")
+        ):
             if candidate is not None:
                 allow_insecure = candidate
                 break
+        alpn_value = config.get("alpn") or security.get("alpn") or ""
+        if isinstance(alpn_value, (list, tuple)):
+            alpn_value = ",".join(str(item) for item in alpn_value)
         normalized = dict(config)
         normalized.update({
             "protocol": protocol,
             "server": str(config.get("server") or config.get("hostname") or config.get("address") or "").strip(),
             "port": str(config.get("port") or "").strip(),
-            "user": str(config.get("user") or (config.get("uuid") or {}).get("value", "") if isinstance(config.get("uuid"), dict) else config.get("user") or config.get("uuid") or config.get("id") or authentication.get("user") or "").strip(),
+            "user": str(config.get("user") or uuid_value or config.get("id") or authentication.get("user") or "").strip(),
             "tls": cls.normalize_tls(config.get("tls") or config.get("securityType") or security.get("type") or security.get("security")),
-            "network": network,
+            "network": str(network_value).strip().lower(),
             "sni": str(config.get("sni") or config.get("serverName") or security.get("sni") or "").strip(),
             "host": str(config.get("host") or config.get("hostHeader") or transport.get("host") or "").strip(),
             "path": str(config.get("path") or transport.get("path") or "").strip(),
             "serviceName": str(config.get("serviceName") or config.get("service_name") or transport.get("serviceName") or transport.get("service_name") or "").strip(),
             "fingerprint": str(config.get("fingerprint") or config.get("fp") or security.get("fingerprint") or "").strip().lower(),
             "flow": str(config.get("flow") or security.get("flow") or "").strip(),
-            "alpn": ",".join(config.get("alpn")) if isinstance(config.get("alpn"), list) else ",".join(security.get("alpn")) if isinstance(security.get("alpn"), list) else str(config.get("alpn") or security.get("alpn") or "").strip(),
-            "headerType": str(config.get("headerType") or config.get("header_type") or transport.get("headerType") or "").strip(),
-            "type": str(config.get("transportType") or (config.get("type") if str(config.get("type") or "").lower() not in cls.PROFILES else "") or transport.get("type") or "none").strip(),
+            "alpn": str(alpn_value).strip(),
+            "headerType": str(config.get("headerType") or config.get("header_type") or transport.get("headerType") or transport.get("header_type") or "").strip(),
+            "type": str(config.get("transportType") or (config.get("type") if str(config.get("type") or "").lower() not in cls.PROFILES else "") or transport.get("type") or "").strip(),
             "method": str(config.get("method") or authentication.get("method") or options.get("method") or "").strip(),
             "password": str(config.get("password") or authentication.get("password") or options.get("password") or ""),
             "plugin": str(config.get("plugin") or options.get("plugin") or "").strip(),
@@ -298,14 +320,12 @@ class SmartConfigMixer:
             "obfs": str(config.get("obfs") or options.get("obfs") or "").strip(),
             "obfsPassword": str(config.get("obfsPassword") or config.get("obfs-password") or options.get("obfsPassword") or options.get("obfs-password") or ""),
             "pinSHA256": str(config.get("pinSHA256") or config.get("pin_sha256") or options.get("pinSHA256") or options.get("pin_sha256") or "").strip(),
-            "publicKey": str(config.get("publicKey") or config.get("public_key") or security.get("publicKey") or security.get("public_key") or config.get("pbk") or "").strip(),
-            "shortId": str(config.get("shortId") or config.get("short_id") or security.get("shortId") or security.get("short_id") or config.get("sid") or "").strip(),
-"allowInsecure": cls.normalize_boolean(allow_insecure),
+            "publicKey": str(config.get("publicKey") or config.get("public_key") or security.get("publicKey") or security.get("public_key") or config.get("pbk") or config.get("public-key") or "").strip(),
+            "shortId": str(config.get("shortId") or config.get("short_id") or security.get("shortId") or security.get("short_id") or config.get("sid") or config.get("short-id") or "").strip(),
+            "allowInsecure": cls.normalize_boolean(allow_insecure),
             "source": cls.normalize_source(config.get("source")),
             "sources": cls.normalize_sources(config.get("sources") or config.get("source"))
         })
-        if normalized["fingerprint"] and not cls.is_valid_fingerprint(normalized["fingerprint"]):
-            normalized["fingerprint"] = "chrome"
         if normalized["fingerprint"] and not cls.is_valid_fingerprint(normalized["fingerprint"]):
             normalized["fingerprint"] = "chrome"
         if normalized["network"] == "http":
