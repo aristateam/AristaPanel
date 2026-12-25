@@ -621,6 +621,8 @@ class ConfigToYAMLConverter:
         other_ports = []
 
         for category in self.categories:
+            if not include_auxiliary:
+                os.makedirs(os.path.join(output_dir, category), exist_ok=True)
             cat_dir = os.path.join(source_dir, category)
             if not os.path.exists(cat_dir):
                 continue
