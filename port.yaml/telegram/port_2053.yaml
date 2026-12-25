@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-25 21:09:31
-# Count: 6
+# Updated: 2026-12-25 21:43:13
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -52,7 +52,7 @@ proxies:
   type: vless
   server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: a8d5923c-03f1-44c1-859d-57e9cdacaaa7
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
   network: ws
   tls: true
   udp: true
@@ -86,7 +86,7 @@ proxies:
   type: vless
   server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: a8d5923c-03f1-44c1-859d-57e9cdacaaa7
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
   network: ws
   tls: true
   udp: true
@@ -150,6 +150,23 @@ proxies:
     path: /ws
     headers:
       Host: dlfrgh1.asssgaryanshop.ir
+- name: 'ARISTA #7'
+  type: vless
+  server: dlfrgh1.asssgaryanshop.ir
+  port: 2053
+  uuid: a8d5923c-03f1-44c1-859d-57e9cdacaaa7
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -165,6 +182,7 @@ proxy-groups:
   - 'ARISTA #4'
   - 'ARISTA #5'
   - 'ARISTA #6'
+  - 'ARISTA #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
