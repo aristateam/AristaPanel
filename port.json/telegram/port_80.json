@@ -1,6 +1,6 @@
 // TELEGRAM - Port 80
-// Updated: 2026-12-25 10:02:48
-// Count: 2
+// Updated: 2026-12-25 10:36:01
+// Count: 5
 
 {
   "log": {
@@ -40,18 +40,11 @@
     {
       "type": "vmess",
       "tag": "ARISTA #1",
-      "server": "132.145.80.230",
+      "server": "217.142.138.61",
       "server_port": 80,
-      "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
+      "uuid": "ac1b933d-afff-4487-93ef-f57130a55dff",
       "security": "auto",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/cctv13.m3u8",
-        "headers": {
-          "Host": "kr02.a0a.xyz"
-        }
-      }
+      "domain_resolver": "google"
     },
     {
       "type": "vmess",
@@ -70,6 +63,22 @@
       }
     },
     {
+      "type": "vmess",
+      "tag": "ARISTA #3",
+      "server": "132.145.80.230",
+      "server_port": 80,
+      "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/cctv13.m3u8",
+        "headers": {
+          "Host": "kr02.a0a.xyz"
+        }
+      }
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -82,7 +91,8 @@
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
         "ARISTA #1",
-        "ARISTA #2"
+        "ARISTA #2",
+        "ARISTA #3"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
