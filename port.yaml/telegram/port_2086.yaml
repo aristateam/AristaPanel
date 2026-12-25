@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2086
-# Updated: 2026-12-25 07:02:52
-# Count: 6
+# Updated: 2026-12-25 07:35:57
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -66,42 +66,6 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #3'
-  type: vless
-  server: 104.27.39.172
-  port: 2086
-  uuid: d6ff470b-51b3-4fe3-b4db-419f101adc85
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #4'
-  type: vless
-  server: 104.27.39.172
-  port: 2086
-  uuid: d6ff470b-51b3-4fe3-b4db-419f101adc85
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #5'
-  type: vless
-  server: 104.27.39.172
-  port: 2086
-  uuid: d6ff470b-51b3-4fe3-b4db-419f101adc85
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #6'
-  type: vless
-  server: 104.27.39.172
-  port: 2086
-  uuid: d6ff470b-51b3-4fe3-b4db-419f101adc85
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -113,10 +77,6 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
-  - 'ARISTA #3'
-  - 'ARISTA #4'
-  - 'ARISTA #5'
-  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
