@@ -185,6 +185,10 @@ class SmartConfigMixer:
         try:
             parsed = urlsplit(raw)
             protocol = parsed.scheme.lower()
+            if protocol == "ss" and not parsed.hostname:
+                decoded_legacy = cls.decode_base64(parsed.netloc.split("#", 1)[0])
+                if "@" in decoded_legacy:
+                    parsed = urlsplit("ss://" + decoded_legacy)
             if protocol == "hy2":
                 protocol = "hysteria2"
             if protocol == "shadowsocks":
