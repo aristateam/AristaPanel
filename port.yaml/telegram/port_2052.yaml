@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2052
-# Updated: 2026-12-25 20:39:56
-# Count: 7
+# Updated: 2026-12-25 21:09:31
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -50,7 +50,7 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: eu02.123450908.xyz
+  server: 104.26.0.1
   port: 2052
   uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
   network: ws
@@ -102,7 +102,7 @@ proxies:
       Host: eu02.123450908.xyz
 - name: 'ARISTA #5'
   type: vless
-  server: eu02.123450908.xyz
+  server: 104.26.0.1
   port: 2052
   uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
   network: ws
@@ -115,7 +115,7 @@ proxies:
       Host: eu02.123450908.xyz
 - name: 'ARISTA #6'
   type: vless
-  server: 104.26.0.1
+  server: eu02.123450908.xyz
   port: 2052
   uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
   network: ws
@@ -127,6 +127,19 @@ proxies:
     headers:
       Host: eu02.123450908.xyz
 - name: 'ARISTA #7'
+  type: vless
+  server: 104.26.0.1
+  port: 2052
+  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /rain1226
+    headers:
+      Host: eu02.123450908.xyz
+- name: 'ARISTA #8'
   type: vless
   server: eu02.123450908.xyz
   port: 2052
@@ -155,6 +168,7 @@ proxy-groups:
   - 'ARISTA #5'
   - 'ARISTA #6'
   - 'ARISTA #7'
+  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

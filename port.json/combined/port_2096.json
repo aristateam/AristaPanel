@@ -1,6 +1,6 @@
 // COMBINED - Port 2096
-// Updated: 2026-12-25 20:40:15
-// Count: 25
+// Updated: 2026-12-25 21:10:03
+// Count: 21
 
 {
   "log": {
@@ -67,33 +67,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
-      "server": "162.159.138.85",
-      "server_port": 2096,
-      "uuid": "9d011a02-23f2-4ff9-9589-196bb610949d",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "fc-c10c1b.arvnovin.cv",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/assets/v2/sync",
-        "headers": {
-          "Host": "fc-c10c1b.arvnovin.cv"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #3",
       "server": "104.19.222.91",
       "server_port": 2096,
       "uuid": "5a87dc2f-3673-4a0f-a2f4-5e3bb90cda56",
@@ -120,7 +93,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #4",
+      "tag": "ARISTA #3",
       "server": "187.52.41.236",
       "server_port": 2096,
       "uuid": "c7e6ab00-89dd-48b5-acf0-759eb3ade519",
@@ -138,6 +111,31 @@
           "public_key": "DqcRkXEAPBVMHjRzO3Nh71MipvozvfluQCu-_WOuUXc",
           "short_id": "c39ac10c96e3f8e2"
         }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #4",
+      "server": "155.212.168.133",
+      "server_port": 2096,
+      "uuid": "27c46e5e-7c81-4f6e-bd45-2b10e17fc26e",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "id.vk.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "vless-grpc-reality"
       }
     },
     {
