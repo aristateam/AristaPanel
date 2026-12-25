@@ -1,6 +1,6 @@
 // COMBINED - Port 2096
-// Updated: 2026-12-25 11:37:04
-// Count: 11
+// Updated: 2026-12-25 12:04:47
+// Count: 15
 
 {
   "log": {
@@ -67,6 +67,30 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
+      "server": "191.217.215.228",
+      "server_port": 2096,
+      "uuid": "fbe22815-0718-4eae-816f-e91c67d15b54",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "st3b6e5.rumedia-cdn.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/cdn/v3/live",
+        "headers": {
+          "Host": "st3b6e5.rumedia-cdn.com"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
       "server": "8.39.125.92",
       "server_port": 2096,
       "uuid": "a6ba51de-d50a-407f-a8bb-5dc8b3073ec1",
@@ -90,7 +114,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #3",
+      "tag": "ARISTA #4",
       "server": "172.66.40.229",
       "server_port": 2096,
       "uuid": "4574ff5c-01b6-4eb2-a32a-aaaef69a3d62",
@@ -112,33 +136,6 @@
         "path": "/",
         "headers": {
           "Host": "freenettunneling.sahanwickraramasinghe.tech"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #4",
-      "server": "news.zoom.us",
-      "server_port": 2096,
-      "uuid": "76fbf097-5e11-4d39-9cb5-838960308c98",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "specialforces.asia",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "alpn": [
-          "h2"
-        ]
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "specialforces.asia"
         }
       }
     },

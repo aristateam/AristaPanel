@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - Tier ALL
-# Updated: 2026-12-25 11:36:46
-# Count: 7
+# Updated: 2026-12-25 12:04:37
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -50,17 +50,55 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: 43.156.36.253
-  port: 443
-  password: WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0
+  server: ja262.magiclampcloud.cn
+  port: 59443
+  password: 23516889fd0914ecce15d80d60365c09
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 43.156.36.253
-  client-fingerprint: chrome
+  servername: ja262.magiclampcloud.cn
 - name: 'ARISTA #2'
+  type: trojan
+  server: lm10.ehsanazizi-speed-server.com
+  port: 2127
+  password: zvRKizLDqZZZ%2BBIwkIua50o%2BBQ3w2OLzk1tXIaGTjwk%3D
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: lm10.ehsanazizi-speed-server.com
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  - http/1.1
+- name: 'ARISTA #3'
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: hk.catxstar.com
+  client-fingerprint: chrome
+- name: 'ARISTA #4'
+  type: trojan
+  server: sclass-b1.catcat321.com
+  port: 20027
+  password: d7563108-615c-4338-a7bd-77f359869a4a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: hk.catxstar.com
+  client-fingerprint: chrome
+- name: 'ARISTA #5'
   type: trojan
   server: 47.250.84.25
   port: 443
@@ -71,7 +109,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 47.250.84.25
-- name: 'ARISTA #3'
+- name: 'ARISTA #6'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -88,59 +126,30 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'ARISTA #4'
-  type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: hk.catxstar.com
-  client-fingerprint: chrome
-- name: 'ARISTA #5'
-  type: trojan
-  server: ja262.magiclampcloud.cn
-  port: 59443
-  password: 23516889fd0914ecce15d80d60365c09
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ja262.magiclampcloud.cn
-- name: 'ARISTA #6'
-  type: trojan
-  server: lm10.ehsanazizi-speed-server.com
-  port: 2127
-  password: zvRKizLDqZZZ%2BBIwkIua50o%2BBQ3w2OLzk1tXIaGTjwk%3D
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: lm10.ehsanazizi-speed-server.com
-  client-fingerprint: chrome
-  alpn:
-  - h2
-  - http/1.1
 - name: 'ARISTA #7'
   type: trojan
-  server: 188.114.98.0
+  server: 43.156.36.253
   port: 443
-  password: humanity
-  network: ws
+  password: WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.calmlunch.com
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.calmlunch.com
+  servername: 43.156.36.253
+  client-fingerprint: chrome
+- name: 'ARISTA #8'
+  type: trojan
+  server: ipfaast2.kingmna.com
+  port: 443
+  password: uAr_Uq9D-o_fL-WLtpNPJA
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: office.net
+  client-fingerprint: chrome
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -157,6 +166,7 @@ proxy-groups:
   - 'ARISTA #5'
   - 'ARISTA #6'
   - 'ARISTA #7'
+  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
