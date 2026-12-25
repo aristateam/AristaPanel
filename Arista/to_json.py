@@ -751,7 +751,7 @@ class ConfigToJSONConverter:
                     f.write(f"// Count: {len(converted_configs)}\n\n")
                     json.dump(full_config, f, indent=2, ensure_ascii=False)
 
-    def convert_source_configs(self, source_dir, output_dir, source_name):
+    def convert_source_configs(self, source_dir, output_dir, source_name, include_auxiliary=True):
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         os.makedirs(output_dir, exist_ok=True)
         for category in self.categories:
@@ -792,8 +792,9 @@ class ConfigToJSONConverter:
                     f.write(f"// Count: {len(converted_configs)}\n\n")
                     json.dump(full_config, f, indent=2, ensure_ascii=False)
         self.convert_all_tiers(source_dir, output_dir, source_name)
-        self.generate_summary_json(source_dir, output_dir, source_name)
-        self.convert_port_based_configs(source_dir, output_dir, source_name)
+        if include_auxiliary:
+            self.generate_summary_json(source_dir, output_dir, source_name)
+            self.convert_port_based_configs(source_dir, output_dir, source_name)
 
     def convert_all_tiers(self, source_dir, output_dir, source_name):
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
@@ -864,11 +865,14 @@ class ConfigToJSONConverter:
         sources = [
             ('configs.txt/combined', 'config.json/combined', 'combined'),
             ('configs.txt/telegram', 'config.json/telegram', 'telegram'),
-            ('configs.txt/github', 'config.json/github', 'github')
+            ('configs.txt/github', 'config.json/github', 'github'),
+            ('SmartConfigMixer.txt/combined', 'SmartConfigMixer.json/combined', 'combined'),
+            ('SmartConfigMixer.txt/telegram', 'SmartConfigMixer.json/telegram', 'telegram'),
+            ('SmartConfigMixer.txt/github', 'SmartConfigMixer.json/github', 'github')
         ]
         for source_dir, output_dir, source_name in sources:
             if os.path.exists(source_dir):
-                self.convert_source_configs(source_dir, output_dir, source_name)
+                self.convert_source_configs(source_dir, output_dir, source_name, include_auxiliary=not output_dir.startswith('SmartConfigMixer.json/'))
 
 def main():
     print("=" * 60)
