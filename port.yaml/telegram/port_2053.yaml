@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-25 14:03:16
-# Count: 6
+# Updated: 2026-12-25 14:35:25
+# Count: 9
 
 mixed-port: 7890
 allow-lan: false
@@ -84,6 +84,21 @@ proxies:
       Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #3'
   type: vless
+  server: chatgpt.com
+  port: 2053
+  uuid: 50414e45-4c5f-5a45-5553-90fcde9a4337
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: unsafe
+  servername: 72z7fleyuybs.pages.dev
+  ws-opts:
+    path: /stream/PANEL_ZEUS/90fcde9a4337
+    headers:
+      Host: 72z7fleyuybs.pages.dev
+- name: 'ARISTA #4'
+  type: vless
   server: dlfrgh1.asssgaryanshop.ir
   port: 2053
   uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
@@ -99,7 +114,7 @@ proxies:
     path: /ws
     headers:
       Host: dlfrgh1.asssgaryanshop.ir
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
   type: vless
   server: chatgpt.com
   port: 2053
@@ -114,7 +129,7 @@ proxies:
     path: /stream/PANEL_ZEUS/90fcde9a4337
     headers:
       Host: 72z7fleyuybs.pages.dev
-- name: 'ARISTA #5'
+- name: 'ARISTA #6'
   type: vless
   server: dlfrgh1.asssgaryanshop.ir
   port: 2053
@@ -131,7 +146,39 @@ proxies:
     path: /ws
     headers:
       Host: dlfrgh1.asssgaryanshop.ir
-- name: 'ARISTA #6'
+- name: 'ARISTA #7'
+  type: vless
+  server: chatgpt.com
+  port: 2053
+  uuid: 50414e45-4c5f-5a45-5553-90fcde9a4337
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: unsafe
+  servername: 72z7fleyuybs.pages.dev
+  ws-opts:
+    path: /stream/PANEL_ZEUS/90fcde9a4337
+    headers:
+      Host: 72z7fleyuybs.pages.dev
+- name: 'ARISTA #8'
+  type: vless
+  server: dlfrgh1.asssgaryanshop.ir
+  port: 2053
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
+- name: 'ARISTA #9'
   type: vless
   server: chatgpt.com
   port: 2053
@@ -161,6 +208,9 @@ proxy-groups:
   - 'ARISTA #4'
   - 'ARISTA #5'
   - 'ARISTA #6'
+  - 'ARISTA #7'
+  - 'ARISTA #8'
+  - 'ARISTA #9'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

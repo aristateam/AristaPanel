@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-25 14:03:16
-# Count: 20
+# Updated: 2026-12-25 14:35:25
+# Count: 21
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,40 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vmess
+  server: 104.18.37.116
+  port: 80
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.18.37.116
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 'ARISTA #2'
+  type: vmess
+  server: 132.145.80.230
+  port: 80
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 132.145.80.230
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: kr02.a0a.xyz
+- name: 'ARISTA #3'
+  type: vmess
   server: 217.142.138.61
   port: 80
   uuid: ac1b933d-afff-4487-93ef-f57130a55dff
@@ -61,24 +95,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 217.142.138.61
-- name: 'ARISTA #2'
-  type: vmess
-  server: 54.37.131.126
-  port: 80
-  uuid: d6f852a4-7eee-4d79-bca6-824e52193ba1
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 54.37.131.126
-  ws-opts:
-    path: /
-    headers:
-      Host: google.whatsapp.snapp.torob.basalam.hesanid8.ir.
-- name: 'ARISTA #3'
+- name: 'ARISTA #4'
   type: vmess
   server: 104.18.37.116
   port: 80
@@ -95,28 +112,23 @@ proxies:
     path: /ws
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 'ARISTA #4'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws🇳🇱@FreakConfig
-  tls: false
-  udp: true
-  skip-cert-verify: true
 - name: 'ARISTA #5'
-  type: vless
-  server: 57.129.132.223
+  type: vmess
+  server: 132.145.80.230
   port: 80
-  uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
+  alterId: 0
+  cipher: auto
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 132.145.80.230
   ws-opts:
-    path: /vless/
+    path: /cctv13.m3u8
     headers:
-      Host: google.com
+      Host: kr02.a0a.xyz
 - name: 'ARISTA #6'
   type: vless
   server: sc-thenetherlands1.09vpn.com
@@ -128,18 +140,25 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #7'
   type: vless
-  server: 57.129.132.223
+  server: sc-thenetherlands1.09vpn.com
   port: 80
-  uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws🇳🇱@FreakConfig
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #8'
+  type: vless
+  server: ov-germany1.09vpn.com
+  port: 80
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
     path: /vless/
-    headers:
-      Host: google.com
-- name: 'ARISTA #8'
+- name: 'ARISTA #9'
   type: vless
   server: aisplay.ais.co.th
   port: 80
@@ -152,7 +171,7 @@ proxies:
     path: /put
     headers:
       Host: ds6fb3q8fg3nh.cloudfront.net
-- name: 'ARISTA #9'
+- name: 'ARISTA #10'
   type: vless
   server: sc-thenetherlands1.09vpn.com
   port: 80
@@ -161,32 +180,17 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #10'
+- name: 'ARISTA #11'
   type: vless
-  server: 57.129.132.223
+  server: ov-germany1.09vpn.com
   port: 80
-  uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
     path: /vless/
-    headers:
-      Host: google.com
-- name: 'ARISTA #11'
-  type: vless
-  server: aisplay.ais.co.th
-  port: 80
-  uuid: 1c5c61e1-af38-4424-a445-fe0f607de15c
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /put
-    headers:
-      Host: ds6fb3q8fg3nh.cloudfront.net
 - name: 'ARISTA #12'
   type: vless
   server: sc-thenetherlands1.09vpn.com
@@ -198,17 +202,15 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #13'
   type: vless
-  server: 57.129.132.223
+  server: ov-germany1.09vpn.com
   port: 80
-  uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
     path: /vless/
-    headers:
-      Host: google.com
 - name: 'ARISTA #14'
   type: vless
   server: aisplay.ais.co.th
@@ -237,15 +239,6 @@ proxies:
       Host: entezar.loseyourself.dpdns.org
 - name: 'ARISTA #16'
   type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws🇳🇱@FreakConfig
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #17'
-  type: vless
   server: 57.129.132.223
   port: 80
   uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
@@ -257,7 +250,27 @@ proxies:
     path: /vless/
     headers:
       Host: google.com
+- name: 'ARISTA #17'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws🇳🇱@FreakConfig
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'ARISTA #18'
+  type: vless
+  server: ov-germany1.09vpn.com
+  port: 80
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+- name: 'ARISTA #19'
   type: vless
   server: aisplay.ais.co.th
   port: 80
@@ -270,7 +283,7 @@ proxies:
     path: /put
     headers:
       Host: ds6fb3q8fg3nh.cloudfront.net
-- name: 'ARISTA #19'
+- name: 'ARISTA #20'
   type: vless
   server: 172.67.136.116
   port: 80
@@ -283,15 +296,19 @@ proxies:
     path: /Telegram@V2ray_Alpha/?ed=2560
     headers:
       Host: entezar.loseyourself.dpdns.org
-- name: 'ARISTA #20'
+- name: 'ARISTA #21'
   type: vless
-  server: sc-thenetherlands1.09vpn.com
+  server: 57.129.132.223
   port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws🇳🇱@FreakConfig
+  uuid: 9e20b04d-5a81-4e16-b421-01e502f0aac6
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: google.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -321,6 +338,7 @@ proxy-groups:
   - 'ARISTA #18'
   - 'ARISTA #19'
   - 'ARISTA #20'
+  - 'ARISTA #21'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
