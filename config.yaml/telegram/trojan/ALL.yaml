@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - Tier ALL
-# Updated: 2026-12-25 09:35:51
-# Count: 4
+# Updated: 2026-12-25 10:02:36
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -50,17 +50,6 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: ja262.magiclampcloud.cn
-  port: 59443
-  password: 23516889fd0914ecce15d80d60365c09
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ja262.magiclampcloud.cn
-- name: 'ARISTA #2'
-  type: trojan
   server: 188.114.98.0
   port: 443
   password: humanity
@@ -74,22 +63,25 @@ proxies:
     path: /assignment
     headers:
       Host: www.calmlunch.com
-- name: 'ARISTA #3'
+- name: 'ARISTA #2'
   type: trojan
-  server: ipfast.kingmna.com
+  server: 188.114.97.6
   port: 443
-  password: Z-jckziI1rW4yrUMorrv0Q
+  password: humanity
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: cdn.akamai.steamstatic.com
+  servername: www.trusteeforward.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
   ws-opts:
-    path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
+    path: /assignment
     headers:
-      Host: loosnsj5aboijji.global.ssl.fastly.net
-- name: 'ARISTA #4'
+      Host: www.trusteeforward.com
+- name: 'ARISTA #3'
   type: trojan
   server: 43.156.36.253
   port: 443
@@ -113,7 +105,6 @@ proxy-groups:
   - 'ARISTA #1'
   - 'ARISTA #2'
   - 'ARISTA #3'
-  - 'ARISTA #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
