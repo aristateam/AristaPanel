@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-25 15:35:41
-# Count: 4
+# Updated: 2026-12-25 15:56:24
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -63,6 +63,19 @@ proxies:
       Host: yg.bantony199.top
 - name: 'ARISTA #2'
   type: vless
+  server: 185.207.198.254
+  port: 8880
+  uuid: 34c01e61-f4f3-4afb-a83b-406caf8caa33
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /Telegram🇨🇳
+    headers:
+      Host: yg.bantony199.top
+- name: 'ARISTA #3'
+  type: vless
   server: lord.ehsanazizi-speed-server.com
   port: 8880
   uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
@@ -70,7 +83,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #3'
+- name: 'ARISTA #4'
   type: vless
   server: 185.207.198.254
   port: 8880
@@ -83,7 +96,29 @@ proxies:
     path: /Telegram🇨🇳
     headers:
       Host: yg.bantony199.top
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
+  type: vless
+  server: lord.ehsanazizi-speed-server.com
+  port: 8880
+  uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #6'
+  type: vless
+  server: 185.207.198.254
+  port: 8880
+  uuid: 34c01e61-f4f3-4afb-a83b-406caf8caa33
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /Telegram🇨🇳
+    headers:
+      Host: yg.bantony199.top
+- name: 'ARISTA #7'
   type: vless
   server: lord.ehsanazizi-speed-server.com
   port: 8880
@@ -105,6 +140,9 @@ proxy-groups:
   - 'ARISTA #2'
   - 'ARISTA #3'
   - 'ARISTA #4'
+  - 'ARISTA #5'
+  - 'ARISTA #6'
+  - 'ARISTA #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

@@ -1,0 +1,791 @@
+// GITHUB - HYSTERIA2 - Tier 50
+// Updated: 2026-12-25 15:56:39
+// Count: 50
+
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "udp",
+        "tag": "google",
+        "server": "8.8.8.8"
+      },
+      {
+        "type": "udp",
+        "tag": "cloudflare",
+        "server": "1.1.1.1"
+      }
+    ],
+    "rules": [],
+    "final": "google"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "singbox-tun",
+      "address": [
+        "172.19.0.1/30"
+      ],
+      "auto_route": true,
+      "strict_route": true,
+      "sniff": false
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #1",
+      "server": "128.254.186.57",
+      "server_port": 13337,
+      "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "128.254.186.57",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #2",
+      "server": "45.132.245.195",
+      "server_port": 57733,
+      "password": "f50c6965-df53-46fb-8015-bb7633af6835",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "45.132.245.195",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #3",
+      "server": "168.138.161.153",
+      "server_port": 16435,
+      "password": "dca14e9f-0501-4b65-b740-b801c09fd80c",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "168.138.161.153",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #4",
+      "server": "91.211.27.231",
+      "server_port": 42848,
+      "password": "04920673-035c-410d-94e4-5b1469d3fb6f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "91.211.27.231",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #5",
+      "server": "43.156.36.253",
+      "server_port": 8443,
+      "password": "WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "43.156.36.253",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #6",
+      "server": "128.254.186.113",
+      "server_port": 13337,
+      "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "128.254.186.113",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #7",
+      "server": "171.22.183.158",
+      "server_port": 42848,
+      "password": "04920673-035c-410d-94e4-5b1469d3fb6f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "171.22.183.158",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #8",
+      "server": "103.73.67.112",
+      "server_port": 8402,
+      "password": "c877423b-e4de-4dfc-a256-58fb77d3e0bf",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "103.73.67.112",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #9",
+      "server": "daa92e0e9a3f276b529e6a07.excloud.fun",
+      "server_port": 25005,
+      "password": "3736a333-65ab-4d59-a7c8-6f2023b4c930",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "daa92e0e9a3f276b529e6a07.excloud.fun",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #10",
+      "server": "16.216.65.131",
+      "server_port": 8443,
+      "password": "2EeD-bWmZtzgHNfxBnUGWwwBOhPym0NjGkYVqOn8dvEIuTy6",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "16.216.65.131",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #11",
+      "server": "zaobasg.890718.xyz",
+      "server_port": 16435,
+      "password": "dca14e9f-0501-4b65-b740-b801c09fd80c",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "zaobasg.890718.xyz",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #12",
+      "server": "179.254.94.184",
+      "server_port": 8443,
+      "password": "0b396097d052915ef304b40d2bda6a2d",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "179.254.94.184",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #13",
+      "server": "84.38.185.57",
+      "server_port": 36117,
+      "password": "1798449136",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "84.38.185.57",
+        "insecure": true
+      },
+      "obfs": {
+        "type": "salamander",
+        "password": "fbc3a41c559ee748addc954c9528734684c2235f486fed5d"
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #14",
+      "server": "62.60.239.64",
+      "server_port": 8443,
+      "password": "0eb8aa8e7d845ff385fb1f6307c8a95a",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "62.60.239.64",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #15",
+      "server": "128.254.186.82",
+      "server_port": 13337,
+      "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "128.254.186.82",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #16",
+      "server": "48.102.166.185",
+      "server_port": 443,
+      "password": "aa1277571258a76e3274aa6bb30e38aa",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "48.102.166.185",
+        "insecure": true
+      },
+      "obfs": {
+        "type": "salamander",
+        "password": "da46afcd70aee39439c6bfdafa387235"
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #17",
+      "server": "128.254.186.146",
+      "server_port": 13337,
+      "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "128.254.186.146",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #18",
+      "server": "194.233.67.103",
+      "server_port": 8444,
+      "password": "capadmd27d7a0b:5V4hDPmYRTlFqIV7OMYKOQdW",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "194.233.67.103",
+        "insecure": true
+      },
+      "obfs": {
+        "type": "salamander",
+        "password": "6eW6aRU8GPFtN9RP"
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #19",
+      "server": "dad711b3142c029c8dafed1a.excloud.fun",
+      "server_port": 25002,
+      "password": "3736a333-65ab-4d59-a7c8-6f2023b4c930",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "dad711b3142c029c8dafed1a.excloud.fun",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #20",
+      "server": "84.38.185.57",
+      "server_port": 36115,
+      "password": "1798670539:4d35323b-a292-4fc3-b61d-2d9dc5b51cfe:WdVMOpamm8prwVC8MYnyGOWJj7LqgMCb3YXiJovkixo",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "84.38.185.57",
+        "insecure": true
+      },
+      "obfs": {
+        "type": "salamander",
+        "password": "aef2161e904b6499eb1f8dbe880f344f293f59dcb8ca667b"
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #21",
+      "server": "77.232.139.128",
+      "server_port": 11592,
+      "password": "033dc6b532",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "77.232.139.128",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #22",
+      "server": "208.69.78.217",
+      "server_port": 21154,
+      "password": "capadm96216165:nXUv9sPkKFsDMmhZ7jbE28sw",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "208.69.78.217",
+        "insecure": true
+      },
+      "obfs": {
+        "type": "salamander",
+        "password": "mbQXP2ASuHbF6ZPq"
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #23",
+      "server": "167.179.34.31",
+      "server_port": 55443,
+      "password": "083417772bc618cd61f0cca23dd91680",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "167.179.34.31",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #24",
+      "server": "144.31.148.87",
+      "server_port": 443,
+      "password": "2691cbe7c20cced8b0aeb12c812d09077e5b3eec7669fb8f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "144.31.148.87",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #25",
+      "server": "replay.wwwinternetvideo.click",
+      "server_port": 443,
+      "password": "2691cbe7c20cced8b0aeb12c812d09077e5b3eec7669fb8f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "replay.wwwinternetvideo.click",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #26",
+      "server": "89.125.156.80",
+      "server_port": 443,
+      "password": "2vwMMy8t5Sjl5lfK9dNF1OrU9d0K25V2RNWLbTKwJ6o",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "89.125.156.80",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #27",
+      "server": "pixelcast.wwwinternetvideo.click",
+      "server_port": 443,
+      "password": "2vwMMy8t5Sjl5lfK9dNF1OrU9d0K25V2RNWLbTKwJ6o",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "pixelcast.wwwinternetvideo.click",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #28",
+      "server": "167.179.34.13",
+      "server_port": 55443,
+      "password": "6f7a8009ecf6a12e10d03f9d88493c89",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "167.179.34.13",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #29",
+      "server": "31.76.22.210",
+      "server_port": 443,
+      "password": "8674df07-56b3-43ea-b687-aef2b1a20137",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "31.76.22.210",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #30",
+      "server": "fin14qr.wwwinternetvideo.click",
+      "server_port": 443,
+      "password": "BPvdjudCGodsF67hRP3xgBYvcKp48coTsh6ANydLhQs=",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "fin14qr.wwwinternetvideo.click",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #31",
+      "server": "72.56.102.31",
+      "server_port": 443,
+      "password": "BWAFlp8g53",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "72.56.102.31",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #32",
+      "server": "hys28.wba-pn.ru",
+      "server_port": 443,
+      "password": "BWAFlp8g53",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "hys28.wba-pn.ru",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #33",
+      "server": "31.76.30.97",
+      "server_port": 443,
+      "password": "C91FbOXGY9XRymrcEebtax9R1Nj62UizoT8S6kCb7xwey8IE",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "31.76.30.97",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #34",
+      "server": "fast.wwwinternetvideo.click",
+      "server_port": 443,
+      "password": "C91FbOXGY9XRymrcEebtax9R1Nj62UizoT8S6kCb7xwey8IE",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "fast.wwwinternetvideo.click",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #35",
+      "server": "72.56.92.120",
+      "server_port": 443,
+      "password": "CnVfXXvMzh",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "72.56.92.120",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #36",
+      "server": "hys13.wba-pn.ru",
+      "server_port": 443,
+      "password": "CnVfXXvMzh",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "hys13.wba-pn.ru",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #37",
+      "server": "72.56.16.243",
+      "server_port": 443,
+      "password": "EkF2Yw0Lc7",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "72.56.16.243",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #38",
+      "server": "hys34.wba-pn.ru",
+      "server_port": 443,
+      "password": "EkF2Yw0Lc7",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "hys34.wba-pn.ru",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #39",
+      "server": "hy2-latvia2.unlimited-access.ru",
+      "server_port": 443,
+      "password": "GSPOBvG-ZwYcBFMr0ekFGO_Zga3wK6v_",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "hy2-latvia2.unlimited-access.ru",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #40",
+      "server": "103.115.109.49",
+      "server_port": 443,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "103.115.109.49",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #41",
+      "server": "15.223.183.81",
+      "server_port": 443,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "15.223.183.81",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #42",
+      "server": "202.146.222.29",
+      "server_port": 443,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "202.146.222.29",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #43",
+      "server": "202.146.222.54",
+      "server_port": 443,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "202.146.222.54",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #44",
+      "server": "202.146.222.89",
+      "server_port": 443,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "202.146.222.89",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #45",
+      "server": "3.16.50.88",
+      "server_port": 443,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "3.16.50.88",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #46",
+      "server": "35.181.166.40",
+      "server_port": 443,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "35.181.166.40",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #47",
+      "server": "vpn-ca-001.fastervpn.world",
+      "server_port": 443,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "vpn-ca-001.fastervpn.world",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #48",
+      "server": "vpn-hk-004.fastervpn.world",
+      "server_port": 443,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "vpn-hk-004.fastervpn.world",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #49",
+      "server": "vpn-kr-003.fastervpn.world",
+      "server_port": 443,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "vpn-kr-003.fastervpn.world",
+        "insecure": true
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #50",
+      "server": "vpn-tw-002.fastervpn.world",
+      "server_port": 443,
+      "password": "H7mP2xY9kJ4nQ8wR5tF6vB3z",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "vpn-tw-002.fastervpn.world",
+        "insecure": true
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    },
+    {
+      "type": "urltest",
+      "tag": "🚀 ARISTA AUTO BEST",
+      "outbounds": [
+        "ARISTA #1",
+        "ARISTA #2",
+        "ARISTA #3",
+        "ARISTA #4",
+        "ARISTA #5",
+        "ARISTA #6",
+        "ARISTA #7",
+        "ARISTA #8",
+        "ARISTA #9",
+        "ARISTA #10",
+        "ARISTA #11",
+        "ARISTA #12",
+        "ARISTA #13",
+        "ARISTA #14",
+        "ARISTA #15",
+        "ARISTA #16",
+        "ARISTA #17",
+        "ARISTA #18",
+        "ARISTA #19",
+        "ARISTA #20",
+        "ARISTA #21",
+        "ARISTA #22",
+        "ARISTA #23",
+        "ARISTA #24",
+        "ARISTA #25",
+        "ARISTA #26",
+        "ARISTA #27",
+        "ARISTA #28",
+        "ARISTA #29",
+        "ARISTA #30",
+        "ARISTA #31",
+        "ARISTA #32",
+        "ARISTA #33",
+        "ARISTA #34",
+        "ARISTA #35",
+        "ARISTA #36",
+        "ARISTA #37",
+        "ARISTA #38",
+        "ARISTA #39",
+        "ARISTA #40",
+        "ARISTA #41",
+        "ARISTA #42",
+        "ARISTA #43",
+        "ARISTA #44",
+        "ARISTA #45",
+        "ARISTA #46",
+        "ARISTA #47",
+        "ARISTA #48",
+        "ARISTA #49",
+        "ARISTA #50"
+      ],
+      "url": "http://www.gstatic.com/generate_204",
+      "interval": "2m",
+      "tolerance": 30,
+      "idle_timeout": "20m",
+      "interrupt_exist_connections": true
+    }
+  ],
+  "route": {
+    "auto_detect_interface": true,
+    "default_domain_resolver": "google",
+    "final": "🚀 ARISTA AUTO BEST",
+    "rules": [
+      {
+        "protocol": "dns",
+        "outbound": "direct"
+      }
+    ]
+  }
+}
