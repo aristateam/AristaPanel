@@ -936,14 +936,16 @@ class SmartConfigMixer:
             source_file = os.path.join(input_root, source, protocol, "ALL.txt")
             raw_configs = cls.read_configs(source_file)
             tagged = []
+            lineage_source = "mixed" if source == "combined" else source
+            lineage_sources = ["telegram", "github"] if source == "combined" else [source]
             for raw in raw_configs:
                 parsed = cls.parse_config(raw)
                 if not parsed:
                     continue
-                parsed["source"] = source
-                parsed["sources"] = [source]
+                parsed["source"] = lineage_source
+                parsed["sources"] = lineage_sources
                 tagged.append(parsed)
-            result = cls.mix(tagged, {"maxCandidates": math.inf, "removeDuplicates": True, "preserveOriginals": False, "source": source, "sources": [source]})
+            result = cls.mix(tagged, {"maxCandidates": math.inf, "removeDuplicates": True, "preserveOriginals": False, "source": lineage_source, "sources": lineage_sources})
             configs = cls.deduplicate(result["configs"])
             if configs:
                 category_data[protocol] = configs
