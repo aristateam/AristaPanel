@@ -1,6 +1,6 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-25 12:37:04
-# Count: 16
+# Updated: 2026-12-25 13:05:28
+# Count: 17
 
 mixed-port: 7890
 allow-lan: false
@@ -287,7 +287,24 @@ proxies:
     path: /ws
     headers:
       Host: dlfrgh1.asssgaryanshop.ir
-- name: 'T.ME: @aristapanel #16'
+- name: 'ARISTA #16'
+  type: vless
+  server: dlfrgh1.asssgaryanshop.ir
+  port: 2053
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
+- name: 'T.ME: @aristapanel #17'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -326,7 +343,8 @@ proxy-groups:
   - 'T.ME: @aristapanel #13'
   - 'ARISTA #14'
   - 'ARISTA #15'
-  - 'T.ME: @aristapanel #16'
+  - 'ARISTA #16'
+  - 'T.ME: @aristapanel #17'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
