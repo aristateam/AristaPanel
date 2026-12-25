@@ -1,6 +1,6 @@
 # COMBINED - Port 2087
-# Updated: 2026-12-25 18:04:07
-# Count: 53
+# Updated: 2026-12-25 18:35:26
+# Count: 98
 
 mixed-port: 7890
 allow-lan: false
@@ -50,24 +50,9 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: sos.zompen.ir
+  server: a3.cexora.ir
   port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - ' http/1.1'
-  - ' h3'
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #2'
-  type: vless
-  server: a9.tivzok.ir
-  port: 2087
-  uuid: 8e1a3bbf-ada6-4eda-8af2-9b3c450bc907
+  uuid: 38b22b44-2ab7-49dc-c082-c43f1ab9335e
   network: xhttp
   tls: true
   udp: true
@@ -77,27 +62,42 @@ proxies:
   - http/1.1
   - h3
   client-fingerprint: chrome
-  servername: a9.tivzok.ir
-- name: 'ARISTA #3'
+  servername: a3.cexora.ir
+- name: 'ARISTA #2'
   type: vless
-  server: sos.zompen.ir
+  server: a7.memqexa.ir
   port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  uuid: 97d35c17-7141-4dda-daf3-10d95eae9dee
   network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
   alpn:
   - h2
-  - ' http/1.1'
-  - ' h3'
+  - http/1.1
+  - h3
   client-fingerprint: chrome
-  servername: sos.zompen.ir
+  servername: a7.memqexa.ir
+- name: 'ARISTA #3'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 9b9fa5a5-dbf5-4574-9383-2e70736c1e95
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
 - name: 'ARISTA #4'
   type: vless
   server: a9.tivzok.ir
   port: 2087
-  uuid: 8e1a3bbf-ada6-4eda-8af2-9b3c450bc907
+  uuid: ac9e1e23-e504-4de2-bae7-0ffdc4e76184
   network: xhttp
   tls: true
   udp: true
@@ -110,48 +110,9 @@ proxies:
   servername: a9.tivzok.ir
 - name: 'ARISTA #5'
   type: vless
-  server: wdefrer.iddns.ir
+  server: a7.memqexa.ir
   port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
-- name: 'ARISTA #6'
-  type: vless
-  server: runner2.panelsaz.com
-  port: 2087
-  uuid: 1fb94d39-6026-497d-91a6-95ccf82c4d19
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /upl
-    headers:
-      Host: trnewpnltun.mamadhpbot.ir
-- name: 'ARISTA #7'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - ' http/1.1'
-  - ' h3'
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #8'
-  type: vless
-  server: a9.tivzok.ir
-  port: 2087
-  uuid: 8e1a3bbf-ada6-4eda-8af2-9b3c450bc907
+  uuid: f090930c-3b67-4caf-d7bf-f1de2de9d34a
   network: xhttp
   tls: true
   udp: true
@@ -161,8 +122,37 @@ proxies:
   - http/1.1
   - h3
   client-fingerprint: chrome
-  servername: a9.tivzok.ir
-- name: 'ARISTA #9'
+  servername: a7.memqexa.ir
+- name: 'ARISTA #6'
+  type: vless
+  server: 66.81.247.6
+  port: 2087
+  uuid: 51162c7a-c289-4a6a-abdb-6629f9b515cf
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+  ws-opts:
+    path: /
+    headers:
+      Host: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+- name: 'ARISTA #7'
+  type: vless
+  server: r4rer3.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: r4rer3.iddns.ir
+- name: 'ARISTA #8'
   type: vless
   server: wdefrer.iddns.ir
   port: 2087
@@ -173,6 +163,21 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: wdefrer.iddns.ir
+- name: 'ARISTA #9'
+  type: vless
+  server: 89.46.165.217
+  port: 2087
+  uuid: 6050b8c0-514c-411c-d919-a539ebb6d849
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.apple.com
+  reality-opts:
+    public-key: x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0
+    short-id: "906609ffc9e8d9fe"
 - name: 'ARISTA #10'
   type: vless
   server: runner2.panelsaz.com
@@ -188,34 +193,20 @@ proxies:
       Host: trnewpnltun.mamadhpbot.ir
 - name: 'ARISTA #11'
   type: vless
-  server: 89.46.165.217
+  server: sos.zompen.ir
   port: 2087
-  uuid: 6050b8c0-514c-411c-d919-a539ebb6d849
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: www.apple.com
-  reality-opts:
-    public-key: x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0
-    short-id: "906609ffc9e8d9fe"
-- name: 'ARISTA #12'
-  type: vless
-  server: r4rer3.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
   alpn:
   - h2
-  - http/1.1
+  - ' http/1.1'
+  - ' h3'
   client-fingerprint: chrome
-  servername: r4rer3.iddns.ir
-- name: 'T.ME: @aristapanel #13'
+  servername: sos.zompen.ir
+- name: 'T.ME: @aristapanel #12'
   type: vless
   server: 5.231.240.131
   port: 2087
@@ -230,26 +221,41 @@ proxies:
   reality-opts:
     public-key: 3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4
     short-id: "9f3c71a2b8d4e5f6"
+- name: 'ARISTA #13'
+  type: vless
+  server: a3.cexora.ir
+  port: 2087
+  uuid: 38b22b44-2ab7-49dc-c082-c43f1ab9335e
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a3.cexora.ir
 - name: 'ARISTA #14'
   type: vless
-  server: sos.zompen.ir
+  server: a7.memqexa.ir
   port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  uuid: 97d35c17-7141-4dda-daf3-10d95eae9dee
   network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
   alpn:
   - h2
-  - ' http/1.1'
-  - ' h3'
+  - http/1.1
+  - h3
   client-fingerprint: chrome
-  servername: sos.zompen.ir
+  servername: a7.memqexa.ir
 - name: 'ARISTA #15'
   type: vless
-  server: a9.tivzok.ir
+  server: a7.memqexa.ir
   port: 2087
-  uuid: 8e1a3bbf-ada6-4eda-8af2-9b3c450bc907
+  uuid: 9b9fa5a5-dbf5-4574-9383-2e70736c1e95
   network: xhttp
   tls: true
   udp: true
@@ -259,38 +265,12 @@ proxies:
   - http/1.1
   - h3
   client-fingerprint: chrome
-  servername: a9.tivzok.ir
+  servername: a7.memqexa.ir
 - name: 'ARISTA #16'
   type: vless
-  server: wdefrer.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
-- name: 'ARISTA #17'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - ' http/1.1'
-  - ' h3'
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #18'
-  type: vless
   server: a9.tivzok.ir
   port: 2087
-  uuid: 8e1a3bbf-ada6-4eda-8af2-9b3c450bc907
+  uuid: ac9e1e23-e504-4de2-bae7-0ffdc4e76184
   network: xhttp
   tls: true
   udp: true
@@ -301,7 +281,51 @@ proxies:
   - h3
   client-fingerprint: chrome
   servername: a9.tivzok.ir
+- name: 'ARISTA #17'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: f090930c-3b67-4caf-d7bf-f1de2de9d34a
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #18'
+  type: vless
+  server: 66.81.247.6
+  port: 2087
+  uuid: 51162c7a-c289-4a6a-abdb-6629f9b515cf
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+  ws-opts:
+    path: /
+    headers:
+      Host: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
 - name: 'ARISTA #19'
+  type: vless
+  server: r4rer3.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: r4rer3.iddns.ir
+- name: 'ARISTA #20'
   type: vless
   server: wdefrer.iddns.ir
   port: 2087
@@ -312,19 +336,6 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: wdefrer.iddns.ir
-- name: 'ARISTA #20'
-  type: vless
-  server: runner2.panelsaz.com
-  port: 2087
-  uuid: 1fb94d39-6026-497d-91a6-95ccf82c4d19
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /upl
-    headers:
-      Host: trnewpnltun.mamadhpbot.ir
 - name: 'ARISTA #21'
   type: vless
   server: 89.46.165.217
@@ -342,18 +353,17 @@ proxies:
     short-id: "906609ffc9e8d9fe"
 - name: 'ARISTA #22'
   type: vless
-  server: r4rer3.iddns.ir
+  server: runner2.panelsaz.com
   port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
+  uuid: 1fb94d39-6026-497d-91a6-95ccf82c4d19
+  network: ws
+  tls: false
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: r4rer3.iddns.ir
+  ws-opts:
+    path: /upl
+    headers:
+      Host: trnewpnltun.mamadhpbot.ir
 - name: 'ARISTA #23'
   type: vless
   server: sos.zompen.ir
@@ -369,75 +379,7 @@ proxies:
   - ' h3'
   client-fingerprint: chrome
   servername: sos.zompen.ir
-- name: 'ARISTA #24'
-  type: vless
-  server: a9.tivzok.ir
-  port: 2087
-  uuid: 8e1a3bbf-ada6-4eda-8af2-9b3c450bc907
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: a9.tivzok.ir
-- name: 'ARISTA #25'
-  type: vless
-  server: wdefrer.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
-- name: 'ARISTA #26'
-  type: vless
-  server: runner2.panelsaz.com
-  port: 2087
-  uuid: 1fb94d39-6026-497d-91a6-95ccf82c4d19
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /upl
-    headers:
-      Host: trnewpnltun.mamadhpbot.ir
-- name: 'ARISTA #27'
-  type: vless
-  server: 89.46.165.217
-  port: 2087
-  uuid: 6050b8c0-514c-411c-d919-a539ebb6d849
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: www.apple.com
-  reality-opts:
-    public-key: x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0
-    short-id: "906609ffc9e8d9fe"
-- name: 'ARISTA #28'
-  type: vless
-  server: r4rer3.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: r4rer3.iddns.ir
-- name: 'T.ME: @aristapanel #29'
+- name: 'T.ME: @aristapanel #24'
   type: vless
   server: 5.231.240.131
   port: 2087
@@ -452,7 +394,7 @@ proxies:
   reality-opts:
     public-key: 3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4
     short-id: "9f3c71a2b8d4e5f6"
-- name: 'T.ME: @aristapanel #30'
+- name: 'T.ME: @aristapanel #25'
   type: vless
   server: sos.zompen.ir
   port: 2087
@@ -467,7 +409,7 @@ proxies:
   - h3
   client-fingerprint: chrome
   servername: sos.zompen.ir
-- name: 'T.ME: @aristapanel #31'
+- name: 'T.ME: @aristapanel #26'
   type: vless
   server: s4.zynetrax.ir
   port: 2087
@@ -478,7 +420,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s4.zynetrax.ir
-- name: 'T.ME: @aristapanel #32'
+- name: 'T.ME: @aristapanel #27'
   type: vless
   server: s5.zynetrax.ir
   port: 2087
@@ -489,7 +431,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s5.zynetrax.ir
-- name: 'T.ME: @aristapanel #33'
+- name: 'T.ME: @aristapanel #28'
   type: vless
   server: 104.19.214.98
   port: 2087
@@ -504,7 +446,7 @@ proxies:
     path: /?TELEGRAM-MARAMBASHI_MARAMBASHI?ed=512
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #34'
+- name: 'T.ME: @aristapanel #29'
   type: vless
   server: 172.64.52.230
   port: 2087
@@ -519,7 +461,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #35'
+- name: 'T.ME: @aristapanel #30'
   type: vless
   server: 8.6.112.6
   port: 2087
@@ -534,7 +476,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #36'
+- name: 'T.ME: @aristapanel #31'
   type: vless
   server: cf.9999669.xyz
   port: 2087
@@ -549,7 +491,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #37'
+- name: 'T.ME: @aristapanel #32'
   type: vless
   server: www.shopify.com
   port: 2087
@@ -564,7 +506,7 @@ proxies:
     path: /
     headers:
       Host: fx3h2kf8xn.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #38'
+- name: 'T.ME: @aristapanel #33'
   type: vless
   server: mfa.gov.ua
   port: 2087
@@ -579,26 +521,56 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: 'ARISTA #39'
+- name: 'ARISTA #34'
   type: vless
-  server: sos.zompen.ir
+  server: a3.cexora.ir
   port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  uuid: 38b22b44-2ab7-49dc-c082-c43f1ab9335e
   network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
   alpn:
   - h2
-  - ' http/1.1'
-  - ' h3'
+  - http/1.1
+  - h3
   client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #40'
+  servername: a3.cexora.ir
+- name: 'ARISTA #35'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 97d35c17-7141-4dda-daf3-10d95eae9dee
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #36'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 9b9fa5a5-dbf5-4574-9383-2e70736c1e95
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #37'
   type: vless
   server: a9.tivzok.ir
   port: 2087
-  uuid: 8e1a3bbf-ada6-4eda-8af2-9b3c450bc907
+  uuid: ac9e1e23-e504-4de2-bae7-0ffdc4e76184
   network: xhttp
   tls: true
   udp: true
@@ -609,7 +581,126 @@ proxies:
   - h3
   client-fingerprint: chrome
   servername: a9.tivzok.ir
+- name: 'ARISTA #38'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: f090930c-3b67-4caf-d7bf-f1de2de9d34a
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #39'
+  type: vless
+  server: a3.cexora.ir
+  port: 2087
+  uuid: 38b22b44-2ab7-49dc-c082-c43f1ab9335e
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a3.cexora.ir
+- name: 'ARISTA #40'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 97d35c17-7141-4dda-daf3-10d95eae9dee
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
 - name: 'ARISTA #41'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 9b9fa5a5-dbf5-4574-9383-2e70736c1e95
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #42'
+  type: vless
+  server: a9.tivzok.ir
+  port: 2087
+  uuid: ac9e1e23-e504-4de2-bae7-0ffdc4e76184
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a9.tivzok.ir
+- name: 'ARISTA #43'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: f090930c-3b67-4caf-d7bf-f1de2de9d34a
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #44'
+  type: vless
+  server: 66.81.247.6
+  port: 2087
+  uuid: 51162c7a-c289-4a6a-abdb-6629f9b515cf
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+  ws-opts:
+    path: /
+    headers:
+      Host: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+- name: 'ARISTA #45'
+  type: vless
+  server: r4rer3.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: r4rer3.iddns.ir
+- name: 'ARISTA #46'
   type: vless
   server: wdefrer.iddns.ir
   port: 2087
@@ -620,20 +711,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: wdefrer.iddns.ir
-- name: 'ARISTA #42'
-  type: vless
-  server: runner2.panelsaz.com
-  port: 2087
-  uuid: 1fb94d39-6026-497d-91a6-95ccf82c4d19
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /upl
-    headers:
-      Host: trnewpnltun.mamadhpbot.ir
-- name: 'ARISTA #43'
+- name: 'ARISTA #47'
   type: vless
   server: 89.46.165.217
   port: 2087
@@ -648,61 +726,6 @@ proxies:
   reality-opts:
     public-key: x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0
     short-id: "906609ffc9e8d9fe"
-- name: 'ARISTA #44'
-  type: vless
-  server: r4rer3.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: r4rer3.iddns.ir
-- name: 'ARISTA #45'
-  type: vless
-  server: sos.zompen.ir
-  port: 2087
-  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - ' http/1.1'
-  - ' h3'
-  client-fingerprint: chrome
-  servername: sos.zompen.ir
-- name: 'ARISTA #46'
-  type: vless
-  server: a9.tivzok.ir
-  port: 2087
-  uuid: 8e1a3bbf-ada6-4eda-8af2-9b3c450bc907
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: a9.tivzok.ir
-- name: 'ARISTA #47'
-  type: vless
-  server: wdefrer.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
 - name: 'ARISTA #48'
   type: vless
   server: runner2.panelsaz.com
@@ -718,20 +741,110 @@ proxies:
       Host: trnewpnltun.mamadhpbot.ir
 - name: 'ARISTA #49'
   type: vless
-  server: 89.46.165.217
+  server: sos.zompen.ir
   port: 2087
-  uuid: 6050b8c0-514c-411c-d919-a539ebb6d849
-  network: tcp
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
+  alpn:
+  - h2
+  - ' http/1.1'
+  - ' h3'
   client-fingerprint: chrome
-  servername: www.apple.com
-  reality-opts:
-    public-key: x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0
-    short-id: "906609ffc9e8d9fe"
+  servername: sos.zompen.ir
 - name: 'ARISTA #50'
+  type: vless
+  server: a3.cexora.ir
+  port: 2087
+  uuid: 38b22b44-2ab7-49dc-c082-c43f1ab9335e
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a3.cexora.ir
+- name: 'ARISTA #51'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 97d35c17-7141-4dda-daf3-10d95eae9dee
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #52'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 9b9fa5a5-dbf5-4574-9383-2e70736c1e95
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #53'
+  type: vless
+  server: a9.tivzok.ir
+  port: 2087
+  uuid: ac9e1e23-e504-4de2-bae7-0ffdc4e76184
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a9.tivzok.ir
+- name: 'ARISTA #54'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: f090930c-3b67-4caf-d7bf-f1de2de9d34a
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #55'
+  type: vless
+  server: 66.81.247.6
+  port: 2087
+  uuid: 51162c7a-c289-4a6a-abdb-6629f9b515cf
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+  ws-opts:
+    path: /
+    headers:
+      Host: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+- name: 'ARISTA #56'
   type: vless
   server: r4rer3.iddns.ir
   port: 2087
@@ -745,22 +858,176 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: r4rer3.iddns.ir
-- name: 'T.ME: @aristapanel #51'
+- name: 'ARISTA #57'
   type: vless
-  server: 5.231.240.131
+  server: wdefrer.iddns.ir
   port: 2087
-  uuid: 11b8205b-0c7a-4d53-afcb-f2f06b8b9fdf
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: wdefrer.iddns.ir
+- name: 'ARISTA #58'
+  type: vless
+  server: 89.46.165.217
+  port: 2087
+  uuid: 6050b8c0-514c-411c-d919-a539ebb6d849
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
   client-fingerprint: chrome
-  servername: storage.yandex.ru
+  servername: www.apple.com
   reality-opts:
-    public-key: 3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4
-    short-id: "9f3c71a2b8d4e5f6"
-- name: 'ARISTA #52'
+    public-key: x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0
+    short-id: "906609ffc9e8d9fe"
+- name: 'ARISTA #59'
+  type: vless
+  server: a3.cexora.ir
+  port: 2087
+  uuid: 38b22b44-2ab7-49dc-c082-c43f1ab9335e
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a3.cexora.ir
+- name: 'ARISTA #60'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 97d35c17-7141-4dda-daf3-10d95eae9dee
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #61'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 9b9fa5a5-dbf5-4574-9383-2e70736c1e95
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #62'
+  type: vless
+  server: a9.tivzok.ir
+  port: 2087
+  uuid: ac9e1e23-e504-4de2-bae7-0ffdc4e76184
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a9.tivzok.ir
+- name: 'ARISTA #63'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: f090930c-3b67-4caf-d7bf-f1de2de9d34a
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #64'
+  type: vless
+  server: 66.81.247.6
+  port: 2087
+  uuid: 51162c7a-c289-4a6a-abdb-6629f9b515cf
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+  ws-opts:
+    path: /
+    headers:
+      Host: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+- name: 'ARISTA #65'
+  type: vless
+  server: r4rer3.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: r4rer3.iddns.ir
+- name: 'ARISTA #66'
+  type: vless
+  server: wdefrer.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: wdefrer.iddns.ir
+- name: 'ARISTA #67'
+  type: vless
+  server: 89.46.165.217
+  port: 2087
+  uuid: 6050b8c0-514c-411c-d919-a539ebb6d849
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.apple.com
+  reality-opts:
+    public-key: x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0
+    short-id: "906609ffc9e8d9fe"
+- name: 'ARISTA #68'
+  type: vless
+  server: runner2.panelsaz.com
+  port: 2087
+  uuid: 1fb94d39-6026-497d-91a6-95ccf82c4d19
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /upl
+    headers:
+      Host: trnewpnltun.mamadhpbot.ir
+- name: 'ARISTA #69'
   type: vless
   server: sos.zompen.ir
   port: 2087
@@ -775,7 +1042,410 @@ proxies:
   - ' h3'
   client-fingerprint: chrome
   servername: sos.zompen.ir
-- name: 'T.ME: @aristapanel #53'
+- name: 'ARISTA #70'
+  type: vless
+  server: a3.cexora.ir
+  port: 2087
+  uuid: 38b22b44-2ab7-49dc-c082-c43f1ab9335e
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a3.cexora.ir
+- name: 'ARISTA #71'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 97d35c17-7141-4dda-daf3-10d95eae9dee
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #72'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 9b9fa5a5-dbf5-4574-9383-2e70736c1e95
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #73'
+  type: vless
+  server: a9.tivzok.ir
+  port: 2087
+  uuid: ac9e1e23-e504-4de2-bae7-0ffdc4e76184
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a9.tivzok.ir
+- name: 'ARISTA #74'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: f090930c-3b67-4caf-d7bf-f1de2de9d34a
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #75'
+  type: vless
+  server: 66.81.247.6
+  port: 2087
+  uuid: 51162c7a-c289-4a6a-abdb-6629f9b515cf
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+  ws-opts:
+    path: /
+    headers:
+      Host: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+- name: 'ARISTA #76'
+  type: vless
+  server: r4rer3.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: r4rer3.iddns.ir
+- name: 'ARISTA #77'
+  type: vless
+  server: wdefrer.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: wdefrer.iddns.ir
+- name: 'ARISTA #78'
+  type: vless
+  server: a3.cexora.ir
+  port: 2087
+  uuid: 38b22b44-2ab7-49dc-c082-c43f1ab9335e
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a3.cexora.ir
+- name: 'ARISTA #79'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 97d35c17-7141-4dda-daf3-10d95eae9dee
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #80'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 9b9fa5a5-dbf5-4574-9383-2e70736c1e95
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #81'
+  type: vless
+  server: a9.tivzok.ir
+  port: 2087
+  uuid: ac9e1e23-e504-4de2-bae7-0ffdc4e76184
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a9.tivzok.ir
+- name: 'ARISTA #82'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: f090930c-3b67-4caf-d7bf-f1de2de9d34a
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #83'
+  type: vless
+  server: 66.81.247.6
+  port: 2087
+  uuid: 51162c7a-c289-4a6a-abdb-6629f9b515cf
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+  ws-opts:
+    path: /
+    headers:
+      Host: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+- name: 'ARISTA #84'
+  type: vless
+  server: r4rer3.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: r4rer3.iddns.ir
+- name: 'ARISTA #85'
+  type: vless
+  server: wdefrer.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: wdefrer.iddns.ir
+- name: 'ARISTA #86'
+  type: vless
+  server: 89.46.165.217
+  port: 2087
+  uuid: 6050b8c0-514c-411c-d919-a539ebb6d849
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.apple.com
+  reality-opts:
+    public-key: x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0
+    short-id: "906609ffc9e8d9fe"
+- name: 'ARISTA #87'
+  type: vless
+  server: runner2.panelsaz.com
+  port: 2087
+  uuid: 1fb94d39-6026-497d-91a6-95ccf82c4d19
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /upl
+    headers:
+      Host: trnewpnltun.mamadhpbot.ir
+- name: 'ARISTA #88'
+  type: vless
+  server: sos.zompen.ir
+  port: 2087
+  uuid: 3c100886-f0c3-49da-9b0d-626201511d35
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - ' http/1.1'
+  - ' h3'
+  client-fingerprint: chrome
+  servername: sos.zompen.ir
+- name: 'T.ME: @aristapanel #89'
+  type: vless
+  server: 5.231.240.131
+  port: 2087
+  uuid: 11b8205b-0c7a-4d53-afcb-f2f06b8b9fdf
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: storage.yandex.ru
+  reality-opts:
+    public-key: 3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4
+    short-id: "9f3c71a2b8d4e5f6"
+- name: 'ARISTA #90'
+  type: vless
+  server: a3.cexora.ir
+  port: 2087
+  uuid: 38b22b44-2ab7-49dc-c082-c43f1ab9335e
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a3.cexora.ir
+- name: 'ARISTA #91'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 97d35c17-7141-4dda-daf3-10d95eae9dee
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #92'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: 9b9fa5a5-dbf5-4574-9383-2e70736c1e95
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #93'
+  type: vless
+  server: a9.tivzok.ir
+  port: 2087
+  uuid: ac9e1e23-e504-4de2-bae7-0ffdc4e76184
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a9.tivzok.ir
+- name: 'ARISTA #94'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: f090930c-3b67-4caf-d7bf-f1de2de9d34a
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'ARISTA #95'
+  type: vless
+  server: 66.81.247.6
+  port: 2087
+  uuid: 51162c7a-c289-4a6a-abdb-6629f9b515cf
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+  ws-opts:
+    path: /
+    headers:
+      Host: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+- name: 'ARISTA #96'
+  type: vless
+  server: r4rer3.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: r4rer3.iddns.ir
+- name: 'ARISTA #97'
+  type: vless
+  server: wdefrer.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: wdefrer.iddns.ir
+- name: 'T.ME: @aristapanel #98'
   type: trojan
   server: waysi.waysi6688.workers.dev
   port: 2087
@@ -813,8 +1483,8 @@ proxy-groups:
   - 'ARISTA #9'
   - 'ARISTA #10'
   - 'ARISTA #11'
-  - 'ARISTA #12'
-  - 'T.ME: @aristapanel #13'
+  - 'T.ME: @aristapanel #12'
+  - 'ARISTA #13'
   - 'ARISTA #14'
   - 'ARISTA #15'
   - 'ARISTA #16'
@@ -825,21 +1495,21 @@ proxy-groups:
   - 'ARISTA #21'
   - 'ARISTA #22'
   - 'ARISTA #23'
-  - 'ARISTA #24'
-  - 'ARISTA #25'
-  - 'ARISTA #26'
-  - 'ARISTA #27'
-  - 'ARISTA #28'
+  - 'T.ME: @aristapanel #24'
+  - 'T.ME: @aristapanel #25'
+  - 'T.ME: @aristapanel #26'
+  - 'T.ME: @aristapanel #27'
+  - 'T.ME: @aristapanel #28'
   - 'T.ME: @aristapanel #29'
   - 'T.ME: @aristapanel #30'
   - 'T.ME: @aristapanel #31'
   - 'T.ME: @aristapanel #32'
   - 'T.ME: @aristapanel #33'
-  - 'T.ME: @aristapanel #34'
-  - 'T.ME: @aristapanel #35'
-  - 'T.ME: @aristapanel #36'
-  - 'T.ME: @aristapanel #37'
-  - 'T.ME: @aristapanel #38'
+  - 'ARISTA #34'
+  - 'ARISTA #35'
+  - 'ARISTA #36'
+  - 'ARISTA #37'
+  - 'ARISTA #38'
   - 'ARISTA #39'
   - 'ARISTA #40'
   - 'ARISTA #41'
@@ -852,9 +1522,54 @@ proxy-groups:
   - 'ARISTA #48'
   - 'ARISTA #49'
   - 'ARISTA #50'
-  - 'T.ME: @aristapanel #51'
+  - 'ARISTA #51'
   - 'ARISTA #52'
-  - 'T.ME: @aristapanel #53'
+  - 'ARISTA #53'
+  - 'ARISTA #54'
+  - 'ARISTA #55'
+  - 'ARISTA #56'
+  - 'ARISTA #57'
+  - 'ARISTA #58'
+  - 'ARISTA #59'
+  - 'ARISTA #60'
+  - 'ARISTA #61'
+  - 'ARISTA #62'
+  - 'ARISTA #63'
+  - 'ARISTA #64'
+  - 'ARISTA #65'
+  - 'ARISTA #66'
+  - 'ARISTA #67'
+  - 'ARISTA #68'
+  - 'ARISTA #69'
+  - 'ARISTA #70'
+  - 'ARISTA #71'
+  - 'ARISTA #72'
+  - 'ARISTA #73'
+  - 'ARISTA #74'
+  - 'ARISTA #75'
+  - 'ARISTA #76'
+  - 'ARISTA #77'
+  - 'ARISTA #78'
+  - 'ARISTA #79'
+  - 'ARISTA #80'
+  - 'ARISTA #81'
+  - 'ARISTA #82'
+  - 'ARISTA #83'
+  - 'ARISTA #84'
+  - 'ARISTA #85'
+  - 'ARISTA #86'
+  - 'ARISTA #87'
+  - 'ARISTA #88'
+  - 'T.ME: @aristapanel #89'
+  - 'ARISTA #90'
+  - 'ARISTA #91'
+  - 'ARISTA #92'
+  - 'ARISTA #93'
+  - 'ARISTA #94'
+  - 'ARISTA #95'
+  - 'ARISTA #96'
+  - 'ARISTA #97'
+  - 'T.ME: @aristapanel #98'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
