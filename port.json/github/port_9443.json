@@ -1,6 +1,6 @@
 // GITHUB - Port 9443
-// Updated: 2026-12-25 16:33:39
-// Count: 9
+// Updated: 2026-12-25 17:03:35
+// Count: 29
 
 {
   "log": {
@@ -40,6 +40,51 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
+      "server": "pl1.alif-proxy.ru",
+      "server_port": 9443,
+      "uuid": "4fa99947-1d0a-4b57-a299-3295f9b4143f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "pl1.alif-proxy.ru",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8",
+          "short_id": "3bb8ad98a8920ec7"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "187.52.41.236",
+      "server_port": 9443,
+      "uuid": "c7e6ab00-89dd-48b5-acf0-759eb3ade519",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "187.52.41.236",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "2tnOAUw6s8KDWgwpBKGbVEewW31avmNSaCGH1DCd-Hg",
+          "short_id": "fe51a8683abd815c"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
       "server": "195.133.80.217",
       "server_port": 9443,
       "uuid": "4fa99947-1d0a-4b57-a299-3295f9b4143f",
@@ -61,7 +106,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #2",
+      "tag": "ARISTA #4",
       "server": "anycast-download.msemse.ru",
       "server_port": 9443,
       "uuid": "06285b43-b428-4512-9e49-715154406d4a",
@@ -95,7 +140,9 @@
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
         "ARISTA #1",
-        "ARISTA #2"
+        "ARISTA #2",
+        "ARISTA #3",
+        "ARISTA #4"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
