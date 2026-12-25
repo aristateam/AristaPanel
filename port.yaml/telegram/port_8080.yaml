@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8080
-# Updated: 2026-12-25 18:35:32
-# Count: 217
+# Updated: 2026-12-25 19:06:15
+# Count: 191
 
 mixed-port: 7890
 allow-lan: false
@@ -89,19 +89,6 @@ proxies:
     short-id: "ed516450fce897dd"
 - name: 'ARISTA #4'
   type: vless
-  server: l1.abol.ahbpanel.ir
-  port: 8080
-  uuid: 5829e21c-8b70-44bc-9d9a-47a97e320d47
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /ws
-    headers:
-      Host: L1.abol.ahbpanel.ir
-- name: 'ARISTA #5'
-  type: vless
   server: bugfreenet.outlineishere.cv
   port: 8080
   uuid: a152c293-96cd-403a-af32-ff9a2d6d0340
@@ -114,7 +101,7 @@ proxies:
   reality-opts:
     public-key: H0mrmON6GtWiv5v8ar3r10qn08UYQVx11m9ov7JWW08
     short-id: "933ce0"
-- name: 'ARISTA #6'
+- name: 'ARISTA #5'
   type: vless
   server: zibanabz.jonsonvip.ir
   port: 8080
@@ -123,11 +110,26 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #7'
+- name: 'ARISTA #6'
   type: vless
   server: zibanabz.jonsonvip.ir
   port: 8080
   uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: ssh.webdade.com
+  reality-opts:
+    public-key: aiFPeLurQNAOYZhwdXsYwxCxBgw6qg8rt0UvdrdNPTY
+    short-id: "ed516450fce897dd"
+- name: 'ARISTA #7'
+  type: vless
+  server: zibanabz.jonsonvip.ir
+  port: 8080
+  uuid: 9ca7c028-2fe7-456e-bb13-e7043bdf299e
   network: tcp
   tls: true
   udp: true
@@ -142,7 +144,16 @@ proxies:
   type: vless
   server: zibanabz.jonsonvip.ir
   port: 8080
-  uuid: 9ca7c028-2fe7-456e-bb13-e7043bdf299e
+  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #9'
+  type: vless
+  server: zibanabz.jonsonvip.ir
+  port: 8080
+  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
   network: tcp
   tls: true
   udp: true
@@ -153,20 +164,11 @@ proxies:
   reality-opts:
     public-key: aiFPeLurQNAOYZhwdXsYwxCxBgw6qg8rt0UvdrdNPTY
     short-id: "ed516450fce897dd"
-- name: 'ARISTA #9'
-  type: vless
-  server: zibanabz.jonsonvip.ir
-  port: 8080
-  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
 - name: 'ARISTA #10'
   type: vless
   server: zibanabz.jonsonvip.ir
   port: 8080
-  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
+  uuid: 9ca7c028-2fe7-456e-bb13-e7043bdf299e
   network: tcp
   tls: true
   udp: true
@@ -179,34 +181,6 @@ proxies:
     short-id: "ed516450fce897dd"
 - name: 'ARISTA #11'
   type: vless
-  server: zibanabz.jonsonvip.ir
-  port: 8080
-  uuid: 9ca7c028-2fe7-456e-bb13-e7043bdf299e
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: ssh.webdade.com
-  reality-opts:
-    public-key: aiFPeLurQNAOYZhwdXsYwxCxBgw6qg8rt0UvdrdNPTY
-    short-id: "ed516450fce897dd"
-- name: 'ARISTA #12'
-  type: vless
-  server: l1.abol.ahbpanel.ir
-  port: 8080
-  uuid: 5829e21c-8b70-44bc-9d9a-47a97e320d47
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /ws
-    headers:
-      Host: L1.abol.ahbpanel.ir
-- name: 'ARISTA #13'
-  type: vless
   server: bugfreenet.outlineishere.cv
   port: 8080
   uuid: a152c293-96cd-403a-af32-ff9a2d6d0340
@@ -219,16 +193,69 @@ proxies:
   reality-opts:
     public-key: H0mrmON6GtWiv5v8ar3r10qn08UYQVx11m9ov7JWW08
     short-id: "933ce0"
+- name: 'ARISTA #12'
+  type: vless
+  server: zibanabz.jonsonvip.ir
+  port: 8080
+  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #13'
+  type: vless
+  server: zibanabz.jonsonvip.ir
+  port: 8080
+  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: ssh.webdade.com
+  reality-opts:
+    public-key: aiFPeLurQNAOYZhwdXsYwxCxBgw6qg8rt0UvdrdNPTY
+    short-id: "ed516450fce897dd"
 - name: 'ARISTA #14'
   type: vless
   server: zibanabz.jonsonvip.ir
   port: 8080
+  uuid: 9ca7c028-2fe7-456e-bb13-e7043bdf299e
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: ssh.webdade.com
+  reality-opts:
+    public-key: aiFPeLurQNAOYZhwdXsYwxCxBgw6qg8rt0UvdrdNPTY
+    short-id: "ed516450fce897dd"
+- name: 'ARISTA #15'
+  type: vless
+  server: bugfreenet.outlineishere.cv
+  port: 8080
+  uuid: a152c293-96cd-403a-af32-ff9a2d6d0340
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.sony.sk
+  reality-opts:
+    public-key: H0mrmON6GtWiv5v8ar3r10qn08UYQVx11m9ov7JWW08
+    short-id: "933ce0"
+- name: 'ARISTA #16'
+  type: vless
+  server: zibanabz.jonsonvip.ir
+  port: 8080
   uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
   network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #15'
+- name: 'ARISTA #17'
   type: vless
   server: zibanabz.jonsonvip.ir
   port: 8080
@@ -243,7 +270,7 @@ proxies:
   reality-opts:
     public-key: aiFPeLurQNAOYZhwdXsYwxCxBgw6qg8rt0UvdrdNPTY
     short-id: "ed516450fce897dd"
-- name: 'ARISTA #16'
+- name: 'ARISTA #18'
   type: vless
   server: zibanabz.jonsonvip.ir
   port: 8080
@@ -258,20 +285,7 @@ proxies:
   reality-opts:
     public-key: aiFPeLurQNAOYZhwdXsYwxCxBgw6qg8rt0UvdrdNPTY
     short-id: "ed516450fce897dd"
-- name: 'ARISTA #17'
-  type: vless
-  server: l1.abol.ahbpanel.ir
-  port: 8080
-  uuid: 5829e21c-8b70-44bc-9d9a-47a97e320d47
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /ws
-    headers:
-      Host: L1.abol.ahbpanel.ir
-- name: 'ARISTA #18'
+- name: 'ARISTA #19'
   type: vless
   server: bugfreenet.outlineishere.cv
   port: 8080
@@ -285,35 +299,20 @@ proxies:
   reality-opts:
     public-key: H0mrmON6GtWiv5v8ar3r10qn08UYQVx11m9ov7JWW08
     short-id: "933ce0"
-- name: 'ARISTA #19'
-  type: vless
-  server: zibanabz.jonsonvip.ir
-  port: 8080
-  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
 - name: 'ARISTA #20'
   type: vless
   server: zibanabz.jonsonvip.ir
   port: 8080
   uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
   network: tcp
-  tls: true
+  tls: false
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: ssh.webdade.com
-  reality-opts:
-    public-key: aiFPeLurQNAOYZhwdXsYwxCxBgw6qg8rt0UvdrdNPTY
-    short-id: "ed516450fce897dd"
 - name: 'ARISTA #21'
   type: vless
   server: zibanabz.jonsonvip.ir
   port: 8080
-  uuid: 9ca7c028-2fe7-456e-bb13-e7043bdf299e
+  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
   network: tcp
   tls: true
   udp: true
@@ -326,43 +325,6 @@ proxies:
     short-id: "ed516450fce897dd"
 - name: 'ARISTA #22'
   type: vless
-  server: l1.abol.ahbpanel.ir
-  port: 8080
-  uuid: 5829e21c-8b70-44bc-9d9a-47a97e320d47
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /ws
-    headers:
-      Host: L1.abol.ahbpanel.ir
-- name: 'ARISTA #23'
-  type: vless
-  server: zibanabz.jonsonvip.ir
-  port: 8080
-  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #24'
-  type: vless
-  server: zibanabz.jonsonvip.ir
-  port: 8080
-  uuid: df194ac5-ecd9-4847-a6bf-6bf29a5fcf1f
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: ssh.webdade.com
-  reality-opts:
-    public-key: aiFPeLurQNAOYZhwdXsYwxCxBgw6qg8rt0UvdrdNPTY
-    short-id: "ed516450fce897dd"
-- name: 'ARISTA #25'
-  type: vless
   server: zibanabz.jonsonvip.ir
   port: 8080
   uuid: 9ca7c028-2fe7-456e-bb13-e7043bdf299e
@@ -376,17 +338,47 @@ proxies:
   reality-opts:
     public-key: aiFPeLurQNAOYZhwdXsYwxCxBgw6qg8rt0UvdrdNPTY
     short-id: "ed516450fce897dd"
-- name: 'ARISTA #26'
+- name: 'ARISTA #23'
+  type: vless
+  server: bugfreenet.outlineishere.cv
+  port: 8080
+  uuid: a152c293-96cd-403a-af32-ff9a2d6d0340
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.sony.sk
+  reality-opts:
+    public-key: H0mrmON6GtWiv5v8ar3r10qn08UYQVx11m9ov7JWW08
+    short-id: "933ce0"
+- name: 'ARISTA #24'
   type: ss
-  server: 82.38.31.156
+  server: 82.38.31.214
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #25'
+  type: ss
+  server: 193.29.139.168
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #26'
+  type: ss
+  server: 82.38.31.198
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #27'
   type: ss
-  server: 82.38.31.220
+  server: 82.38.31.186
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -394,7 +386,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #28'
   type: ss
-  server: 82.38.31.180
+  server: 82.38.31.206
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -402,10 +394,10 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #29'
   type: ss
-  server: 82.38.31.206
+  server: 82.38.31.157
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #30'
@@ -418,39 +410,31 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #31'
   type: ss
-  server: 82.38.31.186
+  server: 82.38.31.184
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #32'
+- name: 'ARISTA #34'
   type: ss
-  server: 82.38.31.218
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #35'
-  type: ss
-  server: 82.38.31.35
+  server: 82.38.31.156
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #36'
+- name: 'ARISTA #35'
   type: ss
-  server: 82.38.31.215
+  server: 82.38.31.220
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #37'
+- name: 'ARISTA #36'
   type: ss
-  server: 82.38.31.193
+  server: 82.38.31.180
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -458,7 +442,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #38'
   type: ss
-  server: 82.38.31.195
+  server: 82.38.31.176
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -466,23 +450,23 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #39'
   type: ss
-  server: 193.29.139.168
+  server: 82.38.31.211
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: QCXDxuDlTTMD7jtgHUjIoj
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #40'
+  type: ss
+  server: 82.38.31.194
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #41'
   type: ss
-  server: 82.38.31.61
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #42'
-  type: ss
-  server: 82.38.31.205
+  server: 82.38.31.193
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -490,7 +474,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #43'
   type: ss
-  server: 82.38.31.203
+  server: 82.38.31.200
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -498,7 +482,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #44'
   type: ss
-  server: 82.38.31.199
+  server: 82.38.31.207
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -506,7 +490,15 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #45'
   type: ss
-  server: 82.38.31.184
+  server: 82.38.31.185
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #46'
+  type: ss
+  server: 82.38.31.178
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -514,31 +506,31 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #47'
   type: ss
-  server: 82.38.31.219
+  server: 193.29.139.212
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  password: QCXDxuDlTTMD7jtgHUjIoj
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #48'
   type: ss
-  server: 82.38.31.217
+  server: 82.38.31.35
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #49'
   type: ss
-  server: 51.77.144.182
+  server: 82.38.31.61
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: mfhq1kdsuyy55inq
+  password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #50'
   type: ss
-  server: 82.38.31.214
+  server: 82.38.31.195
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -546,7 +538,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #51'
   type: ss
-  server: 82.38.31.200
+  server: 82.38.31.218
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -568,9 +560,17 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #56'
+- name: 'ARISTA #54'
   type: ss
-  server: 82.38.31.198
+  server: 82.38.31.203
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #55'
+  type: ss
+  server: 82.38.31.205
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -578,23 +578,23 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #57'
   type: ss
-  server: 82.38.31.157
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #60'
-  type: ss
-  server: 82.38.31.176
+  server: 82.38.31.202
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #61'
+- name: 'ARISTA #58'
   type: ss
-  server: 82.38.31.211
+  server: 82.38.31.199
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #60'
+  type: ss
+  server: 82.38.31.182
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -602,15 +602,15 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #62'
   type: ss
-  server: 82.38.31.207
+  server: 51.77.144.182
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  password: mfhq1kdsuyy55inq
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #63'
   type: ss
-  server: 82.38.31.185
+  server: 82.38.31.219
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -618,7 +618,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #64'
   type: ss
-  server: 82.38.31.178
+  server: 82.38.31.214
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -626,7 +626,15 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #65'
   type: ss
-  server: 82.38.31.189
+  server: 193.29.139.168
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #66'
+  type: ss
+  server: 82.38.31.198
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -634,7 +642,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #67'
   type: ss
-  server: 82.38.31.212
+  server: 82.38.31.186
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -642,7 +650,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #68'
   type: ss
-  server: 82.38.31.194
+  server: 82.38.31.206
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -650,39 +658,23 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #69'
   type: ss
-  server: 193.29.139.212
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: QCXDxuDlTTMD7jtgHUjIoj
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #70'
-  type: ss
-  server: 82.38.31.156
+  server: 82.38.31.157
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
+- name: 'ARISTA #70'
+  type: ss
+  server: 82.38.31.179
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
 - name: 'ARISTA #71'
   type: ss
-  server: 82.38.31.220
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #72'
-  type: ss
-  server: 82.38.31.180
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #73'
-  type: ss
-  server: 82.38.31.206
+  server: 82.38.31.184
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -690,7 +682,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #74'
   type: ss
-  server: 82.38.31.179
+  server: 82.38.31.214
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -698,15 +690,31 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #75'
   type: ss
+  server: 193.29.139.168
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #76'
+  type: ss
+  server: 82.38.31.198
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #77'
+  type: ss
   server: 82.38.31.186
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #76'
+- name: 'ARISTA #78'
   type: ss
-  server: 82.38.31.218
+  server: 82.38.31.206
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -714,7 +722,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #79'
   type: ss
-  server: 82.38.31.35
+  server: 82.38.31.157
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: oZIoA69Q8yhcQV8ka3Pa3A
@@ -722,7 +730,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #80'
   type: ss
-  server: 82.38.31.215
+  server: 82.38.31.179
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -730,37 +738,13 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #81'
   type: ss
-  server: 82.38.31.193
+  server: 82.38.31.184
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #82'
-  type: ss
-  server: 82.38.31.195
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #83'
-  type: ss
-  server: 193.29.139.168
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: QCXDxuDlTTMD7jtgHUjIoj
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #85'
-  type: ss
-  server: 82.38.31.61
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #86'
+- name: 'ARISTA #84'
   type: ss
   server: 82.38.31.156
   port: 8080
@@ -768,9 +752,17 @@ proxies:
   password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #87'
+- name: 'ARISTA #85'
   type: ss
   server: 82.38.31.220
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #86'
+  type: ss
+  server: 82.38.31.180
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -778,7 +770,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #88'
   type: ss
-  server: 82.38.31.180
+  server: 82.38.31.176
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -786,7 +778,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #89'
   type: ss
-  server: 82.38.31.206
+  server: 82.38.31.211
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -794,7 +786,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #90'
   type: ss
-  server: 82.38.31.179
+  server: 82.38.31.194
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -802,15 +794,23 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #91'
   type: ss
-  server: 82.38.31.186
+  server: 82.38.31.193
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #92'
+- name: 'ARISTA #93'
   type: ss
-  server: 82.38.31.218
+  server: 82.38.31.200
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #94'
+  type: ss
+  server: 82.38.31.207
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -818,15 +818,15 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #95'
   type: ss
-  server: 82.38.31.35
+  server: 82.38.31.185
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
+  password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #96'
   type: ss
-  server: 82.38.31.215
+  server: 82.38.31.178
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -834,29 +834,21 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #97'
   type: ss
-  server: 82.38.31.193
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #98'
-  type: ss
-  server: 82.38.31.195
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #99'
-  type: ss
-  server: 193.29.139.168
+  server: 193.29.139.212
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: QCXDxuDlTTMD7jtgHUjIoj
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #101'
+- name: 'ARISTA #98'
+  type: ss
+  server: 82.38.31.35
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #99'
   type: ss
   server: 82.38.31.61
   port: 8080
@@ -864,9 +856,25 @@ proxies:
   password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
+- name: 'ARISTA #100'
+  type: ss
+  server: 82.38.31.195
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #101'
+  type: ss
+  server: 82.38.31.218
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
 - name: 'ARISTA #102'
   type: ss
-  server: 82.38.31.205
+  server: 82.38.31.192
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -874,7 +882,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #103'
   type: ss
-  server: 82.38.31.203
+  server: 82.38.31.201
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -882,7 +890,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #104'
   type: ss
-  server: 82.38.31.199
+  server: 82.38.31.203
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -890,7 +898,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #105'
   type: ss
-  server: 82.38.31.184
+  server: 82.38.31.205
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -898,7 +906,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #107'
   type: ss
-  server: 82.38.31.219
+  server: 82.38.31.202
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -906,31 +914,15 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #108'
   type: ss
-  server: 82.38.31.217
+  server: 82.38.31.199
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #109'
-  type: ss
-  server: 51.77.144.182
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: mfhq1kdsuyy55inq
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #110'
   type: ss
-  server: 82.38.31.214
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #111'
-  type: ss
-  server: 82.38.31.200
+  server: 82.38.31.182
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -938,15 +930,31 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #112'
   type: ss
-  server: 82.38.31.192
+  server: 51.77.144.182
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: mfhq1kdsuyy55inq
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #113'
+  type: ss
+  server: 82.38.31.214
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #113'
+- name: 'ARISTA #114'
   type: ss
-  server: 82.38.31.201
+  server: 193.29.139.168
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #115'
+  type: ss
+  server: 82.38.31.198
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -954,7 +962,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #116'
   type: ss
-  server: 82.38.31.198
+  server: 82.38.31.186
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -962,31 +970,31 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #117'
   type: ss
+  server: 82.38.31.206
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #118'
+  type: ss
   server: 82.38.31.157
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
+- name: 'ARISTA #119'
+  type: ss
+  server: 82.38.31.179
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
 - name: 'ARISTA #120'
   type: ss
-  server: 82.38.31.176
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #121'
-  type: ss
-  server: 82.38.31.211
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #122'
-  type: ss
-  server: 82.38.31.207
+  server: 82.38.31.184
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -994,15 +1002,15 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #123'
   type: ss
-  server: 82.38.31.185
+  server: 82.38.31.156
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #124'
   type: ss
-  server: 82.38.31.178
+  server: 82.38.31.220
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1010,7 +1018,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #125'
   type: ss
-  server: 82.38.31.189
+  server: 82.38.31.180
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1018,7 +1026,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #127'
   type: ss
-  server: 82.38.31.212
+  server: 82.38.31.176
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1026,7 +1034,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #128'
   type: ss
-  server: 82.38.31.194
+  server: 82.38.31.211
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1034,23 +1042,15 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #129'
   type: ss
-  server: 193.29.139.212
+  server: 82.38.31.194
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: QCXDxuDlTTMD7jtgHUjIoj
+  password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #130'
   type: ss
-  server: 82.38.31.156
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #131'
-  type: ss
-  server: 82.38.31.220
+  server: 82.38.31.193
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1058,7 +1058,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #132'
   type: ss
-  server: 82.38.31.180
+  server: 82.38.31.200
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1066,7 +1066,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #133'
   type: ss
-  server: 82.38.31.206
+  server: 82.38.31.207
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1074,7 +1074,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #134'
   type: ss
-  server: 82.38.31.179
+  server: 82.38.31.185
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1082,7 +1082,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #135'
   type: ss
-  server: 82.38.31.186
+  server: 82.38.31.178
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1090,13 +1090,13 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #136'
   type: ss
-  server: 82.38.31.218
+  server: 193.29.139.212
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  password: QCXDxuDlTTMD7jtgHUjIoj
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #139'
+- name: 'ARISTA #137'
   type: ss
   server: 82.38.31.35
   port: 8080
@@ -1104,9 +1104,25 @@ proxies:
   password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
+- name: 'ARISTA #138'
+  type: ss
+  server: 82.38.31.61
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #139'
+  type: ss
+  server: 82.38.31.195
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
 - name: 'ARISTA #140'
   type: ss
-  server: 82.38.31.215
+  server: 82.38.31.218
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1114,7 +1130,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #141'
   type: ss
-  server: 82.38.31.193
+  server: 82.38.31.192
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1122,7 +1138,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #142'
   type: ss
-  server: 82.38.31.195
+  server: 82.38.31.201
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1130,23 +1146,23 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #143'
   type: ss
-  server: 193.29.139.168
+  server: 82.38.31.203
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: QCXDxuDlTTMD7jtgHUjIoj
+  password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #145'
+- name: 'ARISTA #144'
   type: ss
-  server: 82.38.31.61
+  server: 82.38.31.205
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
+  password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #146'
   type: ss
-  server: 82.38.31.205
+  server: 82.38.31.202
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1154,7 +1170,7 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #147'
   type: ss
-  server: 82.38.31.203
+  server: 82.38.31.214
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1162,77 +1178,13 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #148'
   type: ss
-  server: 82.38.31.199
+  server: 193.29.139.168
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  password: QCXDxuDlTTMD7jtgHUjIoj
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #149'
-  type: ss
-  server: 82.38.31.184
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #151'
-  type: ss
-  server: 82.38.31.219
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #152'
-  type: ss
-  server: 82.38.31.217
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #153'
-  type: ss
-  server: 51.77.144.182
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: mfhq1kdsuyy55inq
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #154'
-  type: ss
-  server: 82.38.31.214
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #155'
-  type: ss
-  server: 82.38.31.200
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #156'
-  type: ss
-  server: 82.38.31.192
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #157'
-  type: ss
-  server: 82.38.31.201
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #160'
   type: ss
   server: 82.38.31.198
   port: 8080
@@ -1240,95 +1192,7 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #161'
-  type: ss
-  server: 82.38.31.157
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #164'
-  type: ss
-  server: 82.38.31.176
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #165'
-  type: ss
-  server: 82.38.31.211
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #166'
-  type: ss
-  server: 82.38.31.207
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #167'
-  type: ss
-  server: 82.38.31.185
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #168'
-  type: ss
-  server: 82.38.31.178
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #169'
-  type: ss
-  server: 82.38.31.156
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #170'
-  type: ss
-  server: 82.38.31.220
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #171'
-  type: ss
-  server: 82.38.31.180
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #172'
-  type: ss
-  server: 82.38.31.206
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #173'
-  type: ss
-  server: 82.38.31.179
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #174'
+- name: 'ARISTA #150'
   type: ss
   server: 82.38.31.186
   port: 8080
@@ -1336,159 +1200,15 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #175'
+- name: 'ARISTA #151'
   type: ss
-  server: 82.38.31.218
+  server: 82.38.31.206
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #178'
-  type: ss
-  server: 82.38.31.35
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #179'
-  type: ss
-  server: 82.38.31.215
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #180'
-  type: ss
-  server: 82.38.31.193
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #181'
-  type: ss
-  server: 82.38.31.195
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #182'
-  type: ss
-  server: 193.29.139.168
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: QCXDxuDlTTMD7jtgHUjIoj
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #184'
-  type: ss
-  server: 82.38.31.61
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #185'
-  type: ss
-  server: 82.38.31.205
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #186'
-  type: ss
-  server: 82.38.31.203
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #187'
-  type: ss
-  server: 82.38.31.199
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #188'
-  type: ss
-  server: 82.38.31.184
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #190'
-  type: ss
-  server: 82.38.31.219
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #191'
-  type: ss
-  server: 82.38.31.217
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #192'
-  type: ss
-  server: 51.77.144.182
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: mfhq1kdsuyy55inq
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #193'
-  type: ss
-  server: 82.38.31.214
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #194'
-  type: ss
-  server: 82.38.31.200
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #195'
-  type: ss
-  server: 82.38.31.192
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #196'
-  type: ss
-  server: 82.38.31.201
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #199'
-  type: ss
-  server: 82.38.31.198
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #200'
+- name: 'ARISTA #152'
   type: ss
   server: 82.38.31.157
   port: 8080
@@ -1496,7 +1216,47 @@ proxies:
   password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #203'
+- name: 'ARISTA #153'
+  type: ss
+  server: 82.38.31.179
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #154'
+  type: ss
+  server: 82.38.31.184
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #157'
+  type: ss
+  server: 82.38.31.156
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #158'
+  type: ss
+  server: 82.38.31.220
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #159'
+  type: ss
+  server: 82.38.31.180
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #161'
   type: ss
   server: 82.38.31.176
   port: 8080
@@ -1504,9 +1264,281 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #204'
+- name: 'ARISTA #162'
   type: ss
   server: 82.38.31.211
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #163'
+  type: ss
+  server: 82.38.31.194
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #164'
+  type: ss
+  server: 82.38.31.193
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #166'
+  type: ss
+  server: 82.38.31.200
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #167'
+  type: ss
+  server: 82.38.31.207
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #168'
+  type: ss
+  server: 82.38.31.185
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #169'
+  type: ss
+  server: 82.38.31.178
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #170'
+  type: ss
+  server: 193.29.139.212
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #171'
+  type: ss
+  server: 82.38.31.35
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #172'
+  type: ss
+  server: 82.38.31.61
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #173'
+  type: ss
+  server: 82.38.31.195
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #174'
+  type: ss
+  server: 82.38.31.218
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #175'
+  type: ss
+  server: 82.38.31.192
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #176'
+  type: ss
+  server: 82.38.31.201
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #177'
+  type: ss
+  server: 82.38.31.203
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #178'
+  type: ss
+  server: 82.38.31.205
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #180'
+  type: ss
+  server: 82.38.31.202
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #181'
+  type: ss
+  server: 82.38.31.199
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #183'
+  type: ss
+  server: 82.38.31.182
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #185'
+  type: ss
+  server: 82.38.31.214
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #186'
+  type: ss
+  server: 193.29.139.168
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #187'
+  type: ss
+  server: 82.38.31.198
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #188'
+  type: ss
+  server: 82.38.31.186
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #189'
+  type: ss
+  server: 82.38.31.206
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #190'
+  type: ss
+  server: 82.38.31.157
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #191'
+  type: ss
+  server: 82.38.31.179
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #192'
+  type: ss
+  server: 82.38.31.184
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #195'
+  type: ss
+  server: 82.38.31.156
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #196'
+  type: ss
+  server: 82.38.31.220
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #197'
+  type: ss
+  server: 82.38.31.180
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #199'
+  type: ss
+  server: 82.38.31.176
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #200'
+  type: ss
+  server: 82.38.31.211
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #201'
+  type: ss
+  server: 82.38.31.194
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #202'
+  type: ss
+  server: 82.38.31.193
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #204'
+  type: ss
+  server: 82.38.31.200
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1538,189 +1570,13 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #208'
   type: ss
-  server: 82.38.31.189
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #210'
-  type: ss
-  server: 82.38.31.212
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #211'
-  type: ss
-  server: 82.38.31.194
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #212'
-  type: ss
-  server: 82.38.31.156
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #213'
-  type: ss
-  server: 82.38.31.220
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #214'
-  type: ss
-  server: 82.38.31.180
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #215'
-  type: ss
-  server: 82.38.31.206
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #216'
-  type: ss
-  server: 82.38.31.179
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #217'
-  type: ss
-  server: 82.38.31.186
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #218'
-  type: ss
-  server: 82.38.31.218
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #221'
-  type: ss
-  server: 82.38.31.35
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #222'
-  type: ss
-  server: 82.38.31.215
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #223'
-  type: ss
-  server: 82.38.31.193
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #224'
-  type: ss
-  server: 82.38.31.195
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #225'
-  type: ss
-  server: 193.29.139.168
+  server: 193.29.139.212
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: QCXDxuDlTTMD7jtgHUjIoj
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #227'
-  type: ss
-  server: 82.38.31.61
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #228'
-  type: ss
-  server: 82.38.31.205
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #229'
-  type: ss
-  server: 82.38.31.203
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #230'
-  type: ss
-  server: 82.38.31.199
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #231'
-  type: ss
-  server: 82.38.31.184
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #233'
-  type: ss
-  server: 82.38.31.219
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #234'
-  type: ss
-  server: 82.38.31.217
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #235'
-  type: ss
-  server: 51.77.144.182
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: mfhq1kdsuyy55inq
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #236'
+- name: 'ARISTA #209'
   type: ss
   server: 82.38.31.214
   port: 8080
@@ -1728,119 +1584,7 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #237'
-  type: ss
-  server: 82.38.31.200
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #238'
-  type: ss
-  server: 82.38.31.192
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #239'
-  type: ss
-  server: 82.38.31.201
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #241'
-  type: ss
-  server: 82.38.31.156
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #242'
-  type: ss
-  server: 82.38.31.220
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #243'
-  type: ss
-  server: 82.38.31.180
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #244'
-  type: ss
-  server: 82.38.31.206
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #245'
-  type: ss
-  server: 82.38.31.179
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #246'
-  type: ss
-  server: 82.38.31.186
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #247'
-  type: ss
-  server: 82.38.31.218
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #250'
-  type: ss
-  server: 82.38.31.35
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #251'
-  type: ss
-  server: 82.38.31.215
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #252'
-  type: ss
-  server: 82.38.31.193
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #253'
-  type: ss
-  server: 82.38.31.195
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #254'
+- name: 'ARISTA #210'
   type: ss
   server: 193.29.139.168
   port: 8080
@@ -1848,39 +1592,47 @@ proxies:
   password: QCXDxuDlTTMD7jtgHUjIoj
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #256'
+- name: 'ARISTA #211'
   type: ss
-  server: 82.38.31.61
+  server: 82.38.31.198
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #212'
+  type: ss
+  server: 82.38.31.186
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #213'
+  type: ss
+  server: 82.38.31.206
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #214'
+  type: ss
+  server: 82.38.31.157
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #257'
+- name: 'ARISTA #215'
   type: ss
-  server: 82.38.31.205
+  server: 82.38.31.179
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #258'
-  type: ss
-  server: 82.38.31.203
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #259'
-  type: ss
-  server: 82.38.31.199
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #260'
+- name: 'ARISTA #216'
   type: ss
   server: 82.38.31.184
   port: 8080
@@ -1888,28 +1640,60 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #262'
+- name: 'ARISTA #219'
   type: ss
-  server: 82.38.31.219
+  server: 82.38.31.156
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #220'
+  type: ss
+  server: 82.38.31.220
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #263'
+- name: 'ARISTA #221'
   type: ss
-  server: 82.38.31.217
+  server: 82.38.31.180
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #264'
+- name: 'ARISTA #223'
   type: ss
-  server: 51.77.144.182
+  server: 82.38.31.176
   port: 8080
   cipher: chacha20-ietf-poly1305
-  password: mfhq1kdsuyy55inq
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #224'
+  type: ss
+  server: 82.38.31.211
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #225'
+  type: ss
+  server: 82.38.31.194
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #226'
+  type: ss
+  server: 82.38.31.193
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
 proxy-groups:
@@ -1952,17 +1736,17 @@ proxy-groups:
   - 'ARISTA #29'
   - 'ARISTA #30'
   - 'ARISTA #31'
-  - 'ARISTA #32'
+  - 'ARISTA #34'
   - 'ARISTA #35'
   - 'ARISTA #36'
-  - 'ARISTA #37'
   - 'ARISTA #38'
   - 'ARISTA #39'
+  - 'ARISTA #40'
   - 'ARISTA #41'
-  - 'ARISTA #42'
   - 'ARISTA #43'
   - 'ARISTA #44'
   - 'ARISTA #45'
+  - 'ARISTA #46'
   - 'ARISTA #47'
   - 'ARISTA #48'
   - 'ARISTA #49'
@@ -1970,42 +1754,44 @@ proxy-groups:
   - 'ARISTA #51'
   - 'ARISTA #52'
   - 'ARISTA #53'
-  - 'ARISTA #56'
+  - 'ARISTA #54'
+  - 'ARISTA #55'
   - 'ARISTA #57'
+  - 'ARISTA #58'
   - 'ARISTA #60'
-  - 'ARISTA #61'
   - 'ARISTA #62'
   - 'ARISTA #63'
   - 'ARISTA #64'
   - 'ARISTA #65'
+  - 'ARISTA #66'
   - 'ARISTA #67'
   - 'ARISTA #68'
   - 'ARISTA #69'
   - 'ARISTA #70'
   - 'ARISTA #71'
-  - 'ARISTA #72'
-  - 'ARISTA #73'
   - 'ARISTA #74'
   - 'ARISTA #75'
   - 'ARISTA #76'
+  - 'ARISTA #77'
+  - 'ARISTA #78'
   - 'ARISTA #79'
   - 'ARISTA #80'
   - 'ARISTA #81'
-  - 'ARISTA #82'
-  - 'ARISTA #83'
+  - 'ARISTA #84'
   - 'ARISTA #85'
   - 'ARISTA #86'
-  - 'ARISTA #87'
   - 'ARISTA #88'
   - 'ARISTA #89'
   - 'ARISTA #90'
   - 'ARISTA #91'
-  - 'ARISTA #92'
+  - 'ARISTA #93'
+  - 'ARISTA #94'
   - 'ARISTA #95'
   - 'ARISTA #96'
   - 'ARISTA #97'
   - 'ARISTA #98'
   - 'ARISTA #99'
+  - 'ARISTA #100'
   - 'ARISTA #101'
   - 'ARISTA #102'
   - 'ARISTA #103'
@@ -2013,16 +1799,16 @@ proxy-groups:
   - 'ARISTA #105'
   - 'ARISTA #107'
   - 'ARISTA #108'
-  - 'ARISTA #109'
   - 'ARISTA #110'
-  - 'ARISTA #111'
   - 'ARISTA #112'
   - 'ARISTA #113'
+  - 'ARISTA #114'
+  - 'ARISTA #115'
   - 'ARISTA #116'
   - 'ARISTA #117'
+  - 'ARISTA #118'
+  - 'ARISTA #119'
   - 'ARISTA #120'
-  - 'ARISTA #121'
-  - 'ARISTA #122'
   - 'ARISTA #123'
   - 'ARISTA #124'
   - 'ARISTA #125'
@@ -2030,33 +1816,35 @@ proxy-groups:
   - 'ARISTA #128'
   - 'ARISTA #129'
   - 'ARISTA #130'
-  - 'ARISTA #131'
   - 'ARISTA #132'
   - 'ARISTA #133'
   - 'ARISTA #134'
   - 'ARISTA #135'
   - 'ARISTA #136'
+  - 'ARISTA #137'
+  - 'ARISTA #138'
   - 'ARISTA #139'
   - 'ARISTA #140'
   - 'ARISTA #141'
   - 'ARISTA #142'
   - 'ARISTA #143'
-  - 'ARISTA #145'
+  - 'ARISTA #144'
   - 'ARISTA #146'
   - 'ARISTA #147'
   - 'ARISTA #148'
   - 'ARISTA #149'
+  - 'ARISTA #150'
   - 'ARISTA #151'
   - 'ARISTA #152'
   - 'ARISTA #153'
   - 'ARISTA #154'
-  - 'ARISTA #155'
-  - 'ARISTA #156'
   - 'ARISTA #157'
-  - 'ARISTA #160'
+  - 'ARISTA #158'
+  - 'ARISTA #159'
   - 'ARISTA #161'
+  - 'ARISTA #162'
+  - 'ARISTA #163'
   - 'ARISTA #164'
-  - 'ARISTA #165'
   - 'ARISTA #166'
   - 'ARISTA #167'
   - 'ARISTA #168'
@@ -2067,31 +1855,33 @@ proxy-groups:
   - 'ARISTA #173'
   - 'ARISTA #174'
   - 'ARISTA #175'
+  - 'ARISTA #176'
+  - 'ARISTA #177'
   - 'ARISTA #178'
-  - 'ARISTA #179'
   - 'ARISTA #180'
   - 'ARISTA #181'
-  - 'ARISTA #182'
-  - 'ARISTA #184'
+  - 'ARISTA #183'
   - 'ARISTA #185'
   - 'ARISTA #186'
   - 'ARISTA #187'
   - 'ARISTA #188'
+  - 'ARISTA #189'
   - 'ARISTA #190'
   - 'ARISTA #191'
   - 'ARISTA #192'
-  - 'ARISTA #193'
-  - 'ARISTA #194'
   - 'ARISTA #195'
   - 'ARISTA #196'
+  - 'ARISTA #197'
   - 'ARISTA #199'
   - 'ARISTA #200'
-  - 'ARISTA #203'
+  - 'ARISTA #201'
+  - 'ARISTA #202'
   - 'ARISTA #204'
   - 'ARISTA #205'
   - 'ARISTA #206'
   - 'ARISTA #207'
   - 'ARISTA #208'
+  - 'ARISTA #209'
   - 'ARISTA #210'
   - 'ARISTA #211'
   - 'ARISTA #212'
@@ -2099,45 +1889,13 @@ proxy-groups:
   - 'ARISTA #214'
   - 'ARISTA #215'
   - 'ARISTA #216'
-  - 'ARISTA #217'
-  - 'ARISTA #218'
+  - 'ARISTA #219'
+  - 'ARISTA #220'
   - 'ARISTA #221'
-  - 'ARISTA #222'
   - 'ARISTA #223'
   - 'ARISTA #224'
   - 'ARISTA #225'
-  - 'ARISTA #227'
-  - 'ARISTA #228'
-  - 'ARISTA #229'
-  - 'ARISTA #230'
-  - 'ARISTA #231'
-  - 'ARISTA #233'
-  - 'ARISTA #234'
-  - 'ARISTA #235'
-  - 'ARISTA #236'
-  - 'ARISTA #237'
-  - 'ARISTA #238'
-  - 'ARISTA #239'
-  - 'ARISTA #241'
-  - 'ARISTA #242'
-  - 'ARISTA #243'
-  - 'ARISTA #244'
-  - 'ARISTA #245'
-  - 'ARISTA #246'
-  - 'ARISTA #247'
-  - 'ARISTA #250'
-  - 'ARISTA #251'
-  - 'ARISTA #252'
-  - 'ARISTA #253'
-  - 'ARISTA #254'
-  - 'ARISTA #256'
-  - 'ARISTA #257'
-  - 'ARISTA #258'
-  - 'ARISTA #259'
-  - 'ARISTA #260'
-  - 'ARISTA #262'
-  - 'ARISTA #263'
-  - 'ARISTA #264'
+  - 'ARISTA #226'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

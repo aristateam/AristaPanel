@@ -1,0 +1,4241 @@
+# TELEGRAM - ALL - Tier 400
+# Updated: 2026-12-25 19:06:28
+# Count: 400
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+  - 178.22.122.100
+  - 185.51.200.2
+  - 10.202.10.202
+  nameserver:
+  - https://dns.shecan.ir/dns-query
+  - https://dns.403.online/dns-query
+  - https://dns.begzar.ir/dns-query
+  - tls://dns.shecan.ir
+  - tls://dns.403.online
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  - tls://1.1.1.1
+  - tls://8.8.8.8
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: true
+  sniff:
+    TLS:
+      ports:
+      - 443
+      - 8443
+    HTTP:
+      ports:
+      - 80
+      - 8080
+      - 8880
+    QUIC:
+      ports:
+      - 443
+      - 8443
+rules:
+- MATCH,🎯 ARISTA CORE
+proxies:
+- name: 'Arista_Chain #1'
+  type: ss
+  server: 79.127.184.75
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #2'
+  type: ss
+  server: 38.64.138.199
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #3'
+  type: ss
+  server: 172.99.190.118
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #4'
+  type: ss
+  server: 216.106.178.242
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #5'
+  type: ss
+  server: 23.166.88.189
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #6'
+  type: ss
+  server: 167.17.64.175
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #7'
+  type: ss
+  server: 167.17.64.87
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #8'
+  type: ss
+  server: 81.22.36.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #9'
+  type: ss
+  server: 79.127.184.112
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #10'
+  type: ss
+  server: 64.204.147.234
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #11'
+  type: ss
+  server: 38.99.82.22
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #12'
+  type: ss
+  server: 172.99.190.209
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #13'
+  type: ss
+  server: 142.202.51.112
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #14'
+  type: ss
+  server: 216.152.155.195
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #15'
+  type: ss
+  server: 46.105.222.156
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #16'
+  type: ss
+  server: 79.127.184.76
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #17'
+  type: ss
+  server: 154.47.19.43
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #18'
+  type: ss
+  server: 95.177.109.37
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #19'
+  type: ss
+  server: 169.197.141.94
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #20'
+  type: ss
+  server: 15.204.109.149
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #21'
+  type: ss
+  server: 89.222.112.193
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #22'
+  type: ss
+  server: 67.220.85.175
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #23'
+  type: ss
+  server: 149.40.57.135
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #24'
+  type: ss
+  server: 89.222.112.206
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #25'
+  type: ss
+  server: 69.30.254.115
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #26'
+  type: ss
+  server: 23.154.136.86
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #27'
+  type: ss
+  server: 38.91.100.31
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #28'
+  type: ss
+  server: 162.19.28.118
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #29'
+  type: ss
+  server: 82.153.233.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #30'
+  type: ss
+  server: 169.197.141.129
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #31'
+  type: ss
+  server: 23.166.88.147
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #32'
+  type: ss
+  server: 82.153.233.45
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #33'
+  type: ss
+  server: 149.50.214.4
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #34'
+  type: ss
+  server: 79.127.184.104
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #35'
+  type: ss
+  server: 79.127.184.82
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #36'
+  type: ss
+  server: 142.202.48.28
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #37'
+  type: ss
+  server: 149.50.214.2
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #38'
+  type: ss
+  server: 216.106.176.112
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #39'
+  type: ss
+  server: 167.17.69.231
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #40'
+  type: ss
+  server: 185.176.204.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #41'
+  type: ss
+  server: 79.127.184.101
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #42'
+  type: ss
+  server: 38.91.101.116
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #43'
+  type: ss
+  server: 38.91.101.242
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #44'
+  type: ss
+  server: 154.47.19.45
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #45'
+  type: ss
+  server: 82.153.62.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #46'
+  type: ss
+  server: 95.177.109.35
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #47'
+  type: ss
+  server: 149.50.214.5
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #48'
+  type: ss
+  server: leviko-ch9538.shopingggg.ir
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #49'
+  type: ss
+  server: 142.202.48.81
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #50'
+  type: ss
+  server: 23.154.136.45
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #51'
+  type: ss
+  server: 38.107.226.133
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #52'
+  type: ss
+  server: 38.91.100.146
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #53'
+  type: ss
+  server: 172.99.190.225
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #54'
+  type: ss
+  server: 23.154.136.113
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #55'
+  type: ss
+  server: 79.127.141.103
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #56'
+  type: ss
+  server: 167.17.69.217
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #57'
+  type: ss
+  server: 79.127.184.110
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #58'
+  type: ss
+  server: 142.202.49.98
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #59'
+  type: ss
+  server: 91.134.35.106
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #60'
+  type: ss
+  server: 151.242.31.117
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #61'
+  type: ss
+  server: 142.202.49.108
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #62'
+  type: ss
+  server: 172.99.190.111
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #63'
+  type: ss
+  server: 84.20.4.84
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #64'
+  type: ss
+  server: 8.211.19.121
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #65'
+  type: ss
+  server: 8.211.63.223
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #66'
+  type: ss
+  server: 54.246.4.217
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #67'
+  type: ss
+  server: 54.195.132.67
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #68'
+  type: ss
+  server: 8.211.48.252
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #69'
+  type: ss
+  server: 47.254.142.167
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #70'
+  type: ss
+  server: 47.254.144.142
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #71'
+  type: ss
+  server: 8.211.57.86
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #72'
+  type: ss
+  server: 8.211.10.54
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #73'
+  type: ss
+  server: 51.44.164.245
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #74'
+  type: ss
+  server: 54.247.210.198
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #75'
+  type: ss
+  server: 8.209.115.219
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #76'
+  type: ss
+  server: 108.130.99.113
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #77'
+  type: ss
+  server: 8.209.110.41
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #78'
+  type: ss
+  server: 13.38.59.163
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: yRGJhwkMAih3lc4UqrPrEx5tLx6FGGHRXyvQy3Vc+PM=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #79'
+  type: ss
+  server: 108.132.9.181
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #80'
+  type: ss
+  server: 18.134.253.163
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #81'
+  type: ss
+  server: 47.245.173.230
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #82'
+  type: ss
+  server: 34.242.86.74
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #83'
+  type: ss
+  server: 8.211.10.54
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #84'
+  type: ss
+  server: 54.195.132.67
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #85'
+  type: ss
+  server: 13.38.12.96
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #86'
+  type: ss
+  server: 34.245.4.98
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #87'
+  type: ss
+  server: 8.211.19.121
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #88'
+  type: ss
+  server: 51.44.164.245
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #89'
+  type: ss
+  server: 8.211.63.223
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: yRGJhwkMAih3lc4UqrPrEx5tLx6FGGHRXyvQy3Vc+PM=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #90'
+  type: ss
+  server: 51.44.164.245
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #91'
+  type: ss
+  server: 108.130.99.113
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #92'
+  type: ss
+  server: 8.211.57.86
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #93'
+  type: ss
+  server: 8.211.48.252
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #94'
+  type: ss
+  server: 8.211.19.121
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #95'
+  type: ss
+  server: 34.245.4.98
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: yRGJhwkMAih3lc4UqrPrEx5tLx6FGGHRXyvQy3Vc+PM=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #96'
+  type: ss
+  server: 47.254.144.142
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: yRGJhwkMAih3lc4UqrPrEx5tLx6FGGHRXyvQy3Vc+PM=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #97'
+  type: ss
+  server: 8.209.110.41
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #98'
+  type: ss
+  server: 47.254.142.167
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #99'
+  type: ss
+  server: 8.211.63.223
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #100'
+  type: ss
+  server: 108.132.9.181
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #101'
+  type: ss
+  server: 13.38.59.163
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #102'
+  type: ss
+  server: 13.38.12.96
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #103'
+  type: ss
+  server: 8.211.19.121
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #104'
+  type: ss
+  server: 47.254.144.142
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #105'
+  type: ss
+  server: 8.211.10.54
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #106'
+  type: ss
+  server: 18.134.253.163
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #107'
+  type: ss
+  server: 8.209.110.41
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #108'
+  type: ss
+  server: 54.246.4.217
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #109'
+  type: ss
+  server: 8.209.115.219
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #110'
+  type: ss
+  server: 8.209.115.219
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #111'
+  type: ss
+  server: 13.38.12.96
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #112'
+  type: ss
+  server: 18.134.253.163
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #113'
+  type: ss
+  server: 108.130.99.113
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #114'
+  type: ss
+  server: 34.242.86.74
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #115'
+  type: ss
+  server: 108.132.9.181
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #116'
+  type: ss
+  server: 54.195.132.67
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #117'
+  type: ss
+  server: 54.195.132.67
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #118'
+  type: ss
+  server: 47.245.173.230
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #119'
+  type: ss
+  server: 34.245.4.98
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #120'
+  type: ss
+  server: 8.211.63.223
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #121'
+  type: ss
+  server: 8.211.63.223
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #122'
+  type: ss
+  server: 34.242.86.74
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #123'
+  type: ss
+  server: 8.211.19.121
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #124'
+  type: ss
+  server: 8.209.110.41
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #125'
+  type: ss
+  server: 34.245.4.98
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #126'
+  type: ss
+  server: 47.245.173.230
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #127'
+  type: ss
+  server: 13.38.12.96
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: yRGJhwkMAih3lc4UqrPrEx5tLx6FGGHRXyvQy3Vc+PM=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #128'
+  type: ss
+  server: 8.211.19.121
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #129'
+  type: ss
+  server: 47.245.173.230
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #130'
+  type: ss
+  server: 8.211.10.54
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #131'
+  type: ss
+  server: 47.254.144.142
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #132'
+  type: ss
+  server: 108.132.9.181
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #133'
+  type: ss
+  server: 8.211.48.252
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #134'
+  type: ss
+  server: 8.211.63.223
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #135'
+  type: ss
+  server: 8.211.57.86
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #136'
+  type: ss
+  server: 13.38.12.96
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #137'
+  type: ss
+  server: 18.134.253.163
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #138'
+  type: ss
+  server: 47.254.144.142
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #139'
+  type: ss
+  server: 47.245.173.230
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #140'
+  type: ss
+  server: 8.211.48.252
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: yRGJhwkMAih3lc4UqrPrEx5tLx6FGGHRXyvQy3Vc+PM=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #141'
+  type: ss
+  server: 54.247.210.198
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #142'
+  type: ss
+  server: 8.211.10.54
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #143'
+  type: ss
+  server: 34.242.86.74
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #144'
+  type: ss
+  server: 8.209.115.219
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #145'
+  type: ss
+  server: 108.130.99.113
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #146'
+  type: ss
+  server: 54.247.210.198
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: yRGJhwkMAih3lc4UqrPrEx5tLx6FGGHRXyvQy3Vc+PM=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #147'
+  type: ss
+  server: 47.245.173.230
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #148'
+  type: ss
+  server: 54.247.210.198
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #149'
+  type: ss
+  server: 8.209.110.41
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #150'
+  type: ss
+  server: 47.254.142.167
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #151'
+  type: ss
+  server: 8.209.110.41
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #152'
+  type: ss
+  server: 18.134.253.163
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #153'
+  type: ss
+  server: 13.38.59.163
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #154'
+  type: ss
+  server: 8.209.115.219
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #155'
+  type: ss
+  server: 8.211.48.252
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #156'
+  type: ss
+  server: 47.254.142.167
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #157'
+  type: ss
+  server: 8.211.57.86
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #158'
+  type: ss
+  server: 13.38.12.96
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #159'
+  type: ss
+  server: 13.38.12.96
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #160'
+  type: ss
+  server: 8.211.48.252
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #161'
+  type: ss
+  server: 13.38.59.163
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #162'
+  type: ss
+  server: 108.132.9.181
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #163'
+  type: ss
+  server: 34.245.4.98
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #164'
+  type: ss
+  server: 54.246.4.217
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #165'
+  type: ss
+  server: 108.132.9.181
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #166'
+  type: ss
+  server: 54.246.4.217
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #167'
+  type: ss
+  server: 47.254.142.167
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: yRGJhwkMAih3lc4UqrPrEx5tLx6FGGHRXyvQy3Vc+PM=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #168'
+  type: ss
+  server: 47.254.144.142
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #169'
+  type: ss
+  server: 13.38.59.163
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #170'
+  type: ss
+  server: 47.254.142.167
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #171'
+  type: ss
+  server: 13.38.59.163
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #172'
+  type: ss
+  server: 54.247.210.198
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #173'
+  type: ss
+  server: 47.254.142.167
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #174'
+  type: ss
+  server: 8.211.10.54
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #175'
+  type: ss
+  server: 8.211.48.252
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #176'
+  type: ss
+  server: 8.209.110.41
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #177'
+  type: ss
+  server: 13.38.12.96
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #178'
+  type: ss
+  server: 47.254.142.167
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #179'
+  type: ss
+  server: 8.209.110.41
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #180'
+  type: ss
+  server: 54.246.4.217
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #181'
+  type: ss
+  server: 34.245.4.98
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #182'
+  type: ss
+  server: 13.38.12.96
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #183'
+  type: ss
+  server: 8.211.19.121
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #184'
+  type: ss
+  server: 47.254.144.142
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #185'
+  type: ss
+  server: 8.211.57.86
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #186'
+  type: ss
+  server: 8.211.57.86
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #187'
+  type: ss
+  server: 8.209.115.219
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #188'
+  type: ss
+  server: 8.209.115.219
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: yRGJhwkMAih3lc4UqrPrEx5tLx6FGGHRXyvQy3Vc+PM=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #189'
+  type: ss
+  server: 8.211.63.223
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #190'
+  type: ss
+  server: 54.195.132.67
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #191'
+  type: ss
+  server: 108.132.9.181
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #192'
+  type: ss
+  server: 34.242.86.74
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: yRGJhwkMAih3lc4UqrPrEx5tLx6FGGHRXyvQy3Vc+PM=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #193'
+  type: ss
+  server: 47.254.144.142
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #194'
+  type: ss
+  server: 54.247.210.198
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #195'
+  type: ss
+  server: 13.38.59.163
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #196'
+  type: ss
+  server: 51.44.164.245
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #197'
+  type: ss
+  server: 54.195.132.67
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #198'
+  type: ss
+  server: 47.245.173.230
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: z+hfnjfouSE80HiVQ5XCnUBO5iGLP2xXhLUlupy8JNE=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #199'
+  type: ss
+  server: 18.134.253.163
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #200'
+  type: ss
+  server: 47.245.173.230
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #201'
+  type: ss
+  server: 108.130.99.113
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #202'
+  type: ss
+  server: 54.195.132.67
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #203'
+  type: ss
+  server: 13.38.59.163
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #204'
+  type: ss
+  server: 8.211.10.54
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #205'
+  type: ss
+  server: 13.38.12.96
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 1D5X8ualiJ/ce/3+wgcKASZlj+OC7zIoHYUUkTuQ3N8=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #206'
+  type: ss
+  server: 47.254.142.167
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #207'
+  type: ss
+  server: 8.211.10.54
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: yRGJhwkMAih3lc4UqrPrEx5tLx6FGGHRXyvQy3Vc+PM=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #208'
+  type: ss
+  server: 54.246.4.217
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #209'
+  type: ss
+  server: 51.44.164.245
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: eYVaRH8KR/s2bDqLmIaXu4M90/yeGpVBI4Q/zFGOvsg=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #210'
+  type: ss
+  server: 34.242.86.74
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #211'
+  type: ss
+  server: 51.44.164.245
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: yRGJhwkMAih3lc4UqrPrEx5tLx6FGGHRXyvQy3Vc+PM=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #212'
+  type: ss
+  server: 8.211.19.121
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #213'
+  type: ss
+  server: 8.211.63.223
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #214'
+  type: ss
+  server: 8.211.10.54
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: y9RqGlm3DxwvmFxl+wmbCcCkxdN6gnFU7RNd02+u3rs=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #215'
+  type: ss
+  server: 54.247.210.198
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: I93wFuJExzHqGU4ITlMnP2hBDGdPKfbySEzIc8bW2qY=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #216'
+  type: ss
+  server: 8.211.48.252
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: VuOgWqU2a8Ew0W8VwTVzXC/gevVkZKdzHxXmEnfrC4Y=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #217'
+  type: ss
+  server: 8.211.19.121
+  port: 443
+  cipher: 2022-blake3-chacha20-poly1305
+  password: yRGJhwkMAih3lc4UqrPrEx5tLx6FGGHRXyvQy3Vc+PM=
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #218'
+  type: ss
+  server: 82.38.31.176
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #219'
+  type: ss
+  server: 82.38.31.180
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #220'
+  type: ss
+  server: 82.38.31.192
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #221'
+  type: ss
+  server: 82.38.31.206
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #222'
+  type: ss
+  server: 82.38.31.201
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #223'
+  type: ss
+  server: 82.38.31.203
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #224'
+  type: ss
+  server: 193.29.139.212
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #225'
+  type: ss
+  server: 82.38.31.185
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #226'
+  type: ss
+  server: 193.29.139.168
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #227'
+  type: ss
+  server: 82.38.31.200
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #228'
+  type: ss
+  server: 82.38.31.220
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #229'
+  type: ss
+  server: 82.38.31.35
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #230'
+  type: ss
+  server: 82.38.31.219
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #231'
+  type: ss
+  server: 82.38.31.193
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #232'
+  type: ss
+  server: 82.38.31.198
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: mfhq1kdsuyy55inq
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #233'
+  type: ss
+  server: 51.77.144.182
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #234'
+  type: ss
+  server: 82.38.31.178
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #235'
+  type: ss
+  server: 82.38.31.184
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #236'
+  type: ss
+  server: 82.38.31.211
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #237'
+  type: ss
+  server: 82.38.31.194
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #238'
+  type: ss
+  server: 82.38.31.202
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #239'
+  type: ss
+  server: 82.38.31.182
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #240'
+  type: ss
+  server: 82.38.31.218
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #241'
+  type: ss
+  server: 82.38.31.186
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #242'
+  type: ss
+  server: 82.38.31.157
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #243'
+  type: ss
+  server: 82.38.31.199
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #244'
+  type: ss
+  server: 82.38.31.205
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #245'
+  type: ss
+  server: 82.38.31.179
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #246'
+  type: ss
+  server: 82.38.31.195
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #247'
+  type: ss
+  server: 82.38.31.61
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #248'
+  type: ss
+  server: 82.38.31.207
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #249'
+  type: ss
+  server: 82.38.31.198
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #250'
+  type: ss
+  server: 82.38.31.207
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #251'
+  type: ss
+  server: 82.38.31.201
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #252'
+  type: ss
+  server: 82.38.31.199
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #253'
+  type: ss
+  server: 82.38.31.193
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #254'
+  type: ss
+  server: 82.38.31.157
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #255'
+  type: ss
+  server: 82.38.31.186
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #256'
+  type: ss
+  server: 82.38.31.178
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #257'
+  type: ss
+  server: 193.29.139.168
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #258'
+  type: ss
+  server: 82.38.31.200
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #259'
+  type: ss
+  server: 82.38.31.185
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #260'
+  type: ss
+  server: 82.38.31.219
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #261'
+  type: ss
+  server: 82.38.31.156
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #262'
+  type: ss
+  server: 82.38.31.205
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: mfhq1kdsuyy55inq
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #263'
+  type: ss
+  server: 82.38.31.214
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #264'
+  type: ss
+  server: 82.38.31.185
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #265'
+  type: ss
+  server: 82.38.31.220
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #266'
+  type: ss
+  server: 82.38.31.205
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #267'
+  type: ss
+  server: 82.38.31.195
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #268'
+  type: ss
+  server: 82.38.31.199
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #269'
+  type: ss
+  server: 82.38.31.214
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #270'
+  type: ss
+  server: 82.38.31.218
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #271'
+  type: ss
+  server: 82.38.31.201
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #272'
+  type: ss
+  server: 82.38.31.203
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #273'
+  type: ss
+  server: 82.38.31.61
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #274'
+  type: ss
+  server: 82.38.31.186
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: mfhq1kdsuyy55inq
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #275'
+  type: ss
+  server: 82.38.31.200
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: mfhq1kdsuyy55inq
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #276'
+  type: ss
+  server: 82.38.31.198
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #277'
+  type: ss
+  server: 82.38.31.219
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #278'
+  type: ss
+  server: 82.38.31.156
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #279'
+  type: ss
+  server: 82.38.31.218
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #280'
+  type: ss
+  server: 82.38.31.214
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #281'
+  type: ss
+  server: 82.38.31.192
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #282'
+  type: ss
+  server: 82.38.31.186
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #283'
+  type: ss
+  server: 82.38.31.198
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #284'
+  type: ss
+  server: 82.38.31.182
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #285'
+  type: ss
+  server: 82.38.31.199
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: mfhq1kdsuyy55inq
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #286'
+  type: ss
+  server: 82.38.31.184
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #287'
+  type: ss
+  server: 82.38.31.192
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #288'
+  type: ss
+  server: 82.38.31.195
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #289'
+  type: ss
+  server: 82.38.31.203
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #290'
+  type: ss
+  server: 82.38.31.184
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #291'
+  type: ss
+  server: 82.38.31.178
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: mfhq1kdsuyy55inq
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #292'
+  type: ss
+  server: 82.38.31.176
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: mfhq1kdsuyy55inq
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #293'
+  type: ss
+  server: 82.38.31.35
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #294'
+  type: ss
+  server: 82.38.31.194
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #295'
+  type: ss
+  server: 82.38.31.176
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #296'
+  type: ss
+  server: 82.38.31.220
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #297'
+  type: ss
+  server: 82.38.31.35
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #298'
+  type: ss
+  server: 51.77.144.182
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #299'
+  type: ss
+  server: 82.38.31.211
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: mfhq1kdsuyy55inq
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #300'
+  type: ss
+  server: 82.38.31.192
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: mfhq1kdsuyy55inq
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #301'
+  type: ss
+  server: 82.38.31.206
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #302'
+  type: ss
+  server: 82.38.31.157
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #303'
+  type: ss
+  server: 82.38.31.179
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #304'
+  type: ss
+  server: 51.77.144.182
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #305'
+  type: ss
+  server: 82.38.31.180
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #306'
+  type: ss
+  server: 82.38.31.180
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #307'
+  type: ss
+  server: 82.38.31.211
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #308'
+  type: ss
+  server: 82.38.31.182
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: mfhq1kdsuyy55inq
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #309'
+  type: ss
+  server: 82.38.31.207
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #310'
+  type: ss
+  server: 82.38.31.200
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #311'
+  type: ss
+  server: 82.38.31.61
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #312'
+  type: ss
+  server: 82.38.31.202
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #313'
+  type: ss
+  server: 193.29.139.212
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'Arista_Chain #314'
+  type: vmess
+  server: 84.17.41.2
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 84.17.41.2
+  client-fingerprint: chrome
+- name: 'Arista_Chain #315'
+  type: vmess
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 67.220.95.3
+  client-fingerprint: chrome
+- name: 'Arista_Chain #316'
+  type: vmess
+  server: 149.88.23.202
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 149.88.23.202
+  client-fingerprint: chrome
+- name: 'Arista_Chain #317'
+  type: vmess
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 67.220.95.3
+  client-fingerprint: chrome
+- name: 'Arista_Chain #318'
+  type: vmess
+  server: 23.162.200.198
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 23.162.200.198
+  client-fingerprint: chrome
+- name: 'Arista_Chain #319'
+  type: vmess
+  server: 38.91.107.49
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 38.91.107.49
+  client-fingerprint: chrome
+- name: 'Arista_Chain #320'
+  type: vmess
+  server: 38.91.107.49
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 38.91.107.49
+  client-fingerprint: chrome
+- name: 'Arista_Chain #321'
+  type: vmess
+  server: 38.110.1.246
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 38.110.1.246
+  client-fingerprint: chrome
+- name: 'Arista_Chain #322'
+  type: vmess
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 67.220.95.3
+  client-fingerprint: chrome
+- name: 'Arista_Chain #323'
+  type: vmess
+  server: 38.91.107.49
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 38.91.107.49
+  client-fingerprint: chrome
+- name: 'Arista_Chain #324'
+  type: vmess
+  server: 38.110.1.246
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 38.110.1.246
+  client-fingerprint: chrome
+- name: 'Arista_Chain #325'
+  type: vmess
+  server: 64.204.147.89
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #326'
+  type: vmess
+  server: 188.208.48.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #327'
+  type: vmess
+  server: 188.208.48.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #328'
+  type: vmess
+  server: 151.247.78.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #329'
+  type: vmess
+  server: 158.173.196.72
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #330'
+  type: vmess
+  server: 147.90.31.26
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #331'
+  type: vmess
+  server: 92.113.194.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #332'
+  type: vmess
+  server: 107.158.254.10
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #333'
+  type: vmess
+  server: 91.124.168.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #334'
+  type: vmess
+  server: 87.83.235.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #335'
+  type: vmess
+  server: 82.153.62.26
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #336'
+  type: vmess
+  server: 162.251.62.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #337'
+  type: vmess
+  server: 91.134.54.237
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #338'
+  type: vmess
+  server: 178.93.91.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #339'
+  type: vmess
+  server: leviko-at9219.shopingggg.ir
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #340'
+  type: vmess
+  server: 82.22.99.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #341'
+  type: vmess
+  server: 64.204.147.69
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #342'
+  type: vmess
+  server: 186.241.190.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #343'
+  type: vmess
+  server: 186.241.190.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #344'
+  type: vmess
+  server: 87.83.235.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #345'
+  type: vmess
+  server: 91.124.168.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #346'
+  type: vmess
+  server: 188.208.49.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #347'
+  type: vmess
+  server: 87.82.206.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #348'
+  type: vmess
+  server: 185.164.175.51
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #349'
+  type: vmess
+  server: 87.86.210.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #350'
+  type: vmess
+  server: 158.173.198.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'Arista_Chain #351'
+  type: vmess
+  server: 173.232.182.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 173.232.182.8
+  client-fingerprint: chrome
+- name: 'Arista_Chain #352'
+  type: vmess
+  server: 68.67.199.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 68.67.199.44
+  client-fingerprint: chrome
+- name: 'Arista_Chain #353'
+  type: vmess
+  server: 208.110.83.234
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 208.110.83.234
+  client-fingerprint: chrome
+- name: 'Arista_Chain #354'
+  type: vmess
+  server: 185.176.204.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 185.176.204.17
+  client-fingerprint: chrome
+- name: 'Arista_Chain #355'
+  type: vmess
+  server: 66.163.114.246
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 66.163.114.246
+  client-fingerprint: chrome
+- name: 'Arista_Chain #356'
+  type: vless
+  server: 62.210.91.2
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: fuck.rkn
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: "01"
+- name: 'Arista_Chain #357'
+  type: vless
+  server: 51.158.206.34
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: fuck.rkn
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: "01"
+- name: 'Arista_Chain #358'
+  type: vless
+  server: 62.210.91.10
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: fuck.rkn
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: "01"
+- name: 'Arista_Chain #359'
+  type: vless
+  server: 51.158.206.26
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: fuck.rkn
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: "01"
+- name: 'Arista_Chain #360'
+  type: vless
+  server: 15.204.97.216
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: fuck.rkn
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: "01"
+- name: 'Arista_Chain #361'
+  type: vless
+  server: 45.43.206.79
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #362'
+  type: vless
+  server: 107.158.254.10
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #363'
+  type: vless
+  server: 38.64.138.142
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #364'
+  type: vless
+  server: 149.50.214.5
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #365'
+  type: vless
+  server: 38.109.228.36
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #366'
+  type: vless
+  server: 64.204.147.151
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #367'
+  type: vless
+  server: 87.86.208.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #368'
+  type: vless
+  server: 185.164.175.97
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #369'
+  type: vless
+  server: 9.247.23.209
+  port: 443
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: mother-earth.fyi
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+- name: 'Arista_Chain #370'
+  type: vless
+  server: 188.114.97.6
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'Arista_Chain #371'
+  type: vless
+  server: 104.17.145.145
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'Arista_Chain #372'
+  type: vless
+  server: 172.67.74.177
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'Arista_Chain #373'
+  type: vless
+  server: 172.64.150.205
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'Arista_Chain #374'
+  type: vless
+  server: 38.86.135.39
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #375'
+  type: vless
+  server: 172.99.190.54
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #376'
+  type: vless
+  server: 80.174.120.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #377'
+  type: vless
+  server: 62.93.166.132
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #378'
+  type: vless
+  server: 79.127.169.139
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #379'
+  type: vless
+  server: 149.7.16.72
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #380'
+  type: vless
+  server: 149.40.57.135
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #381'
+  type: vless
+  server: leviko-fr0879.shopingggg.ir
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #382'
+  type: vless
+  server: 178.83.209.106
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #383'
+  type: vless
+  server: 38.91.106.78
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #384'
+  type: vless
+  server: 178.93.91.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #385'
+  type: vless
+  server: 81.22.36.7
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #386'
+  type: vless
+  server: 38.91.107.29
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #387'
+  type: vless
+  server: 38.86.135.143
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #388'
+  type: vless
+  server: 79.127.141.110
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #389'
+  type: vless
+  server: 149.7.16.145
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #390'
+  type: vless
+  server: 38.91.100.67
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #391'
+  type: vless
+  server: 168.222.66.16
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #392'
+  type: vless
+  server: 172.67.67.89
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: xx.jimobenpao.com
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 'Arista_Chain #393'
+  type: vless
+  server: 188.114.99.0
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: xx.jimobenpao.com
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 'Arista_Chain #394'
+  type: vless
+  server: 104.18.94.107
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: xx.jimobenpao.com
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 'Arista_Chain #395'
+  type: vless
+  server: bestcf.030101.xyz
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: xx.jimobenpao.com
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 'Arista_Chain #396'
+  type: vless
+  server: www.musinsa.com
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: xx.jimobenpao.com
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 'Arista_Chain #397'
+  type: vless
+  server: 18.132.236.232
+  port: 22224
+  uuid: e4514801-0d5a-42ba-869f-39bd605aef9e
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: 'Arista_Chain #398'
+  type: vless
+  server: 18.132.236.232
+  port: 22222
+  uuid: e4514801-0d5a-42ba-869f-39bd605aef9e
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: 'Arista_Chain #399'
+  type: vless
+  server: 18.132.236.232
+  port: 22223
+  uuid: e4514801-0d5a-42ba-869f-39bd605aef9e
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+- name: 'Arista_Chain #400'
+  type: vless
+  server: 213.152.171.33
+  port: 2091
+  uuid: 1138a92f-514c-41aa-c352-90cf3c458c3e
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: www.apple.com
+  reality-opts:
+    public-key: 1N6AW5YuEwBoYcZK5KuugDzBHsa0NKZMT8QI-EmyL0k
+    short-id: "08a4b1f473932632"
+proxy-groups:
+- name: 🚀 ARISTA LOW LATENCY
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  timeout: 3000
+  proxies: &id001
+  - 'Arista_Chain #1'
+  - 'Arista_Chain #2'
+  - 'Arista_Chain #3'
+  - 'Arista_Chain #4'
+  - 'Arista_Chain #5'
+  - 'Arista_Chain #6'
+  - 'Arista_Chain #7'
+  - 'Arista_Chain #8'
+  - 'Arista_Chain #9'
+  - 'Arista_Chain #10'
+  - 'Arista_Chain #11'
+  - 'Arista_Chain #12'
+  - 'Arista_Chain #13'
+  - 'Arista_Chain #14'
+  - 'Arista_Chain #15'
+  - 'Arista_Chain #16'
+  - 'Arista_Chain #17'
+  - 'Arista_Chain #18'
+  - 'Arista_Chain #19'
+  - 'Arista_Chain #20'
+  - 'Arista_Chain #21'
+  - 'Arista_Chain #22'
+  - 'Arista_Chain #23'
+  - 'Arista_Chain #24'
+  - 'Arista_Chain #25'
+  - 'Arista_Chain #26'
+  - 'Arista_Chain #27'
+  - 'Arista_Chain #28'
+  - 'Arista_Chain #29'
+  - 'Arista_Chain #30'
+  - 'Arista_Chain #31'
+  - 'Arista_Chain #32'
+  - 'Arista_Chain #33'
+  - 'Arista_Chain #34'
+  - 'Arista_Chain #35'
+  - 'Arista_Chain #36'
+  - 'Arista_Chain #37'
+  - 'Arista_Chain #38'
+  - 'Arista_Chain #39'
+  - 'Arista_Chain #40'
+  - 'Arista_Chain #41'
+  - 'Arista_Chain #42'
+  - 'Arista_Chain #43'
+  - 'Arista_Chain #44'
+  - 'Arista_Chain #45'
+  - 'Arista_Chain #46'
+  - 'Arista_Chain #47'
+  - 'Arista_Chain #48'
+  - 'Arista_Chain #49'
+  - 'Arista_Chain #50'
+  - 'Arista_Chain #51'
+  - 'Arista_Chain #52'
+  - 'Arista_Chain #53'
+  - 'Arista_Chain #54'
+  - 'Arista_Chain #55'
+  - 'Arista_Chain #56'
+  - 'Arista_Chain #57'
+  - 'Arista_Chain #58'
+  - 'Arista_Chain #59'
+  - 'Arista_Chain #60'
+  - 'Arista_Chain #61'
+  - 'Arista_Chain #62'
+  - 'Arista_Chain #63'
+  - 'Arista_Chain #64'
+  - 'Arista_Chain #65'
+  - 'Arista_Chain #66'
+  - 'Arista_Chain #67'
+  - 'Arista_Chain #68'
+  - 'Arista_Chain #69'
+  - 'Arista_Chain #70'
+  - 'Arista_Chain #71'
+  - 'Arista_Chain #72'
+  - 'Arista_Chain #73'
+  - 'Arista_Chain #74'
+  - 'Arista_Chain #75'
+  - 'Arista_Chain #76'
+  - 'Arista_Chain #77'
+  - 'Arista_Chain #78'
+  - 'Arista_Chain #79'
+  - 'Arista_Chain #80'
+  - 'Arista_Chain #81'
+  - 'Arista_Chain #82'
+  - 'Arista_Chain #83'
+  - 'Arista_Chain #84'
+  - 'Arista_Chain #85'
+  - 'Arista_Chain #86'
+  - 'Arista_Chain #87'
+  - 'Arista_Chain #88'
+  - 'Arista_Chain #89'
+  - 'Arista_Chain #90'
+  - 'Arista_Chain #91'
+  - 'Arista_Chain #92'
+  - 'Arista_Chain #93'
+  - 'Arista_Chain #94'
+  - 'Arista_Chain #95'
+  - 'Arista_Chain #96'
+  - 'Arista_Chain #97'
+  - 'Arista_Chain #98'
+  - 'Arista_Chain #99'
+  - 'Arista_Chain #100'
+  - 'Arista_Chain #101'
+  - 'Arista_Chain #102'
+  - 'Arista_Chain #103'
+  - 'Arista_Chain #104'
+  - 'Arista_Chain #105'
+  - 'Arista_Chain #106'
+  - 'Arista_Chain #107'
+  - 'Arista_Chain #108'
+  - 'Arista_Chain #109'
+  - 'Arista_Chain #110'
+  - 'Arista_Chain #111'
+  - 'Arista_Chain #112'
+  - 'Arista_Chain #113'
+  - 'Arista_Chain #114'
+  - 'Arista_Chain #115'
+  - 'Arista_Chain #116'
+  - 'Arista_Chain #117'
+  - 'Arista_Chain #118'
+  - 'Arista_Chain #119'
+  - 'Arista_Chain #120'
+  - 'Arista_Chain #121'
+  - 'Arista_Chain #122'
+  - 'Arista_Chain #123'
+  - 'Arista_Chain #124'
+  - 'Arista_Chain #125'
+  - 'Arista_Chain #126'
+  - 'Arista_Chain #127'
+  - 'Arista_Chain #128'
+  - 'Arista_Chain #129'
+  - 'Arista_Chain #130'
+  - 'Arista_Chain #131'
+  - 'Arista_Chain #132'
+  - 'Arista_Chain #133'
+  - 'Arista_Chain #134'
+  - 'Arista_Chain #135'
+  - 'Arista_Chain #136'
+  - 'Arista_Chain #137'
+  - 'Arista_Chain #138'
+  - 'Arista_Chain #139'
+  - 'Arista_Chain #140'
+  - 'Arista_Chain #141'
+  - 'Arista_Chain #142'
+  - 'Arista_Chain #143'
+  - 'Arista_Chain #144'
+  - 'Arista_Chain #145'
+  - 'Arista_Chain #146'
+  - 'Arista_Chain #147'
+  - 'Arista_Chain #148'
+  - 'Arista_Chain #149'
+  - 'Arista_Chain #150'
+  - 'Arista_Chain #151'
+  - 'Arista_Chain #152'
+  - 'Arista_Chain #153'
+  - 'Arista_Chain #154'
+  - 'Arista_Chain #155'
+  - 'Arista_Chain #156'
+  - 'Arista_Chain #157'
+  - 'Arista_Chain #158'
+  - 'Arista_Chain #159'
+  - 'Arista_Chain #160'
+  - 'Arista_Chain #161'
+  - 'Arista_Chain #162'
+  - 'Arista_Chain #163'
+  - 'Arista_Chain #164'
+  - 'Arista_Chain #165'
+  - 'Arista_Chain #166'
+  - 'Arista_Chain #167'
+  - 'Arista_Chain #168'
+  - 'Arista_Chain #169'
+  - 'Arista_Chain #170'
+  - 'Arista_Chain #171'
+  - 'Arista_Chain #172'
+  - 'Arista_Chain #173'
+  - 'Arista_Chain #174'
+  - 'Arista_Chain #175'
+  - 'Arista_Chain #176'
+  - 'Arista_Chain #177'
+  - 'Arista_Chain #178'
+  - 'Arista_Chain #179'
+  - 'Arista_Chain #180'
+  - 'Arista_Chain #181'
+  - 'Arista_Chain #182'
+  - 'Arista_Chain #183'
+  - 'Arista_Chain #184'
+  - 'Arista_Chain #185'
+  - 'Arista_Chain #186'
+  - 'Arista_Chain #187'
+  - 'Arista_Chain #188'
+  - 'Arista_Chain #189'
+  - 'Arista_Chain #190'
+  - 'Arista_Chain #191'
+  - 'Arista_Chain #192'
+  - 'Arista_Chain #193'
+  - 'Arista_Chain #194'
+  - 'Arista_Chain #195'
+  - 'Arista_Chain #196'
+  - 'Arista_Chain #197'
+  - 'Arista_Chain #198'
+  - 'Arista_Chain #199'
+  - 'Arista_Chain #200'
+  - 'Arista_Chain #201'
+  - 'Arista_Chain #202'
+  - 'Arista_Chain #203'
+  - 'Arista_Chain #204'
+  - 'Arista_Chain #205'
+  - 'Arista_Chain #206'
+  - 'Arista_Chain #207'
+  - 'Arista_Chain #208'
+  - 'Arista_Chain #209'
+  - 'Arista_Chain #210'
+  - 'Arista_Chain #211'
+  - 'Arista_Chain #212'
+  - 'Arista_Chain #213'
+  - 'Arista_Chain #214'
+  - 'Arista_Chain #215'
+  - 'Arista_Chain #216'
+  - 'Arista_Chain #217'
+  - 'Arista_Chain #218'
+  - 'Arista_Chain #219'
+  - 'Arista_Chain #220'
+  - 'Arista_Chain #221'
+  - 'Arista_Chain #222'
+  - 'Arista_Chain #223'
+  - 'Arista_Chain #224'
+  - 'Arista_Chain #225'
+  - 'Arista_Chain #226'
+  - 'Arista_Chain #227'
+  - 'Arista_Chain #228'
+  - 'Arista_Chain #229'
+  - 'Arista_Chain #230'
+  - 'Arista_Chain #231'
+  - 'Arista_Chain #232'
+  - 'Arista_Chain #233'
+  - 'Arista_Chain #234'
+  - 'Arista_Chain #235'
+  - 'Arista_Chain #236'
+  - 'Arista_Chain #237'
+  - 'Arista_Chain #238'
+  - 'Arista_Chain #239'
+  - 'Arista_Chain #240'
+  - 'Arista_Chain #241'
+  - 'Arista_Chain #242'
+  - 'Arista_Chain #243'
+  - 'Arista_Chain #244'
+  - 'Arista_Chain #245'
+  - 'Arista_Chain #246'
+  - 'Arista_Chain #247'
+  - 'Arista_Chain #248'
+  - 'Arista_Chain #249'
+  - 'Arista_Chain #250'
+  - 'Arista_Chain #251'
+  - 'Arista_Chain #252'
+  - 'Arista_Chain #253'
+  - 'Arista_Chain #254'
+  - 'Arista_Chain #255'
+  - 'Arista_Chain #256'
+  - 'Arista_Chain #257'
+  - 'Arista_Chain #258'
+  - 'Arista_Chain #259'
+  - 'Arista_Chain #260'
+  - 'Arista_Chain #261'
+  - 'Arista_Chain #262'
+  - 'Arista_Chain #263'
+  - 'Arista_Chain #264'
+  - 'Arista_Chain #265'
+  - 'Arista_Chain #266'
+  - 'Arista_Chain #267'
+  - 'Arista_Chain #268'
+  - 'Arista_Chain #269'
+  - 'Arista_Chain #270'
+  - 'Arista_Chain #271'
+  - 'Arista_Chain #272'
+  - 'Arista_Chain #273'
+  - 'Arista_Chain #274'
+  - 'Arista_Chain #275'
+  - 'Arista_Chain #276'
+  - 'Arista_Chain #277'
+  - 'Arista_Chain #278'
+  - 'Arista_Chain #279'
+  - 'Arista_Chain #280'
+  - 'Arista_Chain #281'
+  - 'Arista_Chain #282'
+  - 'Arista_Chain #283'
+  - 'Arista_Chain #284'
+  - 'Arista_Chain #285'
+  - 'Arista_Chain #286'
+  - 'Arista_Chain #287'
+  - 'Arista_Chain #288'
+  - 'Arista_Chain #289'
+  - 'Arista_Chain #290'
+  - 'Arista_Chain #291'
+  - 'Arista_Chain #292'
+  - 'Arista_Chain #293'
+  - 'Arista_Chain #294'
+  - 'Arista_Chain #295'
+  - 'Arista_Chain #296'
+  - 'Arista_Chain #297'
+  - 'Arista_Chain #298'
+  - 'Arista_Chain #299'
+  - 'Arista_Chain #300'
+  - 'Arista_Chain #301'
+  - 'Arista_Chain #302'
+  - 'Arista_Chain #303'
+  - 'Arista_Chain #304'
+  - 'Arista_Chain #305'
+  - 'Arista_Chain #306'
+  - 'Arista_Chain #307'
+  - 'Arista_Chain #308'
+  - 'Arista_Chain #309'
+  - 'Arista_Chain #310'
+  - 'Arista_Chain #311'
+  - 'Arista_Chain #312'
+  - 'Arista_Chain #313'
+  - 'Arista_Chain #314'
+  - 'Arista_Chain #315'
+  - 'Arista_Chain #316'
+  - 'Arista_Chain #317'
+  - 'Arista_Chain #318'
+  - 'Arista_Chain #319'
+  - 'Arista_Chain #320'
+  - 'Arista_Chain #321'
+  - 'Arista_Chain #322'
+  - 'Arista_Chain #323'
+  - 'Arista_Chain #324'
+  - 'Arista_Chain #325'
+  - 'Arista_Chain #326'
+  - 'Arista_Chain #327'
+  - 'Arista_Chain #328'
+  - 'Arista_Chain #329'
+  - 'Arista_Chain #330'
+  - 'Arista_Chain #331'
+  - 'Arista_Chain #332'
+  - 'Arista_Chain #333'
+  - 'Arista_Chain #334'
+  - 'Arista_Chain #335'
+  - 'Arista_Chain #336'
+  - 'Arista_Chain #337'
+  - 'Arista_Chain #338'
+  - 'Arista_Chain #339'
+  - 'Arista_Chain #340'
+  - 'Arista_Chain #341'
+  - 'Arista_Chain #342'
+  - 'Arista_Chain #343'
+  - 'Arista_Chain #344'
+  - 'Arista_Chain #345'
+  - 'Arista_Chain #346'
+  - 'Arista_Chain #347'
+  - 'Arista_Chain #348'
+  - 'Arista_Chain #349'
+  - 'Arista_Chain #350'
+  - 'Arista_Chain #351'
+  - 'Arista_Chain #352'
+  - 'Arista_Chain #353'
+  - 'Arista_Chain #354'
+  - 'Arista_Chain #355'
+  - 'Arista_Chain #356'
+  - 'Arista_Chain #357'
+  - 'Arista_Chain #358'
+  - 'Arista_Chain #359'
+  - 'Arista_Chain #360'
+  - 'Arista_Chain #361'
+  - 'Arista_Chain #362'
+  - 'Arista_Chain #363'
+  - 'Arista_Chain #364'
+  - 'Arista_Chain #365'
+  - 'Arista_Chain #366'
+  - 'Arista_Chain #367'
+  - 'Arista_Chain #368'
+  - 'Arista_Chain #369'
+  - 'Arista_Chain #370'
+  - 'Arista_Chain #371'
+  - 'Arista_Chain #372'
+  - 'Arista_Chain #373'
+  - 'Arista_Chain #374'
+  - 'Arista_Chain #375'
+  - 'Arista_Chain #376'
+  - 'Arista_Chain #377'
+  - 'Arista_Chain #378'
+  - 'Arista_Chain #379'
+  - 'Arista_Chain #380'
+  - 'Arista_Chain #381'
+  - 'Arista_Chain #382'
+  - 'Arista_Chain #383'
+  - 'Arista_Chain #384'
+  - 'Arista_Chain #385'
+  - 'Arista_Chain #386'
+  - 'Arista_Chain #387'
+  - 'Arista_Chain #388'
+  - 'Arista_Chain #389'
+  - 'Arista_Chain #390'
+  - 'Arista_Chain #391'
+  - 'Arista_Chain #392'
+  - 'Arista_Chain #393'
+  - 'Arista_Chain #394'
+  - 'Arista_Chain #395'
+  - 'Arista_Chain #396'
+  - 'Arista_Chain #397'
+  - 'Arista_Chain #398'
+  - 'Arista_Chain #399'
+  - 'Arista_Chain #400'
+- name: 🎬 ARISTA STREAM
+  type: fallback
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  lazy: true
+  proxies: *id001
+- name: ⚖️ ARISTA BALANCE
+  type: load-balance
+  strategy: consistent-hashing
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  lazy: true
+  proxies: *id001
+- name: 🎯 ARISTA CORE
+  type: select
+  proxies:
+  - 🚀 ARISTA LOW LATENCY
+  - 🎬 ARISTA STREAM
+  - ⚖️ ARISTA BALANCE
+  - DIRECT
+  - REJECT
