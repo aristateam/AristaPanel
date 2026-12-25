@@ -1,6 +1,6 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-25 15:04:54
-# Count: 17
+# Updated: 2026-12-25 15:35:37
+# Count: 14
 
 mixed-port: 7890
 allow-lan: false
@@ -48,22 +48,23 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'T.ME: @aristapanel #1'
-  type: vmess
-  server: node-uk.connectsuite.org
+- name: 'ARISTA #1'
+  type: vless
+  server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: 72f2cbe4-2874-45b7-b6aa-b93077c10c72
-  alterId: 0
-  cipher: auto
-  network: tcp
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: node-uk.connectsuite.org
   alpn:
-  - h2
   - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #2'
   type: vless
   server: dlfrgh1.asssgaryanshop.ir
@@ -98,24 +99,7 @@ proxies:
     path: /ws
     headers:
       Host: dlfrgh1.asssgaryanshop.ir
-- name: 'ARISTA #4'
-  type: vless
-  server: dlfrgh1.asssgaryanshop.ir
-  port: 2053
-  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: dlfrgh1.asssgaryanshop.ir
-  ws-opts:
-    path: /ws
-    headers:
-      Host: dlfrgh1.asssgaryanshop.ir
-- name: 'T.ME: @aristapanel #5'
+- name: 'T.ME: @aristapanel #4'
   type: vless
   server: 144.31.172.78
   port: 2053
@@ -126,7 +110,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: 179.254.130.147
-- name: 'T.ME: @aristapanel #6'
+- name: 'T.ME: @aristapanel #5'
   type: vless
   server: 185.86.145.118
   port: 2053
@@ -143,6 +127,23 @@ proxies:
     path: /api/v2/events
     headers:
       Host: smallyak.com
+- name: 'ARISTA #6'
+  type: vless
+  server: dlfrgh1.asssgaryanshop.ir
+  port: 2053
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
 - name: 'ARISTA #7'
   type: vless
   server: dlfrgh1.asssgaryanshop.ir
@@ -177,24 +178,7 @@ proxies:
     path: /ws
     headers:
       Host: dlfrgh1.asssgaryanshop.ir
-- name: 'ARISTA #9'
-  type: vless
-  server: dlfrgh1.asssgaryanshop.ir
-  port: 2053
-  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: dlfrgh1.asssgaryanshop.ir
-  ws-opts:
-    path: /ws
-    headers:
-      Host: dlfrgh1.asssgaryanshop.ir
-- name: 'T.ME: @aristapanel #10'
+- name: 'T.ME: @aristapanel #9'
   type: vless
   server: 144.31.172.78
   port: 2053
@@ -205,7 +189,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: 179.254.130.147
-- name: 'T.ME: @aristapanel #11'
+- name: 'T.ME: @aristapanel #10'
   type: vless
   server: 185.86.145.118
   port: 2053
@@ -222,37 +206,51 @@ proxies:
     path: /api/v2/events
     headers:
       Host: smallyak.com
-- name: 'T.ME: @aristapanel #12'
+- name: 'ARISTA #11'
   type: vless
-  server: 45.92.161.22
+  server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: 4b0f681b-16c7-449e-a9f3-e2fda6690633
-  network: tcp
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: addons.mozilla.org
-  reality-opts:
-    public-key: ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo
-    short-id: "4761ff99"
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
+- name: 'ARISTA #12'
+  type: vless
+  server: dlfrgh1.asssgaryanshop.ir
+  port: 2053
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
 - name: 'T.ME: @aristapanel #13'
   type: vless
-  server: 177.202.71.199
+  server: 144.31.172.78
   port: 2053
-  uuid: 6cc640c4-6c30-47a0-92bb-e9b8251d188e
-  network: grpc
+  uuid: 556e2606-da67-46eb-9eef-d484a71b46bd
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: www.asus.com
-  grpc-opts:
-    grpc-service-name: grpc
-  reality-opts:
-    public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
-    short-id: "a1b2c3d4e5f6a7b8"
+  servername: 179.254.130.147
 - name: 'ARISTA #14'
   type: vless
   server: dlfrgh1.asssgaryanshop.ir
@@ -270,55 +268,6 @@ proxies:
     path: /ws
     headers:
       Host: dlfrgh1.asssgaryanshop.ir
-- name: 'ARISTA #15'
-  type: vless
-  server: dlfrgh1.asssgaryanshop.ir
-  port: 2053
-  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: dlfrgh1.asssgaryanshop.ir
-  ws-opts:
-    path: /ws
-    headers:
-      Host: dlfrgh1.asssgaryanshop.ir
-- name: 'ARISTA #16'
-  type: vless
-  server: dlfrgh1.asssgaryanshop.ir
-  port: 2053
-  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: dlfrgh1.asssgaryanshop.ir
-  ws-opts:
-    path: /ws
-    headers:
-      Host: dlfrgh1.asssgaryanshop.ir
-- name: 'T.ME: @aristapanel #17'
-  type: trojan
-  server: 167.68.4.199
-  port: 2053
-  password: Aimer
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: epge.muarua.filegear-sg.me
-  ws-opts:
-    path: /?proxyip=ts.hpc.tw
-    headers:
-      Host: epge.muarua.filegear-sg.me
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -328,23 +277,20 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'T.ME: @aristapanel #1'
+  - 'ARISTA #1'
   - 'ARISTA #2'
   - 'ARISTA #3'
-  - 'ARISTA #4'
+  - 'T.ME: @aristapanel #4'
   - 'T.ME: @aristapanel #5'
-  - 'T.ME: @aristapanel #6'
+  - 'ARISTA #6'
   - 'ARISTA #7'
   - 'ARISTA #8'
-  - 'ARISTA #9'
+  - 'T.ME: @aristapanel #9'
   - 'T.ME: @aristapanel #10'
-  - 'T.ME: @aristapanel #11'
-  - 'T.ME: @aristapanel #12'
+  - 'ARISTA #11'
+  - 'ARISTA #12'
   - 'T.ME: @aristapanel #13'
   - 'ARISTA #14'
-  - 'ARISTA #15'
-  - 'ARISTA #16'
-  - 'T.ME: @aristapanel #17'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
