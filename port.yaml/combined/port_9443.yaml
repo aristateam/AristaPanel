@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-25 04:05:23
-# Count: 8
+# Updated: 2026-12-25 04:37:26
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -48,21 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'ARISTA #1'
-  type: vless
-  server: 195.133.80.217
-  port: 9443
-  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: pl1.alif-proxy.ru
-  reality-opts:
-    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
-    short-id: "3bb8ad98a8920ec7"
-- name: 'T.ME: @aristapanel #2'
+- name: 'T.ME: @aristapanel #1'
   type: vless
   server: pl1.alif-proxy.ru
   port: 9443
@@ -76,7 +62,7 @@ proxies:
   reality-opts:
     public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
     short-id: "3bb8ad98a8920ec7"
-- name: 'ARISTA #3'
+- name: 'T.ME: @aristapanel #2'
   type: vless
   server: 195.133.80.217
   port: 9443
@@ -90,7 +76,21 @@ proxies:
   reality-opts:
     public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
     short-id: "3bb8ad98a8920ec7"
-- name: 'ARISTA #4'
+- name: 'T.ME: @aristapanel #3'
+  type: vless
+  server: pl1.alif-proxy.ru
+  port: 9443
+  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: pl1.alif-proxy.ru
+  reality-opts:
+    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
+    short-id: "3bb8ad98a8920ec7"
+- name: 'T.ME: @aristapanel #4'
   type: vless
   server: 195.133.80.217
   port: 9443
@@ -106,20 +106,6 @@ proxies:
     short-id: "3bb8ad98a8920ec7"
 - name: 'T.ME: @aristapanel #5'
   type: vless
-  server: pl1.alif-proxy.ru
-  port: 9443
-  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: pl1.alif-proxy.ru
-  reality-opts:
-    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
-    short-id: "3bb8ad98a8920ec7"
-- name: 'T.ME: @aristapanel #6'
-  type: vless
   server: anycast-download.msemse.ru
   port: 9443
   uuid: 06285b43-b428-4512-9e49-715154406d4a
@@ -133,21 +119,7 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
-- name: 'ARISTA #7'
-  type: vless
-  server: 195.133.80.217
-  port: 9443
-  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: pl1.alif-proxy.ru
-  reality-opts:
-    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
-    short-id: "3bb8ad98a8920ec7"
-- name: 'T.ME: @aristapanel #8'
+- name: 'T.ME: @aristapanel #6'
   type: vless
   server: pl1.alif-proxy.ru
   port: 9443
@@ -170,14 +142,12 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'ARISTA #1'
+  - 'T.ME: @aristapanel #1'
   - 'T.ME: @aristapanel #2'
-  - 'ARISTA #3'
-  - 'ARISTA #4'
+  - 'T.ME: @aristapanel #3'
+  - 'T.ME: @aristapanel #4'
   - 'T.ME: @aristapanel #5'
   - 'T.ME: @aristapanel #6'
-  - 'ARISTA #7'
-  - 'T.ME: @aristapanel #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
