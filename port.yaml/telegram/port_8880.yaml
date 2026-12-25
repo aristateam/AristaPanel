@@ -1,5 +1,5 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-25 07:35:57
+# Updated: 2026-12-25 08:04:24
 # Count: 8
 
 mixed-port: 7890
@@ -68,13 +68,17 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #3'
   type: vless
-  server: lord.ehsanazizi-speed-server.com
+  server: 185.207.196.13
   port: 8880
-  uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
-  network: httpupgrade
+  uuid: 9f3c4ab7-ea26-4d96-91a9-c85ff64ad9a0
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  ws-opts:
+    path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
+    headers:
+      Host: c.82313369.xyz
 - name: 'ARISTA #4'
   type: vless
   server: lord.ehsanazizi-speed-server.com
@@ -86,19 +90,28 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #5'
   type: vless
-  server: 185.207.196.13
+  server: lord.ehsanazizi-speed-server.com
   port: 8880
-  uuid: 9f3c4ab7-ea26-4d96-91a9-c85ff64ad9a0
-  network: ws
+  uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
-    headers:
-      Host: c.82313369.xyz
 - name: 'ARISTA #6'
   type: vless
+  server: 185.207.196.13
+  port: 8880
+  uuid: 9f3c4ab7-ea26-4d96-91a9-c85ff64ad9a0
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
+    headers:
+      Host: c.82313369.xyz
+- name: 'ARISTA #7'
+  type: vless
   server: lord.ehsanazizi-speed-server.com
   port: 8880
   uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
@@ -106,7 +119,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #7'
+- name: 'ARISTA #8'
   type: vless
   server: 185.207.196.13
   port: 8880
@@ -119,15 +132,6 @@ proxies:
     path: /telegram-channel-mtmvpn---telegram-channel-mtmvpn
     headers:
       Host: c.82313369.xyz
-- name: 'ARISTA #8'
-  type: vless
-  server: lord.ehsanazizi-speed-server.com
-  port: 8880
-  uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
