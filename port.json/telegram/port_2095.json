@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2095
-// Updated: 2026-12-25 07:36:05
-// Count: 4
+// Updated: 2026-12-25 09:36:02
+// Count: 1
 
 {
   "log": {
@@ -38,50 +38,20 @@
   ],
   "outbounds": [
     {
-      "type": "vless",
+      "type": "vmess",
       "tag": "ARISTA #1",
-      "server": "213.152.171.33",
+      "server": "104.26.4.57",
       "server_port": 2095,
-      "uuid": "1138a92f-514c-41aa-c352-90cf3c458c3e",
+      "uuid": "6658a3a6-225a-4d33-a5d2-82cfde565b4e",
+      "security": "auto",
       "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.apple.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "edge"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI",
-          "short_id": "3869d49a9a79e06a"
+      "transport": {
+        "type": "ws",
+        "path": "/api/v3/download.getFile",
+        "headers": {
+          "Host": "ssrsub.v03.ssrsub.com"
         }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #2",
-      "server": "181.201.169.88",
-      "server_port": 2095,
-      "uuid": "6050b8c0-514c-411c-d919-a539ebb6d849",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.apple.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI",
-          "short_id": "3869d49a9a79e06a"
-        }
-      },
-      "flow": "xtls-rprx-vision"
+      }
     },
     {
       "type": "direct",
@@ -95,8 +65,7 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1",
-        "ARISTA #2"
+        "ARISTA #1"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
