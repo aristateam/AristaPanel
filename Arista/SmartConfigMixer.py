@@ -776,7 +776,8 @@ class SmartConfigMixer:
             "sniRotationProbability": min(1, max(0, float(settings.get("sniRotationProbability", 0.75)))),
             "sniPopularityPower": max(0.1, float(settings.get("sniPopularityPower", 1))),
             "sniKeepOriginalWeight": max(0, float(settings.get("sniKeepOriginalWeight", 1.25))),
-            "sniMaxPoolSize": max(1, int(settings.get("sniMaxPoolSize", 16)))
+            "sniMaxPoolSize": max(1, int(settings.get("sniMaxPoolSize", 16))),
+            "sniMinPopularity": max(1, float(settings.get("sniMinPopularity", 1)))
         }
         if options["source"] in {"telegram", "github"}:
             options["sources"] = [options["source"]]
