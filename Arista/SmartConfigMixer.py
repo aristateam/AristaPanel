@@ -274,7 +274,7 @@ class SmartConfigMixer:
             "protocol": protocol,
             "server": str(config.get("server") or config.get("hostname") or config.get("address") or "").strip(),
             "port": str(config.get("port") or "").strip(),
-            "user": str(config.get("user") or config.get("uuid") or config.get("id") or authentication.get("user") or "").strip(),
+            "user": str(config.get("user") or (config.get("uuid") or {}).get("value", "") if isinstance(config.get("uuid"), dict) else config.get("user") or config.get("uuid") or config.get("id") or authentication.get("user") or "").strip(),
             "tls": cls.normalize_tls(config.get("tls") or config.get("securityType") or security.get("type") or security.get("security")),
             "network": network,
             "sni": str(config.get("sni") or config.get("serverName") or security.get("sni") or "").strip(),
@@ -283,7 +283,7 @@ class SmartConfigMixer:
             "serviceName": str(config.get("serviceName") or config.get("service_name") or transport.get("serviceName") or transport.get("service_name") or "").strip(),
             "fingerprint": str(config.get("fingerprint") or config.get("fp") or security.get("fingerprint") or "").strip().lower(),
             "flow": str(config.get("flow") or security.get("flow") or "").strip(),
-            "alpn": ",".join(config.get("alpn")) if isinstance(config.get("alpn"), list) else str(config.get("alpn") or security.get("alpn") or "").strip(),
+            "alpn": ",".join(config.get("alpn")) if isinstance(config.get("alpn"), list) else ",".join(security.get("alpn")) if isinstance(security.get("alpn"), list) else str(config.get("alpn") or security.get("alpn") or "").strip(),
             "headerType": str(config.get("headerType") or config.get("header_type") or transport.get("headerType") or "").strip(),
             "type": str(config.get("transportType") or (config.get("type") if str(config.get("type") or "").lower() not in cls.PROFILES else "") or transport.get("type") or "none").strip(),
             "method": str(config.get("method") or authentication.get("method") or options.get("method") or "").strip(),
@@ -295,10 +295,12 @@ class SmartConfigMixer:
             "pinSHA256": str(config.get("pinSHA256") or config.get("pin_sha256") or options.get("pinSHA256") or options.get("pin_sha256") or "").strip(),
             "publicKey": str(config.get("publicKey") or config.get("public_key") or security.get("publicKey") or security.get("public_key") or config.get("pbk") or "").strip(),
             "shortId": str(config.get("shortId") or config.get("short_id") or security.get("shortId") or security.get("short_id") or config.get("sid") or "").strip(),
-            "allowInsecure": cls.normalize_boolean(config.get("allowInsecure", config.get("allow_insecure", security.get("allowInsecure", security.get("allow_insecure", options.get("allowInsecure", options.get("allow_insecure", False))))))),
+            "allowInsecure": cls.normalize_boolean(config.get("allowInsecure", config.get("allow_insecure", security.get("allowInsecure", security.get("allow_insecure", options.get("allowInsecure", options.get("allow_insecure", config.get("skipCertVerify", config.get("skip-cert-verify", security.get("skipCertVerify", security.get("skip-cert-verify", options.get("skipCertVerify", options.get("skip-cert-verify", False)))))))))))),
             "source": cls.normalize_source(config.get("source")),
             "sources": cls.normalize_sources(config.get("sources") or config.get("source"))
         })
+        if normalized["fingerprint"] and not cls.is_valid_fingerprint(normalized["fingerprint"]):
+            normalized["fingerprint"] = "chrome"
         if normalized["fingerprint"] and not cls.is_valid_fingerprint(normalized["fingerprint"]):
             normalized["fingerprint"] = "chrome"
         if normalized["network"] == "http":
