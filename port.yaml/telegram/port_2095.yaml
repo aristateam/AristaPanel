@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2095
-# Updated: 2026-12-25 11:07:48
+# Updated: 2026-12-25 16:33:29
 # Count: 2
 
 mixed-port: 7890
@@ -49,39 +49,21 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vmess
-  server: 104.26.4.57
+  type: ss
+  server: mci-mtn-2.coctus.ir
   port: 2095
-  uuid: 6658a3a6-225a-4d33-a5d2-82cfde565b4e
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
+  cipher: chacha20-ietf-poly1305
+  password: 8JV0xfJyzNUm5-QAHCXCEURPreUA4tb8
   udp: true
-  skip-cert-verify: true
   tcp-fast-open: true
-  servername: 104.26.4.57
-  ws-opts:
-    path: /api/v3/download.getFile
-    headers:
-      Host: ssrsub.v03.ssrsub.com
 - name: 'ARISTA #2'
-  type: vmess
-  server: 104.26.4.57
+  type: ss
+  server: mci-mtn-2.coctus.ir
   port: 2095
-  uuid: 6658a3a6-225a-4d33-a5d2-82cfde565b4e
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
+  cipher: chacha20-ietf-poly1305
+  password: 8JV0xfJyzNUm5-QAHCXCEURPreUA4tb8
   udp: true
-  skip-cert-verify: true
   tcp-fast-open: true
-  servername: 104.26.4.57
-  ws-opts:
-    path: /api/v3/download.getFile
-    headers:
-      Host: ssrsub.v03.ssrsub.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test

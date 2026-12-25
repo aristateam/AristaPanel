@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-25 16:07:27
-# Count: 7
+# Updated: 2026-12-25 16:33:29
+# Count: 11
 
 mixed-port: 7890
 allow-lan: false
@@ -50,13 +50,21 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: lord.ehsanazizi-speed-server.com
+  server: lite-gr2.zivoryx.ir
   port: 8880
-  uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
-  network: httpupgrade
-  tls: false
+  uuid: bdfee175-0644-47d0-ac5a-1b10a42629d2
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: lite-gr2.zivoryx.ir
+  ws-opts:
+    path: /lite
+    headers:
+      Host: lite-gr2.zivoryx.ir
 - name: 'ARISTA #2'
   type: vless
   server: lord.ehsanazizi-speed-server.com
@@ -81,14 +89,39 @@ proxies:
       Host: yg.bantony199.top
 - name: 'ARISTA #4'
   type: vless
-  server: lord.ehsanazizi-speed-server.com
+  server: lite-gr2.zivoryx.ir
   port: 8880
-  uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
-  network: httpupgrade
-  tls: false
+  uuid: bdfee175-0644-47d0-ac5a-1b10a42629d2
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: lite-gr2.zivoryx.ir
+  ws-opts:
+    path: /lite
+    headers:
+      Host: lite-gr2.zivoryx.ir
 - name: 'ARISTA #5'
+  type: vless
+  server: lite-gr2.zivoryx.ir
+  port: 8880
+  uuid: bdfee175-0644-47d0-ac5a-1b10a42629d2
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: lite-gr2.zivoryx.ir
+  ws-opts:
+    path: /lite
+    headers:
+      Host: lite-gr2.zivoryx.ir
+- name: 'ARISTA #6'
   type: vless
   server: lord.ehsanazizi-speed-server.com
   port: 8880
@@ -97,7 +130,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #6'
+- name: 'ARISTA #7'
   type: vless
   server: 185.207.198.254
   port: 8880
@@ -110,7 +143,50 @@ proxies:
     path: /Telegram🇨🇳
     headers:
       Host: yg.bantony199.top
-- name: 'ARISTA #7'
+- name: 'ARISTA #8'
+  type: vless
+  server: lite-gr2.zivoryx.ir
+  port: 8880
+  uuid: bdfee175-0644-47d0-ac5a-1b10a42629d2
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: lite-gr2.zivoryx.ir
+  ws-opts:
+    path: /lite
+    headers:
+      Host: lite-gr2.zivoryx.ir
+- name: 'ARISTA #9'
+  type: vless
+  server: lord.ehsanazizi-speed-server.com
+  port: 8880
+  uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #10'
+  type: vless
+  server: lite-gr2.zivoryx.ir
+  port: 8880
+  uuid: bdfee175-0644-47d0-ac5a-1b10a42629d2
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: lite-gr2.zivoryx.ir
+  ws-opts:
+    path: /lite
+    headers:
+      Host: lite-gr2.zivoryx.ir
+- name: 'ARISTA #11'
   type: vless
   server: lord.ehsanazizi-speed-server.com
   port: 8880
@@ -135,6 +211,10 @@ proxy-groups:
   - 'ARISTA #5'
   - 'ARISTA #6'
   - 'ARISTA #7'
+  - 'ARISTA #8'
+  - 'ARISTA #9'
+  - 'ARISTA #10'
+  - 'ARISTA #11'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

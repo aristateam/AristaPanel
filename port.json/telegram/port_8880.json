@@ -1,6 +1,6 @@
 // TELEGRAM - Port 8880
-// Updated: 2026-12-25 10:36:01
-// Count: 1
+// Updated: 2026-12-25 16:33:39
+// Count: 5
 
 {
   "log": {
@@ -38,13 +38,31 @@
   ],
   "outbounds": [
     {
-      "type": "vmess",
+      "type": "vless",
       "tag": "ARISTA #1",
-      "server": "cotstpoktst.goalir.co.uk",
+      "server": "lite-gr2.zivoryx.ir",
       "server_port": 8880,
-      "uuid": "379b0416-5cfd-46ea-a1b3-8066ad58369a",
-      "security": "",
-      "domain_resolver": "google"
+      "uuid": "bdfee175-0644-47d0-ac5a-1b10a42629d2",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "lite-gr2.zivoryx.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/lite",
+        "headers": {
+          "Host": "lite-gr2.zivoryx.ir"
+        }
+      }
     },
     {
       "type": "direct",
