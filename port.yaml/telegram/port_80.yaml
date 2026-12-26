@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-26 00:38:26
-# Count: 15
+# Updated: 2026-12-26 01:11:08
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -63,15 +63,6 @@ proxies:
       Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #2'
   type: vless
-  server: ov-germany1.09vpn.com
-  port: 80
-  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #3'
-  type: vless
   server: sc-thenetherlands1.09vpn.com
   port: 80
   uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
@@ -83,7 +74,7 @@ proxies:
     path: /vless/
     headers:
       Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #4'
+- name: 'ARISTA #3'
   type: vless
   server: tgju.org
   port: 80
@@ -96,6 +87,19 @@ proxies:
     path: /?ed=2048
     headers:
       Host: eLOQuENt-caSE.ZUlaIR.orG.
+- name: 'ARISTA #4'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #5'
   type: vless
   server: sc-thenetherlands1.09vpn.com
@@ -111,13 +115,17 @@ proxies:
       Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #6'
   type: vless
-  server: ov-germany1.09vpn.com
+  server: sc-thenetherlands1.09vpn.com
   port: 80
-  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
-  network: tcp
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #7'
   type: vless
   server: sc-thenetherlands1.09vpn.com
@@ -144,89 +152,6 @@ proxies:
     path: /?ed=2048
     headers:
       Host: eLOQuENt-caSE.ZUlaIR.orG.
-- name: 'ARISTA #9'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #10'
-  type: vless
-  server: ov-germany1.09vpn.com
-  port: 80
-  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #11'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #12'
-  type: vless
-  server: tgju.org
-  port: 80
-  uuid: 76ad8213-4617-47eb-92cc-5392b39b45ce
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /?ed=2048
-    headers:
-      Host: eLOQuENt-caSE.ZUlaIR.orG.
-- name: 'ARISTA #13'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #14'
-  type: vless
-  server: ov-germany1.09vpn.com
-  port: 80
-  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #15'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -244,13 +169,6 @@ proxy-groups:
   - 'ARISTA #6'
   - 'ARISTA #7'
   - 'ARISTA #8'
-  - 'ARISTA #9'
-  - 'ARISTA #10'
-  - 'ARISTA #11'
-  - 'ARISTA #12'
-  - 'ARISTA #13'
-  - 'ARISTA #14'
-  - 'ARISTA #15'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

@@ -1,6 +1,6 @@
 // GITHUB - Port 2053
-// Updated: 2026-12-26 00:38:46
-// Count: 56
+// Updated: 2026-12-26 01:11:28
+// Count: 58
 
 {
   "log": {
@@ -476,8 +476,31 @@
       }
     },
     {
-      "type": "trojan",
+      "type": "vless",
       "tag": "ARISTA #19",
+      "server": "45.92.161.22",
+      "server_port": 2053,
+      "uuid": "4b0f681b-16c7-449e-a9f3-e2fda6690633",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "addons.mozilla.org",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo",
+          "short_id": "4761ff99"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #20",
       "server": "167.68.4.199",
       "server_port": 2053,
       "password": "Aimer",
@@ -487,6 +510,21 @@
         "path": "/?proxyip=ts.hpc.tw",
         "headers": {
           "Host": "epge.muarua.filegear-sg.me"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #21",
+      "server": "159.69.25.32",
+      "server_port": 2053,
+      "password": "790c6741-ea40-4af2-99e5-8eaf193d8acc",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/tr/xgIpW572ghv1vWk0aW9?ed=2560",
+        "headers": {
+          "Host": "wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id"
         }
       }
     },
@@ -520,7 +558,9 @@
         "ARISTA #16",
         "ARISTA #17",
         "ARISTA #18",
-        "ARISTA #19"
+        "ARISTA #19",
+        "ARISTA #20",
+        "ARISTA #21"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
