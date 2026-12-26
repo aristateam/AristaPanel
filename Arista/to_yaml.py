@@ -719,7 +719,7 @@ class ConfigToYAMLConverter:
             if not all_configs:
                 continue
 
-            converted_by_tier = {}
+            converted_files = {}
             for file_name, configs in input_files.items():
                 converted_configs = []
                 for idx, config in enumerate(configs):
@@ -727,15 +727,15 @@ class ConfigToYAMLConverter:
                     if converted:
                         converted_configs.append(converted)
                 if converted_configs:
-                    converted_by_tier[file_name] = converted_configs
+                    converted_files[file_name] = converted_configs
 
-            if not converted_by_tier:
+            if not converted_files:
                 continue
 
             output_cat_dir = os.path.join(output_dir, category)
             os.makedirs(output_cat_dir, exist_ok=True)
 
-            for file_name, converted_configs in converted_by_tier.items():
+            for file_name, converted_configs in converted_files.items():
                 output_filename = os.path.join(output_cat_dir, f"{file_name}.yaml")
                 proxy_groups = self.build_proxy_groups(converted_configs)
                 yaml_content = self.build_base_config()
