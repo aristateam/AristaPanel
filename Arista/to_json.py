@@ -746,14 +746,13 @@ class ConfigToJSONConverter:
                 converted = self.convert_config_to_singbox(config, idx)
                 if converted:
                     converted_configs.append(converted)
-            if converted_configs:
-                full_config = self.build_singbox_config(converted_configs)
-                output_filename = os.path.join(output_dir, f'{category}.json')
-                with open(output_filename, 'w', encoding='utf-8') as f:
-                    f.write(f"// {source_name.upper()} - {category.upper()} - ALL\n")
-                    f.write(f"// Updated: {timestamp}\n")
-                    f.write(f"// Count: {len(converted_configs)}\n\n")
-                    json.dump(full_config, f, indent=2, ensure_ascii=False)
+            full_config = self.build_singbox_config(converted_configs)
+            output_filename = os.path.join(output_dir, f'{category}.json')
+            with open(output_filename, 'w', encoding='utf-8') as f:
+                f.write(f"// {source_name.upper()} - {category.upper()} - ALL\n")
+                f.write(f"// Updated: {timestamp}\n")
+                f.write(f"// Count: {len(converted_configs)}\n\n")
+                json.dump(full_config, f, indent=2, ensure_ascii=False)
         self.convert_all_configs(source_dir, output_dir, source_name)
         if include_auxiliary:
             self.generate_summary_json(source_dir, output_dir, source_name)
@@ -770,8 +769,6 @@ class ConfigToJSONConverter:
             converted = self.convert_config_to_singbox(config, idx)
             if converted:
                 converted_configs.append(converted)
-        if not converted_configs:
-            return
         output_all_dir = os.path.join(output_dir, 'ALL')
         os.makedirs(output_all_dir, exist_ok=True)
         full_config = self.build_singbox_config(converted_configs)
