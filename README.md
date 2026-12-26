@@ -155,62 +155,94 @@
 
 ---
 
-## 📥 لینک‌های سابسکریپشن
+## 📥 لینک‌های دسترسی به کانفیگ‌ها
 
-تمام لینک‌های این بخش، خروجی کامل هر منبع را ارائه می‌کنند؛ دسته‌بندی تعداد ۵۰، ۱۰۰، ۱۵۰ و ... حذف شده و فایل‌های تجمیعی جدید جایگزین آن‌ها شده‌اند.
+در این بخش، خروجی‌ها بر اساس **نوع پردازش، فرمت فایل، منبع و پروتکل** به‌صورت مستقل تفکیک شده‌اند. ستون **ALL** شامل تمام پروتکل‌های همان منبع است.
 
 ### 🧩 SmartConfigMixer
 
-ترکیب و بازسازی کانفیگ‌ها با حذف موارد تکراری، در سه فرمت:
+<details>
+<summary>📱 <b>کانفیگ‌های TXT</b></summary>
 
-#### TXT
-| منبع | سابسکریپشن |
-|:---|:---:|
-| **تلگرام** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/telegram/ALL/ALL.txt) |
-| **گیت‌هاب** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/github/ALL/ALL.txt) |
-| **ترکیبی** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/combined/ALL/ALL.txt) |
+<br/>
 
-#### JSON (Sing-box)
-| منبع | سابسکریپشن |
-|:---|:---:|
-| **تلگرام** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/telegram/ALL/ALL.json) |
-| **گیت‌هاب** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/github/ALL/ALL.json) |
-| **ترکیبی** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/combined/ALL/ALL.json) |
+| منبع | VLESS | VMess | Trojan | Shadowsocks | Hysteria2 | ALL |
+|:-----|:---:|:---:|:---:|:---:|:---:|:---:|
+| **تلگرام** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/telegram/vless.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/telegram/vmess.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/telegram/trojan.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/telegram/ss.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/telegram/hysteria2.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/telegram/ALL/ALL.txt) |
+| **گیت‌هاب** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/github/vless.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/github/vmess.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/github/trojan.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/github/ss.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/github/hysteria2.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/github/ALL/ALL.txt) |
+| **ترکیبی** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/combined/vless.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/combined/vmess.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/combined/trojan.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/combined/ss.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/combined/hysteria2.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.txt/combined/ALL/ALL.txt) |
 
-#### YAML (Clash Meta)
-| منبع | سابسکریپشن |
-|:---|:---:|
-| **تلگرام** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/telegram/ALL/ALL.yaml) |
-| **گیت‌هاب** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/github/ALL/ALL.yaml) |
-| **ترکیبی** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/combined/ALL/ALL.yaml) |
+</details>
+
+<details>
+<summary>🔷 <b>کانفیگ‌های JSON (Sing-box)</b></summary>
+
+<br/>
+
+| منبع | VLESS | VMess | Trojan | Shadowsocks | Hysteria2 | ALL |
+|:-----|:---:|:---:|:---:|:---:|:---:|:---:|
+| **تلگرام** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/telegram/vless.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/telegram/vmess.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/telegram/trojan.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/telegram/ss.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/telegram/hysteria2.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/telegram/ALL/ALL.json) |
+| **گیت‌هاب** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/github/vless.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/github/vmess.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/github/trojan.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/github/ss.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/github/hysteria2.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/github/ALL/ALL.json) |
+| **ترکیبی** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/combined/vless.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/combined/vmess.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/combined/trojan.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/combined/ss.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/combined/hysteria2.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.json/combined/ALL/ALL.json) |
+
+</details>
+
+<details>
+<summary>🔶 <b>کانفیگ‌های YAML (Clash Meta)</b></summary>
+
+<br/>
+
+| منبع | VLESS | VMess | Trojan | Shadowsocks | Hysteria2 | ALL |
+|:-----|:---:|:---:|:---:|:---:|:---:|:---:|
+| **تلگرام** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/telegram/vless.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/telegram/vmess.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/telegram/trojan.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/telegram/ss.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/telegram/hysteria2.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/telegram/ALL/ALL.yaml) |
+| **گیت‌هاب** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/github/vless.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/github/vmess.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/github/trojan.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/github/ss.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/github/hysteria2.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/github/ALL/ALL.yaml) |
+| **ترکیبی** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/combined/vless.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/combined/vmess.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/combined/trojan.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/combined/ss.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/combined/hysteria2.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/SmartConfigMixer.yaml/combined/ALL/ALL.yaml) |
+
+</details>
 
 ### ⚙️ optimizeConfigs
 
-بهینه‌سازی تنظیمات و پارامترهای سازگار با هر پروتکل، در سه فرمت:
+<details>
+<summary>📱 <b>کانفیگ‌های TXT</b></summary>
 
-#### TXT
-| منبع | سابسکریپشن |
-|:---|:---:|
-| **تلگرام** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/telegram/ALL/ALL.txt) |
-| **گیت‌هاب** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/github/ALL/ALL.txt) |
-| **ترکیبی** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/combined/ALL/ALL.txt) |
+<br/>
 
-#### JSON (Sing-box)
-| منبع | سابسکریپشن |
-|:---|:---:|
-| **تلگرام** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/telegram/ALL/ALL.json) |
-| **گیت‌هاب** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/github/ALL/ALL.json) |
-| **ترکیبی** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/combined/ALL/ALL.json) |
+| منبع | VLESS | VMess | Trojan | Shadowsocks | Hysteria2 | ALL |
+|:-----|:---:|:---:|:---:|:---:|:---:|:---:|
+| **تلگرام** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/telegram/vless.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/telegram/vmess.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/telegram/trojan.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/telegram/ss.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/telegram/hysteria2.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/telegram/ALL/ALL.txt) |
+| **گیت‌هاب** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/github/vless.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/github/vmess.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/github/trojan.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/github/ss.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/github/hysteria2.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/github/ALL/ALL.txt) |
+| **ترکیبی** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/combined/vless.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/combined/vmess.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/combined/trojan.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/combined/ss.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/combined/hysteria2.txt) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.txt/combined/ALL/ALL.txt) |
 
-#### YAML (Clash Meta)
-| منبع | سابسکریپشن |
-|:---|:---:|
-| **تلگرام** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/telegram/ALL/ALL.yaml) |
-| **گیت‌هاب** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/github/ALL/ALL.yaml) |
-| **ترکیبی** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/combined/ALL/ALL.yaml) |
+</details>
+
+<details>
+<summary>🔷 <b>کانفیگ‌های JSON (Sing-box)</b></summary>
+
+<br/>
+
+| منبع | VLESS | VMess | Trojan | Shadowsocks | Hysteria2 | ALL |
+|:-----|:---:|:---:|:---:|:---:|:---:|:---:|
+| **تلگرام** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/telegram/vless.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/telegram/vmess.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/telegram/trojan.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/telegram/ss.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/telegram/hysteria2.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/telegram/ALL/ALL.json) |
+| **گیت‌هاب** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/github/vless.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/github/vmess.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/github/trojan.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/github/ss.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/github/hysteria2.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/github/ALL/ALL.json) |
+| **ترکیبی** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/combined/vless.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/combined/vmess.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/combined/trojan.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/combined/ss.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/combined/hysteria2.json) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.json/combined/ALL/ALL.json) |
+
+</details>
+
+<details>
+<summary>🔶 <b>کانفیگ‌های YAML (Clash Meta)</b></summary>
+
+<br/>
+
+| منبع | VLESS | VMess | Trojan | Shadowsocks | Hysteria2 | ALL |
+|:-----|:---:|:---:|:---:|:---:|:---:|:---:|
+| **تلگرام** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/telegram/vless.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/telegram/vmess.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/telegram/trojan.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/telegram/ss.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/telegram/hysteria2.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/telegram/ALL/ALL.yaml) |
+| **گیت‌هاب** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/github/vless.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/github/vmess.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/github/trojan.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/github/ss.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/github/hysteria2.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/github/ALL/ALL.yaml) |
+| **ترکیبی** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/combined/vless.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/combined/vmess.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/combined/trojan.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/combined/ss.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/combined/hysteria2.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/combined/ALL/ALL.yaml) |
+
+</details>
 
 ---
- 
+
 ## 🔢 لینک‌های دسترسی به کانفیگ‌های تفکیک‌شده بر اساس پورت
 
 <details>
