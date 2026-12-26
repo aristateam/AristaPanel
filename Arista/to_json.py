@@ -871,7 +871,10 @@ class ConfigToJSONConverter:
             ('configs.txt/github', 'config.json/github', 'github'),
             ('SmartConfigMixer.txt/combined', 'SmartConfigMixer.json/combined', 'combined'),
             ('SmartConfigMixer.txt/telegram', 'SmartConfigMixer.json/telegram', 'telegram'),
-            ('SmartConfigMixer.txt/github', 'SmartConfigMixer.json/github', 'github')
+            ('SmartConfigMixer.txt/github', 'SmartConfigMixer.json/github', 'github'),
+            ('optimizeConfigs.txt/combined', 'optimizeConfigs.json/combined', 'combined'),
+            ('optimizeConfigs.txt/telegram', 'optimizeConfigs.json/telegram', 'telegram'),
+            ('optimizeConfigs.txt/github', 'optimizeConfigs.json/github', 'github')
         ]
         for source_dir, output_dir, source_name in sources:
             if os.path.exists(source_dir):
