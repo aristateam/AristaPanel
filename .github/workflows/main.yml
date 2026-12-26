@@ -40,6 +40,7 @@ jobs:
 
           modules = [
               "Arista/SmartConfigMixer.py",
+              "Arista/optimizeConfigs.py",
               "Arista/to_json.py",
               "Arista/to_yaml.py",
               "Arista/combine.py"
@@ -73,7 +74,20 @@ jobs:
               if not result["configs"]:
                   raise SystemExit(f"Mixing test failed: {protocol}")
 
-          print("Python syntax and SmartConfigMixer protocol tests passed.")
+          optimizer_spec = importlib.util.spec_from_file_location("optimize_configs", "Arista/optimizeConfigs.py")
+          optimizer_module = importlib.util.module_from_spec(optimizer_spec)
+          optimizer_spec.loader.exec_module(optimizer_module)
+          ss_sample = "ss://YWVzLTEyOC1nY206dGVzdC1wYXNzd29yZA==@example.com:8388#SS-Test"
+          ss_output, ss_stats = optimizer_module.optimize_configs(
+              [ss_sample],
+              {"optimizerEnabled": True, "plugin": "v2ray-plugin;mode=websocket"}
+          )
+          if len(ss_output) != 1 or "plugin=" not in ss_output[0] or ss_stats["optimized"] != 1:
+              raise SystemExit("optimizeConfigs SS protocol mapping test failed")
+          if optimizer_module.parse_config(ss_output[0])["protocol"] != "ss":
+              raise SystemExit("optimizeConfigs SS output validation failed")
+
+          print("Python syntax, SmartConfigMixer, and optimizeConfigs SS tests passed.")
           PY
 
       - name: Clean old config files
@@ -85,6 +99,11 @@ jobs:
         run: |
           rm -rf SmartConfigMixer.txt/ SmartConfigMixer.json/ SmartConfigMixer.yaml/
           mkdir -p SmartConfigMixer.txt/combined SmartConfigMixer.txt/github SmartConfigMixer.txt/telegram
+
+      - name: Clean optimizeConfigs outputs
+        run: |
+          rm -rf optimizeConfigs.txt/ optimizeConfigs.json/ optimizeConfigs.yaml/
+          mkdir -p optimizeConfigs.txt/combined optimizeConfigs.txt/github optimizeConfigs.txt/telegram
 
       - name: Clean old yaml files
         run: |
@@ -369,6 +388,33 @@ jobs:
           print("SmartConfigMixer structure validation passed.")
           PY
 
+      - name: Run Worker-compatible optimizeConfigs
+        run: python Arista/optimizeConfigs.py
+        timeout-minutes: 10
+
+      - name: Validate optimizeConfigs TXT structure
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+
+          sources = ["combined", "github", "telegram"]
+          categories = ["ALL", "hysteria2", "ss", "trojan", "vless", "vmess"]
+
+          for source in sources:
+              for category in categories:
+                  directory = os.path.join("optimizeConfigs.txt", source, category)
+                  if not os.path.isdir(directory):
+                      print(f"::error::Missing optimizeConfigs directory: {directory}")
+                      sys.exit(1)
+                  for filename in os.listdir(directory):
+                      if filename != "ALL.txt":
+                          print(f"::error::Unexpected optimizeConfigs output: {directory}/{filename}")
+                          sys.exit(1)
+
+          print("optimizeConfigs TXT structure validation passed.")
+          PY
+
       - name: Convert to YAML (Clash Meta)
         run: python Arista/to_yaml.py
 
@@ -385,7 +431,12 @@ jobs:
           categories = ["ALL", "hysteria2", "ss", "trojan", "vless", "vmess"]
           tiers = {"50", "100", "150", "200", "250", "300", "400", "500", "ALL"}
 
-          for root, extension in [("SmartConfigMixer.json", ".json"), ("SmartConfigMixer.yaml", ".yaml")]:
+          for root, extension in [
+              ("SmartConfigMixer.json", ".json"),
+              ("SmartConfigMixer.yaml", ".yaml"),
+              ("optimizeConfigs.json", ".json"),
+              ("optimizeConfigs.yaml", ".yaml")
+          ]:
               for source in sources:
                   for category in categories:
                       directory = os.path.join(root, source, category)
