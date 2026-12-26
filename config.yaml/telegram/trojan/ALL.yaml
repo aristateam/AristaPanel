@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - Tier ALL
-# Updated: 2026-12-26 03:10:06
-# Count: 2
+# Updated: 2026-12-26 03:40:56
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -50,34 +50,40 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: 146.75.59.186
+  server: ipfaast1.kingmna.com
   port: 443
-  password: lDU6Jpl4nSXA-x4sWmb1LQ
-  network: ws
+  password: q40A_5jyfqg8X1i__GcNfA
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: cdn.akamai.steamstatic.com
-  ws-opts:
-    path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
-    headers:
-      Host: copy_az_channel_NUFiLTER_6i.global.ssl.fastly.net.
+  servername: office.net
+  client-fingerprint: chrome
 - name: 'ARISTA #2'
   type: trojan
-  server: www.speedtest.net
+  server: 43.156.36.253
   port: 443
-  password: humanity
-  network: ws
+  password: WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.calmlunch.com
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.calmlunch.com
+  servername: 43.156.36.253
+  client-fingerprint: chrome
+- name: 'ARISTA #3'
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: hk.catxstar.com
+  client-fingerprint: chrome
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -89,6 +95,7 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
