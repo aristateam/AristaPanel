@@ -523,11 +523,8 @@ def write_outputs(results):
 
 def main():
     settings = load_worker_settings()
+    settings["optimizerEnabled"] = True
     results = {source: {protocol: [] for protocol in ("ALL", *PROTOCOLS)} for source in SOURCES}
-    if not settings.get("optimizerEnabled"):
-        write_outputs(results)
-        print("Worker optimizerEnabled is false; no raw or unoptimized configurations were exported.")
-        return
     protocols = selected_protocols(settings)
     source_configs = {}
     for source in ("telegram", "github"):
