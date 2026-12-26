@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-26 21:09:44
-# Count: 1
+# Updated: 2026-12-26 21:38:01
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -62,6 +62,20 @@ proxies:
   reality-opts:
     public-key: ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo
     short-id: "4761ff99"
+- name: 'ARISTA #2'
+  type: vless
+  server: 45.92.161.22
+  port: 2053
+  uuid: 4b0f681b-16c7-449e-a9f3-e2fda6690633
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: addons.mozilla.org
+  reality-opts:
+    public-key: ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo
+    short-id: "4761ff99"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -72,6 +86,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
