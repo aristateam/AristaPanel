@@ -642,6 +642,297 @@ class SmartConfigMixer:
         return [group[position] for position in positions[:count]]
 
     @classmethod
+    def generate_source_sets(cls, group, required, max_candidates):
+        result = []
+        seen = set()
+        def add(sources):
+            if len(result) >= max_candidates or len(sources) != required:
+                return
+            key = "|".join(cls.get_source_identity(source) for source in sources)
+            if key not in seen:
+                seen.add(key)
+                result.append(sources)
+        limit = len(group) if math.isinf(max_candidates) else min(len(group), max(required, int(max_candidates) * required))
+        for index in range(max(0, limit - required + 1)):
+            add(group[index:index + required])
+        if len(result) < max_candidates and len(group) > required:
+            attempts = min(int(max_candidates) * 3 if not math.isinf(max_candidates) else len(group) * len(group), len(group) * len(group))
+            for _ in range(attempts):
+                if len(result) >= max_candidates:
+                    break
+                add(random.sample(group, required))
+        return result
+
+    @classmethod
+    def extract_transport(cls, source):
+        network = str(source.get("network") or source.get("type") or "tcp").strip().lower()
+        transport = {"network": network}
+        if network in {"ws", "httpupgrade", "splithttp"}:
+            transport.update({"host": source.get("host") or "", "path": cls.normalize_path(source.get("path") or "/")})
+        elif network == "grpc":
+            transport["serviceName"] = source.get("serviceName") or ""
+        elif network == "tcp":
+            transport["headerType"] = source.get("headerType") or ""
+        return transport
+
+    @classmethod
+    def combine_sources(cls, sources):
+        if not sources:
+            return None
+        protocol = sources[0].get("protocol")
+        required = cls.PROFILES.get(protocol, {}).get("sources")
+        if not required or len(sources) != required or any(item.get("protocol") != protocol for item in sources):
+            return None
+        if len({str(item.get("port")) for item in sources}) != 1 or len({cls.get_compatibility_key(item) for item in sources}) != 1:
+            return None
+        endpoint = sources[0]
+        if protocol == "vless":
+            identity, security, transport = sources[1], sources[2], sources[3]
+            result = {"protocol": protocol, "server": endpoint["server"], "port": endpoint["port"], "user": identity["user"], "tls": security.get("tls") or "", "sni": security.get("sni") or "", "fingerprint": security.get("fingerprint") or "chrome", "flow": security.get("flow") or "", "alpn": security.get("alpn") or "", "publicKey": security.get("publicKey") or "", "shortId": security.get("shortId") or "", "allowInsecure": security.get("allowInsecure") is True}
+            result.update(cls.extract_transport(transport))
+        elif protocol == "vmess":
+            identity, security, transport = sources[1], sources[2], sources[3]
+            result = {"protocol": protocol, "server": endpoint["server"], "port": endpoint["port"], "user": identity["user"], "tls": "tls" if cls.normalize_tls(security.get("tls") or endpoint.get("tls")) == "tls" else "", "sni": security.get("sni") or endpoint.get("sni") or "", "fingerprint": security.get("fingerprint") or endpoint.get("fingerprint") or "chrome", "alpn": security.get("alpn") or endpoint.get("alpn") or "", "network": transport.get("network") or endpoint.get("network") or "tcp", "type": transport.get("type") or endpoint.get("type") or "none", "host": transport.get("host") or endpoint.get("host") or "", "path": transport.get("path") or endpoint.get("path") or "", "serviceName": transport.get("serviceName") or endpoint.get("serviceName") or "", "headerType": transport.get("headerType") or endpoint.get("headerType") or "", "allowInsecure": security.get("allowInsecure") is True}
+            if result["network"] == "grpc" and result["serviceName"]:
+                result["path"] = result["path"] or result["serviceName"]
+        elif protocol == "trojan":
+            identity, security, transport = sources[1], sources[2], sources[3]
+            result = {"protocol": protocol, "server": endpoint["server"], "port": endpoint["port"], "user": identity["user"], "tls": "tls", "sni": security.get("sni") or endpoint.get("sni") or "", "fingerprint": security.get("fingerprint") or endpoint.get("fingerprint") or "chrome", "alpn": security.get("alpn") or endpoint.get("alpn") or "", "network": transport.get("network") or endpoint.get("network") or "tcp", "host": transport.get("host") or endpoint.get("host") or "", "path": transport.get("path") or endpoint.get("path") or "", "serviceName": transport.get("serviceName") or endpoint.get("serviceName") or "", "headerType": transport.get("headerType") or endpoint.get("headerType") or "", "allowInsecure": security.get("allowInsecure") is True}
+        elif protocol == "ss":
+            credentials, options = sources[1], sources[2]
+            result = {"protocol": protocol, "server": endpoint["server"], "port": endpoint["port"], "method": credentials.get("method") or "", "password": credentials.get("password") or "", "plugin": options.get("plugin") or credentials.get("plugin") or endpoint.get("plugin") or "", "pluginOpts": options.get("pluginOpts") or credentials.get("pluginOpts") or endpoint.get("pluginOpts") or ""}
+        else:
+            authentication, security, obfs = sources[1], sources[2], sources[3]
+            result = {"protocol": protocol, "server": endpoint["server"], "port": endpoint["port"], "user": authentication.get("user") or "", "sni": security.get("sni") or authentication.get("sni") or endpoint.get("sni") or "", "pinSHA256": security.get("pinSHA256") or authentication.get("pinSHA256") or endpoint.get("pinSHA256") or "", "obfs": obfs.get("obfs") or security.get("obfs") or endpoint.get("obfs") or "", "obfsPassword": obfs.get("obfsPassword") or security.get("obfsPassword") or endpoint.get("obfsPassword") or ""}
+        if protocol in {"vless", "vmess", "trojan"} and len({source.get("allowInsecure") is True for source in sources}) != 1:
+            return None
+        if protocol == "vless":
+            if len({cls.get_vless_security_type(source) for source in sources}) != 1 or len({str(source.get("network") or "tcp").strip().lower() for source in sources}) != 1 or len({str(source.get("flow") or "").strip().lower() for source in sources}) != 1:
+                return None
+        if not cls.validate(result):
+            return None
+        return cls.apply_lineage(result, sources)
+
+    @classmethod
+    def apply_lineage(cls, config, sources):
+        lineage = set()
+        for source in sources:
+            lineage.update(cls.normalize_sources(source.get("sources") or source.get("source")))
+        config["sources"] = sorted(lineage)
+        config["source"] = "mixed" if len(lineage) > 1 else next(iter(lineage), "")
+        return config
+
+    @classmethod
+    def validate(cls, config):
+        if not config or not cls.is_valid_server(config.get("server")) or not cls.is_valid_port(config.get("port")):
+            return False
+        return cls.is_eligible(config)
+
+    @classmethod
+    def validate_output(cls, value):
+        parsed = cls.parse_config(value)
+        return bool(parsed and cls.validate(parsed))
+
+    @classmethod
+    def build(cls, config, tag="Arista_Chain"):
+        protocol = config["protocol"]
+        if protocol == "vmess":
+            obj = {"v": "2", "ps": tag, "add": config["server"], "port": config["port"], "id": config["user"], "aid": "0", "scy": "auto", "net": config.get("network") or "tcp", "type": config.get("type") or "none", "host": config.get("host") or "", "path": config.get("path") or "", "tls": "tls" if config.get("tls") == "tls" else "", "sni": config.get("sni") or "", "fp": config.get("fingerprint") or "chrome"}
+            if config.get("alpn"):
+                obj["alpn"] = config["alpn"]
+            if config.get("allowInsecure") is True and config.get("tls") == "tls":
+                obj["allowInsecure"] = True
+            if config.get("network") == "grpc" and config.get("serviceName"):
+                obj["path"] = config["serviceName"]
+            encoded = base64.b64encode(json.dumps(obj, separators=(",", ":"), ensure_ascii=False).encode()).decode()
+            return "vmess://" + encoded
+        params = {}
+        network = config.get("network") or "tcp"
+        if protocol in {"vless", "trojan"}:
+            params["type"] = network
+            if protocol == "trojan":
+                params["security"] = "tls"
+            elif config.get("tls"):
+                params["security"] = config["tls"]
+            if config.get("sni"):
+                params["sni"] = config["sni"]
+            if config.get("fingerprint"):
+                params["fp"] = config["fingerprint"] if cls.is_valid_fingerprint(config["fingerprint"]) else "chrome"
+            if config.get("flow") and protocol == "vless":
+                params["flow"] = config["flow"]
+            if config.get("alpn"):
+                params["alpn"] = config["alpn"]
+            if config.get("allowInsecure") is True and (protocol == "trojan" or config.get("tls") == "tls"):
+                params["allowInsecure"] = "1"
+            if config.get("tls") == "reality" and protocol == "vless":
+                if not cls.is_valid_reality_public_key(config.get("publicKey")):
+                    return None
+                params["pbk"] = config["publicKey"].strip()
+                if config.get("shortId"):
+                    if not cls.is_valid_reality_short_id(config["shortId"]):
+                        return None
+                    params["sid"] = config["shortId"].strip().lower()
+            if network in {"ws", "httpupgrade", "splithttp"}:
+                path = cls.normalize_path(config.get("path") or "/")
+                if not cls.is_valid_path(path):
+                    return None
+                params["path"] = path
+                if config.get("host"):
+                    if not cls.is_valid_hostname(config["host"]):
+                        return None
+                    params["host"] = config["host"]
+            if network == "grpc" and config.get("serviceName"):
+                params["serviceName"] = config["serviceName"]
+            if network == "tcp" and config.get("headerType"):
+                params["headerType"] = config["headerType"]
+            return f"{protocol}://{quote(str(config['user']), safe='')}@{config['server']}:{config['port']}?{urlencode(params)}" + (f"#{quote(str(tag), safe='')}" if tag else "")
+        if protocol == "ss":
+            credentials = base64.urlsafe_b64encode(f"{config['method']}:{config['password']}".encode()).decode().rstrip("=")
+            if config.get("plugin"):
+                params["plugin"] = config["plugin"] + (f";{config['pluginOpts']}" if config.get("pluginOpts") else "")
+            query = "?" + urlencode(params) if params else ""
+            return f"ss://{credentials}@{config['server']}:{config['port']}{query}" + (f"#{quote(str(tag), safe='')}" if tag else "")
+        if protocol == "hysteria2":
+            for key, field in (("sni", "sni"), ("obfs", "obfs"), ("obfs-password", "obfsPassword"), ("pinSHA256", "pinSHA256")):
+                if config.get(field):
+                    params[key] = config[field]
+            query = "?" + urlencode(params) if params else ""
+            return f"hysteria2://{quote(str(config['user']), safe='')}@{config['server']}:{config['port']}{query}" + (f"#{quote(str(tag), safe='')}" if tag else "")
+        return None
+
+    @classmethod
+    def deduplicate(cls, configs):
+        seen = set()
+        result = []
+        for config in configs:
+            if not isinstance(config, str):
+                continue
+            key = config.strip().lower()
+            if key and key not in seen:
+                seen.add(key)
+                result.append(config)
+        return result
+
+    @classmethod
+    def mix(cls, configs, settings=None):
+        settings = dict(settings or {})
+        options = {
+            "maxCandidates": settings.get("maxCandidates", math.inf),
+            "removeDuplicates": settings.get("removeDuplicates") is not False,
+            "preserveOriginals": settings.get("preserveOriginals") is True,
+            "tag": settings.get("tag") or "Arista_Chain",
+            "source": cls.normalize_source(settings.get("source")),
+            "sources": cls.normalize_sources(settings.get("sources")),
+            "sniRotationEnabled": settings.get("sniRotationEnabled") is not False,
+            "sniRotationProbability": min(1, max(0, float(settings.get("sniRotationProbability", 0.75)))),
+            "sniPopularityPower": max(0.1, float(settings.get("sniPopularityPower", 1))),
+            "sniKeepOriginalWeight": max(0, float(settings.get("sniKeepOriginalWeight", 1.25))),
+            "sniMaxPoolSize": max(1, int(settings.get("sniMaxPoolSize", 16))),
+            "sniMinPopularity": max(1, float(settings.get("sniMinPopularity", 1)))
+        }
+        if options["source"] in {"telegram", "github"}:
+            options["sources"] = [options["source"]]
+        stats = {"input": len(configs) if isinstance(configs, list) else 0, "supported": 0, "eligible": 0, "groups": 0, "candidates": 0, "generated": 0, "valid": 0, "duplicates": 0, "rejected": 0, "sniPools": 0, "sniEligible": 0, "sniRotations": 0, "sniUnchanged": 0, "protocols": {}}
+        if not isinstance(configs, list) or len(configs) < 2:
+            originals = [item for item in configs or [] if isinstance(item, str) and item.strip()]
+            return {"configs": cls.deduplicate(originals) if options["preserveOriginals"] else originals, "lineage": {}, "stats": stats}
+        normalized = []
+        for item in configs:
+            parsed = cls.parse_config(item) if isinstance(item, str) else cls.from_parsed_config(item) if isinstance(item, dict) and ("valid" in item or "security" in item or "transport" in item) else cls.normalize_input(item) if isinstance(item, dict) else None
+            if not parsed:
+                continue
+            if not parsed.get("sources") and options["sources"]:
+                parsed["sources"] = list(options["sources"])
+            if not parsed.get("sources") and options["source"]:
+                parsed["sources"] = [options["source"]]
+            if parsed.get("sources"):
+                parsed["source"] = "mixed" if len(parsed["sources"]) > 1 else parsed["sources"][0]
+            normalized.append(parsed)
+        stats["supported"] = len(normalized)
+        for config in normalized:
+            protocol = config["protocol"]
+            stats["protocols"].setdefault(protocol, {"input": 0, "groups": 0, "generated": 0, "valid": 0})
+            stats["protocols"][protocol]["input"] += 1
+        eligible = [config for config in normalized if cls.is_eligible(config)]
+        stats["eligible"] = len(eligible)
+        if len(eligible) < 2:
+            originals = [item for item in configs if isinstance(item, str) and item.strip()]
+            return {"configs": cls.deduplicate(originals) if options["preserveOriginals"] else [], "lineage": {}, "stats": stats}
+        pools = cls.build_sni_pools(eligible, options) if options["sniRotationEnabled"] else {}
+        options["_sniPools"] = pools
+        stats["sniPools"] = len(pools)
+        stats["sniEligible"] = sum(len(entries) for entries in pools.values())
+        groups = cls.group_by_compatibility(eligible)
+        stats["groups"] = len(groups)
+        generated = []
+        lineage = {}
+        for group in groups:
+            protocol = group[0]["protocol"]
+            stats["protocols"].setdefault(protocol, {"input": 0, "groups": 0, "generated": 0, "valid": 0})
+            stats["protocols"][protocol]["groups"] += 1
+            required = cls.PROFILES[protocol]["sources"]
+            shuffled = cls.weighted_shuffle(group)
+            if protocol in {"vmess", "trojan"}:
+                source_sets = [cls.select_sources(shuffled, index, required) for index in range(min(len(shuffled), int(options["maxCandidates"]) if math.isfinite(options["maxCandidates"]) else len(shuffled)))]
+            else:
+                source_sets = cls.generate_source_sets(shuffled, required, options["maxCandidates"])
+            candidates = []
+            for source_set in source_sets:
+                if len(source_set) != required:
+                    continue
+                candidate = cls.combine_sources(source_set)
+                if candidate:
+                    candidate = cls.apply_smart_sni(candidate, source_set, options, stats)
+                if candidate and cls.validate(candidate):
+                    candidates.append(candidate)
+            stats["candidates"] += len(candidates)
+            for candidate in candidates:
+                output = cls.build(candidate, options["tag"])
+                if not output or not cls.validate_output(output):
+                    stats["rejected"] += 1
+                    continue
+                generated.append(output)
+                lineage[output] = {"source": candidate.get("source", ""), "sources": candidate.get("sources", [])}
+                stats["generated"] += 1
+                stats["protocols"][protocol]["generated"] += 1
+        final = generated
+        if options["removeDuplicates"]:
+            unique = cls.deduplicate(final)
+            stats["duplicates"] += len(final) - len(unique)
+            final = unique
+        if options["preserveOriginals"]:
+            originals = [item for item in configs if isinstance(item, str) and item.strip()]
+            merged = cls.deduplicate(originals + final)
+            stats["duplicates"] += len(originals) + len(final) - len(merged)
+            final = merged
+        stats["valid"] = len(final)
+        for item in final:
+            parsed = cls.parse_config(item)
+            if parsed:
+                protocol = parsed["protocol"]
+                stats["protocols"].setdefault(protocol, {"input": 0, "groups": 0, "generated": 0, "valid": 0})
+                stats["protocols"][protocol]["valid"] += 1
+        return {"configs": final, "lineage": {key: value for key, value in lineage.items() if key in final}, "stats": stats}
+
+    @classmethod
+    def read_configs(cls, filepath):
+        if not os.path.isfile(filepath):
+            return []
+        with open(filepath, "r", encoding="utf-8") as handle:
+            return [line.strip() for line in handle if line.strip() and not line.lstrip().startswith("#")]
+
+    @classmethod
+    def write_configs(cls, filepath, title, configs):
+        os.makedirs(os.path.dirname(filepath), exist_ok=True)
+        with open(filepath, "w", encoding="utf-8") as handle:
+            handle.write(f"# {title}\n")
+            handle.write(f"# Updated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+            handle.write(f"# Count: {len(configs)}\n\n")
+            handle.write("\n".join(configs))
+            if configs:
+                handle.write("\n")
+
+    @classmethod
     def generate_source(cls, source, input_root, output_root):
         category_data = {}
         for protocol in cls.PROTOCOLS:
