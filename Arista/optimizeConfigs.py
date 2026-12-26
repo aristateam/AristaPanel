@@ -166,7 +166,8 @@ def parse_config(raw):
         result["security_type"] = params.get("security", "none")
         result["sni"] = params.get("sni", "")
         result["fingerprint"] = params.get("fp") or params.get("fingerprint", "")
-        result["transport_type"] = params.get("type", "quic" if protocol == "hysteria2" else "tcp").lower()
+        if protocol != "ss":
+            result["transport_type"] = params.get("type", "quic" if protocol == "hysteria2" else "tcp").lower()
         result["host"] = params.get("host", "")
         result["path"] = params.get("path", "")
         result["obfs"] = params.get("obfs", "")
