@@ -173,13 +173,15 @@ class ConfigCombiner:
             else:
                 configs = self.read_configs(f"configs.txt/{source_name}/{category}.txt")
             unique_configs = self.deduplicate(configs)
-            category_dir = os.path.join(base_path, category)
-            os.makedirs(category_dir, exist_ok=True)
-            for filename in os.listdir(category_dir):
-                if filename.endswith(".txt") and filename[:-4].isdigit():
-                    os.remove(os.path.join(category_dir, filename))
+            legacy_dir = os.path.join(base_path, category)
+            if os.path.isdir(legacy_dir):
+                for filename in os.listdir(legacy_dir):
+                    if filename.endswith(".txt"):
+                        os.remove(os.path.join(legacy_dir, filename))
+                if not os.listdir(legacy_dir):
+                    os.rmdir(legacy_dir)
             self.write_config_file(
-                os.path.join(category_dir, "ALL.txt"),
+                os.path.join(base_path, f"{category}.txt"),
                 f"{source_name.upper()} - ALL - {category.upper()}",
                 unique_configs,
                 len(unique_configs),
@@ -268,10 +270,6 @@ class ConfigCombiner:
         
         for source in ["combined", "telegram", "github"]:
             base_dir = f"configs.txt/{source}"
-            for category in self.categories:
-                category_root = os.path.join(base_dir, f"{category}.txt")
-                if os.path.exists(category_root) and os.path.isfile(category_root):
-                    os.remove(category_root)
             all_root = os.path.join(base_dir, "all.txt")
             if os.path.exists(all_root) and os.path.isfile(all_root):
                 os.remove(all_root)
@@ -284,9 +282,9 @@ class ConfigCombiner:
             print(f"\\n📁 {source.upper()}/:")
             base_dir = f"configs.txt/{source}"
             for category in self.categories:
-                filepath = os.path.join(base_dir, category, "ALL.txt")
+                filepath = os.path.join(base_dir, f"{category}.txt")
                 if os.path.isfile(filepath):
-                    print(f"  {category}/ALL.txt")
+                    print(f"  {category}.txt")
             all_filepath = os.path.join(base_dir, "ALL", "ALL.txt")
             if os.path.isfile(all_filepath):
                 print("  ALL/ALL.txt")
