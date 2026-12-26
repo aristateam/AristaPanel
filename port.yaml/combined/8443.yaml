@@ -1,0 +1,3110 @@
+# COMBINED - Port 8443
+# Updated: 2026-12-26 08:27:31
+# Count: 200
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+  - 178.22.122.100
+  - 185.51.200.2
+  - 10.202.10.202
+  nameserver:
+  - https://dns.shecan.ir/dns-query
+  - https://dns.403.online/dns-query
+  - https://dns.begzar.ir/dns-query
+  - tls://dns.shecan.ir
+  - tls://dns.403.online
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  - tls://1.1.1.1
+  - tls://8.8.8.8
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: true
+  sniff:
+    TLS:
+      ports:
+      - 443
+      - 8443
+    HTTP:
+      ports:
+      - 80
+      - 8080
+      - 8880
+    QUIC:
+      ports:
+      - 443
+      - 8443
+rules:
+- MATCH,🎯 ARISTA CORE
+proxies:
+- name: 'T.ME: @aristapanel #1'
+  type: vmess
+  server: 188.114.96.3
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #2'
+  type: vmess
+  server: chatgpt.com
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #3'
+  type: vmess
+  server: 172.67.161.144
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #4'
+  type: vmess
+  server: 188.114.99.137
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #5'
+  type: vmess
+  server: 188.114.96.3
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 188.114.96.3
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #6'
+  type: vmess
+  server: 104.21.57.84
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #7'
+  type: vmess
+  server: 104.21.91.53
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.21.91.53
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #8'
+  type: vmess
+  server: 104.18.0.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #9'
+  type: vmess
+  server: 104.24.0.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.24.0.1
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #10'
+  type: vmess
+  server: 188.114.99.137
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 188.114.99.137
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #11'
+  type: vmess
+  server: 172.64.80.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #12'
+  type: vmess
+  server: 104.17.77.77
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #13'
+  type: vmess
+  server: 172.64.80.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+- name: 'T.ME: @aristapanel #14'
+  type: vmess
+  server: 172.67.167.78
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #15'
+  type: vmess
+  server: 104.24.0.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #16'
+  type: vmess
+  server: 104.21.91.53
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #17'
+  type: vmess
+  server: 104.17.77.77
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.17.77.77
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #18'
+  type: vmess
+  server: 104.26.0.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #19'
+  type: vmess
+  server: chatgpt.com
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: chatgpt.com
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #20'
+  type: vmess
+  server: 104.16.0.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.16.0.1
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #21'
+  type: vmess
+  server: 172.64.80.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 172.64.80.1
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #22'
+  type: vmess
+  server: 172.67.161.144
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 172.67.161.144
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #23'
+  type: vmess
+  server: 104.21.57.84
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.21.57.84
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #24'
+  type: vmess
+  server: 172.64.155.209
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 172.64.155.209
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #25'
+  type: vmess
+  server: 162.159.140.245
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #26'
+  type: vmess
+  server: 45.131.4.255
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #27'
+  type: vmess
+  server: 45.131.4.255
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+- name: 'T.ME: @aristapanel #28'
+  type: vmess
+  server: 104.18.0.181
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.18.0.181
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #29'
+  type: vmess
+  server: 104.27.0.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.27.0.1
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #30'
+  type: vmess
+  server: 104.18.37.116
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.18.37.116
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #31'
+  type: vmess
+  server: 104.21.0.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.21.0.1
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #32'
+  type: vmess
+  server: 104.18.0.1
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 64
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.18.0.1
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #33'
+  type: vmess
+  server: 172.67.167.78
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 172.67.167.78
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'T.ME: @aristapanel #34'
+  type: vmess
+  server: 104.17.77.77
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+- name: 'T.ME: @aristapanel #35'
+  type: vmess
+  server: 104.19.250.20
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+- name: 'T.ME: @aristapanel #36'
+  type: vmess
+  server: 172.67.167.78
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+- name: 'T.ME: @aristapanel #37'
+  type: vmess
+  server: 172.67.84.174
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+- name: 'ARISTA #38'
+  type: vless
+  server: 167.17.64.218
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'ARISTA #39'
+  type: vless
+  server: 23.162.152.26
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'ARISTA #40'
+  type: vless
+  server: 104.17.145.43
+  port: 8443
+  uuid: 9955847f-fa71-4179-8123-1a30c275f51a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: uk.safebridge.ir
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: uk.safebridge.ir
+- name: 'ARISTA #41'
+  type: vless
+  server: 179.253.160.51
+  port: 8443
+  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: nl20.zelviroi.org
+  reality-opts:
+    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
+    short-id: "d81829213f791f06"
+- name: 'ARISTA #42'
+  type: vless
+  server: 103.27.157.221
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: de2.relayhub.icu
+- name: 'ARISTA #43'
+  type: vless
+  server: 132.243.65.220
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ee3.relayhub.icu
+- name: 'ARISTA #44'
+  type: vless
+  server: 132.243.65.220
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: 132.243.65.220
+- name: 'ARISTA #45'
+  type: vless
+  server: 185.241.211.36
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: us2.relayhub.icu
+- name: 'ARISTA #46'
+  type: vless
+  server: 132.243.65.76
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: ee2.relaysurf.icu
+- name: 'ARISTA #47'
+  type: vless
+  server: 43.165.5.26
+  port: 8443
+  uuid: 745ea82b-6b0b-4e43-9647-1e395cfe7b52
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: PazJ-i3AKotXVHr9rXwoh2Yb6oBUNED5AlVJi7ZwuGA
+    short-id: "3a6b5256"
+- name: 'T.ME: @aristapanel #48'
+  type: vless
+  server: 132.243.65.36
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: ee1.relayhub.icu
+- name: 'T.ME: @aristapanel #49'
+  type: vless
+  server: 81.177.220.97
+  port: 8443
+  uuid: 9acefc01-f649-42f8-a09e-9d62414f140b
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: ios
+  servername: s3.storage.selcloud.ru
+  reality-opts:
+    public-key: XRhDQ9GSGfSQ_A_c8eIwgVmCu78XUHq49f3xbpvB2Xc
+    short-id: "5ae2728a338a03ce"
+- name: 'T.ME: @aristapanel #50'
+  type: vless
+  server: 31.58.46.81
+  port: 8443
+  uuid: 61256f14-a0a7-5bbe-864d-af285fb94799
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: lsm.lv
+  reality-opts:
+    public-key: xs_cgkZ8npeVh9BcygN5ubWVbJreqg5kq0qftxNXcn0
+    short-id: "2213b3d6"
+- name: 'T.ME: @aristapanel #51'
+  type: vless
+  server: 172.99.189.174
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #52'
+  type: vless
+  server: 167.17.64.182
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #53'
+  type: vless
+  server: us1.relaysurf.icu
+  port: 8443
+  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: us1.relaysurf.icu
+- name: 'T.ME: @aristapanel #54'
+  type: vless
+  server: 167.17.64.91
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #55'
+  type: vless
+  server: 23.162.152.214
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #56'
+  type: vless
+  server: austria3.tofreedom.ru
+  port: 8443
+  uuid: 0cbc7167-5ac4-54f0-a4b9-f5c72dc77bc7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: austria3.tofreedom.ru
+- name: 'T.ME: @aristapanel #57'
+  type: vless
+  server: 187.52.41.236
+  port: 8443
+  uuid: c7e6ab00-89dd-48b5-acf0-759eb3ade519
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: 187.52.41.236
+  reality-opts:
+    public-key: y7hllauNd5lt5j1z0tgMDMC8zewvaRJ-O8d2ZlXKi0w
+    short-id: "28365f84b6d34939"
+- name: 'T.ME: @aristapanel #58'
+  type: vless
+  server: 172.99.189.110
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #59'
+  type: vless
+  server: 172.99.189.142
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #60'
+  type: vless
+  server: 172.99.189.184
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #61'
+  type: vless
+  server: 149.22.91.238
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #62'
+  type: vless
+  server: 172.99.189.192
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #63'
+  type: vless
+  server: 172.99.189.239
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #64'
+  type: vless
+  server: 172.99.189.151
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #65'
+  type: vless
+  server: 31.77.248.223
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: fi1.relaysurf.icu
+- name: 'T.ME: @aristapanel #66'
+  type: vless
+  server: 167.17.64.218
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #67'
+  type: vless
+  server: 172.99.189.129
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #68'
+  type: vless
+  server: r9.pythonmakemigreat.wiki
+  port: 8443
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: stream.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+- name: 'T.ME: @aristapanel #69'
+  type: vless
+  server: fi2.relayhub.icu
+  port: 8443
+  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: fi2.relayhub.icu
+- name: 'T.ME: @aristapanel #70'
+  type: vless
+  server: 167.17.64.132
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #71'
+  type: vless
+  server: 103.27.157.212
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: de1.relaysurf.icu
+- name: 'T.ME: @aristapanel #72'
+  type: vless
+  server: 149.88.107.38
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #73'
+  type: vless
+  server: 172.99.189.167
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #74'
+  type: vless
+  server: r8.pythonmakemigreat.wiki
+  port: 8443
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: cdn.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+- name: 'T.ME: @aristapanel #75'
+  type: vless
+  server: 172.99.189.219
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #76'
+  type: vless
+  server: r7.pythonmakemigreat.wiki
+  port: 8443
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: edge
+  servername: cdn.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: "40a4b9403abe554c"
+- name: 'T.ME: @aristapanel #77'
+  type: vless
+  server: 79.110.54.6
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #78'
+  type: vless
+  server: 45.88.182.244
+  port: 8443
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: stream.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+- name: 'T.ME: @aristapanel #79'
+  type: vless
+  server: 138.199.55.236
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #80'
+  type: vless
+  server: 172.99.189.175
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #81'
+  type: vless
+  server: 172.99.189.212
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #82'
+  type: vless
+  server: 152.233.5.178
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #83'
+  type: vless
+  server: kx7.pythonmakemigreat.wiki
+  port: 8443
+  uuid: f8d52ece-fad4-478d-875d-df6eed3befa7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: cdn.study.golangwikito.cfd
+  reality-opts:
+    public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
+    short-id: "40a4b9403abe554c"
+- name: 'T.ME: @aristapanel #84'
+  type: vless
+  server: 138.199.55.237
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #85'
+  type: vless
+  server: 172.99.189.190
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #86'
+  type: vless
+  server: 23.157.40.70
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #87'
+  type: vless
+  server: 172.99.189.113
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #88'
+  type: vless
+  server: 172.99.189.7
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #89'
+  type: vless
+  server: 167.17.64.14
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #90'
+  type: vless
+  server: 167.17.64.16
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #91'
+  type: vless
+  server: 167.17.64.19
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #92'
+  type: vless
+  server: 172.99.189.98
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #93'
+  type: vless
+  server: 167.17.64.122
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #94'
+  type: vless
+  server: 66.163.125.120
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #95'
+  type: vless
+  server: 103.27.157.226
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: de3.relaysurf.icu
+- name: 'T.ME: @aristapanel #96'
+  type: vless
+  server: 5.231.240.131
+  port: 8443
+  uuid: 11b8205b-0c7a-4d53-afcb-f2f06b8b9fdf
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: storage.yandex.ru
+  reality-opts:
+    public-key: 3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4
+    short-id: "9f3c71a2b8d4e5f6"
+- name: 'T.ME: @aristapanel #97'
+  type: vless
+  server: 132.243.221.104
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: nl3.relayhub.icu
+- name: 'T.ME: @aristapanel #98'
+  type: vless
+  server: 132.243.221.139
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: nl2.relaysurf.icu
+- name: 'T.ME: @aristapanel #99'
+  type: vless
+  server: 164.138.2.35
+  port: 8443
+  uuid: 5d01aab9-4daf-4d0b-b4b7-467774895419
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: apple.com
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+    short-id: "6ba85179e30d4fc2"
+- name: 'T.ME: @aristapanel #100'
+  type: vless
+  server: 185.103.164.69
+  port: 8443
+  uuid: 43875cea-4940-4e9c-8362-b3858171968f
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: ch3.skskks.top
+  reality-opts:
+    public-key: M3x6rOCRV1qFgISa8a5Y6mozNUqya0Spy83yQGfStkY
+    short-id: "81628ceb"
+- name: 'T.ME: @aristapanel #101'
+  type: vless
+  server: ch3.skskks.top
+  port: 8443
+  uuid: 43875cea-4940-4e9c-8362-b3858171968f
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ch3.skskks.top
+  reality-opts:
+    public-key: M3x6rOCRV1qFgISa8a5Y6mozNUqya0Spy83yQGfStkY
+    short-id: "81628ceb"
+- name: 'T.ME: @aristapanel #102'
+  type: vless
+  server: 216.106.178.169
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #103'
+  type: vless
+  server: 167.17.64.182
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #104'
+  type: vless
+  server: 82.40.62.137
+  port: 8443
+  uuid: d7111544-b755-5ee9-9e1e-97faf99bc6a0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: pl.illusion-vpn.ru
+  reality-opts:
+    public-key: CrczD7yTgleZrusuQSxwWtW9UB6xdwLbz-36XUsIf3A
+    short-id: "52c92aac1925af3b"
+- name: 'T.ME: @aristapanel #105'
+  type: vless
+  server: 185.120.136.187
+  port: 8443
+  uuid: ee77291e-68c9-4eb8-8da0-53fe8350077d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: bunny.net
+  reality-opts:
+    public-key: 92bt1gYq9EAz3SSOtKDrmqnbetNcaStEDicwrFg0_Rc
+- name: 'T.ME: @aristapanel #106'
+  type: vless
+  server: 38.107.226.172
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #107'
+  type: vless
+  server: wrab.live
+  port: 8443
+  uuid: bfe1475f-c50c-458e-b95c-7537cb06025c
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: wrab.live
+  reality-opts:
+    public-key: tGPqiaIg1iOEZUy-UQhyNsOHD5ACi8Wx6NCQ7PmDFHQ
+    short-id: "bbc79c335c1985a1"
+- name: 'T.ME: @aristapanel #108'
+  type: vless
+  server: 38.86.135.158
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #109'
+  type: vless
+  server: okeuzucqcr.liberty-nodes.online
+  port: 8443
+  uuid: bfe1475f-c50c-458e-b95c-7537cb06025c
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: eu9td9euvf.samsung.com
+  reality-opts:
+    public-key: dQX4kiGNJiB7zrun7Fx3ZYN447_IRaPHlVm1ysM2lBY
+    short-id: "dbceee074705f13f"
+- name: 'T.ME: @aristapanel #110'
+  type: vless
+  server: 38.107.226.5
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #111'
+  type: vless
+  server: 167.17.64.14
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #112'
+  type: vless
+  server: 132.243.65.76
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: ee2.relaysurf.icu
+- name: 'T.ME: @aristapanel #113'
+  type: vless
+  server: test12.mint-delta.test-cdn-kkk.com
+  port: 8443
+  uuid: 630f82e2-b4bf-4733-94ed-be320b6880fc
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: kz.lizeg.ru
+  reality-opts:
+    public-key: -tePObR3oZwGAUOb5kqTYkNWl6rtUKl0RFuzuu06wgw
+    short-id: "50"
+- name: 'T.ME: @aristapanel #114'
+  type: vless
+  server: 167.17.64.122
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #115'
+  type: vless
+  server: lqadsajiuz.liberty-nodes.online
+  port: 8443
+  uuid: bfe1475f-c50c-458e-b95c-7537cb06025c
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: r3rywu4rep.zoom.us
+  reality-opts:
+    public-key: nYrWjkzhBoGSNusIv7c-32q9M3-CmUcZRQT7WKURL0Y
+    short-id: "99bc67ffe37b513c"
+- name: 'T.ME: @aristapanel #116'
+  type: vless
+  server: 95.81.123.150
+  port: 8443
+  uuid: 3f053e97-3329-459c-bf20-d8c74ca7d03a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: make-academy.ru
+  reality-opts:
+    public-key: oRgfT_i7AzI-jnMtdxD1rUTQPTYZYQT2azgGN4xyMWs
+    short-id: "11fabcaec9235f38"
+- name: 'T.ME: @aristapanel #117'
+  type: vless
+  server: 204.115.18.151
+  port: 8443
+  uuid: 8d235a6e-1f0a-4960-987f-24c488d39877
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: hk01.static-s3.org
+  reality-opts:
+    public-key: l2LZUHHMVVbZwaIhBlMr-Vdpfo7I6_oFyOQdgZywOjI
+    short-id: "2fa9b0474b689aff"
+- name: 'T.ME: @aristapanel #118'
+  type: vless
+  server: 172.99.189.142
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #119'
+  type: vless
+  server: 46.105.222.153
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #120'
+  type: vless
+  server: fi2.relayhub.icu
+  port: 8443
+  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: fi2.relayhub.icu
+- name: 'T.ME: @aristapanel #121'
+  type: vless
+  server: 141.94.154.95
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #122'
+  type: vless
+  server: 135.126.18.11
+  port: 8443
+  uuid: 8d235a6e-1f0a-4960-987f-24c488d39877
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: fr.static-s3.org
+  reality-opts:
+    public-key: J6mIdFX4vQDp7UrqzuqaiIkiWu8MGFI1cgM7URcf50E
+    short-id: "e0ac34bb304ec6e5"
+- name: 'T.ME: @aristapanel #123'
+  type: vless
+  server: 31.59.206.80
+  port: 8443
+  uuid: 8d235a6e-1f0a-4960-987f-24c488d39877
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: pl.global-cdn.org
+  reality-opts:
+    public-key: OZaNuMUdX0tzWjUWPp3YrHRfBDhtzkdYfvO676AMES4
+    short-id: "94bb4bb304c3eaf7"
+- name: 'T.ME: @aristapanel #124'
+  type: vless
+  server: 138.199.55.247
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #125'
+  type: vless
+  server: 172.99.189.212
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #126'
+  type: vless
+  server: 43.165.5.26
+  port: 8443
+  uuid: 745ea82b-6b0b-4e43-9647-1e395cfe7b52
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: PazJ-i3AKotXVHr9rXwoh2Yb6oBUNED5AlVJi7ZwuGA
+    short-id: "3a6b5256"
+- name: 'T.ME: @aristapanel #127'
+  type: vless
+  server: 167.17.64.16
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #128'
+  type: vless
+  server: 132.243.65.220
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: ee3.relayhub.icu
+- name: 'T.ME: @aristapanel #129'
+  type: vless
+  server: 57.129.76.106
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #130'
+  type: vless
+  server: 57.129.76.107
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #131'
+  type: vless
+  server: 31.77.248.170
+  port: 8443
+  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: fi2.relayhub.icu
+- name: 'T.ME: @aristapanel #132'
+  type: vless
+  server: 83.243.86.215
+  port: 8443
+  uuid: c53ea5e9-ed8b-4990-805d-7f1d6451426c
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: durov.sky-vault.top
+  reality-opts:
+    public-key: fSVfR9NB-6J6smrZlavi0GWd8JfDh0aXuEkKbtuFzUI
+    short-id: "3cbc3d737fb9c4af"
+- name: 'T.ME: @aristapanel #133'
+  type: vless
+  server: bsjnkyugjf.liberty-nodes.online
+  port: 8443
+  uuid: bfe1475f-c50c-458e-b95c-7537cb06025c
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: buh7hf57x7.spotify.com
+  reality-opts:
+    public-key: 3L3i_4b1jo-cCwx3TwIEjjOxQIMm6ysblH3AvTlvgBk
+    short-id: "6ab35813f22b9cea"
+- name: 'T.ME: @aristapanel #134'
+  type: vless
+  server: 149.22.91.238
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #135'
+  type: vless
+  server: 167.17.64.176
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #136'
+  type: vless
+  server: 172.99.189.174
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #137'
+  type: vless
+  server: 172.99.189.87
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #138'
+  type: vless
+  server: 167.17.64.154
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #139'
+  type: vless
+  server: 88.218.92.157
+  port: 8443
+  uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: v2n4.11676767.xyz
+  ws-opts:
+    path: /resource/topics
+    headers:
+      Host: v2n4.11676767.xyz
+- name: 'T.ME: @aristapanel #140'
+  type: vless
+  server: bla-bla-bl.anti-zapret.com
+  port: 8443
+  uuid: ca3dc010-2348-eac4-9dae-98fec02c6e46
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: bla-bla-bl.anti-zapret.com
+  reality-opts:
+    public-key: 0AVsyS7udTbxKRdSyQ2rtFC63icDQOVWq8FvAhhU-WY
+    short-id: "cbb0a5c1dc905505"
+- name: 'T.ME: @aristapanel #141'
+  type: vless
+  server: 132.243.212.124
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: pl2.relaysurf.icu
+- name: 'T.ME: @aristapanel #142'
+  type: vless
+  server: fqbzefkvoz.liberty-nodes.online
+  port: 8443
+  uuid: bfe1475f-c50c-458e-b95c-7537cb06025c
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: r8njrnycxb.rzd.ru
+  reality-opts:
+    public-key: DyaJbQTstATDS6roBW3zGNndY4NmGmGiO0Nxr-pD4gU
+    short-id: "0ec4d5ef7c4d209c"
+- name: 'T.ME: @aristapanel #143'
+  type: vless
+  server: 154.36.153.151
+  port: 8443
+  uuid: 13e75cb1-c454-4a38-bbac-27b8a58fe656
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: www.softbank.jp
+  reality-opts:
+    public-key: eLVAr1LEZ0QYpGmtA8GnXXOxQaQVP5y88luM0NuA-xk
+    short-id: "276121bacb81bfa0"
+- name: 'T.ME: @aristapanel #144'
+  type: vless
+  server: 107.158.254.10
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #145'
+  type: vless
+  server: 209.133.221.242
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #146'
+  type: vless
+  server: 31.77.248.223
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: fi1.relaysurf.icu
+- name: 'T.ME: @aristapanel #147'
+  type: vless
+  server: 167.17.64.91
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #148'
+  type: vless
+  server: 172.99.189.167
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #149'
+  type: vless
+  server: 83.98.128.229
+  port: 8443
+  uuid: 8d235a6e-1f0a-4960-987f-24c488d39877
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: de3.global-cdn.org
+  reality-opts:
+    public-key: pqUeZVU7Mzz85Sv89bpDfW9IAS-dm1dAGeGnlh0gOCc
+    short-id: "063075dd66801fc5"
+- name: 'T.ME: @aristapanel #150'
+  type: vless
+  server: 150.251.142.174
+  port: 8443
+  uuid: 98f12cc3-a513-415a-a3f1-6627f3d9c4e3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: ligastavok.ru
+  reality-opts:
+    public-key: kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10
+    short-id: "f28145401b4f633a"
+- name: 'T.ME: @aristapanel #151'
+  type: vless
+  server: 153.52.79.138
+  port: 8443
+  uuid: b648ba8d-7e13-411c-92ab-3284456c3821
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: vandrel.cloud
+  reality-opts:
+    public-key: cynncQk7kKzEQaExg-FN7pMqFaZPSXEi_Ggy7AXXmVg
+    short-id: "3f8ad1"
+- name: 'T.ME: @aristapanel #152'
+  type: vless
+  server: 167.17.64.42
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #153'
+  type: vless
+  server: 57.129.76.128
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #154'
+  type: vless
+  server: 132.243.65.36
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: ee1.relayhub.icu
+- name: 'T.ME: @aristapanel #155'
+  type: vless
+  server: kxwcsgtuvk.liberty-nodes.online
+  port: 8443
+  uuid: bfe1475f-c50c-458e-b95c-7537cb06025c
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: y57x5jwq1m.x5.ru
+  reality-opts:
+    public-key: ur0hPeVOiN-1EwdJKQ7sLa8kDNMmkLuxt5v7epB6_2c
+    short-id: "2db2f7357d0b7b54"
+- name: 'T.ME: @aristapanel #156'
+  type: vless
+  server: 48.102.252.190
+  port: 8443
+  uuid: 33a7199e-fa83-4823-9311-1c5283fcc861
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: 48.102.252.190
+  ws-opts:
+    path: /H6hPp7J5NUFQQD2sC5rKgQ
+- name: 'T.ME: @aristapanel #157'
+  type: vless
+  server: 92.118.206.218
+  port: 8443
+  uuid: c53ea5e9-ed8b-4990-805d-7f1d6451426c
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: dur.sky-vault.top
+  reality-opts:
+    public-key: fSVfR9NB-6J6smrZlavi0GWd8JfDh0aXuEkKbtuFzUI
+    short-id: "3cbc3d737fb9c4af"
+- name: 'T.ME: @aristapanel #158'
+  type: vless
+  server: 154.12.53.59
+  port: 8443
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: unsafe
+  servername: jp3.yohototo.top
+  ws-opts:
+    path: /tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 'T.ME: @aristapanel #159'
+  type: vless
+  server: 154.12.53.59
+  port: 8443
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: unsafe
+  servername: jp3.yohototo.top
+  ws-opts:
+    path: tyxyws
+    headers:
+      Host: jp3.yohototo.top
+- name: 'T.ME: @aristapanel #160'
+  type: vless
+  server: xinnusvpn.duckdns.org
+  port: 8443
+  uuid: c90395e6-2140-47ad-a54d-9b166729d3ef
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: xinnusvpn.duckdns.org
+  ws-opts:
+    path: /wsnl
+- name: 'T.ME: @aristapanel #161'
+  type: vless
+  server: xinnusvpn.duckdns.org
+  port: 8443
+  uuid: c90395e6-2140-47ad-a54d-9b166729d3ef
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: ios
+  servername: xinnusvpn.duckdns.org
+  ws-opts:
+    path: /wsnl
+    headers:
+      Host: xinnusvpn.duckdns.org
+- name: 'T.ME: @aristapanel #162'
+  type: vless
+  server: 104.24.181.93
+  port: 8443
+  uuid: 50414e45-4c5f-5a45-5553-02f655f579ee
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: unsafe
+  servername: swzwi9e2ucjs.ofkqzf-g24wjgkhd31.workers.dev
+  ws-opts:
+    path: /stream/PANEL_ZEUS/02f655f579ee
+    headers:
+      Host: swzwi9e2ucjs.ofkqzf-g24wjgkhd31.workers.dev
+- name: 'T.ME: @aristapanel #163'
+  type: vless
+  server: 74m6p37e.easyiran.org
+  port: 8443
+  uuid: 849b0eac-dbdb-42a5-9812-d6e8f8e142f7
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: 74m6p37e.easyiran.org
+  ws-opts:
+    path: /
+    headers:
+      Host: 74m6p37e.easyiran.org
+- name: 'T.ME: @aristapanel #164'
+  type: vless
+  server: 172.67.177.146
+  port: 8443
+  uuid: 50414e45-4c5f-5a45-5553-02f655f579ee
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: edge
+  servername: swzwi9e2ucjs.ofkqzf-g24wjgkhd31.workers.dev
+  ws-opts:
+    path: /stream/PANEL_ZEUS/02f655f579ee
+    headers:
+      Host: swzwi9e2ucjs.ofkqzf-g24wjgkhd31.workers.dev
+- name: 'T.ME: @aristapanel #165'
+  type: vless
+  server: 31.59.169.9
+  port: 8443
+  uuid: 5b422ca3-79c1-489e-bf54-f9cfa937749d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: de1.seliora.ru
+  reality-opts:
+    public-key: 5ZZ_TGKKm0MyxXKhzkjH3M-qp7I2sfm0HfyeBDD49W8
+    short-id: "7f3a9c1e5b8d2460"
+- name: 'T.ME: @aristapanel #166'
+  type: vless
+  server: www.speedtest.net
+  port: 8443
+  uuid: 7eb360e0-3bf4-000D-9192-ca25a2f54b73
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ng1.talanetwork.eu.org
+  ws-opts:
+    path: /sg-melbi?ed#TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: ng1.talanetwork.eu.org
+- name: 'T.ME: @aristapanel #167'
+  type: vless
+  server: host.taghvimtime.ir
+  port: 8443
+  uuid: 90c08c98-7ec8-4fab-da36-cf140d18c708
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: host.taghvimtime.ir
+- name: 'T.ME: @aristapanel #168'
+  type: vless
+  server: 31.76.71.159
+  port: 8443
+  uuid: c96f941e-dd8a-006e-89d5-740b79202ed0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: x5club.ru
+  reality-opts:
+    public-key: 7T9ZSCdUh4IUlx17R1Vbzk8kjiopA3j5mI7-inh6aQU
+    short-id: "187eea0acfb7f778"
+- name: 'T.ME: @aristapanel #169'
+  type: vless
+  server: 172.67.155.65
+  port: 8443
+  uuid: e6df2095-a73c-4043-8693-8d5a03686870
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: lucasjow.us.ci
+  ws-opts:
+    path: /cart/docs/www/proxyip
+    headers:
+      Host: lucasjow.us.ci
+- name: 'T.ME: @aristapanel #170'
+  type: vless
+  server: fi-1.tiptop-1.top
+  port: 8443
+  uuid: ea1fb226-a033-4999-9f86-49ec57629c0d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: fi-1.tiptop-1.top
+- name: 'T.ME: @aristapanel #171'
+  type: vless
+  server: fr-1.tiptop-1.top
+  port: 8443
+  uuid: ea1fb226-a033-4999-9f86-49ec57629c0d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: fr-1.tiptop-1.top
+- name: 'T.ME: @aristapanel #172'
+  type: vless
+  server: gr-1.tiptop-1.top
+  port: 8443
+  uuid: ea1fb226-a033-4999-9f86-49ec57629c0d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: gr-1.tiptop-1.top
+- name: 'T.ME: @aristapanel #173'
+  type: vless
+  server: pl.tiptop-1.top
+  port: 8443
+  uuid: ea1fb226-a033-4999-9f86-49ec57629c0d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: pl.tiptop-1.top
+- name: 'T.ME: @aristapanel #174'
+  type: vless
+  server: us-tun.tiptop-1.top
+  port: 8443
+  uuid: ea1fb226-a033-4999-9f86-49ec57629c0d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: us-tun.tiptop-1.top
+- name: 'T.ME: @aristapanel #175'
+  type: vless
+  server: node-uk.connectsuite.org
+  port: 8443
+  uuid: c08f0056-7a6d-4931-813b-aaa3cdd00aed
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: node-uk.connectsuite.org
+- name: 'T.ME: @aristapanel #176'
+  type: vless
+  server: 159.195.137.29
+  port: 8443
+  uuid: 2ae1bbd2-dd81-4737-bbec-6a8c1c74e8f1
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: sellflow.org
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+- name: 'T.ME: @aristapanel #177'
+  type: vless
+  server: 104.21.74.214
+  port: 8443
+  uuid: 469bc714-57c1-4091-8913-ff804b38bd3a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: maike-tison.briqivo.ir
+  ws-opts:
+    path: /
+- name: 'T.ME: @aristapanel #178'
+  type: vless
+  server: 188.114.97.8
+  port: 8443
+  uuid: d4d2d3f3-9dec-4e8f-8daf-145ecac96e66
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: cRIMSON-LeAf-7E45.hzhdUuEBFjDCB.workERs.DEv
+  ws-opts:
+    path: /eyJqdW5rIjoiODgwQ1AwWDV0MnFTRWE1cCIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
+    headers:
+      Host: crimson-leaf-7e45.hzhduuebfjdcb.workers.dev
+- name: 'ARISTA #179'
+  type: trojan
+  server: 107.174.218.92
+  port: 8443
+  password: dHv013vydkcElOjBP24jhj
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 107.174.218.92
+  client-fingerprint: chrome
+- name: 'T.ME: @aristapanel #180'
+  type: trojan
+  server: 107.174.218.92
+  port: 8443
+  password: dHv013vydkcElOjBP24jhj
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 107.174.218.92
+- name: 'T.ME: @aristapanel #181'
+  type: trojan
+  server: www.wto.org
+  port: 8443
+  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: jiangjc.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: jiangjc.pages.dev
+- name: 'T.ME: @aristapanel #288'
+  type: ss
+  server: 16.8.9.3
+  port: 8443
+  cipher: aes-256-gcm
+  password: m13uRzJs5YfZXFkaPTuxYdI8Ee+4nvvg
+  udp: true
+  tcp-fast-open: true
+- name: 'T.ME: @aristapanel #302'
+  type: hysteria2
+  server: 16.216.65.131
+  port: 8443
+  password: 2EeD-bWmZtzgHNfxBnUGWwwBOhPym0NjGkYVqOn8dvEIuTy6
+  sni: 16.216.65.131
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #303'
+  type: hysteria2
+  server: 43.156.36.253
+  port: 8443
+  password: WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0
+  sni: 43.156.36.253
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #304'
+  type: hysteria2
+  server: 47.89.232.46
+  port: 8443
+  password: 4afd4e1b1b0edd429b10d800a1cf64a7
+  sni: hysteria2.local%2cus
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #305'
+  type: hysteria2
+  server: 205.237.109.162
+  port: 8443
+  password: Oz_Kx9342gefwJ89x3_M9z32kzf9KJq003_s
+  sni: hopp-netherland-new.dynuddns.net
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #306'
+  type: hysteria2
+  server: 205.237.109.163
+  port: 8443
+  password: Oz_Kx9342gefwJ89x3_M9z32kzf9KJq003_s
+  sni: hopp-netherland-new.dynuddns.net
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #307'
+  type: hysteria2
+  server: 82.38.60.15
+  port: 8443
+  password: VB92_Ka9qwef143K_L23K1hz3_bF_Hz62uT_Bn1_sC
+  sni: hopp-us.yyuyy.com
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #308'
+  type: hysteria2
+  server: 222.167.212.81
+  port: 8443
+  password: h_B9x3942fJ9x_Kpx3914KQ_nZ934HFg_rT
+  sni: hopp-legend-se.roxa.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #309'
+  type: hysteria2
+  server: 222.167.212.82
+  port: 8443
+  password: h_B9x3942fJ9x_Kpx3914KQ_nZ934HFg_rT
+  sni: hopp-legend-se.roxa.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #310'
+  type: hysteria2
+  server: 46.229.243.131
+  port: 8443
+  password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
+  sni: grape-turbo-fr.roxa.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #311'
+  type: hysteria2
+  server: 46.229.243.132
+  port: 8443
+  password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
+  sni: grape-turbo-fr.roxa.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #312'
+  type: hysteria2
+  server: 46.229.243.133
+  port: 8443
+  password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
+  sni: grape-turbo-fr.roxa.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #313'
+  type: hysteria2
+  server: 46.229.243.137
+  port: 8443
+  password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
+  sni: grape-turbo-fr.roxa.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #314'
+  type: hysteria2
+  server: 46.229.243.138
+  port: 8443
+  password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
+  sni: grape-turbo-fr.roxa.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #315'
+  type: hysteria2
+  server: 46.229.243.139
+  port: 8443
+  password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
+  sni: grape-turbo-fr.roxa.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #316'
+  type: hysteria2
+  server: 46.229.243.140
+  port: 8443
+  password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
+  sni: grape-turbo-fr.roxa.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #317'
+  type: hysteria2
+  server: 46.229.243.142
+  port: 8443
+  password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
+  sni: grape-turbo-fr.roxa.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #318'
+  type: hysteria2
+  server: 46.229.243.147
+  port: 8443
+  password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
+  sni: grape-turbo-fr.roxa.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'T.ME: @aristapanel #319'
+  type: hysteria2
+  server: 159.223.157.129
+  port: 8443
+  password: suAmQS9LlInNq4Wumh-FUF4GGlpgmG_g
+  sni: 159.223.157.129
+  skip-cert-verify: true
+  fast-open: true
+proxy-groups:
+- name: 🚀 ARISTA LOW LATENCY
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  timeout: 3000
+  proxies: &id001
+  - 'T.ME: @aristapanel #1'
+  - 'T.ME: @aristapanel #2'
+  - 'T.ME: @aristapanel #3'
+  - 'T.ME: @aristapanel #4'
+  - 'T.ME: @aristapanel #5'
+  - 'T.ME: @aristapanel #6'
+  - 'T.ME: @aristapanel #7'
+  - 'T.ME: @aristapanel #8'
+  - 'T.ME: @aristapanel #9'
+  - 'T.ME: @aristapanel #10'
+  - 'T.ME: @aristapanel #11'
+  - 'T.ME: @aristapanel #12'
+  - 'T.ME: @aristapanel #13'
+  - 'T.ME: @aristapanel #14'
+  - 'T.ME: @aristapanel #15'
+  - 'T.ME: @aristapanel #16'
+  - 'T.ME: @aristapanel #17'
+  - 'T.ME: @aristapanel #18'
+  - 'T.ME: @aristapanel #19'
+  - 'T.ME: @aristapanel #20'
+  - 'T.ME: @aristapanel #21'
+  - 'T.ME: @aristapanel #22'
+  - 'T.ME: @aristapanel #23'
+  - 'T.ME: @aristapanel #24'
+  - 'T.ME: @aristapanel #25'
+  - 'T.ME: @aristapanel #26'
+  - 'T.ME: @aristapanel #27'
+  - 'T.ME: @aristapanel #28'
+  - 'T.ME: @aristapanel #29'
+  - 'T.ME: @aristapanel #30'
+  - 'T.ME: @aristapanel #31'
+  - 'T.ME: @aristapanel #32'
+  - 'T.ME: @aristapanel #33'
+  - 'T.ME: @aristapanel #34'
+  - 'T.ME: @aristapanel #35'
+  - 'T.ME: @aristapanel #36'
+  - 'T.ME: @aristapanel #37'
+  - 'ARISTA #38'
+  - 'ARISTA #39'
+  - 'ARISTA #40'
+  - 'ARISTA #41'
+  - 'ARISTA #42'
+  - 'ARISTA #43'
+  - 'ARISTA #44'
+  - 'ARISTA #45'
+  - 'ARISTA #46'
+  - 'ARISTA #47'
+  - 'T.ME: @aristapanel #48'
+  - 'T.ME: @aristapanel #49'
+  - 'T.ME: @aristapanel #50'
+  - 'T.ME: @aristapanel #51'
+  - 'T.ME: @aristapanel #52'
+  - 'T.ME: @aristapanel #53'
+  - 'T.ME: @aristapanel #54'
+  - 'T.ME: @aristapanel #55'
+  - 'T.ME: @aristapanel #56'
+  - 'T.ME: @aristapanel #57'
+  - 'T.ME: @aristapanel #58'
+  - 'T.ME: @aristapanel #59'
+  - 'T.ME: @aristapanel #60'
+  - 'T.ME: @aristapanel #61'
+  - 'T.ME: @aristapanel #62'
+  - 'T.ME: @aristapanel #63'
+  - 'T.ME: @aristapanel #64'
+  - 'T.ME: @aristapanel #65'
+  - 'T.ME: @aristapanel #66'
+  - 'T.ME: @aristapanel #67'
+  - 'T.ME: @aristapanel #68'
+  - 'T.ME: @aristapanel #69'
+  - 'T.ME: @aristapanel #70'
+  - 'T.ME: @aristapanel #71'
+  - 'T.ME: @aristapanel #72'
+  - 'T.ME: @aristapanel #73'
+  - 'T.ME: @aristapanel #74'
+  - 'T.ME: @aristapanel #75'
+  - 'T.ME: @aristapanel #76'
+  - 'T.ME: @aristapanel #77'
+  - 'T.ME: @aristapanel #78'
+  - 'T.ME: @aristapanel #79'
+  - 'T.ME: @aristapanel #80'
+  - 'T.ME: @aristapanel #81'
+  - 'T.ME: @aristapanel #82'
+  - 'T.ME: @aristapanel #83'
+  - 'T.ME: @aristapanel #84'
+  - 'T.ME: @aristapanel #85'
+  - 'T.ME: @aristapanel #86'
+  - 'T.ME: @aristapanel #87'
+  - 'T.ME: @aristapanel #88'
+  - 'T.ME: @aristapanel #89'
+  - 'T.ME: @aristapanel #90'
+  - 'T.ME: @aristapanel #91'
+  - 'T.ME: @aristapanel #92'
+  - 'T.ME: @aristapanel #93'
+  - 'T.ME: @aristapanel #94'
+  - 'T.ME: @aristapanel #95'
+  - 'T.ME: @aristapanel #96'
+  - 'T.ME: @aristapanel #97'
+  - 'T.ME: @aristapanel #98'
+  - 'T.ME: @aristapanel #99'
+  - 'T.ME: @aristapanel #100'
+  - 'T.ME: @aristapanel #101'
+  - 'T.ME: @aristapanel #102'
+  - 'T.ME: @aristapanel #103'
+  - 'T.ME: @aristapanel #104'
+  - 'T.ME: @aristapanel #105'
+  - 'T.ME: @aristapanel #106'
+  - 'T.ME: @aristapanel #107'
+  - 'T.ME: @aristapanel #108'
+  - 'T.ME: @aristapanel #109'
+  - 'T.ME: @aristapanel #110'
+  - 'T.ME: @aristapanel #111'
+  - 'T.ME: @aristapanel #112'
+  - 'T.ME: @aristapanel #113'
+  - 'T.ME: @aristapanel #114'
+  - 'T.ME: @aristapanel #115'
+  - 'T.ME: @aristapanel #116'
+  - 'T.ME: @aristapanel #117'
+  - 'T.ME: @aristapanel #118'
+  - 'T.ME: @aristapanel #119'
+  - 'T.ME: @aristapanel #120'
+  - 'T.ME: @aristapanel #121'
+  - 'T.ME: @aristapanel #122'
+  - 'T.ME: @aristapanel #123'
+  - 'T.ME: @aristapanel #124'
+  - 'T.ME: @aristapanel #125'
+  - 'T.ME: @aristapanel #126'
+  - 'T.ME: @aristapanel #127'
+  - 'T.ME: @aristapanel #128'
+  - 'T.ME: @aristapanel #129'
+  - 'T.ME: @aristapanel #130'
+  - 'T.ME: @aristapanel #131'
+  - 'T.ME: @aristapanel #132'
+  - 'T.ME: @aristapanel #133'
+  - 'T.ME: @aristapanel #134'
+  - 'T.ME: @aristapanel #135'
+  - 'T.ME: @aristapanel #136'
+  - 'T.ME: @aristapanel #137'
+  - 'T.ME: @aristapanel #138'
+  - 'T.ME: @aristapanel #139'
+  - 'T.ME: @aristapanel #140'
+  - 'T.ME: @aristapanel #141'
+  - 'T.ME: @aristapanel #142'
+  - 'T.ME: @aristapanel #143'
+  - 'T.ME: @aristapanel #144'
+  - 'T.ME: @aristapanel #145'
+  - 'T.ME: @aristapanel #146'
+  - 'T.ME: @aristapanel #147'
+  - 'T.ME: @aristapanel #148'
+  - 'T.ME: @aristapanel #149'
+  - 'T.ME: @aristapanel #150'
+  - 'T.ME: @aristapanel #151'
+  - 'T.ME: @aristapanel #152'
+  - 'T.ME: @aristapanel #153'
+  - 'T.ME: @aristapanel #154'
+  - 'T.ME: @aristapanel #155'
+  - 'T.ME: @aristapanel #156'
+  - 'T.ME: @aristapanel #157'
+  - 'T.ME: @aristapanel #158'
+  - 'T.ME: @aristapanel #159'
+  - 'T.ME: @aristapanel #160'
+  - 'T.ME: @aristapanel #161'
+  - 'T.ME: @aristapanel #162'
+  - 'T.ME: @aristapanel #163'
+  - 'T.ME: @aristapanel #164'
+  - 'T.ME: @aristapanel #165'
+  - 'T.ME: @aristapanel #166'
+  - 'T.ME: @aristapanel #167'
+  - 'T.ME: @aristapanel #168'
+  - 'T.ME: @aristapanel #169'
+  - 'T.ME: @aristapanel #170'
+  - 'T.ME: @aristapanel #171'
+  - 'T.ME: @aristapanel #172'
+  - 'T.ME: @aristapanel #173'
+  - 'T.ME: @aristapanel #174'
+  - 'T.ME: @aristapanel #175'
+  - 'T.ME: @aristapanel #176'
+  - 'T.ME: @aristapanel #177'
+  - 'T.ME: @aristapanel #178'
+  - 'ARISTA #179'
+  - 'T.ME: @aristapanel #180'
+  - 'T.ME: @aristapanel #181'
+  - 'T.ME: @aristapanel #288'
+  - 'T.ME: @aristapanel #302'
+  - 'T.ME: @aristapanel #303'
+  - 'T.ME: @aristapanel #304'
+  - 'T.ME: @aristapanel #305'
+  - 'T.ME: @aristapanel #306'
+  - 'T.ME: @aristapanel #307'
+  - 'T.ME: @aristapanel #308'
+  - 'T.ME: @aristapanel #309'
+  - 'T.ME: @aristapanel #310'
+  - 'T.ME: @aristapanel #311'
+  - 'T.ME: @aristapanel #312'
+  - 'T.ME: @aristapanel #313'
+  - 'T.ME: @aristapanel #314'
+  - 'T.ME: @aristapanel #315'
+  - 'T.ME: @aristapanel #316'
+  - 'T.ME: @aristapanel #317'
+  - 'T.ME: @aristapanel #318'
+  - 'T.ME: @aristapanel #319'
+- name: 🎬 ARISTA STREAM
+  type: fallback
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  lazy: true
+  proxies: *id001
+- name: ⚖️ ARISTA BALANCE
+  type: load-balance
+  strategy: consistent-hashing
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  lazy: true
+  proxies: *id001
+- name: 🎯 ARISTA CORE
+  type: select
+  proxies:
+  - 🚀 ARISTA LOW LATENCY
+  - 🎬 ARISTA STREAM
+  - ⚖️ ARISTA BALANCE
+  - DIRECT
+  - REJECT

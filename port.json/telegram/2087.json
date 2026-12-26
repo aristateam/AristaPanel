@@ -1,0 +1,282 @@
+// TELEGRAM - Port 2087
+// Updated: 2026-12-26 08:27:45
+// Count: 9
+
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "udp",
+        "tag": "google",
+        "server": "8.8.8.8"
+      },
+      {
+        "type": "udp",
+        "tag": "cloudflare",
+        "server": "1.1.1.1"
+      }
+    ],
+    "rules": [],
+    "final": "google"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "singbox-tun",
+      "address": [
+        "172.19.0.1/30"
+      ],
+      "auto_route": true,
+      "strict_route": true,
+      "sniff": false
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "vless",
+      "tag": "ARISTA #1",
+      "server": "a3.cexora.ir",
+      "server_port": 2087,
+      "uuid": "38b22b44-2ab7-49dc-c082-c43f1ab9335e",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "a3.cexora.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1",
+          "h3"
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "a7.memqexa.ir",
+      "server_port": 2087,
+      "uuid": "9b9fa5a5-dbf5-4574-9383-2e70736c1e95",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "a7.memqexa.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1",
+          "h3"
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "a9.tivzok.ir",
+      "server_port": 2087,
+      "uuid": "ac9e1e23-e504-4de2-bae7-0ffdc4e76184",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "a9.tivzok.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1",
+          "h3"
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #4",
+      "server": "a7.memqexa.ir",
+      "server_port": 2087,
+      "uuid": "f090930c-3b67-4caf-d7bf-f1de2de9d34a",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "a7.memqexa.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1",
+          "h3"
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #5",
+      "server": "a7.memqexa.ir",
+      "server_port": 2087,
+      "uuid": "97d35c17-7141-4dda-daf3-10d95eae9dee",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "a7.memqexa.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1",
+          "h3"
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #6",
+      "server": "66.81.247.6",
+      "server_port": 2087,
+      "uuid": "51162c7a-c289-4a6a-abdb-6629f9b515cf",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #7",
+      "server": "wdefrer.iddns.ir",
+      "server_port": 2087,
+      "uuid": "92a188aa-2e86-4557-bd30-b2079a70f824",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "wdefrer.iddns.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #8",
+      "server": "s.vnexshop.ir",
+      "server_port": 2087,
+      "uuid": "c890cd6d-45dc-4389-bffd-d1e8fe4d2852",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "s.vnexshop.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1",
+          "h3"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "s.vnexshop.ir"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #9",
+      "server": "dl.bluemusic.us.ci",
+      "server_port": 2087,
+      "uuid": "3115a4c4-933f-4807-b4bc-963f39bdd9b4",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "dl.bluenetdm.dpdns.org",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1",
+          "h3"
+        ]
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    },
+    {
+      "type": "urltest",
+      "tag": "🚀 ARISTA AUTO BEST",
+      "outbounds": [
+        "ARISTA #1",
+        "ARISTA #2",
+        "ARISTA #3",
+        "ARISTA #4",
+        "ARISTA #5",
+        "ARISTA #6",
+        "ARISTA #7",
+        "ARISTA #8",
+        "ARISTA #9"
+      ],
+      "url": "http://www.gstatic.com/generate_204",
+      "interval": "2m",
+      "tolerance": 30,
+      "idle_timeout": "20m",
+      "interrupt_exist_connections": true
+    }
+  ],
+  "route": {
+    "auto_detect_interface": true,
+    "default_domain_resolver": "google",
+    "final": "🚀 ARISTA AUTO BEST",
+    "rules": [
+      {
+        "protocol": "dns",
+        "outbound": "direct"
+      }
+    ]
+  }
+}

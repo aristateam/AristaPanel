@@ -1,0 +1,330 @@
+# GITHUB - Port 9443
+# Updated: 2026-12-26 08:27:37
+# Count: 16
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+  - 178.22.122.100
+  - 185.51.200.2
+  - 10.202.10.202
+  nameserver:
+  - https://dns.shecan.ir/dns-query
+  - https://dns.403.online/dns-query
+  - https://dns.begzar.ir/dns-query
+  - tls://dns.shecan.ir
+  - tls://dns.403.online
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  - tls://1.1.1.1
+  - tls://8.8.8.8
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: true
+  sniff:
+    TLS:
+      ports:
+      - 443
+      - 8443
+    HTTP:
+      ports:
+      - 80
+      - 8080
+      - 8880
+    QUIC:
+      ports:
+      - 443
+      - 8443
+rules:
+- MATCH,🎯 ARISTA CORE
+proxies:
+- name: 'T.ME: @aristapanel #1'
+  type: vless
+  server: 187.52.41.236
+  port: 9443
+  uuid: c7e6ab00-89dd-48b5-acf0-759eb3ade519
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: 187.52.41.236
+  reality-opts:
+    public-key: 2tnOAUw6s8KDWgwpBKGbVEewW31avmNSaCGH1DCd-Hg
+    short-id: "fe51a8683abd815c"
+- name: 'T.ME: @aristapanel #2'
+  type: vless
+  server: 195.133.80.217
+  port: 9443
+  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: pl1.alif-proxy.ru
+  reality-opts:
+    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
+    short-id: "3bb8ad98a8920ec7"
+- name: 'T.ME: @aristapanel #3'
+  type: vless
+  server: 153.52.140.249
+  port: 9443
+  uuid: 16390237-db45-4698-989e-51c12d9327ad
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: sirnichki.online
+  reality-opts:
+    public-key: t5LMUYAWTDKeQeWdxgmxJ5HxxxsYCLdo5SrnUay-OTo
+    short-id: "4de271fe8843f745"
+- name: 'T.ME: @aristapanel #4'
+  type: vless
+  server: 45.194.66.117
+  port: 9443
+  uuid: 16390237-db45-4698-989e-51c12d9327ad
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: sirnichki.online
+  reality-opts:
+    public-key: t5LMUYAWTDKeQeWdxgmxJ5HxxxsYCLdo5SrnUay-OTo
+    short-id: "4de271fe8843f745"
+- name: 'T.ME: @aristapanel #5'
+  type: vless
+  server: 45.194.66.124
+  port: 9443
+  uuid: a5073f2f-980e-4692-9228-2a9b9612641a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: sirnichki.online
+  reality-opts:
+    public-key: WQhZMnljsxHuDLtQARxRT3PfjeUWeyGagb3iNpaEF0g
+    short-id: "5df35bd583ca9bb0"
+- name: 'T.ME: @aristapanel #6'
+  type: vless
+  server: pl1.alif-proxy.ru
+  port: 9443
+  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: pl1.alif-proxy.ru
+  reality-opts:
+    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
+    short-id: "3bb8ad98a8920ec7"
+- name: 'T.ME: @aristapanel #7'
+  type: vless
+  server: test.neat-vale.test-cdn-kkk.com
+  port: 9443
+  uuid: 630f82e2-b4bf-4733-94ed-be320b6880fc
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: edge
+  servername: ok-images.anonpro.ru
+  reality-opts:
+    public-key: -tePObR3oZwGAUOb5kqTYkNWl6rtUKl0RFuzuu06wgw
+    short-id: "50"
+- name: 'T.ME: @aristapanel #8'
+  type: vless
+  server: 176.108.251.220
+  port: 9443
+  uuid: 277dd0f2-2a43-43bd-b5f1-a5c5d44c3124
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.io.ozone.ru
+  reality-opts:
+    public-key: im7-98zxWz_OGimQfeoN_Y5p1tAy8KoZCxOe2wOeWS4
+- name: 'T.ME: @aristapanel #9'
+  type: vless
+  server: 45.198.0.90
+  port: 9443
+  uuid: a5073f2f-980e-4692-9228-2a9b9612641a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: sirnichki.online
+  reality-opts:
+    public-key: WQhZMnljsxHuDLtQARxRT3PfjeUWeyGagb3iNpaEF0g
+    short-id: "5df35bd583ca9bb0"
+- name: 'T.ME: @aristapanel #10'
+  type: vless
+  server: 217.60.33.103
+  port: 9443
+  uuid: 16390237-db45-4698-989e-51c12d9327ad
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: sirnichki.online
+  reality-opts:
+    public-key: t5LMUYAWTDKeQeWdxgmxJ5HxxxsYCLdo5SrnUay-OTo
+    short-id: "4de271fe8843f745"
+- name: 'T.ME: @aristapanel #11'
+  type: vless
+  server: 195.133.80.217
+  port: 9443
+  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: pl1.alif-proxy.ru
+  reality-opts:
+    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
+    short-id: "3bb8ad98a8920ec7"
+- name: 'T.ME: @aristapanel #12'
+  type: vless
+  server: 135.126.114.57
+  port: 9443
+  uuid: a5073f2f-980e-4692-9228-2a9b9612641a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: sirnichki.online
+  reality-opts:
+    public-key: WQhZMnljsxHuDLtQARxRT3PfjeUWeyGagb3iNpaEF0g
+    short-id: "5df35bd583ca9bb0"
+- name: 'T.ME: @aristapanel #13'
+  type: vless
+  server: anycast-download.msemse.ru
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: anycast-download.msemse.ru
+  reality-opts:
+    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
+    short-id: "089727d3"
+- name: 'T.ME: @aristapanel #14'
+  type: vless
+  server: wrab.live
+  port: 9443
+  uuid: bfe1475f-c50c-458e-b95c-7537cb06025c
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: wrab.live
+  reality-opts:
+    public-key: tGPqiaIg1iOEZUy-UQhyNsOHD5ACi8Wx6NCQ7PmDFHQ
+    short-id: "bbc79c335c1985a1"
+- name: 'T.ME: @aristapanel #15'
+  type: vless
+  server: 217.60.33.73
+  port: 9443
+  uuid: 16390237-db45-4698-989e-51c12d9327ad
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: sirnichki.online
+  reality-opts:
+    public-key: t5LMUYAWTDKeQeWdxgmxJ5HxxxsYCLdo5SrnUay-OTo
+    short-id: "4de271fe8843f745"
+- name: 'T.ME: @aristapanel #16'
+  type: vless
+  server: 187.52.41.236
+  port: 9443
+  uuid: c7e6ab00-89dd-48b5-acf0-759eb3ade519
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: 187.52.41.236
+  reality-opts:
+    public-key: 2tnOAUw6s8KDWgwpBKGbVEewW31avmNSaCGH1DCd-Hg
+    short-id: "fe51a8683abd815c"
+proxy-groups:
+- name: 🚀 ARISTA LOW LATENCY
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  timeout: 3000
+  proxies: &id001
+  - 'T.ME: @aristapanel #1'
+  - 'T.ME: @aristapanel #2'
+  - 'T.ME: @aristapanel #3'
+  - 'T.ME: @aristapanel #4'
+  - 'T.ME: @aristapanel #5'
+  - 'T.ME: @aristapanel #6'
+  - 'T.ME: @aristapanel #7'
+  - 'T.ME: @aristapanel #8'
+  - 'T.ME: @aristapanel #9'
+  - 'T.ME: @aristapanel #10'
+  - 'T.ME: @aristapanel #11'
+  - 'T.ME: @aristapanel #12'
+  - 'T.ME: @aristapanel #13'
+  - 'T.ME: @aristapanel #14'
+  - 'T.ME: @aristapanel #15'
+  - 'T.ME: @aristapanel #16'
+- name: 🎬 ARISTA STREAM
+  type: fallback
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  lazy: true
+  proxies: *id001
+- name: ⚖️ ARISTA BALANCE
+  type: load-balance
+  strategy: consistent-hashing
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  lazy: true
+  proxies: *id001
+- name: 🎯 ARISTA CORE
+  type: select
+  proxies:
+  - 🚀 ARISTA LOW LATENCY
+  - 🎬 ARISTA STREAM
+  - ⚖️ ARISTA BALANCE
+  - DIRECT
+  - REJECT
