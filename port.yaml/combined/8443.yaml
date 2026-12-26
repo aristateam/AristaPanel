@@ -1,6 +1,6 @@
 # COMBINED - Port 8443
-# Updated: 2026-12-26 23:07:48
-# Count: 193
+# Updated: 2026-12-26 23:38:44
+# Count: 192
 
 mixed-port: 7890
 allow-lan: false
@@ -50,7 +50,7 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vmess
-  server: 172.64.155.209
+  server: 172.67.161.144
   port: 8443
   uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
   alterId: 0
@@ -67,7 +67,7 @@ proxies:
       Host: v2ray1.dozapp.xyz
 - name: 'ARISTA #2'
   type: vmess
-  server: 172.67.161.144
+  server: 172.64.155.209
   port: 8443
   uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
   alterId: 0
@@ -677,19 +677,21 @@ proxies:
       Host: v2ray1.dozapp.xyz
 - name: 'ARISTA #38'
   type: vless
-  server: 179.253.160.51
+  server: 188.114.99.137
   port: 8443
-  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
-  network: tcp
+  uuid: bb92a111-892e-48a9-ab64-18e263edd643
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: nl20.zelviroi.org
-  reality-opts:
-    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
-    short-id: "d81829213f791f06"
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
 - name: 'ARISTA #39'
   type: vless
   server: dl.tak2.uploadeliasiran03.ir
@@ -706,6 +708,36 @@ proxies:
     short-id: "39b301abbc615e74"
 - name: 'ARISTA #40'
   type: vless
+  server: 179.253.160.51
+  port: 8443
+  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: nl20.zelviroi.org
+  reality-opts:
+    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
+    short-id: "d81829213f791f06"
+- name: 'ARISTA #41'
+  type: vless
+  server: 164.138.2.35
+  port: 8443
+  uuid: 5d01aab9-4daf-4d0b-b4b7-467774895419
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: apple.com
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+    short-id: "6ba85179e30d4fc2"
+- name: 'ARISTA #42'
+  type: vless
   server: 104.17.148.22
   port: 8443
   uuid: 06f8e342-d637-490e-9cb4-f47e2a53563e
@@ -721,34 +753,6 @@ proxies:
     path: /
     headers:
       Host: tr63.msi-tech.ir
-- name: 'ARISTA #41'
-  type: vless
-  server: fi2.relayhub.icu
-  port: 8443
-  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: fi2.relayhub.icu
-- name: 'ARISTA #42'
-  type: vless
-  server: 103.27.157.212
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  servername: de1.relaysurf.icu
 - name: 'ARISTA #43'
   type: vless
   server: 209.141.46.247
@@ -793,36 +797,32 @@ proxies:
     short-id: "3cbc3d737fb9c4af"
 - name: 'ARISTA #46'
   type: vless
-  server: 164.138.2.35
+  server: fi2.relayhub.icu
   port: 8443
-  uuid: 5d01aab9-4daf-4d0b-b4b7-467774895419
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: apple.com
-  reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-    short-id: "6ba85179e30d4fc2"
-- name: 'ARISTA #47'
-  type: vless
-  server: 188.114.99.137
-  port: 8443
-  uuid: bb92a111-892e-48a9-ab64-18e263edd643
-  network: ws
+  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
   alpn:
+  - h2
   - http/1.1
   client-fingerprint: chrome
-  servername: freenettunneling.sahanwickraramasinghe.tech
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: freenettunneling.sahanwickraramasinghe.tech
+  servername: fi2.relayhub.icu
+- name: 'ARISTA #47'
+  type: vless
+  server: 103.27.157.212
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: de1.relaysurf.icu
 - name: 'T.ME: @aristapanel #48'
   type: vless
   server: 132.243.65.36
@@ -2524,20 +2524,7 @@ proxies:
     path: /
     headers:
       Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'T.ME: @aristapanel #167'
-  type: vless
-  server: 203.57.51.177
-  port: 8443
-  uuid: cc6d1712-d08a-4462-b468-772f3aa772d9
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: 203.57.51.177
-- name: 'ARISTA #168'
+- name: 'ARISTA #167'
   type: trojan
   server: 107.174.218.92
   port: 8443
@@ -2549,7 +2536,7 @@ proxies:
   tcp-fast-open: true
   servername: 107.174.218.92
   client-fingerprint: chrome
-- name: 'T.ME: @aristapanel #169'
+- name: 'T.ME: @aristapanel #168'
   type: trojan
   server: 107.174.218.92
   port: 8443
@@ -2576,7 +2563,7 @@ proxies:
   password: m13uRzJs5YfZXFkaPTuxYdI8Ee+4nvvg
   udp: true
   tcp-fast-open: true
-- name: 'T.ME: @aristapanel #275'
+- name: 'T.ME: @aristapanel #274'
   type: hysteria2
   server: 16.216.65.131
   port: 8443
@@ -2584,7 +2571,7 @@ proxies:
   sni: 16.216.65.131
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #276'
+- name: 'T.ME: @aristapanel #275'
   type: hysteria2
   server: 43.156.36.253
   port: 8443
@@ -2592,7 +2579,7 @@ proxies:
   sni: 43.156.36.253
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #277'
+- name: 'T.ME: @aristapanel #276'
   type: hysteria2
   server: 47.89.232.46
   port: 8443
@@ -2600,7 +2587,7 @@ proxies:
   sni: hysteria2.local%2cus
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #278'
+- name: 'T.ME: @aristapanel #277'
   type: hysteria2
   server: 205.237.109.162
   port: 8443
@@ -2608,7 +2595,7 @@ proxies:
   sni: hopp-netherland-new.dynuddns.net
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #279'
+- name: 'T.ME: @aristapanel #278'
   type: hysteria2
   server: 205.237.109.163
   port: 8443
@@ -2616,7 +2603,7 @@ proxies:
   sni: hopp-netherland-new.dynuddns.net
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #280'
+- name: 'T.ME: @aristapanel #279'
   type: hysteria2
   server: 82.38.60.15
   port: 8443
@@ -2624,7 +2611,7 @@ proxies:
   sni: hopp-us.yyuyy.com
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #281'
+- name: 'T.ME: @aristapanel #280'
   type: hysteria2
   server: 222.167.212.81
   port: 8443
@@ -2632,7 +2619,7 @@ proxies:
   sni: hopp-legend-se.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #282'
+- name: 'T.ME: @aristapanel #281'
   type: hysteria2
   server: 222.167.212.82
   port: 8443
@@ -2640,7 +2627,7 @@ proxies:
   sni: hopp-legend-se.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #283'
+- name: 'T.ME: @aristapanel #282'
   type: hysteria2
   server: 129.225.181.46
   port: 8443
@@ -2648,7 +2635,7 @@ proxies:
   sni: bing.com
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #284'
+- name: 'T.ME: @aristapanel #283'
   type: hysteria2
   server: 46.229.243.131
   port: 8443
@@ -2656,7 +2643,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #285'
+- name: 'T.ME: @aristapanel #284'
   type: hysteria2
   server: 46.229.243.132
   port: 8443
@@ -2664,7 +2651,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #286'
+- name: 'T.ME: @aristapanel #285'
   type: hysteria2
   server: 46.229.243.133
   port: 8443
@@ -2672,7 +2659,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #287'
+- name: 'T.ME: @aristapanel #286'
   type: hysteria2
   server: 46.229.243.137
   port: 8443
@@ -2680,7 +2667,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #288'
+- name: 'T.ME: @aristapanel #287'
   type: hysteria2
   server: 46.229.243.138
   port: 8443
@@ -2688,7 +2675,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #289'
+- name: 'T.ME: @aristapanel #288'
   type: hysteria2
   server: 46.229.243.139
   port: 8443
@@ -2696,7 +2683,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #290'
+- name: 'T.ME: @aristapanel #289'
   type: hysteria2
   server: 46.229.243.140
   port: 8443
@@ -2704,7 +2691,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #291'
+- name: 'T.ME: @aristapanel #290'
   type: hysteria2
   server: 46.229.243.142
   port: 8443
@@ -2712,7 +2699,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #292'
+- name: 'T.ME: @aristapanel #291'
   type: hysteria2
   server: 46.229.243.147
   port: 8443
@@ -2720,7 +2707,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #293'
+- name: 'T.ME: @aristapanel #292'
   type: hysteria2
   server: 159.223.157.129
   port: 8443
@@ -2728,7 +2715,7 @@ proxies:
   sni: 159.223.157.129
   skip-cert-verify: true
   fast-open: true
-- name: 'T.ME: @aristapanel #294'
+- name: 'T.ME: @aristapanel #293'
   type: hysteria2
   server: 147.45.149.88
   port: 8443
@@ -2738,7 +2725,7 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: SalamanderNL2026
-- name: 'T.ME: @aristapanel #295'
+- name: 'T.ME: @aristapanel #294'
   type: hysteria2
   server: 51.15.19.206
   port: 8443
@@ -2748,7 +2735,7 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: HysteriaHowdy
-- name: 'T.ME: @aristapanel #296'
+- name: 'T.ME: @aristapanel #295'
   type: hysteria2
   server: 8.211.175.236
   port: 8443
@@ -2931,11 +2918,11 @@ proxy-groups:
   - 'T.ME: @aristapanel #164'
   - 'T.ME: @aristapanel #165'
   - 'T.ME: @aristapanel #166'
-  - 'T.ME: @aristapanel #167'
-  - 'ARISTA #168'
-  - 'T.ME: @aristapanel #169'
+  - 'ARISTA #167'
+  - 'T.ME: @aristapanel #168'
   - 'ARISTA #172'
   - 'T.ME: @aristapanel #254'
+  - 'T.ME: @aristapanel #274'
   - 'T.ME: @aristapanel #275'
   - 'T.ME: @aristapanel #276'
   - 'T.ME: @aristapanel #277'
@@ -2957,7 +2944,6 @@ proxy-groups:
   - 'T.ME: @aristapanel #293'
   - 'T.ME: @aristapanel #294'
   - 'T.ME: @aristapanel #295'
-  - 'T.ME: @aristapanel #296'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

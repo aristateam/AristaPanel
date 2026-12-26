@@ -1,6 +1,6 @@
 # TELEGRAM - HYSTERIA2 - ALL
-# Updated: 2026-12-26 23:08:09
-# Count: 4
+# Updated: 2026-12-26 23:39:03
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,30 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: hysteria2
+  server: 51.81.87.73
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: rs6.freeguard.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'ARISTA #2'
+  type: hysteria2
+  server: 209.50.228.248
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: ma2.freeguard.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'ARISTA #3'
+  type: hysteria2
+  server: 91.211.27.231
+  port: 42848
+  password: 04920673-035c-410d-94e4-5b1469d3fb6f
+  sni: 171.22.183.158
+  skip-cert-verify: true
+  fast-open: true
+- name: 'ARISTA #4'
+  type: hysteria2
   server: 128.140.7.223
   port: 30000
   password: 71rv8razg7dylovi
@@ -58,30 +82,16 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: ovhugc2itg9w5jyx
-- name: 'ARISTA #2'
+- name: 'ARISTA #5'
   type: hysteria2
-  server: 51.81.87.73
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: rs6.freeguard.org
+  server: 179.61.138.145
+  port: 36264
+  password: vpnJEY
+  sni: de2.jey.cc.cd
   skip-cert-verify: true
   fast-open: true
-- name: 'ARISTA #3'
-  type: hysteria2
-  server: 209.50.228.248
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: ma2.freeguard.org
-  skip-cert-verify: true
-  fast-open: true
-- name: 'ARISTA #4'
-  type: hysteria2
-  server: 91.211.27.231
-  port: 42848
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
-  sni: 171.22.183.158
-  skip-cert-verify: true
-  fast-open: true
+  obfs: salamander
+  obfs-password: Telegram@vpnjey
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -95,6 +105,7 @@ proxy-groups:
   - 'ARISTA #2'
   - 'ARISTA #3'
   - 'ARISTA #4'
+  - 'ARISTA #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

@@ -1,6 +1,6 @@
 // TELEGRAM - Port 80
-// Updated: 2026-12-26 23:08:14
-// Count: 2
+// Updated: 2026-12-26 23:39:08
+// Count: 3
 
 {
   "log": {
@@ -49,7 +49,7 @@
         "type": "ws",
         "path": "/cctv13.m3u8",
         "headers": {
-          "Host": "168.138.43.75"
+          "Host": "None"
         }
       }
     },
@@ -70,6 +70,22 @@
       }
     },
     {
+      "type": "vmess",
+      "tag": "ARISTA #3",
+      "server": "168.138.43.75",
+      "server_port": 80,
+      "uuid": "11c3627f-31e8-4695-dfbd-34076e2f1f5d",
+      "security": "auto",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/cctv13.m3u8",
+        "headers": {
+          "Host": "168.138.43.75"
+        }
+      }
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -82,7 +98,8 @@
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
         "ARISTA #1",
-        "ARISTA #2"
+        "ARISTA #2",
+        "ARISTA #3"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
