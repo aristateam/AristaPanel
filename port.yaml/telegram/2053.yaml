@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-26 08:27:33
+# Updated: 2026-12-26 11:37:40
 # Count: 1
 
 mixed-port: 7890
@@ -49,19 +49,22 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vless
-  server: 172.67.155.65
+  type: trojan
+  server: 159.69.25.32
   port: 2053
-  uuid: e6df2095-a73c-4043-8693-8d5a03686870
+  password: 790c6741-ea40-4af2-99e5-8eaf193d8acc
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  servername: lucasjow.us.ci
+  tcp-fast-open: true
+  servername: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+  alpn:
+  - http/1.1
   ws-opts:
-    path: /cart/docs/www/proxyip
+    path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
-      Host: lucasjow.us.ci
+      Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test

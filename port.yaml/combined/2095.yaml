@@ -1,6 +1,6 @@
 # COMBINED - Port 2095
-# Updated: 2026-12-26 11:07:33
-# Count: 1
+# Updated: 2026-12-26 11:37:38
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -61,6 +61,15 @@ proxies:
     path: /
     headers:
       Host: 8nj2r.2k8t.f88.hh.vavava.kdns.fr
+- name: 'T.ME: @aristapanel #2'
+  type: vless
+  server: 188.114.98.6
+  port: 2095
+  uuid: ff6ca702-5469-44a8-aca8-d87a29f08d53
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -71,6 +80,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'T.ME: @aristapanel #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
