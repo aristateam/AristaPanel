@@ -1,6 +1,6 @@
 # COMBINED - Port 2095
-# Updated: 2026-12-26 13:08:41
-# Count: 2
+# Updated: 2026-12-26 13:37:52
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -70,6 +70,14 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
+- name: 'ARISTA #4'
+  type: ss
+  server: mci-mtn-2.coctus.ir
+  port: 2095
+  cipher: chacha20-ietf-poly1305
+  password: 8JV0xfJyzNUm5-QAHCXCEURPreUA4tb8
+  udp: true
+  tcp-fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -81,6 +89,7 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'T.ME: @aristapanel #2'
+  - 'ARISTA #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
