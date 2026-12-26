@@ -25,7 +25,6 @@ class ConfigToYAMLConverter:
             'hysteria2', 'hysteria', 'tuic',
             'wireguard', 'other'
         ]
-        self.tiers = [50, 100, 150, 200, 250, 300, 400, 500, "ALL"]
         self.port_tiers = [80, 8080, 443, 8443, 2096, 2087, 2053, 8880, 2083, 2086, 2095, 2052, 9443]
 
     def read_config_file(self, filepath):
@@ -624,9 +623,9 @@ class ConfigToYAMLConverter:
             cat_dir = os.path.join(source_dir, category)
             if not os.path.exists(cat_dir):
                 continue
-            for tier_file in os.listdir(cat_dir):
-                if tier_file.endswith('.txt'):
-                    filepath = os.path.join(cat_dir, tier_file)
+            for input_file in os.listdir(cat_dir):
+                if input_file.endswith('.txt'):
+                    filepath = os.path.join(cat_dir, input_file)
                     configs = self.read_config_file(filepath)
                     for config in configs:
                         port = self.extract_port(config)
@@ -707,28 +706,28 @@ class ConfigToYAMLConverter:
                 continue
 
             all_configs = []
-            tier_files = {}
-            for tier_file in os.listdir(cat_dir):
-                if tier_file.endswith('.txt'):
-                    filepath = os.path.join(cat_dir, tier_file)
+            input_files = {}
+            for input_file in os.listdir(cat_dir):
+                if input_file.endswith('.txt'):
+                    filepath = os.path.join(cat_dir, input_file)
                     configs = self.read_config_file(filepath)
                     if configs:
-                        tier_name = tier_file.replace('.txt', '')
-                        tier_files[tier_name] = configs
+                        file_name = input_file.replace('.txt', '')
+                        input_files[file_name] = configs
                         all_configs.extend(configs)
 
             if not all_configs:
                 continue
 
             converted_by_tier = {}
-            for tier_name, configs in tier_files.items():
+            for file_name, configs in input_files.items():
                 converted_configs = []
                 for idx, config in enumerate(configs):
                     converted = self.convert_config_to_clashmeta(config, idx)
                     if converted:
                         converted_configs.append(converted)
                 if converted_configs:
-                    converted_by_tier[tier_name] = converted_configs
+                    converted_by_tier[file_name] = converted_configs
 
             if not converted_by_tier:
                 continue
@@ -736,24 +735,24 @@ class ConfigToYAMLConverter:
             output_cat_dir = os.path.join(output_dir, category)
             os.makedirs(output_cat_dir, exist_ok=True)
 
-            for tier_name, converted_configs in converted_by_tier.items():
-                output_filename = os.path.join(output_cat_dir, f"{tier_name}.yaml")
+            for file_name, converted_configs in converted_by_tier.items():
+                output_filename = os.path.join(output_cat_dir, f"{file_name}.yaml")
                 proxy_groups = self.build_proxy_groups(converted_configs)
                 yaml_content = self.build_base_config()
                 yaml_content["proxies"] = converted_configs
                 yaml_content["proxy-groups"] = proxy_groups
                 with open(output_filename, 'w', encoding='utf-8') as f:
-                    f.write(f"# {source_name.upper()} - {category.upper()} - Tier {tier_name}\n")
+                    f.write(f"# {source_name.upper()} - {category.upper()} - {file_name}\n")
                     f.write(f"# Updated: {timestamp}\n")
                     f.write(f"# Count: {len(converted_configs)}\n\n")
                     yaml.dump(yaml_content, f, Dumper=ClashDumper, default_flow_style=False, allow_unicode=True, sort_keys=False)
 
-        self.convert_all_tiers(source_dir, output_dir, source_name)
+        self.convert_all_configs(source_dir, output_dir, source_name)
         if include_auxiliary:
             self.generate_summary_yaml(source_dir, output_dir, source_name)
             self.convert_port_based_configs(source_dir, output_dir, source_name)
 
-    def convert_all_tiers(self, source_dir, output_dir, source_name):
+    def convert_all_configs(self, source_dir, output_dir, source_name):
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         all_dir = os.path.join(source_dir, 'ALL')
         if not os.path.exists(all_dir):
@@ -762,14 +761,14 @@ class ConfigToYAMLConverter:
         output_all_dir = os.path.join(output_dir, 'ALL')
         os.makedirs(output_all_dir, exist_ok=True)
 
-        for tier_file in os.listdir(all_dir):
-            if tier_file.endswith('.txt'):
-                filepath = os.path.join(all_dir, tier_file)
+        for input_file in os.listdir(all_dir):
+            if input_file.endswith('.txt'):
+                filepath = os.path.join(all_dir, input_file)
                 configs = self.read_config_file(filepath)
                 if not configs:
                     continue
 
-                tier_name = tier_file.replace('.txt', '')
+                file_name = input_file.replace('.txt', '')
                 converted_configs = []
                 for idx, config in enumerate(configs):
                     converted = self.convert_config_to_clashmeta(config, idx)
@@ -779,13 +778,13 @@ class ConfigToYAMLConverter:
                 if not converted_configs:
                     continue
 
-                output_filename = os.path.join(output_all_dir, f"{tier_name}.yaml")
+                output_filename = os.path.join(output_all_dir, f"{file_name}.yaml")
                 proxy_groups = self.build_proxy_groups(converted_configs)
                 yaml_content = self.build_base_config()
                 yaml_content["proxies"] = converted_configs
                 yaml_content["proxy-groups"] = proxy_groups
                 with open(output_filename, 'w', encoding='utf-8') as f:
-                    f.write(f"# {source_name.upper()} - ALL - Tier {tier_name}\n")
+                    f.write(f"# {source_name.upper()} - ALL - {file_name}\n")
                     f.write(f"# Updated: {timestamp}\n")
                     f.write(f"# Count: {len(converted_configs)}\n\n")
                     yaml.dump(yaml_content, f, Dumper=ClashDumper, default_flow_style=False, allow_unicode=True, sort_keys=False)
@@ -802,24 +801,24 @@ class ConfigToYAMLConverter:
             cat_dir = os.path.join(source_dir, category)
             if os.path.exists(cat_dir):
                 category_data = {}
-                for tier_file in os.listdir(cat_dir):
-                    if tier_file.endswith('.txt'):
-                        tier_name = tier_file.replace('.txt', '')
-                        filepath = os.path.join(cat_dir, tier_file)
+                for input_file in os.listdir(cat_dir):
+                    if input_file.endswith('.txt'):
+                        file_name = input_file.replace('.txt', '')
+                        filepath = os.path.join(cat_dir, input_file)
                         configs = self.read_config_file(filepath)
-                        category_data[tier_name] = len(configs)
+                        category_data[file_name] = len(configs)
                 if category_data:
                     summary_data['categories'][category] = category_data
 
         all_dir = os.path.join(source_dir, 'ALL')
         if os.path.exists(all_dir):
             all_data = {}
-            for tier_file in os.listdir(all_dir):
-                if tier_file.endswith('.txt'):
-                    tier_name = tier_file.replace('.txt', '')
-                    filepath = os.path.join(all_dir, tier_file)
+            for input_file in os.listdir(all_dir):
+                if input_file.endswith('.txt'):
+                    file_name = input_file.replace('.txt', '')
+                    filepath = os.path.join(all_dir, input_file)
                     configs = self.read_config_file(filepath)
-                    all_data[tier_name] = len(configs)
+                    all_data[file_name] = len(configs)
             if all_data:
                 summary_data['ALL'] = all_data
 
