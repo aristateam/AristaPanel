@@ -26,7 +26,7 @@ def clean_value(value):
 def decode_b64(value):
     try:
         value = unquote(str(value or "")).strip().replace("-", "+").replace("_", "/")
-        value = re.sub(r"\\s", "", value)
+        value = re.sub(r"\s", "", value)
         value += "=" * (-len(value) % 4)
         return base64.b64decode(value).decode("utf-8")
     except Exception:
