@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-26 08:41:54
-# Count: 5
+# Updated: 2026-12-26 08:51:36
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -63,6 +63,28 @@ proxies:
       Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #2'
   type: vless
+  server: tgju.org
+  port: 80
+  uuid: 76ad8213-4617-47eb-92cc-5392b39b45ce
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /?ed=2048
+    headers:
+      Host: eLOQuENt-caSE.ZUlaIR.orG.
+- name: 'ARISTA #3'
+  type: vless
+  server: 151.101.3.8
+  port: 80
+  uuid: telegram-id-ArV2ray
+  network: xhttp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #4'
+  type: vless
   server: sc-thenetherlands1.09vpn.com
   port: 80
   uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
@@ -74,7 +96,7 @@ proxies:
     path: /vless/
     headers:
       Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #3'
+- name: 'ARISTA #5'
   type: vless
   server: 57.129.132.223
   port: 80
@@ -87,25 +109,12 @@ proxies:
     path: /vless/
     headers:
       Host: google.com
-- name: 'ARISTA #4'
+- name: 'ARISTA #6'
   type: vless
-  server: tgju.org
+  server: sc-thenetherlands1.09vpn.com
   port: 80
-  uuid: 76ad8213-4617-47eb-92cc-5392b39b45ce
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /?ed=2048
-    headers:
-      Host: eLOQuENt-caSE.ZUlaIR.orG.
-- name: 'ARISTA #5'
-  type: vless
-  server: 151.101.3.8
-  port: 80
-  uuid: telegram-id-ArV2ray
-  network: xhttp
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws🇳🇱@FreakConfig
   tls: false
   udp: true
   skip-cert-verify: true
@@ -123,6 +132,7 @@ proxy-groups:
   - 'ARISTA #3'
   - 'ARISTA #4'
   - 'ARISTA #5'
+  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
