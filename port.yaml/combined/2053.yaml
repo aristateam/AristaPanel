@@ -1,6 +1,6 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-26 21:38:00
-# Count: 9
+# Updated: 2026-12-26 22:10:37
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -64,35 +64,7 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 'ARISTA #2'
-  type: vless
-  server: 45.92.161.22
-  port: 2053
-  uuid: 4b0f681b-16c7-449e-a9f3-e2fda6690633
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: addons.mozilla.org
-  reality-opts:
-    public-key: ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo
-    short-id: "4761ff99"
-- name: 'ARISTA #3'
-  type: vless
-  server: 45.92.161.22
-  port: 2053
-  uuid: 4b0f681b-16c7-449e-a9f3-e2fda6690633
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: addons.mozilla.org
-  reality-opts:
-    public-key: ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo
-    short-id: "4761ff99"
-- name: 'T.ME: @aristapanel #4'
+- name: 'T.ME: @aristapanel #2'
   type: vless
   server: 141.133.198.106
   port: 2053
@@ -107,7 +79,7 @@ proxies:
   reality-opts:
     public-key: DQIoJ-G-2xbns2dSgApmowZ4vI7ntoyRL1RzY7tY1SU
     short-id: "05420d55ec636448"
-- name: 'T.ME: @aristapanel #5'
+- name: 'T.ME: @aristapanel #3'
   type: vless
   server: 187.52.41.236
   port: 2053
@@ -122,7 +94,7 @@ proxies:
   reality-opts:
     public-key: tC1GePGHrAIo9QMKCNXOvfqLe0Be74pZ8NAHIkZ8KR8
     short-id: "01aab7b64049fae9"
-- name: 'T.ME: @aristapanel #6'
+- name: 'T.ME: @aristapanel #4'
   type: vless
   server: swedxhttp.vernavpn.ru
   port: 2053
@@ -135,7 +107,7 @@ proxies:
   servername: swedxhttp.vernavpn.ru
   reality-opts:
     public-key: CO1cX5I7eLh6PuGuQ--wx-SRgc5pEiBgBbZLiZXKyXk
-- name: 'T.ME: @aristapanel #7'
+- name: 'T.ME: @aristapanel #5'
   type: vless
   server: 177.202.71.199
   port: 2053
@@ -151,7 +123,7 @@ proxies:
   reality-opts:
     public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
     short-id: "a1b2c3d4e5f6a7b8"
-- name: 'T.ME: @aristapanel #8'
+- name: 'T.ME: @aristapanel #6'
   type: vless
   server: 178.20.46.61
   port: 2053
@@ -166,7 +138,22 @@ proxies:
   reality-opts:
     public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
     short-id: "be6f7f3b9e3a816c"
-- name: 'T.ME: @aristapanel #9'
+- name: 'T.ME: @aristapanel #7'
+  type: vless
+  server: 45.92.161.22
+  port: 2053
+  uuid: 4b0f681b-16c7-449e-a9f3-e2fda6690633
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: addons.mozilla.org
+  reality-opts:
+    public-key: ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo
+    short-id: "4761ff99"
+- name: 'T.ME: @aristapanel #8'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -191,14 +178,13 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'T.ME: @aristapanel #1'
-  - 'ARISTA #2'
-  - 'ARISTA #3'
+  - 'T.ME: @aristapanel #2'
+  - 'T.ME: @aristapanel #3'
   - 'T.ME: @aristapanel #4'
   - 'T.ME: @aristapanel #5'
   - 'T.ME: @aristapanel #6'
   - 'T.ME: @aristapanel #7'
   - 'T.ME: @aristapanel #8'
-  - 'T.ME: @aristapanel #9'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
