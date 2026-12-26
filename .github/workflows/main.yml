@@ -87,7 +87,68 @@ jobs:
           if optimizer_module.parse_config(ss_output[0])["protocol"] != "ss":
               raise SystemExit("optimizeConfigs SS output validation failed")
 
-          print("Python syntax, SmartConfigMixer, and optimizeConfigs SS tests passed.")
+          vless_sample = "vless://123e4567-e89b-12d3-a456-426614174000@example.com:443?security=tls&type=ws"
+          vless_output, vless_stats = optimizer_module.optimize_configs(
+              [vless_sample],
+              {"optimizerEnabled": True, "fingerprint": "chrome"}
+          )
+          if len(vless_output) != 1 or "fp=chrome" not in vless_output[0] or vless_stats["optimized"] != 1:
+              raise SystemExit("optimizeConfigs VLESS fingerprint parity test failed")
+
+          trojan_sample = "trojan://test-password@example.com:443?security=tls"
+          trojan_output, trojan_stats = optimizer_module.optimize_configs(
+              [trojan_sample],
+              {"optimizerEnabled": True, "fingerprint": "chrome"}
+          )
+          if len(trojan_output) != 1 or "fp=chrome" not in trojan_output[0] or "allowInsecure" in trojan_output[0] or trojan_stats["optimized"] != 1:
+              raise SystemExit("optimizeConfigs Trojan parity test failed")
+
+          hy2_sample = "hysteria2://test-password@example.com:443?sni=old.example"
+          hy2_output, hy2_stats = optimizer_module.optimize_configs(
+              [hy2_sample],
+              {"optimizerEnabled": True, "domainPolicy": True, "domain": "new.example", "obfs": "salamander"}
+          )
+          if len(hy2_output) != 1 or "sni=new.example" not in hy2_output[0] or "obfs=salamander" not in hy2_output[0] or hy2_stats["optimized"] != 1:
+              raise SystemExit("optimizeConfigs Hysteria2 parity test failed")
+
+          vmess_payload = {
+              "v": "2",
+              "ps": "VMess-Test",
+              "add": "example.com",
+              "port": "443",
+              "id": "123e4567-e89b-12d3-a456-426614174000",
+              "aid": "0",
+              "net": "ws",
+              "type": "none",
+              "host": "old.example",
+              "path": "/old",
+              "tls": "tls",
+              "sni": "old.example"
+          }
+          vmess_sample = "vmess://" + optimizer_module.encode_b64(json.dumps(vmess_payload, separators=(",", ":")))
+          vmess_output, vmess_stats = optimizer_module.optimize_configs(
+              [vmess_sample],
+              {"optimizerEnabled": True, "fingerprint": "chrome", "domainPolicy": True, "domain": "new.example", "sni": "new.example", "path": "/new"}
+          )
+          vmess_data = optimizer_module.decode_vmess(vmess_output[0]) if vmess_output else None
+          if not vmess_data or vmess_data.get("fp") != "chrome" or vmess_data.get("host") != "new.example" or vmess_data.get("sni") != "new.example" or vmess_data.get("path") != "/new" or vmess_stats["optimized"] != 1:
+              raise SystemExit("optimizeConfigs VMess parity test failed")
+
+          disabled_output, disabled_stats = optimizer_module.optimize_configs(
+              [ss_sample],
+              {"optimizerEnabled": False}
+          )
+          if disabled_output != [ss_sample] or disabled_stats["unchanged"] != 1 or disabled_stats["success"] != 1:
+              raise SystemExit("optimizeConfigs disabled-state parity test failed")
+
+          tuic_output, tuic_stats = optimizer_module.optimize_configs(
+              ["tuic://123e4567-e89b-12d3-a456-426614174000@example.com:443"],
+              {"optimizerEnabled": True}
+          )
+          if tuic_output or tuic_stats["unsupported"] != 1:
+              raise SystemExit("optimizeConfigs unsupported protocol boundary test failed")
+
+          print("Python syntax, SmartConfigMixer, and optimizeConfigs protocol parity tests passed.")
           PY
 
       - name: Clean old config files
