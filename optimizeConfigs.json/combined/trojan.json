@@ -1,5 +1,5 @@
 // COMBINED - TROJAN - ALL
-// Updated: 2026-12-26 09:11:20
+// Updated: 2026-12-26 09:39:24
 // Count: 95
 
 {
@@ -40,6 +40,33 @@
     {
       "type": "trojan",
       "tag": "ARISTA #1",
+      "server": "146.75.57.120",
+      "server_port": 443,
+      "password": "MiTiVPN",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "firefox.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "firefox.com"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #2",
       "server": "146.75.59.186",
       "server_port": 443,
       "password": "lDU6Jpl4nSXA-x4sWmb1LQ",
@@ -63,7 +90,7 @@
     },
     {
       "type": "trojan",
-      "tag": "ARISTA #2",
+      "tag": "ARISTA #3",
       "server": "ipfast.kingmna.com",
       "server_port": 443,
       "password": "lDU6Jpl4nSXA-x4sWmb1LQ",
@@ -87,48 +114,7 @@
     },
     {
       "type": "trojan",
-      "tag": "ARISTA #3",
-      "server": "43.156.36.253",
-      "server_port": 443,
-      "password": "WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "43.156.36.253",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "trojan",
       "tag": "ARISTA #4",
-      "server": "104.25.95.49",
-      "server_port": 443,
-      "password": "883e3cc8-9613-4f2d-8c42-0dd3d429db55",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "ltf8.jueson.de5.net",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/?Telegram---SPARTAN_YT---SPARTAN_YT---SPARTAN_YT---SPARTN_YT",
-        "headers": {
-          "Host": "ltf8.jueson.de5.net"
-        }
-      }
-    },
-    {
-      "type": "trojan",
-      "tag": "ARISTA #5",
       "server": "sclass-c2.catcat321.com",
       "server_port": 20003,
       "password": "ca71cf46-cebd-42f1-8c1f-42f60dac6246",
@@ -145,11 +131,28 @@
     },
     {
       "type": "trojan",
-      "tag": "ARISTA #6",
+      "tag": "ARISTA #5",
       "server": "107.174.218.92",
       "server_port": 8443,
       "password": "dHv013vydkcElOjBP24jhj",
       "domain_resolver": "google"
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #6",
+      "server": "43.156.36.253",
+      "server_port": 443,
+      "password": "WvH8ooM9hom4KOOJHFJz1x5umE0aV4R0",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "43.156.36.253",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
     },
     {
       "type": "trojan",
