@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - Tier ALL
-# Updated: 2026-12-26 05:07:20
-# Count: 2
+# Updated: 2026-12-26 05:37:35
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -59,8 +59,22 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: hk.catxstar.com
-  client-fingerprint: chrome
 - name: 'ARISTA #2'
+  type: trojan
+  server: 146.75.59.186
+  port: 443
+  password: lDU6Jpl4nSXA-x4sWmb1LQ
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: cdn.akamai.steamstatic.com
+  ws-opts:
+    path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
+    headers:
+      Host: copy_az_channel_NUFiLTER_6i.global.ssl.fastly.net.
+- name: 'ARISTA #3'
   type: trojan
   server: 43.156.36.253
   port: 443
@@ -72,6 +86,35 @@ proxies:
   tcp-fast-open: true
   servername: 43.156.36.253
   client-fingerprint: chrome
+- name: 'ARISTA #4'
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: hk.catxstar.com
+  client-fingerprint: chrome
+- name: 'ARISTA #5'
+  type: trojan
+  server: 188.114.97.6
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.pleadcourt.org
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -83,6 +126,9 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
+  - 'ARISTA #4'
+  - 'ARISTA #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

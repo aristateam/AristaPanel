@@ -1,5 +1,5 @@
 # COMBINED - ALL - Tier 100
-# Updated: 2026-12-26 05:07:27
+# Updated: 2026-12-26 05:37:42
 # Count: 100
 
 mixed-port: 7890
@@ -50,7 +50,7 @@ rules:
 proxies:
 - name: 'Arista_Chain #1'
   type: trojan
-  server: 219.76.13.177
+  server: 188.114.97.7
   port: 443
   password: humanity
   network: ws
@@ -60,75 +60,13 @@ proxies:
   tcp-fast-open: true
   servername: www.pleadcourt.org
   client-fingerprint: chrome
+  alpn:
+  - http/1.1
   ws-opts:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
 - name: 'Arista_Chain #2'
-  type: trojan
-  server: 188.114.97.2
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: 'Arista_Chain #3'
-  type: trojan
-  server: 188.114.97.5
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: 'Arista_Chain #4'
-  type: trojan
-  server: 46.62.204.134
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: 'Arista_Chain #5'
-  type: trojan
-  server: 188.114.97.4
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: 'Arista_Chain #6'
   type: trojan
   server: 188.114.97.6
   port: 443
@@ -140,13 +78,15 @@ proxies:
   tcp-fast-open: true
   servername: www.pleadcourt.org
   client-fingerprint: chrome
+  alpn:
+  - http/1.1
   ws-opts:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: 'Arista_Chain #7'
+- name: 'Arista_Chain #3'
   type: trojan
-  server: 185.22.172.249
+  server: 131.196.254.151
   port: 443
   password: humanity
   network: ws
@@ -155,112 +95,16 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: www.pleadcourt.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: 'Arista_Chain #8'
-  type: trojan
-  server: 144.31.205.106
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: 'Arista_Chain #9'
-  type: trojan
-  server: 188.114.97.3
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: 'Arista_Chain #10'
-  type: trojan
-  server: 8.47.69.0
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: 'Arista_Chain #11'
-  type: trojan
-  server: 188.114.97.8
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: 'Arista_Chain #12'
-  type: trojan
-  server: 188.114.97.1
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: 'Arista_Chain #13'
-  type: trojan
-  server: 188.114.97.1
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
   client-fingerprint: chrome
   alpn:
   - http/1.1
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #14'
+      Host: www.pleadcourt.org
+- name: 'Arista_Chain #4'
   type: trojan
-  server: 188.114.98.0
+  server: 104.17.44.17
   port: 443
   password: humanity
   network: ws
@@ -268,51 +112,15 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.volumeroot.com
+  servername: www.pleadcourt.org
   client-fingerprint: chrome
   alpn:
   - http/1.1
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #15'
-  type: trojan
-  server: 104.21.37.56
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #16'
-  type: trojan
-  server: 188.114.97.4
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #17'
+      Host: www.pleadcourt.org
+- name: 'Arista_Chain #5'
   type: trojan
   server: 188.114.97.3
   port: 443
@@ -330,43 +138,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: 'Arista_Chain #18'
-  type: trojan
-  server: 188.42.145.180
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #19'
-  type: trojan
-  server: 188.114.97.7
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #20'
+- name: 'Arista_Chain #6'
   type: trojan
   server: 104.18.4.5
   port: 443
@@ -384,7 +156,163 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: 'Arista_Chain #21'
+- name: 'Arista_Chain #7'
+  type: trojan
+  server: 188.114.97.4
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'Arista_Chain #8'
+  type: trojan
+  server: 188.114.98.0
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'Arista_Chain #9'
+  type: trojan
+  server: 188.42.145.180
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'Arista_Chain #10'
+  type: trojan
+  server: 188.114.97.7
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'Arista_Chain #11'
+  type: trojan
+  server: 104.21.37.56
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'Arista_Chain #12'
+  type: trojan
+  server: 188.114.97.1
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'Arista_Chain #13'
+  type: trojan
+  server: 188.114.97.5
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.pleadcourt.org
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
+- name: 'Arista_Chain #14'
+  type: trojan
+  server: 188.114.97.3
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.pleadcourt.org
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
+- name: 'Arista_Chain #15'
+  type: trojan
+  server: 8.47.69.0
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.pleadcourt.org
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
+- name: 'Arista_Chain #16'
   type: trojan
   server: 185.22.172.249
   port: 443
@@ -394,29 +322,13 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.volumeroot.com
+  servername: www.pleadcourt.org
   client-fingerprint: chrome
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #22'
-  type: trojan
-  server: 188.114.97.2
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #23'
+      Host: www.pleadcourt.org
+- name: 'Arista_Chain #17'
   type: trojan
   server: 188.114.97.8
   port: 443
@@ -426,18 +338,114 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.volumeroot.com
+  servername: www.pleadcourt.org
   client-fingerprint: chrome
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumeroot.com
+      Host: www.pleadcourt.org
+- name: 'Arista_Chain #18'
+  type: trojan
+  server: 188.114.97.4
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.pleadcourt.org
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
+- name: 'Arista_Chain #19'
+  type: trojan
+  server: 188.114.97.1
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.pleadcourt.org
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
+- name: 'Arista_Chain #20'
+  type: trojan
+  server: 188.114.97.2
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.pleadcourt.org
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
+- name: 'Arista_Chain #21'
+  type: trojan
+  server: 144.31.205.106
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.pleadcourt.org
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
+- name: 'Arista_Chain #22'
+  type: trojan
+  server: 219.76.13.177
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.pleadcourt.org
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
+- name: 'Arista_Chain #23'
+  type: trojan
+  server: 46.62.204.134
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.pleadcourt.org
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
 - name: 'Arista_Chain #24'
   type: hysteria2
-  server: hys9.wba-pn.ru
+  server: 72.56.102.31
   port: 443
-  password: YutbgyXL1mGaSlBXDoEucWvYbrDCINgUcQ6R6_At5Pjr2xCc
-  sni: hys9.wba-pn.ru
+  password: BWAFlp8g53
+  sni: 72.56.102.31
   skip-cert-verify: true
   fast-open: true
 - name: 'Arista_Chain #25'
@@ -450,7 +458,7 @@ proxies:
   fast-open: true
 - name: 'Arista_Chain #26'
   type: hysteria2
-  server: 46.229.243.147
+  server: 46.229.243.131
   port: 8443
   password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
   sni: grape-turbo-fr.roxa.org
@@ -458,7 +466,7 @@ proxies:
   fast-open: true
 - name: 'Arista_Chain #27'
   type: hysteria2
-  server: 46.229.243.131
+  server: 46.229.243.138
   port: 8443
   password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
   sni: grape-turbo-fr.roxa.org
@@ -466,7 +474,7 @@ proxies:
   fast-open: true
 - name: 'Arista_Chain #28'
   type: hysteria2
-  server: 46.229.243.142
+  server: 46.229.243.139
   port: 8443
   password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
   sni: grape-turbo-fr.roxa.org
@@ -474,7 +482,7 @@ proxies:
   fast-open: true
 - name: 'Arista_Chain #29'
   type: hysteria2
-  server: 46.229.243.140
+  server: 46.229.243.132
   port: 8443
   password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
   sni: grape-turbo-fr.roxa.org
@@ -482,7 +490,7 @@ proxies:
   fast-open: true
 - name: 'Arista_Chain #30'
   type: hysteria2
-  server: 46.229.243.137
+  server: 46.229.243.147
   port: 8443
   password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
   sni: grape-turbo-fr.roxa.org
@@ -490,7 +498,7 @@ proxies:
   fast-open: true
 - name: 'Arista_Chain #31'
   type: hysteria2
-  server: 46.229.243.138
+  server: 46.229.243.137
   port: 8443
   password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
   sni: grape-turbo-fr.roxa.org
@@ -498,7 +506,7 @@ proxies:
   fast-open: true
 - name: 'Arista_Chain #32'
   type: hysteria2
-  server: 46.229.243.139
+  server: 46.229.243.142
   port: 8443
   password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
   sni: grape-turbo-fr.roxa.org
@@ -506,7 +514,7 @@ proxies:
   fast-open: true
 - name: 'Arista_Chain #33'
   type: hysteria2
-  server: 46.229.243.132
+  server: 46.229.243.140
   port: 8443
   password: s0_sdK93x9wer_D02Lz9cvK3_Sa014Oakl_C2z
   sni: grape-turbo-fr.roxa.org
@@ -522,183 +530,183 @@ proxies:
   fast-open: true
 - name: 'Arista_Chain #35'
   type: ss
-  server: 82.38.31.183
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 64.204.147.72
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #36'
   type: ss
-  server: 82.38.31.215
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 207.210.125.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #37'
   type: ss
-  server: 82.38.31.217
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 186.190.215.82
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #38'
   type: ss
-  server: 82.38.31.190
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 79.176.255.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #39'
   type: ss
-  server: 82.38.31.186
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 158.173.142.209
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #40'
   type: ss
-  server: 82.38.31.201
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 89.40.166.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #41'
   type: ss
-  server: 82.38.31.200
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 158.173.199.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #42'
   type: ss
-  server: 82.38.31.206
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 188.191.111.49
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #43'
   type: ss
-  server: 82.38.31.212
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 167.17.64.39
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #44'
   type: ss
-  server: 82.38.31.199
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 67.220.95.27
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #45'
   type: ss
-  server: 82.38.31.205
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 40.27.216.72
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #46'
   type: ss
-  server: 82.38.31.185
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 107.158.254.10
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #47'
   type: ss
-  server: 82.38.31.178
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
+  server: 38.91.100.222
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #48'
   type: ss
-  server: 82.38.31.47
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
+  server: 67.220.67.58
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #49'
   type: ss
-  server: 82.38.31.61
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 109.104.152.88
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #50'
   type: ss
-  server: 193.29.139.198
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 45.86.50.9
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #51'
   type: ss
-  server: 82.38.31.195
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 82.153.62.108
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #52'
   type: ss
-  server: 82.38.31.198
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 38.128.66.142
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #53'
   type: ss
-  server: 82.38.31.208
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 38.114.121.152
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #54'
   type: ss
-  server: 82.38.31.193
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
+  server: 38.64.138.135
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #55'
   type: ss
-  server: 82.38.31.48
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 62.169.132.209
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #56'
   type: ss
-  server: 82.38.31.180
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
+  server: 185.242.5.122
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 - name: 'Arista_Chain #57'
   type: vmess
-  server: 68.67.199.242
+  server: 158.173.4.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -712,7 +720,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #58'
   type: vmess
-  server: 82.47.148.26
+  server: 68.67.199.71
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -726,7 +734,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #59'
   type: vmess
-  server: 68.67.199.17
+  server: 87.83.235.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -740,7 +748,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #60'
   type: vmess
-  server: 67.220.95.43
+  server: 104.247.222.26
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -754,7 +762,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #61'
   type: vmess
-  server: 82.152.192.79
+  server: 185.222.203.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -768,7 +776,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #62'
   type: vmess
-  server: 68.67.199.206
+  server: 151.247.44.17
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -782,7 +790,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #63'
   type: vmess
-  server: 185.164.175.153
+  server: 38.128.66.242
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -796,7 +804,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #64'
   type: vmess
-  server: 45.43.206.53
+  server: 87.86.208.17
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -810,7 +818,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #65'
   type: vmess
-  server: 185.222.203.8
+  server: 173.232.182.125
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -824,7 +832,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #66'
   type: vmess
-  server: 216.152.155.208
+  server: 87.86.208.17
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -838,7 +846,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #67'
   type: vmess
-  server: 50.3.39.44
+  server: 68.67.199.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -852,7 +860,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #68'
   type: vmess
-  server: 172.252.128.17
+  server: 139.64.165.116
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -866,7 +874,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #69'
   type: vmess
-  server: 31.59.70.17
+  server: 84.75.165.26
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -880,7 +888,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #70'
   type: vmess
-  server: 178.93.212.179
+  server: 82.153.62.107
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -894,7 +902,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #71'
   type: vmess
-  server: 82.153.62.144
+  server: 82.153.62.44
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -908,7 +916,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #72'
   type: vmess
-  server: 45.129.133.8
+  server: 50.3.39.26
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -922,7 +930,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #73'
   type: vmess
-  server: 64.204.147.161
+  server: 178.83.150.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -936,7 +944,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #74'
   type: vmess
-  server: 68.233.32.20
+  server: 87.82.61.125
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -950,7 +958,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #75'
   type: vmess
-  server: 151.247.88.71
+  server: 38.91.107.84
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -964,7 +972,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #76'
   type: vmess
-  server: 173.232.201.8
+  server: 162.211.120.108
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -978,7 +986,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #77'
   type: vmess
-  server: 178.93.212.197
+  server: 185.215.133.8
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -992,7 +1000,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #78'
   type: vmess
-  server: 216.122.186.26
+  server: 151.247.78.80
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -1006,7 +1014,7 @@ proxies:
   client-fingerprint: chrome
 - name: 'Arista_Chain #79'
   type: vless
-  server: 158.173.197.7
+  server: 87.86.208.7
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1021,7 +1029,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #80'
   type: vless
-  server: 87.82.61.115
+  server: 172.99.190.209
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1036,7 +1044,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #81'
   type: vless
-  server: 172.99.190.111
+  server: 212.135.82.7
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1051,7 +1059,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #82'
   type: vless
-  server: 162.251.61.205
+  server: 217.216.242.7
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1066,7 +1074,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #83'
   type: vless
-  server: 149.7.16.228
+  server: 142.202.51.112
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1081,7 +1089,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #84'
   type: vless
-  server: 82.110.60.25
+  server: 178.92.58.25
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1096,7 +1104,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #85'
   type: vless
-  server: 151.247.88.88
+  server: 178.93.91.7
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1111,7 +1119,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #86'
   type: vless
-  server: 38.91.100.98
+  server: 151.242.31.178
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1126,7 +1134,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #87'
   type: vless
-  server: 64.204.147.151
+  server: 64.204.147.34
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1141,7 +1149,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #88'
   type: vless
-  server: 178.94.213.16
+  server: 64.204.147.25
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1156,7 +1164,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #89'
   type: vless
-  server: 82.110.60.7
+  server: 172.99.190.54
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1171,7 +1179,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #90'
   type: vless
-  server: 38.114.120.210
+  server: 82.23.165.43
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1186,7 +1194,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #91'
   type: vless
-  server: 87.82.61.124
+  server: 82.110.60.7
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1201,7 +1209,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #92'
   type: vless
-  server: 45.43.192.61
+  server: 149.7.16.228
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1216,7 +1224,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #93'
   type: vless
-  server: 185.222.203.7
+  server: 138.199.55.233
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1231,7 +1239,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #94'
   type: vless
-  server: 107.158.254.10
+  server: 87.83.1.43
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1246,7 +1254,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #95'
   type: vless
-  server: 38.114.120.242
+  server: 79.127.141.110
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1261,7 +1269,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #96'
   type: vless
-  server: 172.99.190.19
+  server: 45.159.13.7
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1276,7 +1284,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #97'
   type: vless
-  server: 176.116.32.7
+  server: 82.110.60.25
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1291,7 +1299,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #98'
   type: vless
-  server: 64.204.147.214
+  server: 93.177.115.7
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1306,7 +1314,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #99'
   type: vless
-  server: 64.204.147.34
+  server: 46.105.222.157
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -1321,7 +1329,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #100'
   type: vless
-  server: 151.242.31.142
+  server: 62.93.166.132
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
