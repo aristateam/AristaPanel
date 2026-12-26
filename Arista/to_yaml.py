@@ -615,44 +615,37 @@ class ConfigToYAMLConverter:
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         port_output_dir = os.path.join('port.yaml', source_name)
         os.makedirs(port_output_dir, exist_ok=True)
-
         all_port_configs = {port: [] for port in self.port_tiers}
         other_ports = []
-
         for category in self.categories:
-            cat_dir = os.path.join(source_dir, category)
-            if not os.path.exists(cat_dir):
+            filepath = os.path.join(source_dir, f'{category}.txt')
+            if not os.path.isfile(filepath):
                 continue
-            for input_file in os.listdir(cat_dir):
-                if input_file.endswith('.txt'):
-                    filepath = os.path.join(cat_dir, input_file)
-                    configs = self.read_config_file(filepath)
-                    for config in configs:
-                        port = self.extract_port(config)
-                        if port in self.port_tiers:
-                            all_port_configs[port].append(config)
-                        else:
-                            other_ports.append(config)
-
+            configs = self.read_config_file(filepath)
+            for config in configs:
+                port = self.extract_port(config)
+                if port in all_port_configs:
+                    all_port_configs[port].append(config)
+                else:
+                    other_ports.append(config)
         for port, configs in all_port_configs.items():
-            if configs:
-                converted_configs = []
-                for idx, config in enumerate(configs):
-                    converted = self.convert_config_to_clashmeta(config, idx)
-                    if converted:
-                        converted_configs.append(converted)
-                if converted_configs:
-                    proxy_groups = self.build_proxy_groups(converted_configs)
-                    yaml_content = self.build_base_config()
-                    yaml_content["proxies"] = converted_configs
-                    yaml_content["proxy-groups"] = proxy_groups
-                    output_filename = os.path.join(port_output_dir, f'port_{port}.yaml')
-                    with open(output_filename, 'w', encoding='utf-8') as f:
-                        f.write(f"# {source_name.upper()} - Port {port}\n")
-                        f.write(f"# Updated: {timestamp}\n")
-                        f.write(f"# Count: {len(converted_configs)}\n\n")
-                        yaml.dump(yaml_content, f, Dumper=ClashDumper, default_flow_style=False, allow_unicode=True, sort_keys=False)
-
+            if not configs:
+                continue
+            converted_configs = []
+            for idx, config in enumerate(configs):
+                converted = self.convert_config_to_clashmeta(config, idx)
+                if converted:
+                    converted_configs.append(converted)
+            if converted_configs:
+                yaml_content = self.build_base_config()
+                yaml_content['proxies'] = converted_configs
+                yaml_content['proxy-groups'] = self.build_proxy_groups(converted_configs)
+                output_filename = os.path.join(port_output_dir, f'{port}.yaml')
+                with open(output_filename, 'w', encoding='utf-8') as f:
+                    f.write(f"# {source_name.upper()} - Port {port}\n")
+                    f.write(f"# Updated: {timestamp}\n")
+                    f.write(f"# Count: {len(converted_configs)}\n\n")
+                    yaml.dump(yaml_content, f, Dumper=ClashDumper, default_flow_style=False, allow_unicode=True, sort_keys=False)
         if other_ports:
             converted_configs = []
             for idx, config in enumerate(other_ports):
@@ -660,10 +653,9 @@ class ConfigToYAMLConverter:
                 if converted:
                     converted_configs.append(converted)
             if converted_configs:
-                proxy_groups = self.build_proxy_groups(converted_configs)
                 yaml_content = self.build_base_config()
-                yaml_content["proxies"] = converted_configs
-                yaml_content["proxy-groups"] = proxy_groups
+                yaml_content['proxies'] = converted_configs
+                yaml_content['proxy-groups'] = self.build_proxy_groups(converted_configs)
                 output_filename = os.path.join(port_output_dir, 'other_ports.yaml')
                 with open(output_filename, 'w', encoding='utf-8') as f:
                     f.write(f"# {source_name.upper()} - Other Ports\n")
@@ -671,82 +663,38 @@ class ConfigToYAMLConverter:
                     f.write(f"# Count: {len(converted_configs)}\n\n")
                     yaml.dump(yaml_content, f, Dumper=ClashDumper, default_flow_style=False, allow_unicode=True, sort_keys=False)
 
-        all_configs = []
-        for configs in all_port_configs.values():
-            all_configs.extend(configs)
-        all_configs.extend(other_ports)
-        if all_configs:
+    def convert_source_configs(self, source_dir, output_dir, source_name, include_auxiliary=True):
+        timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        os.makedirs(output_dir, exist_ok=True)
+        categories = self.categories if include_auxiliary else ['hysteria2', 'ss', 'trojan', 'vless', 'vmess']
+        for category in categories:
+            legacy_dir = os.path.join(output_dir, category)
+            if os.path.isdir(legacy_dir):
+                for legacy_file in os.listdir(legacy_dir):
+                    if legacy_file.endswith('.yaml'):
+                        os.remove(os.path.join(legacy_dir, legacy_file))
+                if not os.listdir(legacy_dir):
+                    os.rmdir(legacy_dir)
+            filepath = os.path.join(source_dir, f'{category}.txt')
+            if not os.path.isfile(filepath):
+                continue
+            configs = self.read_config_file(filepath)
             converted_configs = []
-            for idx, config in enumerate(all_configs):
+            for idx, config in enumerate(configs):
                 converted = self.convert_config_to_clashmeta(config, idx)
                 if converted:
                     converted_configs.append(converted)
             if converted_configs:
+                output_filename = os.path.join(output_dir, f'{category}.yaml')
                 proxy_groups = self.build_proxy_groups(converted_configs)
                 yaml_content = self.build_base_config()
-                yaml_content["proxies"] = converted_configs
-                yaml_content["proxy-groups"] = proxy_groups
-                output_filename = os.path.join(port_output_dir, 'all_ports.yaml')
+                yaml_content['proxies'] = converted_configs
+                yaml_content['proxy-groups'] = proxy_groups
                 with open(output_filename, 'w', encoding='utf-8') as f:
-                    f.write(f"# {source_name.upper()} - All Ports\n")
+                    f.write(f"# {source_name.upper()} - {category.upper()} - ALL\n")
                     f.write(f"# Updated: {timestamp}\n")
                     f.write(f"# Count: {len(converted_configs)}\n\n")
                     yaml.dump(yaml_content, f, Dumper=ClashDumper, default_flow_style=False, allow_unicode=True, sort_keys=False)
-
-    def convert_source_configs(self, source_dir, output_dir, source_name, include_auxiliary=True):
-        timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-        os.makedirs(output_dir, exist_ok=True)
-
-        categories = self.categories if include_auxiliary else ['hysteria2', 'ss', 'trojan', 'vless', 'vmess']
-        for category in categories:
-            if not include_auxiliary:
-                os.makedirs(os.path.join(output_dir, category), exist_ok=True)
-            cat_dir = os.path.join(source_dir, category)
-            if not os.path.exists(cat_dir):
-                continue
-
-            all_configs = []
-            input_files = {}
-            for input_file in os.listdir(cat_dir):
-                if input_file.endswith('.txt'):
-                    filepath = os.path.join(cat_dir, input_file)
-                    configs = self.read_config_file(filepath)
-                    if configs:
-                        file_name = input_file.replace('.txt', '')
-                        input_files[file_name] = configs
-                        all_configs.extend(configs)
-
-            if not all_configs:
-                continue
-
-            converted_files = {}
-            for file_name, configs in input_files.items():
-                converted_configs = []
-                for idx, config in enumerate(configs):
-                    converted = self.convert_config_to_clashmeta(config, idx)
-                    if converted:
-                        converted_configs.append(converted)
-                if converted_configs:
-                    converted_files[file_name] = converted_configs
-
-            if not converted_files:
-                continue
-
-            output_cat_dir = os.path.join(output_dir, category)
-            os.makedirs(output_cat_dir, exist_ok=True)
-
-            for file_name, converted_configs in converted_files.items():
-                output_filename = os.path.join(output_cat_dir, f"{file_name}.yaml")
-                proxy_groups = self.build_proxy_groups(converted_configs)
-                yaml_content = self.build_base_config()
-                yaml_content["proxies"] = converted_configs
-                yaml_content["proxy-groups"] = proxy_groups
-                with open(output_filename, 'w', encoding='utf-8') as f:
-                    f.write(f"# {source_name.upper()} - {category.upper()} - {file_name}\n")
-                    f.write(f"# Updated: {timestamp}\n")
-                    f.write(f"# Count: {len(converted_configs)}\n\n")
-                    yaml.dump(yaml_content, f, Dumper=ClashDumper, default_flow_style=False, allow_unicode=True, sort_keys=False)
-
         self.convert_all_configs(source_dir, output_dir, source_name)
         if include_auxiliary:
             self.generate_summary_yaml(source_dir, output_dir, source_name)
@@ -754,40 +702,29 @@ class ConfigToYAMLConverter:
 
     def convert_all_configs(self, source_dir, output_dir, source_name):
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-        all_dir = os.path.join(source_dir, 'ALL')
-        if not os.path.exists(all_dir):
+        filepath = os.path.join(source_dir, 'ALL', 'ALL.txt')
+        if not os.path.isfile(filepath):
             return
-
+        configs = self.read_config_file(filepath)
+        converted_configs = []
+        for idx, config in enumerate(configs):
+            converted = self.convert_config_to_clashmeta(config, idx)
+            if converted:
+                converted_configs.append(converted)
+        if not converted_configs:
+            return
         output_all_dir = os.path.join(output_dir, 'ALL')
         os.makedirs(output_all_dir, exist_ok=True)
-
-        for input_file in os.listdir(all_dir):
-            if input_file.endswith('.txt'):
-                filepath = os.path.join(all_dir, input_file)
-                configs = self.read_config_file(filepath)
-                if not configs:
-                    continue
-
-                file_name = input_file.replace('.txt', '')
-                converted_configs = []
-                for idx, config in enumerate(configs):
-                    converted = self.convert_config_to_clashmeta(config, idx)
-                    if converted:
-                        converted_configs.append(converted)
-
-                if not converted_configs:
-                    continue
-
-                output_filename = os.path.join(output_all_dir, f"{file_name}.yaml")
-                proxy_groups = self.build_proxy_groups(converted_configs)
-                yaml_content = self.build_base_config()
-                yaml_content["proxies"] = converted_configs
-                yaml_content["proxy-groups"] = proxy_groups
-                with open(output_filename, 'w', encoding='utf-8') as f:
-                    f.write(f"# {source_name.upper()} - ALL - {file_name}\n")
-                    f.write(f"# Updated: {timestamp}\n")
-                    f.write(f"# Count: {len(converted_configs)}\n\n")
-                    yaml.dump(yaml_content, f, Dumper=ClashDumper, default_flow_style=False, allow_unicode=True, sort_keys=False)
+        output_filename = os.path.join(output_all_dir, 'ALL.yaml')
+        proxy_groups = self.build_proxy_groups(converted_configs)
+        yaml_content = self.build_base_config()
+        yaml_content['proxies'] = converted_configs
+        yaml_content['proxy-groups'] = proxy_groups
+        with open(output_filename, 'w', encoding='utf-8') as f:
+            f.write(f"# {source_name.upper()} - ALL - ALL\n")
+            f.write(f"# Updated: {timestamp}\n")
+            f.write(f"# Count: {len(converted_configs)}\n\n")
+            yaml.dump(yaml_content, f, Dumper=ClashDumper, default_flow_style=False, allow_unicode=True, sort_keys=False)
 
     def generate_summary_yaml(self, source_dir, output_dir, source_name):
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
@@ -796,32 +733,13 @@ class ConfigToYAMLConverter:
             'updated': timestamp,
             'categories': {}
         }
-
         for category in self.categories:
-            cat_dir = os.path.join(source_dir, category)
-            if os.path.exists(cat_dir):
-                category_data = {}
-                for input_file in os.listdir(cat_dir):
-                    if input_file.endswith('.txt'):
-                        file_name = input_file.replace('.txt', '')
-                        filepath = os.path.join(cat_dir, input_file)
-                        configs = self.read_config_file(filepath)
-                        category_data[file_name] = len(configs)
-                if category_data:
-                    summary_data['categories'][category] = category_data
-
-        all_dir = os.path.join(source_dir, 'ALL')
-        if os.path.exists(all_dir):
-            all_data = {}
-            for input_file in os.listdir(all_dir):
-                if input_file.endswith('.txt'):
-                    file_name = input_file.replace('.txt', '')
-                    filepath = os.path.join(all_dir, input_file)
-                    configs = self.read_config_file(filepath)
-                    all_data[file_name] = len(configs)
-            if all_data:
-                summary_data['ALL'] = all_data
-
+            filepath = os.path.join(source_dir, f'{category}.txt')
+            if os.path.isfile(filepath):
+                summary_data['categories'][category] = {'ALL': len(self.read_config_file(filepath))}
+        all_filepath = os.path.join(source_dir, 'ALL', 'ALL.txt')
+        if os.path.isfile(all_filepath):
+            summary_data['ALL'] = {'ALL': len(self.read_config_file(all_filepath))}
         output_filename = os.path.join(output_dir, f"{source_name}_summary.yaml")
         with open(output_filename, 'w', encoding='utf-8') as f:
             f.write(f"# {source_name.upper()} YAML Conversion Summary\n")
