@@ -1,5 +1,5 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-26 15:10:17
+# Updated: 2026-12-26 15:39:45
 # Count: 9
 
 mixed-port: 7890
@@ -50,9 +50,9 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vmess
-  server: 168.138.43.75
+  server: 132.145.80.230
   port: 80
-  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
+  uuid: 5155860e-d07d-46c3-9128-3afbd84626c7
   alterId: 0
   cipher: auto
   network: ws
@@ -60,11 +60,11 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 168.138.43.75
+  servername: 132.145.80.230
   ws-opts:
     path: /cctv13.m3u8
     headers:
-      Host: None
+      Host: 132.145.80.230
 - name: 'ARISTA #2'
   type: vmess
   server: 54.37.131.126
@@ -97,17 +97,6 @@ proxies:
       Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #4'
   type: vless
-  server: ov-germany1.09vpn.com
-  port: 80
-  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #5'
-  type: vless
   server: sc-thenetherlands1.09vpn.com
   port: 80
   uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
@@ -119,6 +108,15 @@ proxies:
     path: /vless/
     headers:
       Host: sc-thenetherlands1.09vpn.com
+- name: 'ARISTA #5'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws🇳🇱@FreakConfig
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'ARISTA #6'
   type: vless
   server: tgju.org
@@ -134,15 +132,6 @@ proxies:
       Host: eLOQuENt-caSE.ZUlaIR.orG.
 - name: 'ARISTA #7'
   type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws🇳🇱@FreakConfig
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #8'
-  type: vless
   server: 151.101.3.8
   port: 80
   uuid: telegram-id-ArV2ray
@@ -150,7 +139,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #9'
+- name: 'ARISTA #8'
   type: vless
   server: 141.193.213.10
   port: 80
@@ -163,6 +152,17 @@ proxies:
     path: /telegram-MTMVPN
     headers:
       Host: us.laoyoutiao.link
+- name: 'ARISTA #9'
+  type: vless
+  server: ov-germany1.09vpn.com
+  port: 80
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
