@@ -429,6 +429,28 @@ jobs:
       - name: Combine Configs
         run: python Arista/combine.py
 
+      - name: Validate combined TXT paths
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+
+          sources = ["combined", "github", "telegram"]
+          protocols = ["vmess", "vless", "trojan", "ss", "hysteria2", "hysteria", "tuic", "wireguard", "other"]
+          for source in sources:
+              source_dir = os.path.join("configs.txt", source)
+              for protocol in protocols:
+                  filepath = os.path.join(source_dir, f"{protocol}.txt")
+                  if not os.path.isfile(filepath):
+                      print(f"::error::Missing combined TXT output: {filepath}")
+                      sys.exit(1)
+                  if os.path.isdir(os.path.join(source_dir, protocol)):
+                      print(f"::error::Legacy protocol directory remains: {source_dir}/{protocol}")
+                      sys.exit(1)
+
+          print("Combined TXT path validation passed.")
+          PY
+
       - name: Run SmartConfigMixer
         run: python Arista/SmartConfigMixer.py
         timeout-minutes: 15
@@ -507,6 +529,8 @@ jobs:
           sources = ["combined", "github", "telegram"]
           protocols = ["hysteria2", "ss", "trojan", "vless", "vmess"]
           for root, extension in [
+              ("config.json", ".json"),
+              ("config.yaml", ".yaml"),
               ("SmartConfigMixer.json", ".json"),
               ("SmartConfigMixer.yaml", ".yaml"),
               ("optimizeConfigs.json", ".json"),
