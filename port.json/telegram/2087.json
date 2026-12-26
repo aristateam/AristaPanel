@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2087
-// Updated: 2026-12-26 17:10:14
-// Count: 3
+// Updated: 2026-12-26 17:39:02
+// Count: 4
 
 {
   "log": {
@@ -90,8 +90,30 @@
       "flow": "xtls-rprx-vision"
     },
     {
-      "type": "trojan",
+      "type": "vless",
       "tag": "ARISTA #3",
+      "server": "dl.bluemusic.us.ci",
+      "server_port": 2087,
+      "uuid": "352745db-0302-4e04-922a-800b7e5ad7e5",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "dl.bluenetdm.dpdns.org",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1",
+          "h3"
+        ]
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #4",
       "server": "86.38.247.109",
       "server_port": 2087,
       "password": "sshs8_6481354771",
@@ -120,7 +142,8 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3"
+        "ARISTA #3",
+        "ARISTA #4"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
