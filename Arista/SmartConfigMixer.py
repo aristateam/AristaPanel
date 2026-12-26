@@ -936,7 +936,7 @@ class SmartConfigMixer:
     def generate_source(cls, source, input_root, output_root):
         category_data = {}
         for protocol in cls.PROTOCOLS:
-            source_file = os.path.join(input_root, source, protocol, "ALL.txt")
+            source_file = os.path.join(input_root, source, f"{protocol}.txt")
             raw_configs = cls.read_configs(source_file)
             tagged = []
             lineage_source = "mixed" if source == "combined" else source
@@ -950,14 +950,16 @@ class SmartConfigMixer:
                 tagged.append(parsed)
             result = cls.mix(tagged, {"maxCandidates": math.inf, "removeDuplicates": True, "preserveOriginals": False, "source": lineage_source, "sources": lineage_sources})
             configs = cls.deduplicate(result["configs"])
-            category_dir = os.path.join(output_root, source, protocol)
-            os.makedirs(category_dir, exist_ok=True)
-            for filename in os.listdir(category_dir):
-                if filename.endswith(".txt") and filename[:-4].isdigit():
-                    os.remove(os.path.join(category_dir, filename))
+            legacy_dir = os.path.join(output_root, source, protocol)
+            if os.path.isdir(legacy_dir):
+                for filename in os.listdir(legacy_dir):
+                    if filename.endswith(".txt"):
+                        os.remove(os.path.join(legacy_dir, filename))
+                if not os.listdir(legacy_dir):
+                    os.rmdir(legacy_dir)
             if configs:
                 category_data[protocol] = configs
-            cls.write_configs(os.path.join(category_dir, "ALL.txt"), f"{source.upper()} - ALL - {protocol.upper()}", configs)
+            cls.write_configs(os.path.join(output_root, source, f"{protocol}.txt"), f"{source.upper()} - ALL - {protocol.upper()}", configs)
         all_dir = os.path.join(output_root, source, "ALL")
         os.makedirs(all_dir, exist_ok=True)
         for filename in os.listdir(all_dir):
