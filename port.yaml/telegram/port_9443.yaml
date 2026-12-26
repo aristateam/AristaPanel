@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-26 03:40:58
-# Count: 3
+# Updated: 2026-12-26 04:08:38
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -50,46 +50,64 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 195.133.80.217
+  server: 45.194.66.117
   port: 9443
-  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
-  network: xhttp
+  uuid: 16390237-db45-4698-989e-51c12d9327ad
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
+  flow: xtls-rprx-vision
   client-fingerprint: firefox
-  servername: pl1.alif-proxy.ru
+  servername: sirnichki.online
   reality-opts:
-    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
-    short-id: "3bb8ad98a8920ec7"
+    public-key: t5LMUYAWTDKeQeWdxgmxJ5HxxxsYCLdo5SrnUay-OTo
+    short-id: "4de271fe8843f745"
 - name: 'ARISTA #2'
   type: vless
-  server: 195.133.80.217
+  server: 45.194.66.117
   port: 9443
-  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
-  network: xhttp
+  uuid: 16390237-db45-4698-989e-51c12d9327ad
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
+  flow: xtls-rprx-vision
   client-fingerprint: firefox
-  servername: pl1.alif-proxy.ru
+  servername: sirnichki.online
   reality-opts:
-    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
-    short-id: "3bb8ad98a8920ec7"
+    public-key: t5LMUYAWTDKeQeWdxgmxJ5HxxxsYCLdo5SrnUay-OTo
+    short-id: "4de271fe8843f745"
 - name: 'ARISTA #3'
   type: vless
-  server: 195.133.80.217
+  server: 45.194.66.117
   port: 9443
-  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
-  network: xhttp
+  uuid: 16390237-db45-4698-989e-51c12d9327ad
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
+  flow: xtls-rprx-vision
   client-fingerprint: firefox
-  servername: pl1.alif-proxy.ru
+  servername: sirnichki.online
   reality-opts:
-    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
-    short-id: "3bb8ad98a8920ec7"
+    public-key: t5LMUYAWTDKeQeWdxgmxJ5HxxxsYCLdo5SrnUay-OTo
+    short-id: "4de271fe8843f745"
+- name: 'ARISTA #4'
+  type: vless
+  server: 45.194.66.117
+  port: 9443
+  uuid: 16390237-db45-4698-989e-51c12d9327ad
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: sirnichki.online
+  reality-opts:
+    public-key: t5LMUYAWTDKeQeWdxgmxJ5HxxxsYCLdo5SrnUay-OTo
+    short-id: "4de271fe8843f745"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -102,6 +120,7 @@ proxy-groups:
   - 'ARISTA #1'
   - 'ARISTA #2'
   - 'ARISTA #3'
+  - 'ARISTA #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
