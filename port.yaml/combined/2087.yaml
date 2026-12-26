@@ -1,6 +1,6 @@
 # COMBINED - Port 2087
-# Updated: 2026-12-26 19:05:02
-# Count: 12
+# Updated: 2026-12-26 19:39:12
+# Count: 11
 
 mixed-port: 7890
 allow-lan: false
@@ -48,39 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'ARISTA #1'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 756adb20-33b5-44a0-597f-72e66ccebebd
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'ARISTA #2'
-  type: vless
-  server: s.vnexshop.ir
-  port: 2087
-  uuid: c890cd6d-45dc-4389-bffd-d1e8fe4d2852
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: s.vnexshop.ir
-  ws-opts:
-    path: /
-    headers:
-      Host: s.vnexshop.ir
-- name: 'T.ME: @aristapanel #3'
+- name: 'T.ME: @aristapanel #1'
   type: vless
   server: 5.231.240.131
   port: 2087
@@ -95,7 +63,7 @@ proxies:
   reality-opts:
     public-key: 3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4
     short-id: "9f3c71a2b8d4e5f6"
-- name: 'T.ME: @aristapanel #4'
+- name: 'T.ME: @aristapanel #2'
   type: vless
   server: s4.zynetrax.ir
   port: 2087
@@ -106,7 +74,18 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s4.zynetrax.ir
-- name: 'T.ME: @aristapanel #5'
+- name: 'T.ME: @aristapanel #3'
+  type: vless
+  server: s5.zynetrax.ir
+  port: 2087
+  uuid: 4f2351af-b628-4f99-6c4b-71000fd32388
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s5.zynetrax.ir
+- name: 'T.ME: @aristapanel #4'
   type: vless
   server: 104.19.214.98
   port: 2087
@@ -121,7 +100,7 @@ proxies:
     path: /?TELEGRAM-MARAMBASHI_MARAMBASHI?ed=512
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #6'
+- name: 'T.ME: @aristapanel #5'
   type: vless
   server: 172.64.52.230
   port: 2087
@@ -136,7 +115,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #7'
+- name: 'T.ME: @aristapanel #6'
   type: vless
   server: 8.6.112.6
   port: 2087
@@ -151,7 +130,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #8'
+- name: 'T.ME: @aristapanel #7'
   type: vless
   server: cf.9999669.xyz
   port: 2087
@@ -166,7 +145,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #9'
+- name: 'T.ME: @aristapanel #8'
   type: vless
   server: www.shopify.com
   port: 2087
@@ -181,7 +160,7 @@ proxies:
     path: /
     headers:
       Host: fx3h2kf8xn.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #10'
+- name: 'T.ME: @aristapanel #9'
   type: vless
   server: mfa.gov.ua
   port: 2087
@@ -196,7 +175,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: 'ARISTA #11'
+- name: 'ARISTA #10'
   type: trojan
   server: 86.38.247.109
   port: 2087
@@ -207,7 +186,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: ul-singapore1.09vpn.com
-- name: 'T.ME: @aristapanel #12'
+- name: 'T.ME: @aristapanel #11'
   type: trojan
   server: waysi.waysi6688.workers.dev
   port: 2087
@@ -234,8 +213,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'ARISTA #1'
-  - 'ARISTA #2'
+  - 'T.ME: @aristapanel #1'
+  - 'T.ME: @aristapanel #2'
   - 'T.ME: @aristapanel #3'
   - 'T.ME: @aristapanel #4'
   - 'T.ME: @aristapanel #5'
@@ -243,9 +222,8 @@ proxy-groups:
   - 'T.ME: @aristapanel #7'
   - 'T.ME: @aristapanel #8'
   - 'T.ME: @aristapanel #9'
-  - 'T.ME: @aristapanel #10'
-  - 'ARISTA #11'
-  - 'T.ME: @aristapanel #12'
+  - 'ARISTA #10'
+  - 'T.ME: @aristapanel #11'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
