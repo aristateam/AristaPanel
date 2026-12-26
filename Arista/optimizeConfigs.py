@@ -411,7 +411,7 @@ def optimize_configs(configs, settings):
         "success": 0 if enabled else total
     }
     if not enabled:
-        return list(configs), stats
+        return {"validConfigs": list(configs), "stats": stats}
     result = {"validConfigs": [], "stats": stats}
 
     def process_one(config):
@@ -460,7 +460,7 @@ def optimize_configs(configs, settings):
         process_one(config)
     result["stats"]["output"] = len(result["validConfigs"])
     result["stats"]["success"] = result["stats"]["optimized"] + result["stats"]["unchanged"] + result["stats"]["fallback"]
-    return result["validConfigs"], result["stats"]
+    return result
 
 def read_configs(path):
     if not path.is_file():
@@ -535,9 +535,9 @@ def main():
             source_configs[source][protocol] = configs
     for source in ("telegram", "github"):
         for protocol in PROTOCOLS:
-            optimized, stats = optimize_configs(source_configs[source][protocol], settings)
-            results[source][protocol] = optimized
-            print(f"{source}/{protocol}: {stats}")
+            optimized_result = optimize_configs(source_configs[source][protocol], settings)
+            results[source][protocol] = optimized_result["validConfigs"]
+            print(f"{source}/{protocol}: {optimized_result['stats']}")
         all_configs = []
         for protocol in PROTOCOLS:
             all_configs.extend(results[source][protocol])
@@ -546,9 +546,9 @@ def main():
         combined = []
         for source in ("telegram", "github"):
             combined.extend(source_configs[source][protocol])
-        optimized, stats = optimize_configs(combined, settings)
-        results["combined"][protocol] = optimized
-        print(f"combined/{protocol}: {stats}")
+        optimized_result = optimize_configs(combined, settings)
+        results["combined"][protocol] = optimized_result["validConfigs"]
+        print(f"combined/{protocol}: {optimized_result['stats']}")
     combined_all = []
     for protocol in PROTOCOLS:
         combined_all.extend(results["combined"][protocol])
