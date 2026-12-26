@@ -1,6 +1,6 @@
 # TELEGRAM - VLESS - ALL
-# Updated: 2026-12-26 10:08:58
-# Count: 48
+# Updated: 2026-12-26 10:37:21
+# Count: 40
 
 mixed-port: 7890
 allow-lan: false
@@ -50,34 +50,22 @@ rules:
 proxies:
 - name: 'Arista_Chain #1'
   type: vless
-  server: 15.204.97.216
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  network: tcp
+  server: 172.64.150.17
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
+  alpn:
+  - http/1.1
   client-fingerprint: chrome
-  servername: fuck.rkn
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+  servername: xx.jimobenpao.com
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
 - name: 'Arista_Chain #2'
-  type: vless
-  server: 51.158.206.26
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: fuck.rkn
-  reality-opts:
-    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
-    short-id: "01"
-- name: 'Arista_Chain #3'
   type: vless
   server: 62.210.91.2
   port: 23576
@@ -92,9 +80,9 @@ proxies:
   reality-opts:
     public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
     short-id: "01"
-- name: 'Arista_Chain #4'
+- name: 'Arista_Chain #3'
   type: vless
-  server: 51.158.206.34
+  server: 51.158.206.26
   port: 23576
   uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
   network: tcp
@@ -107,7 +95,7 @@ proxies:
   reality-opts:
     public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
     short-id: "01"
-- name: 'Arista_Chain #5'
+- name: 'Arista_Chain #4'
   type: vless
   server: 62.210.91.10
   port: 23576
@@ -122,9 +110,24 @@ proxies:
   reality-opts:
     public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
     short-id: "01"
+- name: 'Arista_Chain #5'
+  type: vless
+  server: 51.158.206.34
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: fuck.rkn
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+    short-id: "01"
 - name: 'Arista_Chain #6'
   type: vless
-  server: 38.91.107.29
+  server: 81.22.36.7
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -139,7 +142,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #7'
   type: vless
-  server: 216.152.155.89
+  server: 212.135.83.7
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -154,7 +157,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #8'
   type: vless
-  server: 91.146.124.16
+  server: 154.47.19.44
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -169,7 +172,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #9'
   type: vless
-  server: 82.153.62.134
+  server: 87.86.210.16
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -184,7 +187,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #10'
   type: vless
-  server: 79.127.141.110
+  server: 178.208.186.7
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -214,7 +217,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #12'
   type: vless
-  server: 162.251.60.44
+  server: 79.127.141.110
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -229,7 +232,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #13'
   type: vless
-  server: 147.90.31.25
+  server: 79.127.169.139
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -244,7 +247,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #14'
   type: vless
-  server: 216.152.155.209
+  server: 91.146.124.16
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -259,7 +262,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #15'
   type: vless
-  server: 38.91.107.244
+  server: 82.153.62.134
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -274,7 +277,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #16'
   type: vless
-  server: 107.158.254.10
+  server: 38.91.107.244
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -289,7 +292,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #17'
   type: vless
-  server: 81.22.36.7
+  server: 80.174.120.16
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -304,7 +307,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #18'
   type: vless
-  server: 178.83.209.106
+  server: 162.251.60.44
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -319,7 +322,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #19'
   type: vless
-  server: 38.114.120.152
+  server: 178.83.209.106
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -334,7 +337,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #20'
   type: vless
-  server: 212.135.83.7
+  server: 38.114.120.152
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -349,7 +352,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #21'
   type: vless
-  server: 79.127.169.139
+  server: 216.152.155.89
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -364,7 +367,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #22'
   type: vless
-  server: 87.86.210.16
+  server: 38.91.107.29
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -379,7 +382,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #23'
   type: vless
-  server: 154.47.19.44
+  server: 216.152.155.209
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -394,7 +397,7 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #24'
   type: vless
-  server: 178.208.186.7
+  server: 147.90.31.25
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -409,235 +412,19 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'Arista_Chain #25'
   type: vless
-  server: 80.174.120.16
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  server: 163.245.42.56
+  port: 443
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
   client-fingerprint: chrome
-  servername: cloudflare.com
+  servername: mother-earth.fyi
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
 - name: 'Arista_Chain #26'
-  type: vless
-  server: 104.18.94.107
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: xx.jimobenpao.com
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 'Arista_Chain #27'
-  type: vless
-  server: 172.67.67.89
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: xx.jimobenpao.com
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 'Arista_Chain #28'
-  type: vless
-  server: 104.17.157.168
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: xx.jimobenpao.com
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 'Arista_Chain #29'
-  type: vless
-  server: ct.090227.xyz
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: xx.jimobenpao.com
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 'Arista_Chain #30'
-  type: vless
-  server: 172.64.150.17
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: xx.jimobenpao.com
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 'Arista_Chain #31'
-  type: vless
-  server: 142.202.51.112
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: 'Arista_Chain #32'
-  type: vless
-  server: 172.99.190.54
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: 'Arista_Chain #33'
-  type: vless
-  server: 167.17.64.188
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: 'Arista_Chain #34'
-  type: vless
-  server: 82.110.60.43
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: 'Arista_Chain #35'
-  type: vless
-  server: 45.159.13.7
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: 'Arista_Chain #36'
-  type: vless
-  server: www.fiverr.com
-  port: 443
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: xx.jimobenpao.com
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 'Arista_Chain #37'
-  type: vless
-  server: 51.24.131.141
-  port: 22223
-  uuid: e4514801-0d5a-42ba-869f-39bd605aef9e
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- name: 'Arista_Chain #38'
-  type: vless
-  server: 64.204.147.25
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: 'Arista_Chain #39'
-  type: vless
-  server: 151.242.31.25
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: 'Arista_Chain #40'
   type: vless
   server: 82.153.62.134
   port: 52014
@@ -652,37 +439,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'Arista_Chain #41'
-  type: vless
-  server: 38.109.228.36
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: 'Arista_Chain #42'
-  type: vless
-  server: 185.164.175.61
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: 'Arista_Chain #43'
+- name: 'Arista_Chain #27'
   type: vless
   server: 38.114.120.13
   port: 52014
@@ -697,9 +454,9 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'Arista_Chain #44'
+- name: 'Arista_Chain #28'
   type: vless
-  server: 158.173.196.71
+  server: 107.158.254.10
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -712,7 +469,52 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'Arista_Chain #45'
+- name: 'Arista_Chain #29'
+  type: vless
+  server: 67.220.95.93
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #30'
+  type: vless
+  server: 185.164.175.61
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #31'
+  type: vless
+  server: 38.109.228.36
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #32'
   type: vless
   server: 87.86.208.16
   port: 52014
@@ -727,7 +529,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'Arista_Chain #46'
+- name: 'Arista_Chain #33'
   type: vless
   server: 82.153.233.34
   port: 52014
@@ -742,26 +544,110 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'Arista_Chain #47'
+- name: 'Arista_Chain #34'
   type: vless
-  server: 51.24.131.141
-  port: 22222
-  uuid: e4514801-0d5a-42ba-869f-39bd605aef9e
-  network: tcp
-  tls: false
+  server: 188.164.248.18
+  port: 443
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-- name: 'Arista_Chain #48'
+  servername: xx.jimobenpao.com
+  ws-opts:
+    path: /
+    headers:
+      Host: xx.jimobenpao.com
+- name: 'Arista_Chain #35'
   type: vless
-  server: 13.38.159.159
-  port: 22224
-  uuid: e4514801-0d5a-42ba-869f-39bd605aef9e
+  server: 15.204.97.216
+  port: 23576
+  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
   network: tcp
-  tls: false
+  tls: true
   udp: true
   skip-cert-verify: true
+  flow: xtls-rprx-vision
   client-fingerprint: chrome
+  servername: fuck.rkn
+  reality-opts:
+    public-key: 1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s
+- name: 'Arista_Chain #36'
+  type: vless
+  server: 167.17.64.188
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #37'
+  type: vless
+  server: 82.110.60.43
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #38'
+  type: vless
+  server: 45.159.13.7
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #39'
+  type: vless
+  server: 142.202.51.112
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'Arista_Chain #40'
+  type: vless
+  server: 172.99.190.54
+  port: 52014
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: cloudflare.com
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -811,14 +697,6 @@ proxy-groups:
   - 'Arista_Chain #38'
   - 'Arista_Chain #39'
   - 'Arista_Chain #40'
-  - 'Arista_Chain #41'
-  - 'Arista_Chain #42'
-  - 'Arista_Chain #43'
-  - 'Arista_Chain #44'
-  - 'Arista_Chain #45'
-  - 'Arista_Chain #46'
-  - 'Arista_Chain #47'
-  - 'Arista_Chain #48'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
