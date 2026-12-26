@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8443
-# Updated: 2026-12-26 19:39:13
-# Count: 13
+# Updated: 2026-12-26 20:05:09
+# Count: 20
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,21 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vmess
+  server: 104.21.57.84
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+- name: 'ARISTA #2'
+  type: vmess
   server: 172.67.161.144
   port: 8443
   uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
@@ -65,21 +80,35 @@ proxies:
     path: /lMnsZUN4/
     headers:
       Host: v2ray1.dozapp.xyz
-- name: 'ARISTA #2'
+- name: 'ARISTA #3'
   type: vless
-  server: 83.243.86.215
+  server: dl.tak2.uploadeliasiran03.ir
   port: 8443
-  uuid: c53ea5e9-ed8b-4990-805d-7f1d6451426c
+  uuid: e0d32158-891e-41b0-9320-42ef9d51092d
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: durov.sky-vault.top
+  client-fingerprint: chrome
+  servername: play.google.com
   reality-opts:
-    public-key: fSVfR9NB-6J6smrZlavi0GWd8JfDh0aXuEkKbtuFzUI
-    short-id: "3cbc3d737fb9c4af"
-- name: 'ARISTA #3'
+    public-key: 9UpuSUEgust4Chto6fjXmOSdMDWf_adp3Ps3_deyHTQ
+    short-id: "39b301abbc615e74"
+- name: 'ARISTA #4'
+  type: vless
+  server: vip.black-tuunel.shop
+  port: 8443
+  uuid: 0059ce76-b8d6-4b81-88a8-9fe63be07215
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: addons.mozilla.org
+  reality-opts:
+    public-key: mdEF9IP_UQ5qCsuQsjNcbd9CdrpcGNgrZjnZu0vQYzc
+    short-id: "83d5536b02b36787"
+- name: 'ARISTA #5'
   type: vless
   server: 179.253.160.51
   port: 8443
@@ -94,46 +123,7 @@ proxies:
   reality-opts:
     public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
     short-id: "d81829213f791f06"
-- name: 'ARISTA #4'
-  type: vless
-  server: dl.tak2.uploadeliasiran03.ir
-  port: 8443
-  uuid: e0d32158-891e-41b0-9320-42ef9d51092d
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: play.google.com
-  reality-opts:
-    public-key: 9UpuSUEgust4Chto6fjXmOSdMDWf_adp3Ps3_deyHTQ
-    short-id: "39b301abbc615e74"
-- name: 'ARISTA #5'
-  type: vless
-  server: 185.241.211.36
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: us2.relayhub.icu
 - name: 'ARISTA #6'
-  type: vless
-  server: 132.243.65.76
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: ee2.relaysurf.icu
-- name: 'ARISTA #7'
   type: vless
   server: fi2.relayhub.icu
   port: 8443
@@ -147,7 +137,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: fi2.relayhub.icu
-- name: 'ARISTA #8'
+- name: 'ARISTA #7'
   type: vless
   server: 103.27.157.212
   port: 8443
@@ -161,21 +151,7 @@ proxies:
   - http/1.1
   client-fingerprint: firefox
   servername: de1.relaysurf.icu
-- name: 'ARISTA #9'
-  type: vless
-  server: 172.99.189.219
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: 'ARISTA #10'
+- name: 'ARISTA #8'
   type: vless
   server: 104.17.148.22
   port: 8443
@@ -192,7 +168,21 @@ proxies:
     path: /
     headers:
       Host: tr63.msi-tech.ir
-- name: 'ARISTA #11'
+- name: 'ARISTA #9'
+  type: vless
+  server: 172.67.155.65
+  port: 8443
+  uuid: e6df2095-a73c-4043-8693-8d5a03686870
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: lucasjow.us.ci
+  ws-opts:
+    path: /?Telegram---SPARTAN_YT---SPARTAN_YT--SPARTAN_YT---SPARTAN_YT
+    headers:
+      Host: lucasjow.us.ci
+- name: 'ARISTA #10'
   type: vless
   server: 164.138.2.35
   port: 8443
@@ -207,7 +197,106 @@ proxies:
   reality-opts:
     public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
     short-id: "6ba85179e30d4fc2"
+- name: 'ARISTA #11'
+  type: vless
+  server: 185.241.211.36
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: us2.relayhub.icu
 - name: 'ARISTA #12'
+  type: vless
+  server: 132.243.65.76
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: ee2.relaysurf.icu
+- name: 'ARISTA #13'
+  type: vless
+  server: 203.57.51.177
+  port: 8443
+  uuid: cc6d1712-d08a-4462-b468-772f3aa772d9
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: 203.57.51.177
+- name: 'ARISTA #14'
+  type: vless
+  server: 172.99.189.219
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'ARISTA #15'
+  type: vless
+  server: 83.243.86.215
+  port: 8443
+  uuid: c53ea5e9-ed8b-4990-805d-7f1d6451426c
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  servername: durov.sky-vault.top
+  reality-opts:
+    public-key: fSVfR9NB-6J6smrZlavi0GWd8JfDh0aXuEkKbtuFzUI
+    short-id: "3cbc3d737fb9c4af"
+- name: 'ARISTA #16'
+  type: vless
+  server: 179.253.160.51
+  port: 8443
+  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: nl20.zelviroi.org
+  reality-opts:
+    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
+    short-id: "d81829213f791f06"
+- name: 'ARISTA #17'
+  type: vless
+  server: tr.subscriptionservice.ir
+  port: 8443
+  uuid: 839ec4a3-d6aa-464c-87d2-026a645b8fda
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #18'
+  type: vless
+  server: tr.subscriptionservice.ir
+  port: 8443
+  uuid: bec1ae7f-b329-4eec-98d2-7b53f36c1d4a
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #19'
   type: trojan
   server: 107.174.218.92
   port: 8443
@@ -219,7 +308,7 @@ proxies:
   tcp-fast-open: true
   servername: 107.174.218.92
   client-fingerprint: chrome
-- name: 'ARISTA #20'
+- name: 'ARISTA #27'
   type: ss
   server: ssh.quickpl.ir
   port: 8443
@@ -248,7 +337,14 @@ proxy-groups:
   - 'ARISTA #10'
   - 'ARISTA #11'
   - 'ARISTA #12'
-  - 'ARISTA #20'
+  - 'ARISTA #13'
+  - 'ARISTA #14'
+  - 'ARISTA #15'
+  - 'ARISTA #16'
+  - 'ARISTA #17'
+  - 'ARISTA #18'
+  - 'ARISTA #19'
+  - 'ARISTA #27'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
