@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-26 08:51:45
-# Count: 4
+# Updated: 2026-12-26 09:11:16
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -65,29 +65,20 @@ proxies:
       Host: copy_az_channel_NUFiLTER_6i.global.ssl.fastly.net.
 - name: 'ARISTA #2'
   type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  network: tcp
+  server: ipfast.kingmna.com
+  port: 443
+  password: lDU6Jpl4nSXA-x4sWmb1LQ
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: hk.catxstar.com
-  client-fingerprint: chrome
+  servername: cdn.akamai.steamstatic.com
+  ws-opts:
+    path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
+    headers:
+      Host: copy_az_channel_NUFiLTER_10i.global.ssl.fastly.net.
 - name: 'ARISTA #3'
-  type: trojan
-  server: 107.174.218.92
-  port: 8443
-  password: dHv013vydkcElOjBP24jhj
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 107.174.218.92
-  client-fingerprint: chrome
-- name: 'ARISTA #4'
   type: trojan
   server: 43.156.36.253
   port: 443
@@ -98,6 +89,45 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 43.156.36.253
+  client-fingerprint: chrome
+- name: 'ARISTA #4'
+  type: trojan
+  server: 104.25.95.49
+  port: 443
+  password: 883e3cc8-9613-4f2d-8c42-0dd3d429db55
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: ltf8.jueson.de5.net
+  ws-opts:
+    path: /?Telegram---SPARTAN_YT---SPARTAN_YT---SPARTAN_YT---SPARTN_YT
+    headers:
+      Host: ltf8.jueson.de5.net
+- name: 'ARISTA #5'
+  type: trojan
+  server: sclass-c2.catcat321.com
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: hk.catxstar.com
+  client-fingerprint: chrome
+- name: 'ARISTA #6'
+  type: trojan
+  server: 107.174.218.92
+  port: 8443
+  password: dHv013vydkcElOjBP24jhj
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 107.174.218.92
   client-fingerprint: chrome
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
@@ -112,6 +142,8 @@ proxy-groups:
   - 'ARISTA #2'
   - 'ARISTA #3'
   - 'ARISTA #4'
+  - 'ARISTA #5'
+  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
