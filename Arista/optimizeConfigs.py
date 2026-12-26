@@ -147,7 +147,18 @@ def parse_config(raw):
             result["port"] = str(result["port"] or parsed.port or "443")
             result["plugin"] = params.get("plugin", "")
             if ";" in result["plugin"]:
-                result["plugin"] = result["plugin"].split(";", 1)[0]
+                plugin_name, plugin_options = result["plugin"].split(";", 1)
+                result["plugin"] = plugin_name
+                options = {}
+                for item in plugin_options.split(";"):
+                    if "=" in item:
+                        key, value = item.split("=", 1)
+                        options[key.strip().lower()] = value.strip().lower()
+                if plugin_name.strip().lower() in ("v2ray-plugin", "xray-plugin"):
+                    mode = options.get("mode", "")
+                    result["transport_type"] = "websocket" if mode in ("websocket", "ws") else "quic" if mode == "quic" else "grpc" if mode == "grpc" else "tcp"
+                elif plugin_name.strip().lower() in ("obfs-local", "simple-obfs"):
+                    result["transport_type"] = "tcp"
         else:
             result["server"] = parsed.hostname or ""
             result["port"] = str(parsed.port or "443")
@@ -219,9 +230,9 @@ def process_config(raw, settings):
         if settings.get("sni"):
             operations["set"].append({"key": "sni", "value": settings["sni"]})
     elif protocol == "trojan":
-        if settings.get("fp") and not parsed["fingerprint"] and parsed["security_type"] == "tls":
+        if settings.get("fp") and not parsed["fingerprint"] and parsed["security_type"] in ("tls", "reality"):
             operations["add"].append({"key": "fp", "value": settings["fp"]})
-        if settings.get("replaceFp") and parsed["security_type"] == "tls":
+        if settings.get("replaceFp") and parsed["security_type"] in ("tls", "reality"):
             operations["set"].append({"key": "fp", "value": settings["replaceFp"]})
         if settings.get("sni"):
             operations["set"].append({"key": "sni", "value": settings["sni"]})
@@ -273,15 +284,16 @@ def build_protocol_settings(protocol, raw, settings):
     policy_domain = (manual_domain or detected_domain) if domain_policy else None
     effective_sni = manual_sni
     effective_host = manual_domain
+    existing_host = parsed.get("host") or (parsed.get("server") if not is_ip(parsed.get("server")) else "")
     if policy_domain:
         if force_sni and (replace_existing or not parsed.get("sni")):
             effective_sni = policy_domain
-        if force_host and (replace_existing or not parsed.get("host")):
+        if force_host and (replace_existing or not existing_host):
             effective_host = policy_domain
     elif not replace_existing:
         if parsed.get("sni"):
             effective_sni = None
-        if parsed.get("host"):
+        if existing_host:
             effective_host = None
     protocol_settings = {}
     if protocol == "vless":
@@ -420,7 +432,22 @@ def main():
         source_configs[source] = {}
         for protocol in PROTOCOLS:
             path = ROOT / "configs.txt" / source / protocol / "ALL.txt"
-            source_configs[source][protocol] = read_configs(path) if source in active_sources and protocol in protocols else []
+            configs = read_configs(path) if source in active_sources and protocol in protocols else []
+            if settings.get("filter_enabled") is True:
+                network_filter = settings.get("filterNetwork") or "all"
+                security_filter = settings.get("filterSecurity") or "all"
+                filtered = []
+                for config in configs:
+                    parsed = parse_config(config)
+                    network_type = (parsed.get("transport_type") or "tcp") if parsed else "tcp"
+                    security_type = (parsed.get("security_type") or "none") if parsed else "none"
+                    if network_filter != "all" and network_type != network_filter:
+                        continue
+                    if security_filter != "all" and security_type != security_filter:
+                        continue
+                    filtered.append(config)
+                configs = filtered
+            source_configs[source][protocol] = configs
     for source in ("telegram", "github"):
         for protocol in PROTOCOLS:
             optimized, stats = optimize_configs(source_configs[source][protocol], settings)
