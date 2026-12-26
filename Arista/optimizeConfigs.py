@@ -424,15 +424,13 @@ def main():
         write_outputs(results)
         print("Worker optimizerEnabled is false; no raw or unoptimized configurations were exported.")
         return
-    source_filter = settings.get("sourceFilter") or "telegram"
-    active_sources = ("telegram", "github") if source_filter == "both" else (source_filter,) if source_filter in ("telegram", "github") else ("telegram",)
     protocols = selected_protocols(settings)
     source_configs = {}
     for source in ("telegram", "github"):
         source_configs[source] = {}
         for protocol in PROTOCOLS:
             path = ROOT / "configs.txt" / source / protocol / "ALL.txt"
-            configs = read_configs(path) if source in active_sources and protocol in protocols else []
+            configs = read_configs(path) if protocol in protocols else []
             if settings.get("filter_enabled") is True:
                 network_filter = settings.get("filterNetwork") or "all"
                 security_filter = settings.get("filterSecurity") or "all"
@@ -459,7 +457,7 @@ def main():
         results[source]["ALL"] = all_configs
     for protocol in PROTOCOLS:
         combined = []
-        for source in active_sources:
+        for source in ("telegram", "github"):
             combined.extend(source_configs[source][protocol])
         optimized, stats = optimize_configs(combined, settings)
         results["combined"][protocol] = optimized
