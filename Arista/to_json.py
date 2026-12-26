@@ -772,7 +772,7 @@ class ConfigToJSONConverter:
                         all_configs.extend(configs)
             if not all_configs:
                 continue
-            converted_by_tier = {}
+            converted_files = {}
             for file_name, configs in input_files.items():
                 converted_configs = []
                 for idx, config in enumerate(configs):
@@ -780,12 +780,12 @@ class ConfigToJSONConverter:
                     if converted:
                         converted_configs.append(converted)
                 if converted_configs:
-                    converted_by_tier[file_name] = converted_configs
-            if not converted_by_tier:
+                    converted_files[file_name] = converted_configs
+            if not converted_files:
                 continue
             output_cat_dir = os.path.join(output_dir, category)
             os.makedirs(output_cat_dir, exist_ok=True)
-            for file_name, converted_configs in converted_by_tier.items():
+            for file_name, converted_configs in converted_files.items():
                 full_config = self.build_singbox_config(converted_configs)
                 output_filename = os.path.join(output_cat_dir, f"{file_name}.json")
                 with open(output_filename, 'w', encoding='utf-8') as f:
