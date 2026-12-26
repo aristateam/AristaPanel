@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8443
-# Updated: 2026-12-26 09:39:10
-# Count: 8
+# Updated: 2026-12-26 10:08:52
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -50,21 +50,6 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 104.17.145.43
-  port: 8443
-  uuid: 9955847f-fa71-4179-8123-1a30c275f51a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: uk.safebridge.ir
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: uk.safebridge.ir
-- name: 'ARISTA #2'
-  type: vless
   server: 179.253.160.51
   port: 8443
   uuid: 5cddd303-5908-4838-b90f-edc5044ff969
@@ -78,7 +63,7 @@ proxies:
   reality-opts:
     public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
     short-id: "d81829213f791f06"
-- name: 'ARISTA #3'
+- name: 'ARISTA #2'
   type: vless
   server: 132.243.65.220
   port: 8443
@@ -89,7 +74,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: ee3.relayhub.icu
-- name: 'ARISTA #4'
+- name: 'ARISTA #3'
   type: vless
   server: 132.243.65.220
   port: 8443
@@ -99,7 +84,7 @@ proxies:
   udp: true
   skip-cert-verify: true
   servername: 132.243.65.220
-- name: 'ARISTA #5'
+- name: 'ARISTA #4'
   type: vless
   server: 185.241.211.36
   port: 8443
@@ -110,7 +95,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: firefox
   servername: us2.relayhub.icu
-- name: 'ARISTA #6'
+- name: 'ARISTA #5'
   type: vless
   server: 132.243.65.76
   port: 8443
@@ -124,20 +109,21 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: ee2.relaysurf.icu
-- name: 'ARISTA #7'
+- name: 'ARISTA #6'
   type: vless
-  server: 185.103.164.69
+  server: 103.27.157.212
   port: 8443
-  uuid: 43875cea-4940-4e9c-8362-b3858171968f
-  network: grpc
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  servername: ch3.skskks.top
-  reality-opts:
-    public-key: M3x6rOCRV1qFgISa8a5Y6mozNUqya0Spy83yQGfStkY
-    short-id: "81628ceb"
-- name: 'ARISTA #8'
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: de1.relaysurf.icu
+- name: 'ARISTA #7'
   type: trojan
   server: 107.174.218.92
   port: 8443
@@ -165,7 +151,6 @@ proxy-groups:
   - 'ARISTA #5'
   - 'ARISTA #6'
   - 'ARISTA #7'
-  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
