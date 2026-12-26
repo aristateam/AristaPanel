@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-26 20:05:09
-# Count: 1
+# Updated: 2026-12-26 20:39:46
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -49,6 +49,21 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
+  type: vless
+  server: 153.70.224.157
+  port: 2087
+  uuid: 375328b2-514d-419d-abed-2c9bb4d6772c
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.apple.com
+  reality-opts:
+    public-key: x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0
+    short-id: "906609ffc9e8d9fe"
+- name: 'ARISTA #2'
   type: trojan
   server: 86.38.247.109
   port: 2087
@@ -69,6 +84,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

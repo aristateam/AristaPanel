@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2087
-// Updated: 2026-12-26 20:05:21
-// Count: 1
+// Updated: 2026-12-26 20:40:02
+// Count: 2
 
 {
   "log": {
@@ -38,8 +38,31 @@
   ],
   "outbounds": [
     {
-      "type": "trojan",
+      "type": "vless",
       "tag": "ARISTA #1",
+      "server": "153.70.224.157",
+      "server_port": 2087,
+      "uuid": "375328b2-514d-419d-abed-2c9bb4d6772c",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.apple.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0",
+          "short_id": "906609ffc9e8d9fe"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #2",
       "server": "86.38.247.109",
       "server_port": 2087,
       "password": "sshs8_6481354771",
@@ -66,7 +89,8 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
