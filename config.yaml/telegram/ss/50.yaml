@@ -1,6 +1,6 @@
 # TELEGRAM - SS - Tier 50
-# Updated: 2026-12-26 01:11:07
-# Count: 24
+# Updated: 2026-12-26 01:41:57
+# Count: 21
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,15 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'ARISTA #1'
+- name: 'ARISTA #3'
+  type: ss
+  server: 82.38.31.176
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #7'
   type: ss
   server: 82.38.31.179
   port: 8080
@@ -56,15 +64,7 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #2'
-  type: ss
-  server: 82.38.31.199
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #3'
+- name: 'ARISTA #8'
   type: ss
   server: 82.38.31.184
   port: 8080
@@ -72,87 +72,15 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #5'
-  type: ss
-  server: 82.38.31.162
-  port: 443
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
 - name: 'ARISTA #9'
   type: ss
-  server: 82.38.31.189
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #10'
-  type: ss
-  server: 82.38.31.214
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #11'
-  type: ss
-  server: 82.38.31.202
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #12'
-  type: ss
-  server: 108.129.117.112
+  server: 198.98.53.130
   port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 5uxEPIPoUGUfPq6/9+4ONasWk2al6MM44/yRm/Ud3hk=
+  cipher: chacha20-ietf-poly1305
+  password: eDfN7SODQceIOmIAbtJJtK
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #14'
-  type: ss
-  server: 51.89.224.94
-  port: 55407
-  cipher: chacha20-ietf-poly1305
-  password: uzEwy7_vK0S77C2jDhfnNvDgMhyv9PMt
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #15'
-  type: ss
-  server: 13.38.103.224
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg=
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #16'
-  type: ss
-  server: 52.215.204.80
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: QZ3CXqhkg4R9gPFkT/NRXEJOBR3UgF9y/o0ZYZH3ul0=
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #17'
-  type: ss
-  server: 54.217.41.216
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 45TfaKh+qkzHX8nN5Z0VLf9AQHU2lIRUNaVatzIGm0o=
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #29'
-  type: ss
-  server: 8.209.115.219
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #31'
   type: ss
   server: 79.127.141.103
   port: 19999
@@ -160,41 +88,89 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #34'
+- name: 'ARISTA #31'
   type: ss
-  server: 51.89.224.94
-  port: 55407
-  cipher: chacha20-ietf-poly1305
-  password: Mi6Ns4I1tVax87oYSFU_8rG96pS3nDYc
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #39'
-  type: ss
-  server: 91.134.35.106
+  server: 38.99.82.22
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
+- name: 'ARISTA #32'
+  type: ss
+  server: 23.154.136.45
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #33'
+  type: ss
+  server: 142.202.49.98
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #34'
+  type: ss
+  server: 38.107.226.133
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #35'
+  type: ss
+  server: 82.38.31.199
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #36'
+  type: ss
+  server: 82.38.31.162
+  port: 443
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #40'
+  type: ss
+  server: 82.38.31.189
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
 - name: 'ARISTA #41'
   type: ss
-  server: 47.254.142.167
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  server: 82.38.31.214
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #42'
   type: ss
-  server: 108.130.109.144
-  port: 443
-  cipher: 2022-blake3-chacha20-poly1305
-  password: x1WCLDGbNF+B51OKTuk3f3QXMUrMp3egH/0RIhX95Po=
+  server: 82.38.31.202
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #43'
   type: ss
-  server: 151.242.20.27
+  server: 193.29.139.168
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #44'
+  type: ss
+  server: 38.114.120.46
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -202,31 +178,23 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #45'
   type: ss
-  server: 149.88.106.74
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  server: 193.29.139.234
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: 4a2rfixophdjffa8KVA4Aa
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #46'
   type: ss
-  server: 138.199.55.243
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  server: 82.38.31.156
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
 - name: 'ARISTA #47'
   type: ss
-  server: 82.38.31.203
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #48'
-  type: ss
-  server: 82.38.31.181
+  server: 82.38.31.185
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -234,10 +202,18 @@ proxies:
   tcp-fast-open: true
 - name: 'ARISTA #49'
   type: ss
-  server: mci-mtn-2.coctus.ir
-  port: 2095
-  cipher: chacha20-ietf-poly1305
-  password: 8JV0xfJyzNUm5-QAHCXCEURPreUA4tb8
+  server: 38.109.228.53
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #50'
+  type: ss
+  server: 185.176.204.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
   tcp-fast-open: true
 proxy-groups:
@@ -249,30 +225,27 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'ARISTA #1'
-  - 'ARISTA #2'
   - 'ARISTA #3'
-  - 'ARISTA #5'
+  - 'ARISTA #7'
+  - 'ARISTA #8'
   - 'ARISTA #9'
-  - 'ARISTA #10'
-  - 'ARISTA #11'
-  - 'ARISTA #12'
   - 'ARISTA #14'
-  - 'ARISTA #15'
-  - 'ARISTA #16'
-  - 'ARISTA #17'
-  - 'ARISTA #29'
   - 'ARISTA #31'
+  - 'ARISTA #32'
+  - 'ARISTA #33'
   - 'ARISTA #34'
-  - 'ARISTA #39'
+  - 'ARISTA #35'
+  - 'ARISTA #36'
+  - 'ARISTA #40'
   - 'ARISTA #41'
   - 'ARISTA #42'
   - 'ARISTA #43'
+  - 'ARISTA #44'
   - 'ARISTA #45'
   - 'ARISTA #46'
   - 'ARISTA #47'
-  - 'ARISTA #48'
   - 'ARISTA #49'
+  - 'ARISTA #50'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
