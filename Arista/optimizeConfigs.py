@@ -499,13 +499,26 @@ def write_outputs(results):
         root = ROOT / f"optimizeConfigs.{extension}"
         for source in SOURCES:
             for protocol in ("ALL", *PROTOCOLS):
-                (root / source / protocol).mkdir(parents=True, exist_ok=True)
                 configs = results.get(source, {}).get(protocol, [])
                 if extension == "txt":
                     content = "\n".join(configs)
                     if content:
                         content += "\n"
-                    (root / source / protocol / "ALL.txt").write_text(content, encoding="utf-8")
+                    if protocol == "ALL":
+                        output_path = root / source / "ALL" / "ALL.txt"
+                        output_path.parent.mkdir(parents=True, exist_ok=True)
+                    else:
+                        output_path = root / source / f"{protocol}.txt"
+                    output_path.write_text(content, encoding="utf-8")
+                    if protocol != "ALL":
+                        legacy_dir = root / source / protocol
+                        if legacy_dir.is_dir():
+                            for legacy_file in legacy_dir.glob("*.txt"):
+                                legacy_file.unlink()
+                            try:
+                                legacy_dir.rmdir()
+                            except OSError:
+                                pass
 
 
 def main():
@@ -520,7 +533,7 @@ def main():
     for source in ("telegram", "github"):
         source_configs[source] = {}
         for protocol in PROTOCOLS:
-            path = ROOT / "configs.txt" / source / protocol / "ALL.txt"
+            path = ROOT / "configs.txt" / source / f"{protocol}.txt"
             configs = read_configs(path) if protocol in protocols else []
             if settings.get("filter_enabled") is True:
                 network_filter = settings.get("filterNetwork") or "all"
