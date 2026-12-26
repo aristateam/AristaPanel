@@ -79,13 +79,9 @@ class PortFilter:
 
         all_configs = []
         for category in self.categories:
-            cat_dir = os.path.join(source_path, category)
-            if os.path.exists(cat_dir):
-                for tier_file in os.listdir(cat_dir):
-                    if tier_file.endswith('.txt'):
-                        filepath = os.path.join(cat_dir, tier_file)
-                        configs = self.read_config_file(filepath)
-                        all_configs.extend(configs)
+            filepath = os.path.join(source_path, f'{category}.txt')
+            configs = self.read_config_file(filepath)
+            all_configs.extend(configs)
 
         if not all_configs:
             return
