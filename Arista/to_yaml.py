@@ -684,17 +684,16 @@ class ConfigToYAMLConverter:
                 converted = self.convert_config_to_clashmeta(config, idx)
                 if converted:
                     converted_configs.append(converted)
-            if converted_configs:
-                output_filename = os.path.join(output_dir, f'{category}.yaml')
-                proxy_groups = self.build_proxy_groups(converted_configs)
-                yaml_content = self.build_base_config()
-                yaml_content['proxies'] = converted_configs
-                yaml_content['proxy-groups'] = proxy_groups
-                with open(output_filename, 'w', encoding='utf-8') as f:
-                    f.write(f"# {source_name.upper()} - {category.upper()} - ALL\n")
-                    f.write(f"# Updated: {timestamp}\n")
-                    f.write(f"# Count: {len(converted_configs)}\n\n")
-                    yaml.dump(yaml_content, f, Dumper=ClashDumper, default_flow_style=False, allow_unicode=True, sort_keys=False)
+            output_filename = os.path.join(output_dir, f'{category}.yaml')
+            proxy_groups = self.build_proxy_groups(converted_configs)
+            yaml_content = self.build_base_config()
+            yaml_content['proxies'] = converted_configs
+            yaml_content['proxy-groups'] = proxy_groups
+            with open(output_filename, 'w', encoding='utf-8') as f:
+                f.write(f"# {source_name.upper()} - {category.upper()} - ALL\n")
+                f.write(f"# Updated: {timestamp}\n")
+                f.write(f"# Count: {len(converted_configs)}\n\n")
+                yaml.dump(yaml_content, f, Dumper=ClashDumper, default_flow_style=False, allow_unicode=True, sort_keys=False)
         self.convert_all_configs(source_dir, output_dir, source_name)
         if include_auxiliary:
             self.generate_summary_yaml(source_dir, output_dir, source_name)
@@ -711,8 +710,6 @@ class ConfigToYAMLConverter:
             converted = self.convert_config_to_clashmeta(config, idx)
             if converted:
                 converted_configs.append(converted)
-        if not converted_configs:
-            return
         output_all_dir = os.path.join(output_dir, 'ALL')
         os.makedirs(output_all_dir, exist_ok=True)
         output_filename = os.path.join(output_all_dir, 'ALL.yaml')
