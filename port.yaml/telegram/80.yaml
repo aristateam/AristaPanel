@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-26 14:05:34
-# Count: 7
+# Updated: 2026-12-26 14:38:06
+# Count: 10
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,40 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vmess
+  server: 145.239.55.210
+  port: 80
+  uuid: 9315d5cd-56fd-40c9-83c8-d5a26aaded8f
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 145.239.55.210
+  ws-opts:
+    path: /
+    headers:
+      Host: google.whatsapp.snapp.torob.basalam.fortresshost.ir.
+- name: 'ARISTA #2'
+  type: vmess
+  server: 168.138.43.75
+  port: 80
+  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 168.138.43.75
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: None
+- name: 'ARISTA #3'
+  type: vmess
   server: 54.37.131.126
   port: 80
   uuid: d6f852a4-7eee-4d79-bca6-824e52193ba1
@@ -65,33 +99,53 @@ proxies:
     path: /
     headers:
       Host: google.whatsapp.snapp.torob.basalam.hesanid8.ir.
-- name: 'ARISTA #2'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #3'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #4'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: sc-thenetherlands1.09vpn.com
+- name: 'ARISTA #5'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: sc-thenetherlands1.09vpn.com
+- name: 'ARISTA #6'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws🇳🇱@FreakConfig
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #7'
+  type: vless
+  server: ov-germany1.09vpn.com
+  port: 80
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+- name: 'ARISTA #8'
   type: vless
   server: tgju.org
   port: 80
@@ -104,7 +158,7 @@ proxies:
     path: /?ed=2048
     headers:
       Host: eLOQuENt-caSE.ZUlaIR.orG.
-- name: 'ARISTA #5'
+- name: 'ARISTA #9'
   type: vless
   server: 151.101.3.8
   port: 80
@@ -113,7 +167,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #6'
+- name: 'ARISTA #10'
   type: vless
   server: 141.193.213.10
   port: 80
@@ -126,19 +180,6 @@ proxies:
     path: /telegram-MTMVPN
     headers:
       Host: us.laoyoutiao.link
-- name: 'ARISTA #7'
-  type: vless
-  server: 104.20.2.1
-  port: 80
-  uuid: 2a269c03-fd20-46e2-8464-60b10a244801
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /dl/index.php
-    headers:
-      Host: RFDJCK.سیسی.wOrLd
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -155,6 +196,9 @@ proxy-groups:
   - 'ARISTA #5'
   - 'ARISTA #6'
   - 'ARISTA #7'
+  - 'ARISTA #8'
+  - 'ARISTA #9'
+  - 'ARISTA #10'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

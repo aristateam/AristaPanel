@@ -1,5 +1,5 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-26 14:05:33
+# Updated: 2026-12-26 14:38:04
 # Count: 16
 
 mixed-port: 7890
@@ -48,65 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'T.ME: @aristapanel #1'
-  type: vless
-  server: pl1.alif-proxy.ru
-  port: 9443
-  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: pl1.alif-proxy.ru
-  reality-opts:
-    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
-    short-id: "3bb8ad98a8920ec7"
-- name: 'T.ME: @aristapanel #2'
-  type: vless
-  server: 187.52.41.236
-  port: 9443
-  uuid: c7e6ab00-89dd-48b5-acf0-759eb3ade519
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: 187.52.41.236
-  reality-opts:
-    public-key: 2tnOAUw6s8KDWgwpBKGbVEewW31avmNSaCGH1DCd-Hg
-    short-id: "fe51a8683abd815c"
-- name: 'T.ME: @aristapanel #3'
-  type: vless
-  server: 195.133.80.217
-  port: 9443
-  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: pl1.alif-proxy.ru
-  reality-opts:
-    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
-    short-id: "3bb8ad98a8920ec7"
-- name: 'T.ME: @aristapanel #4'
-  type: vless
-  server: 45.194.66.117
-  port: 9443
-  uuid: 16390237-db45-4698-989e-51c12d9327ad
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: sirnichki.online
-  reality-opts:
-    public-key: t5LMUYAWTDKeQeWdxgmxJ5HxxxsYCLdo5SrnUay-OTo
-    short-id: "4de271fe8843f745"
-- name: 'T.ME: @aristapanel #5'
+- name: 'ARISTA #1'
   type: vless
   server: 135.126.114.57
   port: 9443
@@ -121,6 +63,64 @@ proxies:
   reality-opts:
     public-key: WQhZMnljsxHuDLtQARxRT3PfjeUWeyGagb3iNpaEF0g
     short-id: "5df35bd583ca9bb0"
+- name: 'T.ME: @aristapanel #2'
+  type: vless
+  server: pl1.alif-proxy.ru
+  port: 9443
+  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: pl1.alif-proxy.ru
+  reality-opts:
+    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
+    short-id: "3bb8ad98a8920ec7"
+- name: 'T.ME: @aristapanel #3'
+  type: vless
+  server: 187.52.41.236
+  port: 9443
+  uuid: c7e6ab00-89dd-48b5-acf0-759eb3ade519
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: 187.52.41.236
+  reality-opts:
+    public-key: 2tnOAUw6s8KDWgwpBKGbVEewW31avmNSaCGH1DCd-Hg
+    short-id: "fe51a8683abd815c"
+- name: 'T.ME: @aristapanel #4'
+  type: vless
+  server: 195.133.80.217
+  port: 9443
+  uuid: 4fa99947-1d0a-4b57-a299-3295f9b4143f
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: pl1.alif-proxy.ru
+  reality-opts:
+    public-key: 4dXR0TNyyg_4nLJBcnP9htCBAYO0LwVRaZICzBdAgg8
+    short-id: "3bb8ad98a8920ec7"
+- name: 'T.ME: @aristapanel #5'
+  type: vless
+  server: 45.194.66.117
+  port: 9443
+  uuid: 16390237-db45-4698-989e-51c12d9327ad
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: sirnichki.online
+  reality-opts:
+    public-key: t5LMUYAWTDKeQeWdxgmxJ5HxxxsYCLdo5SrnUay-OTo
+    short-id: "4de271fe8843f745"
 - name: 'T.ME: @aristapanel #6'
   type: vless
   server: test.neat-vale.test-cdn-kkk.com
@@ -290,7 +290,7 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'T.ME: @aristapanel #1'
+  - 'ARISTA #1'
   - 'T.ME: @aristapanel #2'
   - 'T.ME: @aristapanel #3'
   - 'T.ME: @aristapanel #4'
