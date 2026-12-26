@@ -441,18 +441,16 @@ jobs:
 
           sources = ["combined", "github", "telegram"]
           categories = ["ALL", "hysteria2", "ss", "trojan", "vless", "vmess"]
-          tiers = ["50", "100", "150", "200", "250", "300", "400", "500", "ALL"]
-
           for source in sources:
               for category in categories:
                   directory = os.path.join("SmartConfigMixer.txt", source, category)
                   if not os.path.isdir(directory):
                       print(f"::error::Missing SmartConfigMixer directory: {directory}")
                       sys.exit(1)
-                  for tier in os.listdir(directory):
-                      if not tier.endswith(".txt") or tier[:-4] not in tiers:
-                          print(f"::error::Unexpected SmartConfigMixer output: {directory}/{tier}")
-                          sys.exit(1)
+                  files = [name for name in os.listdir(directory) if name.endswith(".txt")]
+                  if set(files) != {"ALL.txt"}:
+                      print(f"::error::Expected only ALL.txt in {directory}; found {files}")
+                      sys.exit(1)
 
           print("SmartConfigMixer structure validation passed.")
           PY
@@ -498,8 +496,6 @@ jobs:
 
           sources = ["combined", "github", "telegram"]
           categories = ["ALL", "hysteria2", "ss", "trojan", "vless", "vmess"]
-          tiers = {"50", "100", "150", "200", "250", "300", "400", "500", "ALL"}
-
           for root, extension in [
               ("SmartConfigMixer.json", ".json"),
               ("SmartConfigMixer.yaml", ".yaml"),
@@ -514,11 +510,11 @@ jobs:
                           sys.exit(1)
                       for filename in os.listdir(directory):
                           stem, suffix = os.path.splitext(filename)
-                          if suffix != extension or stem not in tiers:
+                          if suffix != extension or stem != "ALL":
                               print(f"::error::Unexpected converted output: {directory}/{filename}")
                               sys.exit(1)
 
-          print("SmartConfigMixer JSON and YAML validation passed.")
+          print("Full JSON and YAML output validation passed.")
           PY
 
       - name: Process Best IPs
