@@ -836,7 +836,10 @@ class ConfigToYAMLConverter:
             ('configs.txt/github', 'config.yaml/github', 'github'),
             ('SmartConfigMixer.txt/combined', 'SmartConfigMixer.yaml/combined', 'combined'),
             ('SmartConfigMixer.txt/telegram', 'SmartConfigMixer.yaml/telegram', 'telegram'),
-            ('SmartConfigMixer.txt/github', 'SmartConfigMixer.yaml/github', 'github')
+            ('SmartConfigMixer.txt/github', 'SmartConfigMixer.yaml/github', 'github'),
+            ('optimizeConfigs.txt/combined', 'optimizeConfigs.yaml/combined', 'combined'),
+            ('optimizeConfigs.txt/telegram', 'optimizeConfigs.yaml/telegram', 'telegram'),
+            ('optimizeConfigs.txt/github', 'optimizeConfigs.yaml/github', 'github')
         ]
 
         for source_dir, output_dir, source_name in sources:
