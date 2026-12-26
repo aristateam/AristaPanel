@@ -1,6 +1,6 @@
 # COMBINED - Port 2087
-# Updated: 2026-12-26 16:07:56
-# Count: 13
+# Updated: 2026-12-26 16:38:21
+# Count: 14
 
 mixed-port: 7890
 allow-lan: false
@@ -67,7 +67,20 @@ proxies:
     path: /
     headers:
       Host: s.vnexshop.ir
-- name: 'T.ME: @aristapanel #2'
+- name: 'ARISTA #2'
+  type: vless
+  server: runner2.panelsaz.com
+  port: 2087
+  uuid: f69e4988-4bea-4336-b9f7-742793a88102
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /upl
+    headers:
+      Host: trnewpnltun.mamadhpbot.ir
+- name: 'ARISTA #3'
   type: vless
   server: 5.231.240.131
   port: 2087
@@ -82,22 +95,16 @@ proxies:
   reality-opts:
     public-key: 3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4
     short-id: "9f3c71a2b8d4e5f6"
-- name: 'T.ME: @aristapanel #3'
+- name: 'ARISTA #4'
   type: vless
-  server: 187.52.41.236
+  server: dl.bluemusic.us.ci
   port: 2087
-  uuid: c7e6ab00-89dd-48b5-acf0-759eb3ade519
+  uuid: 44c8fc74-7a63-4263-b12b-ad4daa8b97b1
   network: tcp
-  tls: true
+  tls: false
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: 187.52.41.236
-  reality-opts:
-    public-key: DqcRkXEAPBVMHjRzO3Nh71MipvozvfluQCu-_WOuUXc
-    short-id: "c39ac10c96e3f8e2"
-- name: 'T.ME: @aristapanel #4'
+- name: 'T.ME: @aristapanel #5'
   type: vless
   server: s4.zynetrax.ir
   port: 2087
@@ -108,7 +115,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s4.zynetrax.ir
-- name: 'T.ME: @aristapanel #5'
+- name: 'T.ME: @aristapanel #6'
   type: vless
   server: s5.zynetrax.ir
   port: 2087
@@ -119,7 +126,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s5.zynetrax.ir
-- name: 'T.ME: @aristapanel #6'
+- name: 'T.ME: @aristapanel #7'
   type: vless
   server: 104.19.214.98
   port: 2087
@@ -134,7 +141,7 @@ proxies:
     path: /?TELEGRAM-MARAMBASHI_MARAMBASHI?ed=512
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #7'
+- name: 'T.ME: @aristapanel #8'
   type: vless
   server: 172.64.52.230
   port: 2087
@@ -149,7 +156,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #8'
+- name: 'T.ME: @aristapanel #9'
   type: vless
   server: 8.6.112.6
   port: 2087
@@ -164,7 +171,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #9'
+- name: 'T.ME: @aristapanel #10'
   type: vless
   server: cf.9999669.xyz
   port: 2087
@@ -179,7 +186,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #10'
+- name: 'T.ME: @aristapanel #11'
   type: vless
   server: www.shopify.com
   port: 2087
@@ -194,7 +201,7 @@ proxies:
     path: /
     headers:
       Host: fx3h2kf8xn.fx6hsv0.ccwu.cc
-- name: 'T.ME: @aristapanel #11'
+- name: 'T.ME: @aristapanel #12'
   type: vless
   server: mfa.gov.ua
   port: 2087
@@ -209,7 +216,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: 'ARISTA #12'
+- name: 'ARISTA #13'
   type: trojan
   server: 86.38.247.109
   port: 2087
@@ -220,7 +227,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: ul-singapore1.09vpn.com
-- name: 'T.ME: @aristapanel #13'
+- name: 'T.ME: @aristapanel #14'
   type: trojan
   server: waysi.waysi6688.workers.dev
   port: 2087
@@ -248,9 +255,9 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
-  - 'T.ME: @aristapanel #2'
-  - 'T.ME: @aristapanel #3'
-  - 'T.ME: @aristapanel #4'
+  - 'ARISTA #2'
+  - 'ARISTA #3'
+  - 'ARISTA #4'
   - 'T.ME: @aristapanel #5'
   - 'T.ME: @aristapanel #6'
   - 'T.ME: @aristapanel #7'
@@ -258,8 +265,9 @@ proxy-groups:
   - 'T.ME: @aristapanel #9'
   - 'T.ME: @aristapanel #10'
   - 'T.ME: @aristapanel #11'
-  - 'ARISTA #12'
-  - 'T.ME: @aristapanel #13'
+  - 'T.ME: @aristapanel #12'
+  - 'ARISTA #13'
+  - 'T.ME: @aristapanel #14'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
