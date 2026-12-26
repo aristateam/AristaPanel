@@ -13,8 +13,6 @@ class ConfigCombiner:
             'wireguard', 'other'
         ]
         
-        self.tiers = [50, 100, 150, 200, 250, 300, 400, 500, "ALL"]
-        self.tier_cache = {}
     
     def decode_vmess(self, config_str):
         try:
@@ -167,213 +165,46 @@ class ConfigCombiner:
         with open(filepath, 'w', encoding='utf-8') as f:
             f.write(content)
     
-    def build_tier_with_overlap(self, unique_configs, tier_index, tier_value, tier_cache):
-        if tier_value == "ALL":
-            return unique_configs
-        
-        cache_key = f"{len(unique_configs)}_{tier_value}"
-        if cache_key in tier_cache:
-            return tier_cache[cache_key]
-        
-        base_size = tier_value
-        
-        if tier_index == 0:
-            result = unique_configs[:base_size]
-            tier_cache[cache_key] = result
-            return result
-        
-        overlap_size = tier_index * 10
-        
-        prev_tier_value = self.tiers[tier_index - 1]
-        prev_cache_key = f"{len(unique_configs)}_{prev_tier_value}"
-        
-        if prev_cache_key in tier_cache:
-            previous_selected = tier_cache[prev_cache_key]
-        else:
-            if prev_tier_value == "ALL":
-                previous_selected = unique_configs
-            else:
-                previous_selected = unique_configs[:prev_tier_value]
-        
-        base_part = unique_configs[:base_size]
-        
-        if overlap_size <= len(previous_selected):
-            overlap_part = previous_selected[-overlap_size:]
-        else:
-            overlap_part = previous_selected[:]
-        
-        merged = base_part + overlap_part
-        
-        result = []
-        seen = set()
-        
-        for c in merged:
-            obj = self.normalize_config(c)
-            if obj is None:
-                h = hashlib.md5(c.encode()).hexdigest()
-            else:
-                key = self.build_unique_key(obj)
-                h = hashlib.md5(key.encode()).hexdigest()
-            
-            if h not in seen:
-                seen.add(h)
-                result.append(c)
-        
-        tier_cache[cache_key] = result
-        return result
-    
-    def build_balanced_tier(self, category_configs_dict, tier_size, source_name, base_path, timestamp):
-        available_configs = {}
-        for category in self.categories:
-            if category in category_configs_dict and category_configs_dict[category]:
-                available_configs[category] = category_configs_dict[category][:]
-        
-        if not available_configs:
-            return []
-        
-        num_categories = len([c for c in self.categories if c in available_configs and available_configs[c]])
-        if num_categories == 0:
-            return []
-        
-        base_per_category = tier_size // num_categories
-        remainder = tier_size % num_categories
-        
-        selected_configs = []
-        
-        category_order = ['trojan', 'hysteria2', 'ss', 'vmess']
-        other_categories = [c for c in self.categories if c not in category_order and c in available_configs]
-        ordered_categories = [c for c in category_order if c in available_configs] + other_categories
-        
-        per_category_allocation = {}
-        
-        for cat in ordered_categories:
-            per_category_allocation[cat] = base_per_category
-        
-        for i in range(remainder):
-            if i < len(ordered_categories):
-                per_category_allocation[ordered_categories[i]] += 1
-        
-        total_shortage = 0
-        for cat, needed in per_category_allocation.items():
-            available = len(available_configs[cat])
-            if needed > available:
-                total_shortage += (needed - available)
-                per_category_allocation[cat] = available
-        
-        if total_shortage > 0:
-            categories_with_extra = [cat for cat in ordered_categories if per_category_allocation[cat] < len(available_configs[cat])]
-            if categories_with_extra:
-                extra_per_category = total_shortage // len(categories_with_extra)
-                extra_remainder = total_shortage % len(categories_with_extra)
-                for idx, cat in enumerate(categories_with_extra):
-                    per_category_allocation[cat] += extra_per_category
-                    if idx < extra_remainder:
-                        per_category_allocation[cat] += 1
-        
-        for cat in ordered_categories:
-            if cat not in available_configs:
-                continue
-            take_count = min(per_category_allocation.get(cat, 0), len(available_configs[cat]))
-            if take_count > 0:
-                selected_configs.extend(available_configs[cat][:take_count])
-        
-        if len(selected_configs) > tier_size:
-            selected_configs = selected_configs[:tier_size]
-        elif len(selected_configs) < tier_size:
-            for cat in ordered_categories:
-                if len(selected_configs) >= tier_size:
-                    break
-                if cat in available_configs:
-                    remaining_in_cat = available_configs[cat][per_category_allocation.get(cat, 0):]
-                    needed = tier_size - len(selected_configs)
-                    take_extra = min(needed, len(remaining_in_cat))
-                    if take_extra > 0:
-                        selected_configs.extend(remaining_in_cat[:take_extra])
-        
-        return self.deduplicate(selected_configs)
-    
-    def generate_tiered_outputs(self, configs_list, source_name, base_path, timestamp):
-        for category in self.categories:
-            category_configs = []
-            category_key = f"{source_name}_{category}"
-            
-            if source_name == "combined":
-                category_configs = configs_list.get(category, [])
-            elif source_name == "telegram":
-                category_configs = self.read_configs(f'configs.txt/telegram/{category}.txt')
-            elif source_name == "github":
-                category_configs = self.read_configs(f'configs.txt/github/{category}.txt')
-            
-            if not category_configs:
-                continue
-            
-            unique_configs = self.deduplicate(category_configs)
-            total_count = len(unique_configs)
-            cat_dir = os.path.join(base_path, category)
-            os.makedirs(cat_dir, exist_ok=True)
-            
-            tier_cache = {}
-            
-            for i, tier in enumerate(self.tiers):
-                if tier != "ALL" and tier > total_count:
-                    continue
-                
-                selected = self.build_tier_with_overlap(unique_configs, i, tier, tier_cache)
-                
-                if not selected:
-                    continue
-                
-                filename = os.path.join(cat_dir, f"{tier}.txt")
-                title = f"{source_name.upper()} - Tier {tier} - {category.upper()}"
-                self.write_config_file(filename, title, selected, len(selected), timestamp)
-            
-            all_filename = os.path.join(cat_dir, "ALL.txt")
-            title = f"{source_name.upper()} - ALL - {category.upper()}"
-            self.write_config_file(all_filename, title, unique_configs, total_count, timestamp)
-        
+    def generate_all_outputs(self, configs_list, source_name, base_path, timestamp):
         all_configs = {}
-        if source_name == "combined":
-            for category in self.categories:
-                if category in configs_list and configs_list[category]:
-                    all_configs[category] = configs_list[category][:]
-        elif source_name == "telegram":
-            for category in self.categories:
-                cat_configs = self.read_configs(f'configs.txt/telegram/{category}.txt')
-                if cat_configs:
-                    all_configs[category] = cat_configs
-        elif source_name == "github":
-            for category in self.categories:
-                cat_configs = self.read_configs(f'configs.txt/github/{category}.txt')
-                if cat_configs:
-                    all_configs[category] = cat_configs
-        
-        if all_configs:
-            all_dir = os.path.join(base_path, "ALL")
-            os.makedirs(all_dir, exist_ok=True)
-            
-            for tier in self.tiers:
-                if tier == "ALL":
-                    continue
-                
-                balanced_configs = self.build_balanced_tier(all_configs, tier, source_name, base_path, timestamp)
-                
-                if not balanced_configs:
-                    continue
-                
-                filename = os.path.join(all_dir, f"{tier}.txt")
-                title = f"{source_name.upper()} - Balanced Tier {tier} - ALL"
-                self.write_config_file(filename, title, balanced_configs, len(balanced_configs), timestamp)
-            
-            all_flat_configs = []
-            for cat_configs in all_configs.values():
-                all_flat_configs.extend(cat_configs)
-            unique_all = self.deduplicate(all_flat_configs)
-            total_all_count = len(unique_all)
-            
-            all_filename = os.path.join(all_dir, "ALL.txt")
-            title = f"{source_name.upper()} - ALL - ALL"
-            self.write_config_file(all_filename, title, unique_all, total_all_count, timestamp)
-    
+        for category in self.categories:
+            if source_name == "combined":
+                configs = configs_list.get(category, [])
+            else:
+                configs = self.read_configs(f"configs.txt/{source_name}/{category}.txt")
+            unique_configs = self.deduplicate(configs)
+            category_dir = os.path.join(base_path, category)
+            os.makedirs(category_dir, exist_ok=True)
+            for filename in os.listdir(category_dir):
+                if filename.endswith(".txt") and filename[:-4].isdigit():
+                    os.remove(os.path.join(category_dir, filename))
+            self.write_config_file(
+                os.path.join(category_dir, "ALL.txt"),
+                f"{source_name.upper()} - ALL - {category.upper()}",
+                unique_configs,
+                len(unique_configs),
+                timestamp
+            )
+            if unique_configs:
+                all_configs[category] = unique_configs
+        all_dir = os.path.join(base_path, "ALL")
+        os.makedirs(all_dir, exist_ok=True)
+        for filename in os.listdir(all_dir):
+            if filename.endswith(".txt") and filename[:-4].isdigit():
+                os.remove(os.path.join(all_dir, filename))
+        flattened = self.deduplicate([
+            config
+            for configs in all_configs.values()
+            for config in configs
+        ])
+        self.write_config_file(
+            os.path.join(all_dir, "ALL.txt"),
+            f"{source_name.upper()} - ALL - ALL",
+            flattened,
+            len(flattened),
+            timestamp
+        )
+
     def combine(self):
         os.makedirs('configs.txt/combined', exist_ok=True)
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
@@ -431,9 +262,9 @@ class ConfigCombiner:
         
         print("=" * 60)
         
-        self.generate_tiered_outputs(all_combined_dict, "combined", "configs.txt/combined", timestamp)
-        self.generate_tiered_outputs({}, "telegram", "configs.txt/telegram", timestamp)
-        self.generate_tiered_outputs({}, "github", "configs.txt/github", timestamp)
+        self.generate_all_outputs(all_combined_dict, "combined", "configs.txt/combined", timestamp)
+        self.generate_all_outputs({}, "telegram", "configs.txt/telegram", timestamp)
+        self.generate_all_outputs({}, "github", "configs.txt/github", timestamp)
         
         for source in ["combined", "telegram", "github"]:
             base_dir = f"configs.txt/{source}"
@@ -446,45 +277,19 @@ class ConfigCombiner:
                 os.remove(all_root)
         
         print("\n" + "=" * 60)
-        print("TIERED STRUCTURE GENERATED")
+        print("COMPLETE CONFIGURATION OUTPUTS GENERATED")
         print("=" * 60)
         
         for source in ["combined", "telegram", "github"]:
-            print(f"\n📁 {source.upper()}/:")
+            print(f"\\n📁 {source.upper()}/:")
             base_dir = f"configs.txt/{source}"
-            
             for category in self.categories:
-                cat_dir = os.path.join(base_dir, category)
-                if os.path.exists(cat_dir) and os.path.isdir(cat_dir):
-                    print(f"  📁 {category}/:")
-                    for tier in self.tiers:
-                        tier_file = os.path.join(cat_dir, f"{tier}.txt")
-                        if os.path.exists(tier_file):
-                            with open(tier_file, 'r', encoding='utf-8') as f:
-                                lines = [line for line in f if line.strip() and not line.startswith('#')]
-                            print(f"      {tier}.txt: {len(lines)} configs")
-                    all_file = os.path.join(cat_dir, "ALL.txt")
-                    if os.path.exists(all_file):
-                        with open(all_file, 'r', encoding='utf-8') as f:
-                            lines = [line for line in f if line.strip() and not line.startswith('#')]
-                        print(f"      ALL.txt: {len(lines)} configs")
-            
-            all_dir = os.path.join(base_dir, "ALL")
-            if os.path.exists(all_dir) and os.path.isdir(all_dir):
-                print(f"  📁 ALL/:")
-                for tier in self.tiers:
-                    if tier == "ALL":
-                        continue
-                    tier_file = os.path.join(all_dir, f"{tier}.txt")
-                    if os.path.exists(tier_file):
-                        with open(tier_file, 'r', encoding='utf-8') as f:
-                            lines = [line for line in f if line.strip() and not line.startswith('#')]
-                        print(f"      {tier}.txt: {len(lines)} configs")
-                all_file = os.path.join(all_dir, "ALL.txt")
-                if os.path.exists(all_file):
-                    with open(all_file, 'r', encoding='utf-8') as f:
-                        lines = [line for line in f if line.strip() and not line.startswith('#')]
-                    print(f"      ALL.txt: {len(lines)} configs")
+                filepath = os.path.join(base_dir, category, "ALL.txt")
+                if os.path.isfile(filepath):
+                    print(f"  {category}/ALL.txt")
+            all_filepath = os.path.join(base_dir, "ALL", "ALL.txt")
+            if os.path.isfile(all_filepath):
+                print("  ALL/ALL.txt")
         
         print("\n" + "=" * 60)
         return all_combined_list
