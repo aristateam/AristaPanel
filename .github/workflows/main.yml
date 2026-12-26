@@ -440,17 +440,22 @@ jobs:
           import sys
 
           sources = ["combined", "github", "telegram"]
-          categories = ["ALL", "hysteria2", "ss", "trojan", "vless", "vmess"]
+          protocols = ["hysteria2", "ss", "trojan", "vless", "vmess"]
           for source in sources:
-              for category in categories:
-                  directory = os.path.join("SmartConfigMixer.txt", source, category)
-                  if not os.path.isdir(directory):
-                      print(f"::error::Missing SmartConfigMixer directory: {directory}")
+              source_dir = os.path.join("SmartConfigMixer.txt", source)
+              for protocol in protocols:
+                  filepath = os.path.join(source_dir, f"{protocol}.txt")
+                  if not os.path.isfile(filepath):
+                      print(f"::error::Missing SmartConfigMixer output: {filepath}")
                       sys.exit(1)
-                  files = [name for name in os.listdir(directory) if name.endswith(".txt")]
-                  if set(files) != {"ALL.txt"}:
-                      print(f"::error::Expected only ALL.txt in {directory}; found {files}")
-                      sys.exit(1)
+              all_filepath = os.path.join(source_dir, "ALL", "ALL.txt")
+              if not os.path.isfile(all_filepath):
+                  print(f"::error::Missing SmartConfigMixer aggregate: {all_filepath}")
+                  sys.exit(1)
+              legacy_dirs = [protocol for protocol in protocols if os.path.isdir(os.path.join(source_dir, protocol))]
+              if legacy_dirs:
+                  print(f"::error::Legacy SmartConfigMixer directories remain in {source_dir}: {legacy_dirs}")
+                  sys.exit(1)
 
           print("SmartConfigMixer structure validation passed.")
           PY
@@ -466,18 +471,23 @@ jobs:
           import sys
 
           sources = ["combined", "github", "telegram"]
-          categories = ["ALL", "hysteria2", "ss", "trojan", "vless", "vmess"]
+          protocols = ["hysteria2", "ss", "trojan", "vless", "vmess"]
 
           for source in sources:
-              for category in categories:
-                  directory = os.path.join("optimizeConfigs.txt", source, category)
-                  if not os.path.isdir(directory):
-                      print(f"::error::Missing optimizeConfigs directory: {directory}")
+              source_dir = os.path.join("optimizeConfigs.txt", source)
+              for protocol in protocols:
+                  filepath = os.path.join(source_dir, f"{protocol}.txt")
+                  if not os.path.isfile(filepath):
+                      print(f"::error::Missing optimizeConfigs output: {filepath}")
                       sys.exit(1)
-                  for filename in os.listdir(directory):
-                      if filename != "ALL.txt":
-                          print(f"::error::Unexpected optimizeConfigs output: {directory}/{filename}")
-                          sys.exit(1)
+              all_filepath = os.path.join(source_dir, "ALL", "ALL.txt")
+              if not os.path.isfile(all_filepath):
+                  print(f"::error::Missing optimizeConfigs aggregate: {all_filepath}")
+                  sys.exit(1)
+              legacy_dirs = [protocol for protocol in protocols if os.path.isdir(os.path.join(source_dir, protocol))]
+              if legacy_dirs:
+                  print(f"::error::Legacy optimizeConfigs directories remain in {source_dir}: {legacy_dirs}")
+                  sys.exit(1)
 
           print("optimizeConfigs TXT structure validation passed.")
           PY
@@ -495,7 +505,7 @@ jobs:
           import sys
 
           sources = ["combined", "github", "telegram"]
-          categories = ["ALL", "hysteria2", "ss", "trojan", "vless", "vmess"]
+          protocols = ["hysteria2", "ss", "trojan", "vless", "vmess"]
           for root, extension in [
               ("SmartConfigMixer.json", ".json"),
               ("SmartConfigMixer.yaml", ".yaml"),
@@ -503,16 +513,20 @@ jobs:
               ("optimizeConfigs.yaml", ".yaml")
           ]:
               for source in sources:
-                  for category in categories:
-                      directory = os.path.join(root, source, category)
-                      if not os.path.isdir(directory):
-                          print(f"::error::Missing converted directory: {directory}")
+                  source_dir = os.path.join(root, source)
+                  for protocol in protocols:
+                      filepath = os.path.join(source_dir, f"{protocol}{extension}")
+                      if not os.path.isfile(filepath):
+                          print(f"::error::Missing converted output: {filepath}")
                           sys.exit(1)
-                      for filename in os.listdir(directory):
-                          stem, suffix = os.path.splitext(filename)
-                          if suffix != extension or stem != "ALL":
-                              print(f"::error::Unexpected converted output: {directory}/{filename}")
-                              sys.exit(1)
+                  all_filepath = os.path.join(source_dir, "ALL", f"ALL{extension}")
+                  if not os.path.isfile(all_filepath):
+                      print(f"::error::Missing converted aggregate: {all_filepath}")
+                      sys.exit(1)
+                  legacy_dirs = [protocol for protocol in protocols if os.path.isdir(os.path.join(source_dir, protocol))]
+                  if legacy_dirs:
+                      print(f"::error::Legacy converted directories remain in {source_dir}: {legacy_dirs}")
+                      sys.exit(1)
 
           print("Full JSON and YAML output validation passed.")
           PY
