@@ -661,11 +661,17 @@ class SmartConfigMixer:
             configs = cls.deduplicate(result["configs"])
             category_dir = os.path.join(output_root, source, protocol)
             os.makedirs(category_dir, exist_ok=True)
+            for filename in os.listdir(category_dir):
+                if filename.endswith(".txt") and filename[:-4].isdigit():
+                    os.remove(os.path.join(category_dir, filename))
             if configs:
                 category_data[protocol] = configs
             cls.write_configs(os.path.join(category_dir, "ALL.txt"), f"{source.upper()} - ALL - {protocol.upper()}", configs)
         all_dir = os.path.join(output_root, source, "ALL")
         os.makedirs(all_dir, exist_ok=True)
+        for filename in os.listdir(all_dir):
+            if filename.endswith(".txt") and filename[:-4].isdigit():
+                os.remove(os.path.join(all_dir, filename))
         flat = cls.deduplicate([item for values in category_data.values() for item in values])
         cls.write_configs(os.path.join(all_dir, "ALL.txt"), f"{source.upper()} - ALL - ALL", flat)
         return category_data
