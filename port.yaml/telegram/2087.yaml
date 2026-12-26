@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-26 15:39:45
-# Count: 6
+# Updated: 2026-12-26 16:07:58
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -68,64 +68,6 @@ proxies:
     headers:
       Host: s.vnexshop.ir
 - name: 'ARISTA #2'
-  type: vless
-  server: a7.memqexa.ir
-  port: 2087
-  uuid: 97d35c17-7141-4dda-daf3-10d95eae9dee
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: a7.memqexa.ir
-- name: 'ARISTA #3'
-  type: vless
-  server: a7.memqexa.ir
-  port: 2087
-  uuid: f090930c-3b67-4caf-d7bf-f1de2de9d34a
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: a7.memqexa.ir
-- name: 'ARISTA #4'
-  type: vless
-  server: a7.memqexa.ir
-  port: 2087
-  uuid: 9b9fa5a5-dbf5-4574-9383-2e70736c1e95
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: a7.memqexa.ir
-- name: 'ARISTA #5'
-  type: vless
-  server: runner2.panelsaz.com
-  port: 2087
-  uuid: 1fb94d39-6026-497d-91a6-95ccf82c4d19
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /upl
-    headers:
-      Host: trnewpnltun.mamadhpbot.ir
-- name: 'ARISTA #6'
   type: trojan
   server: 86.38.247.109
   port: 2087
@@ -147,10 +89,6 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
-  - 'ARISTA #3'
-  - 'ARISTA #4'
-  - 'ARISTA #5'
-  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
