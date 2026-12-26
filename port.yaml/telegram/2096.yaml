@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2096
-# Updated: 2026-12-26 10:37:15
-# Count: 2
+# Updated: 2026-12-26 11:07:34
+# Count: 1
 
 mixed-port: 7890
 allow-lan: false
@@ -50,23 +50,6 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 162.159.138.85
-  port: 2096
-  uuid: 9d011a02-23f2-4ff9-9589-196bb610949d
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: fc-c10c1b.arvnovin.cv
-  ws-opts:
-    path: /assets/v2/sync
-    headers:
-      Host: fc-c10c1b.arvnovin.cv
-- name: 'ARISTA #2'
-  type: vless
   server: 141.193.213.21
   port: 2096
   uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
@@ -92,7 +75,6 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
-  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

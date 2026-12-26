@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-26 10:37:15
-# Count: 6
+# Updated: 2026-12-26 11:07:34
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -53,10 +53,14 @@ proxies:
   server: sc-thenetherlands1.09vpn.com
   port: 80
   uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws🇳🇱@FreakConfig
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #2'
   type: vless
   server: sc-thenetherlands1.09vpn.com
@@ -72,19 +76,6 @@ proxies:
       Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #3'
   type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #4'
-  type: vless
   server: tgju.org
   port: 80
   uuid: 76ad8213-4617-47eb-92cc-5392b39b45ce
@@ -96,12 +87,21 @@ proxies:
     path: /?ed=2048
     headers:
       Host: eLOQuENt-caSE.ZUlaIR.orG.
-- name: 'ARISTA #5'
+- name: 'ARISTA #4'
   type: vless
   server: 151.101.3.8
   port: 80
   uuid: telegram-id-ArV2ray
   network: xhttp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #5'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
@@ -118,6 +118,15 @@ proxies:
     path: /put
     headers:
       Host: ds6fb3q8fg3nh.cloudfront.net
+- name: 'ARISTA #7'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws🇳🇱@FreakConfig
+  tls: false
+  udp: true
+  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -133,6 +142,7 @@ proxy-groups:
   - 'ARISTA #4'
   - 'ARISTA #5'
   - 'ARISTA #6'
+  - 'ARISTA #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

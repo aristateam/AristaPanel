@@ -1,5 +1,5 @@
 # TELEGRAM - Port 8443
-# Updated: 2026-12-26 10:37:15
+# Updated: 2026-12-26 11:07:34
 # Count: 8
 
 mixed-port: 7890
@@ -65,20 +65,26 @@ proxies:
     short-id: "d81829213f791f06"
 - name: 'ARISTA #2'
   type: vless
-  server: 104.17.145.43
+  server: 132.243.65.220
   port: 8443
-  uuid: 9955847f-fa71-4179-8123-1a30c275f51a
-  network: ws
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: uk.safebridge.ir
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: uk.safebridge.ir
+  servername: ee3.relayhub.icu
 - name: 'ARISTA #3'
+  type: vless
+  server: 132.243.65.220
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: 132.243.65.220
+- name: 'ARISTA #4'
   type: vless
   server: 132.243.65.76
   port: 8443
@@ -92,7 +98,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: ee2.relaysurf.icu
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
   type: vless
   server: 185.241.211.36
   port: 8443
@@ -103,40 +109,21 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: firefox
   servername: us2.relayhub.icu
-- name: 'ARISTA #5'
+- name: 'ARISTA #6'
   type: vless
-  server: 132.243.65.220
+  server: de2.relayhub.icu
   port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
   network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
   client-fingerprint: chrome
-  servername: ee3.relayhub.icu
-- name: 'ARISTA #6'
-  type: vless
-  server: 132.243.65.220
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: 132.243.65.220
+  servername: de2.relayhub.icu
 - name: 'ARISTA #7'
-  type: trojan
-  server: 107.174.218.92
-  port: 8443
-  password: dHv013vydkcElOjBP24jhj
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 107.174.218.92
-  client-fingerprint: chrome
-- name: 'ARISTA #8'
   type: trojan
   server: www.wto.org
   port: 8443
@@ -151,6 +138,18 @@ proxies:
     path: /
     headers:
       Host: jiangjc.pages.dev
+- name: 'ARISTA #8'
+  type: trojan
+  server: 107.174.218.92
+  port: 8443
+  password: dHv013vydkcElOjBP24jhj
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 107.174.218.92
+  client-fingerprint: chrome
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
