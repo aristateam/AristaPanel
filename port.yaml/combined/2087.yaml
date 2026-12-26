@@ -1,5 +1,5 @@
 # COMBINED - Port 2087
-# Updated: 2026-12-26 18:38:38
+# Updated: 2026-12-26 19:05:02
 # Count: 12
 
 mixed-port: 7890
@@ -50,6 +50,19 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 756adb20-33b5-44a0-597f-72e66ccebebd
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #2'
+  type: vless
   server: s.vnexshop.ir
   port: 2087
   uuid: c890cd6d-45dc-4389-bffd-d1e8fe4d2852
@@ -67,7 +80,7 @@ proxies:
     path: /
     headers:
       Host: s.vnexshop.ir
-- name: 'T.ME: @aristapanel #2'
+- name: 'T.ME: @aristapanel #3'
   type: vless
   server: 5.231.240.131
   port: 2087
@@ -82,7 +95,7 @@ proxies:
   reality-opts:
     public-key: 3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4
     short-id: "9f3c71a2b8d4e5f6"
-- name: 'T.ME: @aristapanel #3'
+- name: 'T.ME: @aristapanel #4'
   type: vless
   server: s4.zynetrax.ir
   port: 2087
@@ -93,17 +106,6 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s4.zynetrax.ir
-- name: 'T.ME: @aristapanel #4'
-  type: vless
-  server: s5.zynetrax.ir
-  port: 2087
-  uuid: 4f2351af-b628-4f99-6c4b-71000fd32388
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s5.zynetrax.ir
 - name: 'T.ME: @aristapanel #5'
   type: vless
   server: 104.19.214.98
@@ -233,7 +235,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
-  - 'T.ME: @aristapanel #2'
+  - 'ARISTA #2'
   - 'T.ME: @aristapanel #3'
   - 'T.ME: @aristapanel #4'
   - 'T.ME: @aristapanel #5'
