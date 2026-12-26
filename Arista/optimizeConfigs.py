@@ -1,9 +1,7 @@
 import base64
-import ipaddress
 import json
 import os
 import re
-from collections import OrderedDict
 from pathlib import Path
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urlsplit, urlunsplit
 
@@ -51,11 +49,13 @@ def decode_vmess(raw):
 
 
 def is_ip(value):
-    try:
-        ipaddress.ip_address(str(value or "").strip().strip("[]"))
-        return True
-    except ValueError:
+    if not isinstance(value, str):
         return False
+    value = value.strip()
+    if re.fullmatch(r"(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})", value):
+        parts = value.split(".")
+        return all(part.isdigit() and 0 <= int(part) <= 255 and not (len(part) > 1 and part.startswith("0")) for part in parts)
+    return bool(re.fullmatch(r"([0-9a-fA-F]*:){2,7}[0-9a-fA-F]*", value))
 
 
 def parse_ss_server_port(value):
@@ -103,6 +103,11 @@ def parse_config(raw):
             "port": str(data.get("port") or "443"),
             "user": str(data.get("id") or ""),
             "security_type": "tls" if data.get("tls") == "tls" else "none",
+            "tls": data.get("tls") == "tls",
+            "reality": False,
+            "fingerprint_present": bool(data.get("fp")),
+            "cipher_suites": "",
+            "final_mask": "",
             "sni": str(data.get("sni") or ""),
             "fingerprint": str(data.get("fp") or ""),
             "transport_type": str(data.get("net") or "tcp").lower(),
@@ -164,6 +169,12 @@ def parse_config(raw):
             result["port"] = str(parsed.port or "443")
             result["user"] = unquote(parsed.username or "")
         result["security_type"] = params.get("security", "none")
+        result["tls"] = result["security_type"] in ("tls", "reality")
+        result["reality"] = result["security_type"] == "reality"
+        result["fingerprint_present"] = bool(params.get("fp") or params.get("fingerprint"))
+        result["cipher_suites"] = params.get("cipherSuites", "")
+        result["final_mask"] = params.get("finalMask", "")
+        result["quic"] = params.get("quic", "")
         result["sni"] = params.get("sni", "")
         result["fingerprint"] = params.get("fp") or params.get("fingerprint", "")
         if protocol == "hysteria2":
@@ -212,107 +223,142 @@ def update_url_query(raw, operations):
 def process_config(raw, settings):
     parsed = parse_config(raw)
     if not parsed:
-        return None
+        return {"success": False, "link": raw, "changes": [], "warnings": ["Invalid config"]}
     protocol = parsed["protocol"]
-    if protocol == "vmess":
-        data = dict(parsed["vmess"])
-        changes = False
-        for key, setting_key in (("fp", "fp"), ("host", "host"), ("path", "path"), ("sni", "sni")):
-            value = settings.get(setting_key)
-            if value and data.get(key) != value:
-                data[key] = value
-                changes = True
-        encoded = encode_b64(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
-        return "vmess://" + encoded
+    settings = settings.get(protocol, settings) if isinstance(settings, dict) else {}
     operations = {"add": [], "set": [], "remove": []}
+    changes = []
+    warnings = []
     if protocol == "vless":
-        if settings.get("fp") and not parsed["fingerprint"] and parsed["security_type"] != "reality":
+        if settings.get("fp") and not parsed.get("fingerprint_present") and parsed.get("security_type") != "reality":
             operations["add"].append({"key": "fp", "value": settings["fp"]})
-        if settings.get("replaceFp") and parsed["security_type"] != "reality":
+        if settings.get("replaceFp") and parsed.get("security_type") != "reality":
             operations["set"].append({"key": "fp", "value": settings["replaceFp"]})
-        if settings.get("sni"):
-            operations["set"].append({"key": "sni", "value": settings["sni"]})
+        if settings.get("cipherSuites") and parsed.get("security_type") == "tls" and not parsed.get("cipher_suites"):
+            operations["add"].append({"key": "cipherSuites", "value": settings["cipherSuites"]})
+        if settings.get("finalMask") and parsed.get("security_type") == "tls" and not parsed.get("final_mask"):
+            operations["add"].append({"key": "finalMask", "value": settings["finalMask"]})
     elif protocol == "trojan":
-        if settings.get("fp") and not parsed["fingerprint"] and parsed["security_type"] in ("tls", "reality"):
+        if settings.get("fp") and not parsed.get("fingerprint_present") and parsed.get("tls"):
             operations["add"].append({"key": "fp", "value": settings["fp"]})
-        if settings.get("replaceFp") and parsed["security_type"] in ("tls", "reality"):
+        if settings.get("replaceFp") and parsed.get("tls"):
             operations["set"].append({"key": "fp", "value": settings["replaceFp"]})
-        if settings.get("sni"):
-            operations["set"].append({"key": "sni", "value": settings["sni"]})
+        if settings.get("forceInsecure") and parsed.get("tls"):
+            operations["set"].append({"key": "allowInsecure", "value": "1"})
     elif protocol == "hysteria2":
-        if settings.get("obfs") and not parsed["obfs"]:
+        if settings.get("obfs") and not parsed.get("obfs"):
             operations["add"].append({"key": "obfs", "value": settings["obfs"]})
         if settings.get("sni"):
             operations["set"].append({"key": "sni", "value": settings["sni"]})
+        if settings.get("quic"):
+            operations["set"].append({"key": "quic", "value": settings["quic"]})
     elif protocol == "ss":
         if settings.get("plugin"):
             operations["set"].append({"key": "plugin", "value": settings["plugin"]})
+    elif protocol == "vmess":
+        data = dict(parsed.get("vmess") or {})
+        if not data:
+            return {"success": False, "link": raw, "changes": [], "warnings": ["Invalid VMess config"]}
+        for key in ("fp", "host", "path", "sni"):
+            value = settings.get(key)
+            if value and data.get(key) != value:
+                changes.append({"action": "replace" if data.get(key) else "add", "parameter": key, "oldValue": data.get(key), "value": value})
+                data[key] = value
+        try:
+            output = "vmess://" + encode_b64(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
+            return {"success": True, "link": output, "changes": changes, "warnings": []}
+        except Exception:
+            return {"success": False, "link": raw, "changes": changes, "warnings": ["Failed to encode VMess"]}
     else:
-        return None
-    return update_url_query(raw, operations)
-
+        return {"success": False, "link": raw, "changes": [], "warnings": ["Unsupported protocol: " + protocol]}
+    link = update_url_query(raw, operations)
+    if link is None:
+        return {"success": False, "link": raw, "changes": [], "warnings": ["Modification failed"]}
+    validation = parse_config(link)
+    if not validation:
+        warnings.append("Post-modification validation failed")
+    return {"success": True, "link": link, "changes": [], "warnings": warnings}
 
 def extract_domain(raw, protocol):
-    parsed = parse_config(raw)
-    if not parsed:
+    if not raw or not protocol:
         return None
-    if protocol == "vmess":
-        data = parsed.get("vmess") or {}
-        for candidate in (data.get("host"), data.get("sni"), data.get("serverName"), data.get("peer")):
-            value = clean_value(candidate)
-            if value and not is_ip(value):
-                return value
-    for candidate in (parsed.get("sni"), parsed.get("host"), parsed.get("server")):
-        if candidate and not is_ip(candidate):
-            return candidate
+    try:
+        parsed = parse_config(raw)
+        if not parsed:
+            return None
+        if protocol == "vmess":
+            data = parsed.get("vmess") or {}
+            for candidate in (data.get("host"), data.get("sni"), data.get("serverName"), data.get("peer")):
+                value = clean_value(candidate)
+                if value and not is_ip(value):
+                    return value
+        for candidate in (parsed.get("sni"), parsed.get("host"), parsed.get("server")):
+            if candidate and not is_ip(candidate):
+                return candidate
+    except Exception:
+        return None
     return None
 
 
-def build_protocol_settings(protocol, raw, settings):
-    parsed = parse_config(raw)
-    if not parsed:
-        return None
-    fingerprint = clean_value(settings.get("fingerprint"))
+def extract_existing_values(raw, protocol):
+    values = {"sni": None, "host": None}
+    try:
+        parsed = parse_config(raw)
+        if parsed:
+            values["sni"] = parsed.get("sni") or None
+            values["host"] = parsed.get("host") or None
+            if not values["host"] and not is_ip(parsed.get("server", "")):
+                values["host"] = parsed.get("server")
+    except Exception:
+        pass
+    return values
+
+
+def resolve_domain_policy(config, protocol, existing, settings):
     manual_sni = clean_value(settings.get("sni"))
     manual_domain = clean_value(settings.get("domain"))
-    obfs = clean_value(settings.get("obfs"))
-    plugin = clean_value(settings.get("plugin"))
-    path = clean_value(settings.get("path"))
     domain_policy = settings.get("domainPolicy") is True or settings.get("domainPolicyEnabled") is True
     auto_domain = settings.get("autoDomain") is True
     force_sni = settings.get("forceSni") is not False
     force_host = settings.get("forceHost") is not False
     replace_existing = settings.get("replaceExisting") is not False
-    detected_domain = extract_domain(raw, protocol) if auto_domain else None
+    detected_domain = extract_domain(config, protocol) if auto_domain else None
     policy_domain = (manual_domain or detected_domain) if domain_policy else None
     effective_sni = manual_sni
     effective_host = manual_domain
-    existing_host = parsed.get("host") or (parsed.get("server") if not is_ip(parsed.get("server")) else "")
     if policy_domain:
-        if force_sni and (replace_existing or not parsed.get("sni")):
+        if force_sni and (replace_existing or not existing["sni"]):
             effective_sni = policy_domain
-        if force_host and (replace_existing or not existing_host):
+        if force_host and (replace_existing or not existing["host"]):
             effective_host = policy_domain
     elif not replace_existing:
-        if parsed.get("sni"):
+        if existing["sni"]:
             effective_sni = None
-        if existing_host:
+        if existing["host"]:
             effective_host = None
+    return {"effectiveSni": effective_sni, "effectiveHost": effective_host}
+
+
+def build_protocol_settings(protocol, config, settings):
+    existing = extract_existing_values(config, protocol)
+    effective = resolve_domain_policy(config, protocol, existing, settings)
+    fingerprint = clean_value(settings.get("fingerprint"))
+    obfs = clean_value(settings.get("obfs"))
+    plugin = clean_value(settings.get("plugin"))
+    path = clean_value(settings.get("path"))
     protocol_settings = {}
     if protocol == "vless":
         if fingerprint:
-            protocol_settings.update({"fp": fingerprint, "replaceFp": fingerprint})
-        if effective_sni:
-            protocol_settings["sni"] = effective_sni
+            protocol_settings["fp"] = fingerprint
+            protocol_settings["replaceFp"] = fingerprint
     elif protocol == "trojan":
         if fingerprint:
-            protocol_settings.update({"fp": fingerprint, "replaceFp": fingerprint})
+            protocol_settings["fp"] = fingerprint
+            protocol_settings["replaceFp"] = fingerprint
         protocol_settings["forceInsecure"] = False
-        if effective_sni:
-            protocol_settings["sni"] = effective_sni
     elif protocol == "hysteria2":
-        if effective_sni:
-            protocol_settings["sni"] = effective_sni
+        if effective["effectiveSni"]:
+            protocol_settings["sni"] = effective["effectiveSni"]
         if obfs:
             protocol_settings["obfs"] = obfs
     elif protocol == "ss":
@@ -321,62 +367,100 @@ def build_protocol_settings(protocol, raw, settings):
     elif protocol == "vmess":
         if fingerprint:
             protocol_settings["fp"] = fingerprint
-        if effective_host:
-            protocol_settings["host"] = effective_host
-        if effective_sni:
-            protocol_settings["sni"] = effective_sni
+        if effective["effectiveHost"]:
+            protocol_settings["host"] = effective["effectiveHost"]
+        if effective["effectiveSni"]:
+            protocol_settings["sni"] = effective["effectiveSni"]
         if path:
             protocol_settings["path"] = path
     else:
         return None
-    return protocol_settings
+    return {protocol: protocol_settings}
+
+
+def is_valid_config(link, protocol):
+    if not link or not protocol:
+        return False
+    try:
+        parsed = parse_config(link)
+        return bool(parsed and parsed["protocol"] == protocol)
+    except Exception:
+        return False
+
+
+def add_fallback(config, protocol, result):
+    if is_valid_config(config, protocol):
+        result["validConfigs"].append(config)
+        result["stats"]["fallback"] += 1
+        return True
+    result["stats"]["failed"] += 1
+    return False
 
 
 def optimize_configs(configs, settings):
-    stats = {"total": len(configs), "optimized": 0, "unchanged": 0, "failed": 0, "unsupported": 0, "fallback": 0, "output": 0, "success": 0}
-    if not settings.get("optimizerEnabled"):
-        return [], stats
-    output = []
-    for config in configs:
+    total = len(configs)
+    enabled = bool(settings.get("optimizerEnabled"))
+    stats = {
+        "total": total,
+        "optimized": 0,
+        "unchanged": 0 if enabled else total,
+        "failed": 0,
+        "unsupported": 0,
+        "fallback": 0,
+        "output": 0 if enabled else total,
+        "success": 0 if enabled else total
+    }
+    if not enabled:
+        return list(configs), stats
+    result = {"validConfigs": [], "stats": stats}
+
+    def process_one(config):
         if not isinstance(config, str) or not config.strip():
-            stats["failed"] += 1
-            continue
+            result["stats"]["failed"] += 1
+            return
         try:
             parsed = parse_config(config)
             if not parsed:
-                stats["unsupported"] += 1
-                continue
+                result["stats"]["unsupported"] += 1
+                return
             protocol = parsed["protocol"]
             protocol_settings = build_protocol_settings(protocol, config, settings)
-            if protocol_settings is None:
-                stats["unsupported"] += 1
-                continue
+            if not protocol_settings:
+                result["stats"]["unsupported"] += 1
+                return
             optimized = process_config(config, protocol_settings)
-            if not optimized:
-                output.append(config)
-                stats["fallback"] += 1
-                continue
-            optimized_parsed = parse_config(optimized)
+            if not optimized or not optimized.get("success") or not optimized.get("link"):
+                warnings = optimized.get("warnings", []) if isinstance(optimized, dict) else []
+                if any(isinstance(warning, str) and "unsupported protocol" in warning.lower() for warning in warnings):
+                    result["stats"]["unsupported"] += 1
+                    return
+                add_fallback(config, protocol, result)
+                return
+            optimized_parsed = parse_config(optimized["link"])
             if not optimized_parsed:
-                output.append(config)
-                stats["fallback"] += 1
-            elif optimized == config:
-                output.append(config)
-                stats["unchanged"] += 1
+                add_fallback(config, protocol, result)
+                return
+            if optimized["link"] == config:
+                result["validConfigs"].append(config)
+                result["stats"]["unchanged"] += 1
             else:
-                output.append(optimized)
-                stats["optimized"] += 1
+                result["validConfigs"].append(optimized["link"])
+                result["stats"]["optimized"] += 1
         except Exception:
-            parsed = parse_config(config)
-            if parsed and build_protocol_settings(parsed["protocol"], config, settings) is not None:
-                output.append(config)
-                stats["fallback"] += 1
-            else:
-                stats["failed"] += 1
-    stats["output"] = len(output)
-    stats["success"] = stats["optimized"] + stats["unchanged"] + stats["fallback"]
-    return output, stats
+            try:
+                parsed = parse_config(config)
+                if parsed and build_protocol_settings(parsed["protocol"], config, settings):
+                    add_fallback(config, parsed["protocol"], result)
+                else:
+                    result["stats"]["failed"] += 1
+            except Exception:
+                result["stats"]["failed"] += 1
 
+    for config in configs:
+        process_one(config)
+    result["stats"]["output"] = len(result["validConfigs"])
+    result["stats"]["success"] = result["stats"]["optimized"] + result["stats"]["unchanged"] + result["stats"]["fallback"]
+    return result["validConfigs"], result["stats"]
 
 def read_configs(path):
     if not path.is_file():
