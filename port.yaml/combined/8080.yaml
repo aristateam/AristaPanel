@@ -1,5 +1,5 @@
 # COMBINED - Port 8080
-# Updated: 2026-12-26 12:08:19
+# Updated: 2026-12-26 12:37:31
 # Count: 102
 
 mixed-port: 7890
@@ -49,25 +49,37 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vless
-  server: bugfreenet.outlineishere.cv
+  type: vmess
+  server: 104.19.47.164
   port: 8080
-  uuid: a152c293-96cd-403a-af32-ff9a2d6d0340
-  network: tcp
-  tls: true
+  uuid: b551aa22-22af-11ee-b8d8-f23c932eb68d
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: www.sony.sk
-  reality-opts:
-    public-key: H0mrmON6GtWiv5v8ar3r10qn08UYQVx11m9ov7JWW08
-    short-id: "933ce0"
+  tcp-fast-open: true
+  servername: 104.19.47.164
+  ws-opts:
+    path: /?ed=2048&Telegram🇨🇳 @WangCai2
+    headers:
+      Host: oiictw.yydsii.com
 - name: 'ARISTA #2'
   type: vless
   server: bugfreenet.outlineishere.cv
   port: 8080
   uuid: a152c293-96cd-403a-af32-ff9a2d6d0340
   network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #3'
+  type: vless
+  server: bugfreenet.outlineishere.cv
+  port: 8080
+  uuid: a152c293-96cd-403a-af32-ff9a2d6d0340
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
@@ -76,20 +88,36 @@ proxies:
   reality-opts:
     public-key: H0mrmON6GtWiv5v8ar3r10qn08UYQVx11m9ov7JWW08
     short-id: "933ce0"
-- name: 'ARISTA #3'
+- name: 'ARISTA #4'
   type: vless
-  server: 188.114.97.6
+  server: bugfreenet.outlineishere.cv
   port: 8080
-  uuid: e5c5c336-8ca7-44bc-82d6-0473a55ad1ae
-  network: ws
-  tls: false
+  uuid: a152c293-96cd-403a-af32-ff9a2d6d0340
+  network: tcp
+  tls: true
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: pingoneorg.hydrash.workers.dev
-- name: 'ARISTA #4'
+  client-fingerprint: chrome
+  servername: www.sony.sk
+  reality-opts:
+    public-key: H0mrmON6GtWiv5v8ar3r10qn08UYQVx11m9ov7JWW08
+    short-id: "933ce0"
+- name: 'ARISTA #5'
+  type: vless
+  server: fdn7.code-academy.ir
+  port: 8080
+  uuid: fe876520-8b52-4e60-b7be-3b41fb2e4c9f
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: tgju.org
+  reality-opts:
+    public-key: tIQQp41fRrliguh9hOjPdKHkR5P_tFHqfhpHU_SKazc
+    short-id: "eb11f7630faaaf60"
+- name: 'ARISTA #6'
   type: vless
   server: zibanabz.jonsonvip.ir
   port: 8080
@@ -104,18 +132,33 @@ proxies:
   reality-opts:
     public-key: aiFPeLurQNAOYZhwdXsYwxCxBgw6qg8rt0UvdrdNPTY
     short-id: "ed516450fce897dd"
-- name: 'ARISTA #5'
+- name: 'ARISTA #7'
   type: vless
-  server: inexall.cloudvipgamefall.ir
+  server: 188.114.97.6
   port: 8080
-  uuid: e9a36535-5426-4d6d-8010-55136b0e4945
-  network: tcp
-  tls: true
+  uuid: e5c5c336-8ca7-44bc-82d6-0473a55ad1ae
+  network: ws
+  tls: false
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: newnexip1.nexvpnfun.com
-- name: 'T.ME: @aristapanel #6'
+  ws-opts:
+    path: /
+    headers:
+      Host: pingoneorg.hydrash.workers.dev
+- name: 'ARISTA #8'
+  type: vless
+  server: 104.26.13.31
+  port: 8080
+  uuid: 3e06b1db-2efb-446e-ba2d-68850dfd2f9d
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: bdfba-cool-tree-b580.v8fz4kbv.workers.dev
+- name: 'T.ME: @aristapanel #9'
   type: vless
   server: support.zoom.us
   port: 8080
@@ -129,7 +172,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #7'
+- name: 'T.ME: @aristapanel #10'
   type: vless
   server: support.zoom.us
   port: 8080
@@ -142,7 +185,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #8'
+- name: 'T.ME: @aristapanel #11'
   type: vless
   server: 170.114.46.6
   port: 8080
@@ -155,49 +198,9 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #9'
-  type: vless
-  server: 170.114.45.6
-  port: 8080
-  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: free.nadun.store
-- name: 'T.ME: @aristapanel #10'
-  type: vless
-  server: 104.18.30.133
-  port: 8080
-  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: unsafe
-  ws-opts:
-    path: /
-    headers:
-      Host: free.nadun.store
-- name: 'T.ME: @aristapanel #11'
-  type: vless
-  server: 104.18.33.45
-  port: 8080
-  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: free.nadun.store
 - name: 'T.ME: @aristapanel #12'
   type: vless
-  server: 104.16.149.244
+  server: 170.114.45.6
   port: 8080
   uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
   network: ws
@@ -217,11 +220,51 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
+  client-fingerprint: unsafe
   ws-opts:
     path: /
     headers:
       Host: free.nadun.store
 - name: 'T.ME: @aristapanel #14'
+  type: vless
+  server: 104.18.33.45
+  port: 8080
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: free.nadun.store
+- name: 'T.ME: @aristapanel #15'
+  type: vless
+  server: 104.16.149.244
+  port: 8080
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: free.nadun.store
+- name: 'T.ME: @aristapanel #16'
+  type: vless
+  server: 104.18.30.133
+  port: 8080
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: free.nadun.store
+- name: 'T.ME: @aristapanel #17'
   type: vless
   server: 104.18.37.228
   port: 8080
@@ -234,7 +277,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #15'
+- name: 'T.ME: @aristapanel #18'
   type: vless
   server: 104.16.6.70
   port: 8080
@@ -248,7 +291,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #16'
+- name: 'T.ME: @aristapanel #19'
   type: vless
   server: 104.16.80.73
   port: 8080
@@ -262,7 +305,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #17'
+- name: 'T.ME: @aristapanel #20'
   type: vless
   server: 104.17.21.111
   port: 8080
@@ -275,7 +318,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #18'
+- name: 'T.ME: @aristapanel #21'
   type: vless
   server: 104.16.148.244
   port: 8080
@@ -289,7 +332,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #19'
+- name: 'T.ME: @aristapanel #22'
   type: vless
   server: 104.18.41.190
   port: 8080
@@ -303,7 +346,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #20'
+- name: 'T.ME: @aristapanel #23'
   type: vless
   server: 104.19.229.21
   port: 8080
@@ -317,7 +360,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #21'
+- name: 'T.ME: @aristapanel #24'
   type: vless
   server: 104.18.32.47
   port: 8080
@@ -330,7 +373,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #22'
+- name: 'T.ME: @aristapanel #25'
   type: vless
   server: 104.16.118.43
   port: 8080
@@ -344,7 +387,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #23'
+- name: 'T.ME: @aristapanel #26'
   type: vless
   server: 104.20.5.134
   port: 8080
@@ -358,7 +401,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #24'
+- name: 'T.ME: @aristapanel #27'
   type: vless
   server: 104.20.6.134
   port: 8080
@@ -371,7 +414,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #25'
+- name: 'T.ME: @aristapanel #28'
   type: vless
   server: 104.24.197.20
   port: 8080
@@ -385,7 +428,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #26'
+- name: 'T.ME: @aristapanel #29'
   type: vless
   server: 104.26.13.31
   port: 8080
@@ -398,7 +441,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #27'
+- name: 'T.ME: @aristapanel #30'
   type: vless
   server: 104.26.13.54
   port: 8080
@@ -411,7 +454,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #28'
+- name: 'T.ME: @aristapanel #31'
   type: vless
   server: 104.18.21.69
   port: 8080
@@ -425,7 +468,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #29'
+- name: 'T.ME: @aristapanel #32'
   type: vless
   server: 104.26.12.31
   port: 8080
@@ -439,7 +482,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #30'
+- name: 'T.ME: @aristapanel #33'
   type: vless
   server: 104.26.12.54
   port: 8080
@@ -452,7 +495,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #31'
+- name: 'T.ME: @aristapanel #34'
   type: vless
   server: 170.114.45.239
   port: 8080
@@ -466,7 +509,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #32'
+- name: 'T.ME: @aristapanel #35'
   type: vless
   server: 104.16.148.244
   port: 8080
@@ -479,7 +522,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #33'
+- name: 'T.ME: @aristapanel #36'
   type: vless
   server: 104.18.20.69
   port: 8080
@@ -492,7 +535,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #34'
+- name: 'T.ME: @aristapanel #37'
   type: vless
   server: 104.18.37.228
   port: 8080
@@ -505,7 +548,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #35'
+- name: 'T.ME: @aristapanel #38'
   type: vless
   server: 104.24.196.20
   port: 8080
@@ -518,7 +561,7 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: 'T.ME: @aristapanel #36'
+- name: 'T.ME: @aristapanel #39'
   type: vless
   server: 188.114.97.6
   port: 8080
@@ -531,7 +574,7 @@ proxies:
     path: /pyip=ProxyIP.JP.CMLiussss.net
     headers:
       Host: summer-hill-7f65.275-521.workers.dev
-- name: 'T.ME: @aristapanel #37'
+- name: 'T.ME: @aristapanel #40'
   type: vless
   server: 108.162.198.178
   port: 8080
@@ -544,7 +587,7 @@ proxies:
     path: /
     headers:
       Host: 8nj2r.2k8t.f88.hh.vavava.kdns.fr
-- name: 'T.ME: @aristapanel #38'
+- name: 'T.ME: @aristapanel #41'
   type: vless
   server: 188.114.97.6
   port: 8080
@@ -557,7 +600,7 @@ proxies:
     path: /?ed=2560
     headers:
       Host: zb1zi.s3nx.dyz.hh.vavava.kdns.fr
-- name: 'T.ME: @aristapanel #39'
+- name: 'T.ME: @aristapanel #42'
   type: vless
   server: 188.114.97.6
   port: 8080
@@ -570,7 +613,7 @@ proxies:
     path: /pyip=ProxyIP.JP.CMLiussss.net
     headers:
       Host: shrill-recipe-0c1d.404-a1d.workers.dev
-- name: 'T.ME: @aristapanel #40'
+- name: 'T.ME: @aristapanel #43'
   type: vless
   server: 188.114.97.6
   port: 8080
@@ -583,7 +626,7 @@ proxies:
     path: /eyJqdW5rIjoiY0U2T212Y21yeEhUZHRKYSIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0
     headers:
       Host: BItter-CreDIT-61b8.b76EbA0aBb.wORkerS.dEv
-- name: 'T.ME: @aristapanel #41'
+- name: 'T.ME: @aristapanel #44'
   type: vless
   server: 188.114.97.6
   port: 8080
@@ -596,119 +639,7 @@ proxies:
     path: /NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN-NetliVPN
     headers:
       Host: netlivpn2950.bbxff.workers.dev
-- name: 'ARISTA #42'
-  type: ss
-  server: 82.38.31.215
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #43'
-  type: ss
-  server: 82.38.31.207
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #44'
-  type: ss
-  server: 82.38.31.208
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
 - name: 'ARISTA #45'
-  type: ss
-  server: 82.38.31.193
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #46'
-  type: ss
-  server: 82.38.31.220
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #47'
-  type: ss
-  server: 82.38.31.218
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #49'
-  type: ss
-  server: 82.38.31.202
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #50'
-  type: ss
-  server: 82.38.31.195
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #51'
-  type: ss
-  server: 82.38.31.35
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #52'
-  type: ss
-  server: 82.38.31.184
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #55'
-  type: ss
-  server: 82.38.31.176
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #56'
-  type: ss
-  server: 82.38.31.187
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #57'
-  type: ss
-  server: 193.29.139.168
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: QCXDxuDlTTMD7jtgHUjIoj
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #59'
-  type: ss
-  server: 193.29.139.212
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: QCXDxuDlTTMD7jtgHUjIoj
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #60'
   type: ss
   server: 82.38.31.61
   port: 8080
@@ -716,55 +647,31 @@ proxies:
   password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #62'
+- name: 'ARISTA #46'
   type: ss
-  server: 82.38.31.194
+  server: 82.38.31.195
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #63'
+- name: 'ARISTA #47'
   type: ss
-  server: 82.38.31.214
+  server: 193.29.139.168
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #50'
+  type: ss
+  server: 82.38.31.176
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #64'
-  type: ss
-  server: 82.38.31.205
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #65'
-  type: ss
-  server: 82.38.31.198
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #66'
-  type: ss
-  server: 82.38.31.210
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #67'
-  type: ss
-  server: 193.29.139.147
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #68'
+- name: 'ARISTA #51'
   type: ss
   server: 82.38.31.180
   port: 8080
@@ -772,7 +679,23 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #69'
+- name: 'ARISTA #52'
+  type: ss
+  server: 82.38.31.194
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #53'
+  type: ss
+  server: 82.38.31.198
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #54'
   type: ss
   server: 82.38.31.186
   port: 8080
@@ -780,7 +703,15 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #70'
+- name: 'ARISTA #55'
+  type: ss
+  server: 82.38.31.184
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #56'
   type: ss
   server: 82.38.31.217
   port: 8080
@@ -788,111 +719,15 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #71'
+- name: 'ARISTA #57'
   type: ss
-  server: 82.38.31.219
+  server: 82.38.31.205
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #73'
-  type: ss
-  server: 82.38.31.213
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #74'
-  type: ss
-  server: 82.38.31.182
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #75'
-  type: ss
-  server: 82.38.31.46
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #76'
-  type: ss
-  server: 82.38.31.156
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #77'
-  type: ss
-  server: 82.38.31.206
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #78'
-  type: ss
-  server: 82.38.31.157
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #79'
-  type: ss
-  server: 82.38.31.185
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #80'
-  type: ss
-  server: 82.38.31.178
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #81'
-  type: ss
-  server: 82.38.31.192
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #82'
-  type: ss
-  server: 82.38.31.189
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #84'
-  type: ss
-  server: 82.38.31.179
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #85'
-  type: ss
-  server: 57.129.138.142
-  port: 8080
-  cipher: chacha20-ietf-poly1305
-  password: 3trhawxytex6gj93
-  udp: true
-  tcp-fast-open: true
-- name: 'ARISTA #87'
+- name: 'ARISTA #58'
   type: ss
   server: 82.38.31.211
   port: 8080
@@ -900,7 +735,15 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #88'
+- name: 'ARISTA #59'
+  type: ss
+  server: 82.38.31.179
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #60'
   type: ss
   server: 82.38.31.183
   port: 8080
@@ -908,63 +751,167 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'ARISTA #89'
+- name: 'ARISTA #61'
   type: ss
-  server: 82.38.31.216
+  server: 82.38.31.214
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'T.ME: @aristapanel #90'
+- name: 'ARISTA #62'
   type: ss
-  server: 82.38.31.39
+  server: 82.38.31.187
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #63'
+  type: ss
+  server: 82.38.31.215
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #64'
+  type: ss
+  server: 82.38.31.206
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #66'
+  type: ss
+  server: 82.38.31.156
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: oZIoA69Q8yhcQV8ka3Pa3A
   udp: true
   tcp-fast-open: true
-- name: 'T.ME: @aristapanel #91'
+- name: 'ARISTA #67'
   type: ss
-  server: 82.38.31.199
+  server: 82.38.31.185
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'T.ME: @aristapanel #93'
+- name: 'ARISTA #68'
   type: ss
-  server: 193.29.139.223
+  server: 82.38.31.178
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'T.ME: @aristapanel #94'
+- name: 'ARISTA #69'
   type: ss
-  server: 82.38.31.190
+  server: 193.29.139.147
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'T.ME: @aristapanel #96'
+- name: 'ARISTA #71'
   type: ss
-  server: 82.38.31.204
+  server: 82.38.31.210
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'T.ME: @aristapanel #99'
+- name: 'ARISTA #72'
   type: ss
-  server: 82.38.31.203
+  server: 82.38.31.193
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'T.ME: @aristapanel #100'
+- name: 'ARISTA #73'
+  type: ss
+  server: 82.38.31.35
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #75'
+  type: ss
+  server: 82.38.31.207
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #76'
+  type: ss
+  server: 82.38.31.208
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #77'
+  type: ss
+  server: 82.38.31.202
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #79'
+  type: ss
+  server: 82.38.31.189
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #80'
+  type: ss
+  server: 82.38.31.213
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #81'
+  type: ss
+  server: 82.38.31.182
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #82'
+  type: ss
+  server: 82.38.31.46
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #84'
+  type: ss
+  server: 82.38.31.157
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #85'
+  type: ss
+  server: 82.38.31.192
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'ARISTA #86'
   type: ss
   server: 82.38.31.200
   port: 8080
@@ -972,7 +919,71 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'T.ME: @aristapanel #126'
+- name: 'ARISTA #88'
+  type: ss
+  server: 193.29.139.212
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: QCXDxuDlTTMD7jtgHUjIoj
+  udp: true
+  tcp-fast-open: true
+- name: 'T.ME: @aristapanel #89'
+  type: ss
+  server: 82.38.31.39
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  udp: true
+  tcp-fast-open: true
+- name: 'T.ME: @aristapanel #90'
+  type: ss
+  server: 82.38.31.199
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'T.ME: @aristapanel #91'
+  type: ss
+  server: 82.38.31.218
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'T.ME: @aristapanel #92'
+  type: ss
+  server: 82.38.31.219
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'T.ME: @aristapanel #94'
+  type: ss
+  server: 193.29.139.223
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'T.ME: @aristapanel #95'
+  type: ss
+  server: 82.38.31.190
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'T.ME: @aristapanel #104'
+  type: ss
+  server: 82.38.31.220
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'T.ME: @aristapanel #125'
   type: ss
   server: 82.38.31.191
   port: 8080
@@ -980,7 +991,7 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'T.ME: @aristapanel #127'
+- name: 'T.ME: @aristapanel #126'
   type: ss
   server: 193.29.139.198
   port: 8080
@@ -988,7 +999,7 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'T.ME: @aristapanel #129'
+- name: 'T.ME: @aristapanel #128'
   type: ss
   server: 82.38.31.212
   port: 8080
@@ -996,9 +1007,17 @@ proxies:
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
   tcp-fast-open: true
-- name: 'T.ME: @aristapanel #130'
+- name: 'T.ME: @aristapanel #129'
   type: ss
   server: 82.38.31.201
+  port: 8080
+  cipher: chacha20-ietf-poly1305
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: true
+  tcp-fast-open: true
+- name: 'T.ME: @aristapanel #130'
+  type: ss
+  server: 82.38.31.216
   port: 8080
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
@@ -1098,9 +1117,9 @@ proxy-groups:
   - 'ARISTA #3'
   - 'ARISTA #4'
   - 'ARISTA #5'
-  - 'T.ME: @aristapanel #6'
-  - 'T.ME: @aristapanel #7'
-  - 'T.ME: @aristapanel #8'
+  - 'ARISTA #6'
+  - 'ARISTA #7'
+  - 'ARISTA #8'
   - 'T.ME: @aristapanel #9'
   - 'T.ME: @aristapanel #10'
   - 'T.ME: @aristapanel #11'
@@ -1134,55 +1153,55 @@ proxy-groups:
   - 'T.ME: @aristapanel #39'
   - 'T.ME: @aristapanel #40'
   - 'T.ME: @aristapanel #41'
-  - 'ARISTA #42'
-  - 'ARISTA #43'
-  - 'ARISTA #44'
+  - 'T.ME: @aristapanel #42'
+  - 'T.ME: @aristapanel #43'
+  - 'T.ME: @aristapanel #44'
   - 'ARISTA #45'
   - 'ARISTA #46'
   - 'ARISTA #47'
-  - 'ARISTA #49'
   - 'ARISTA #50'
   - 'ARISTA #51'
   - 'ARISTA #52'
+  - 'ARISTA #53'
+  - 'ARISTA #54'
   - 'ARISTA #55'
   - 'ARISTA #56'
   - 'ARISTA #57'
+  - 'ARISTA #58'
   - 'ARISTA #59'
   - 'ARISTA #60'
+  - 'ARISTA #61'
   - 'ARISTA #62'
   - 'ARISTA #63'
   - 'ARISTA #64'
-  - 'ARISTA #65'
   - 'ARISTA #66'
   - 'ARISTA #67'
   - 'ARISTA #68'
   - 'ARISTA #69'
-  - 'ARISTA #70'
   - 'ARISTA #71'
+  - 'ARISTA #72'
   - 'ARISTA #73'
-  - 'ARISTA #74'
   - 'ARISTA #75'
   - 'ARISTA #76'
   - 'ARISTA #77'
-  - 'ARISTA #78'
   - 'ARISTA #79'
   - 'ARISTA #80'
   - 'ARISTA #81'
   - 'ARISTA #82'
   - 'ARISTA #84'
   - 'ARISTA #85'
-  - 'ARISTA #87'
+  - 'ARISTA #86'
   - 'ARISTA #88'
-  - 'ARISTA #89'
+  - 'T.ME: @aristapanel #89'
   - 'T.ME: @aristapanel #90'
   - 'T.ME: @aristapanel #91'
-  - 'T.ME: @aristapanel #93'
+  - 'T.ME: @aristapanel #92'
   - 'T.ME: @aristapanel #94'
-  - 'T.ME: @aristapanel #96'
-  - 'T.ME: @aristapanel #99'
-  - 'T.ME: @aristapanel #100'
+  - 'T.ME: @aristapanel #95'
+  - 'T.ME: @aristapanel #104'
+  - 'T.ME: @aristapanel #125'
   - 'T.ME: @aristapanel #126'
-  - 'T.ME: @aristapanel #127'
+  - 'T.ME: @aristapanel #128'
   - 'T.ME: @aristapanel #129'
   - 'T.ME: @aristapanel #130'
   - 'T.ME: @aristapanel #131'
