@@ -351,11 +351,15 @@ def build_protocol_settings(protocol, config, settings):
         if fingerprint:
             protocol_settings["fp"] = fingerprint
             protocol_settings["replaceFp"] = fingerprint
+        if effective["effectiveSni"]:
+            protocol_settings["sni"] = effective["effectiveSni"]
     elif protocol == "trojan":
         if fingerprint:
             protocol_settings["fp"] = fingerprint
             protocol_settings["replaceFp"] = fingerprint
         protocol_settings["forceInsecure"] = False
+        if effective["effectiveSni"]:
+            protocol_settings["sni"] = effective["effectiveSni"]
     elif protocol == "hysteria2":
         if effective["effectiveSni"]:
             protocol_settings["sni"] = effective["effectiveSni"]
