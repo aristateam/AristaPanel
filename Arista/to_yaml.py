@@ -844,7 +844,7 @@ class ConfigToYAMLConverter:
 
         for source_dir, output_dir, source_name in sources:
             if os.path.exists(source_dir):
-                self.convert_source_configs(source_dir, output_dir, source_name, include_auxiliary=not output_dir.startswith('SmartConfigMixer.yaml/'))
+                self.convert_source_configs(source_dir, output_dir, source_name, include_auxiliary=output_dir.startswith('config.json/'))
 
 def main():
     print("=" * 60)
