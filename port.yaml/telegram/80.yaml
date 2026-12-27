@@ -1,5 +1,5 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-27 11:06:40
+# Updated: 2026-12-27 11:41:06
 # Count: 11
 
 mixed-port: 7890
@@ -67,23 +67,6 @@ proxies:
       Host: google.com
 - name: 'ARISTA #2'
   type: vmess
-  server: 57.129.132.223
-  port: 80
-  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 57.129.132.223
-  ws-opts:
-    path: /vmess/?ed#
-    headers:
-      Host: google.com
-- name: 'ARISTA #3'
-  type: vmess
   server: 145.239.55.210
   port: 80
   uuid: 9315d5cd-56fd-40c9-83c8-d5a26aaded8f
@@ -99,15 +82,36 @@ proxies:
     path: /
     headers:
       Host: google.whatsapp.snapp.torob.basalam.fortresshost.ir.
-- name: 'ARISTA #4'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
+- name: 'ARISTA #3'
+  type: vmess
+  server: 57.129.132.223
   port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws🇳🇱@FreakConfig
+  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
+  alterId: 0
+  cipher: auto
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 57.129.132.223
+  ws-opts:
+    path: /vmess/?ed#
+    headers:
+      Host: google.com
+- name: 'ARISTA #4'
+  type: vless
+  server: 104.16.104.151
+  port: 80
+  uuid: 1f431db3-1918-4e7b-a855-c93485e11694
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: pari.parinazz.dpdns.org
 - name: 'ARISTA #5'
   type: vless
   server: sc-thenetherlands1.09vpn.com
@@ -123,6 +127,15 @@ proxies:
       Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #6'
   type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws🇳🇱@FreakConfig
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #7'
+  type: vless
   server: koe.montago-shop.ir
   port: 80
   uuid: d8dae5bb-3e09-43d4-a04f-da224cb80486
@@ -130,7 +143,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #7'
+- name: 'ARISTA #8'
   type: vless
   server: helixgaming.ir
   port: 80
@@ -143,7 +156,18 @@ proxies:
     path: /
     headers:
       Host: play.google.com
-- name: 'ARISTA #8'
+- name: 'ARISTA #9'
+  type: vless
+  server: 38.107.232.36
+  port: 80
+  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+- name: 'ARISTA #10'
   type: vless
   server: 141.193.213.10
   port: 80
@@ -156,7 +180,7 @@ proxies:
     path: /telegram-MTMVPN
     headers:
       Host: us.laoyoutiao.link
-- name: 'ARISTA #9'
+- name: 'ARISTA #11'
   type: vless
   server: 172.67.136.116
   port: 80
@@ -169,30 +193,6 @@ proxies:
     path: /Telegram@V2ray_Alpha/?ed=2560
     headers:
       Host: entezar.loseyourself.dpdns.org
-- name: 'ARISTA #10'
-  type: vless
-  server: 104.16.104.151
-  port: 80
-  uuid: 1f431db3-1918-4e7b-a855-c93485e11694
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: pari.parinazz.dpdns.org
-- name: 'ARISTA #11'
-  type: vless
-  server: 38.107.232.36
-  port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
