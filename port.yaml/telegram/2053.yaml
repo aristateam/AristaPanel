@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-27 05:38:41
-# Count: 1
+# Updated: 2026-12-27 06:38:01
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -50,19 +50,35 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 47.80.19.173
+  server: dlfrgh1.asssgaryanshop.ir
   port: 2053
-  uuid: 319d5ffb-57e8-4bbd-ac0c-5d55d0c253de
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
+- name: 'ARISTA #2'
+  type: vless
+  server: 45.92.161.22
+  port: 2053
+  uuid: 4b0f681b-16c7-449e-a9f3-e2fda6690633
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: gateway.icloud.com
+  servername: addons.mozilla.org
   reality-opts:
-    public-key: DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms
-    short-id: "3c4041d3"
+    public-key: ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo
+    short-id: "4761ff99"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -73,6 +89,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

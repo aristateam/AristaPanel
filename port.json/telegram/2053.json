@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2053
-// Updated: 2026-12-27 05:38:53
-// Count: 1
+// Updated: 2026-12-27 06:38:16
+// Count: 2
 
 {
   "log": {
@@ -40,13 +40,40 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "47.80.19.173",
+      "server": "dlfrgh1.asssgaryanshop.ir",
       "server_port": 2053,
-      "uuid": "319d5ffb-57e8-4bbd-ac0c-5d55d0c253de",
+      "uuid": "9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "gateway.icloud.com",
+        "server_name": "dlfrgh1.asssgaryanshop.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "dlfrgh1.asssgaryanshop.ir"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "45.92.161.22",
+      "server_port": 2053,
+      "uuid": "4b0f681b-16c7-449e-a9f3-e2fda6690633",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "addons.mozilla.org",
         "insecure": true,
         "utls": {
           "enabled": true,
@@ -54,8 +81,8 @@
         },
         "reality": {
           "enabled": true,
-          "public_key": "DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms",
-          "short_id": "3c4041d3"
+          "public_key": "ubx6jQMHBeLwEtWjyhliptI9tXMGppiYE2yKO0QqIwo",
+          "short_id": "4761ff99"
         }
       },
       "flow": "xtls-rprx-vision"
@@ -72,7 +99,8 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
