@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-27 04:10:02
-# Count: 2
+# Updated: 2026-12-27 04:35:51
+# Count: 1
 
 mixed-port: 7890
 allow-lan: false
@@ -49,20 +49,6 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vless
-  server: s.vnexshop.ir
-  port: 2087
-  uuid: c890cd6d-45dc-4389-bffd-d1e8fe4d2852
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  servername: s.vnexshop.ir
-- name: 'ARISTA #2'
   type: trojan
   server: 86.38.247.109
   port: 2087
@@ -83,7 +69,6 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
-  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
