@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-27 08:42:23
-# Count: 1
+# Updated: 2026-12-27 09:08:27
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -49,6 +49,19 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 756adb20-33b5-44a0-597f-72e66ccebebd
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #2'
   type: trojan
   server: 86.38.247.109
   port: 2087
@@ -69,6 +82,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
