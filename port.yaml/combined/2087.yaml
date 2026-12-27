@@ -1,5 +1,5 @@
 # COMBINED - Port 2087
-# Updated: 2026-12-26 23:38:44
+# Updated: 2026-12-27 00:10:21
 # Count: 13
 
 mixed-port: 7890
@@ -63,20 +63,24 @@ proxies:
       Host: cp.xelzano.ir
 - name: 'ARISTA #2'
   type: vless
-  server: 153.70.224.157
+  server: s.vnexshop.ir
   port: 2087
-  uuid: 375328b2-514d-419d-abed-2c9bb4d6772c
-  network: tcp
+  uuid: c890cd6d-45dc-4389-bffd-d1e8fe4d2852
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
+  alpn:
+  - h2
+  - http/1.1
+  - h3
   client-fingerprint: chrome
-  servername: www.apple.com
-  reality-opts:
-    public-key: x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0
-    short-id: "906609ffc9e8d9fe"
-- name: 'T.ME: @aristapanel #3'
+  servername: s.vnexshop.ir
+  ws-opts:
+    path: /
+    headers:
+      Host: s.vnexshop.ir
+- name: 'ARISTA #3'
   type: vless
   server: 5.231.240.131
   port: 2087
@@ -243,7 +247,7 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
-  - 'T.ME: @aristapanel #3'
+  - 'ARISTA #3'
   - 'T.ME: @aristapanel #4'
   - 'T.ME: @aristapanel #5'
   - 'T.ME: @aristapanel #6'

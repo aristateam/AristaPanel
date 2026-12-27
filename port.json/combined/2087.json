@@ -1,5 +1,5 @@
 // COMBINED - Port 2087
-// Updated: 2026-12-26 23:39:08
+// Updated: 2026-12-27 00:10:36
 // Count: 12
 
 {
@@ -40,25 +40,31 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "153.70.224.157",
+      "server": "s.vnexshop.ir",
       "server_port": 2087,
-      "uuid": "375328b2-514d-419d-abed-2c9bb4d6772c",
+      "uuid": "c890cd6d-45dc-4389-bffd-d1e8fe4d2852",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "www.apple.com",
+        "server_name": "s.vnexshop.ir",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         },
-        "reality": {
-          "enabled": true,
-          "public_key": "x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0",
-          "short_id": "906609ffc9e8d9fe"
-        }
+        "alpn": [
+          "h2",
+          "http/1.1",
+          "h3"
+        ]
       },
-      "flow": "xtls-rprx-vision"
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "s.vnexshop.ir"
+        }
+      }
     },
     {
       "type": "vless",
