@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-27 05:38:41
-# Count: 11
+# Updated: 2026-12-27 06:05:39
+# Count: 12
 
 mixed-port: 7890
 allow-lan: false
@@ -79,10 +79,27 @@ proxies:
   tcp-fast-open: true
   servername: 57.129.132.223
   ws-opts:
-    path: /vmess/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    path: /vmess/?ed#
     headers:
       Host: google.com
 - name: 'ARISTA #3'
+  type: vmess
+  server: 57.129.132.223
+  port: 80
+  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 57.129.132.223
+  ws-opts:
+    path: /vmess/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    headers:
+      Host: google.com
+- name: 'ARISTA #4'
   type: vmess
   server: 145.239.55.210
   port: 80
@@ -99,7 +116,7 @@ proxies:
     path: /
     headers:
       Host: google.whatsapp.snapp.torob.basalam.fortresshost.ir.
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
   type: vless
   server: sc-thenetherlands1.09vpn.com
   port: 80
@@ -112,18 +129,20 @@ proxies:
     path: /vless/
     headers:
       Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #5'
+- name: 'ARISTA #6'
   type: vless
-  server: 38.107.232.36
+  server: sc-thenetherlands1.09vpn.com
   port: 80
-  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
     path: /vless/
-- name: 'ARISTA #6'
+    headers:
+      Host: sc-thenetherlands1.09vpn.com
+- name: 'ARISTA #7'
   type: vless
   server: sc-thenetherlands1.09vpn.com
   port: 80
@@ -132,55 +151,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'ARISTA #7'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #8'
-  type: vless
-  server: 151.101.3.8
-  port: 80
-  uuid: telegram-id-ArV2ray
-  network: xhttp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #9'
-  type: vless
-  server: 141.193.213.10
-  port: 80
-  uuid: fab7bf9c-ddb9-4563-8a04-fb01ce6c0fbf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /telegram-MTMVPN
-    headers:
-      Host: us.laoyoutiao.link
-- name: 'ARISTA #10'
-  type: vless
-  server: 172.67.136.116
-  port: 80
-  uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /Telegram@V2ray_Alpha/?ed=2560
-    headers:
-      Host: entezar.loseyourself.dpdns.org
-- name: 'ARISTA #11'
   type: vless
   server: helixgaming.ir
   port: 80
@@ -193,6 +164,52 @@ proxies:
     path: /
     headers:
       Host: play.google.com
+- name: 'ARISTA #9'
+  type: vless
+  server: 151.101.3.8
+  port: 80
+  uuid: telegram-id-ArV2ray
+  network: xhttp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #10'
+  type: vless
+  server: 141.193.213.10
+  port: 80
+  uuid: fab7bf9c-ddb9-4563-8a04-fb01ce6c0fbf
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /telegram-MTMVPN
+    headers:
+      Host: us.laoyoutiao.link
+- name: 'ARISTA #11'
+  type: vless
+  server: 172.67.136.116
+  port: 80
+  uuid: 148709e4-402b-48dd-8892-ed39b55ea45c
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /Telegram@V2ray_Alpha/?ed=2560
+    headers:
+      Host: entezar.loseyourself.dpdns.org
+- name: 'ARISTA #12'
+  type: vless
+  server: 38.107.232.36
+  port: 80
+  uuid: 18cf8db1-9f86-43f7-baa0-382efb7f2dfa
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -213,6 +230,7 @@ proxy-groups:
   - 'ARISTA #9'
   - 'ARISTA #10'
   - 'ARISTA #11'
+  - 'ARISTA #12'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
