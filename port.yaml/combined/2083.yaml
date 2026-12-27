@@ -1,5 +1,5 @@
 # COMBINED - Port 2083
-# Updated: 2026-12-27 00:38:34
+# Updated: 2026-12-27 01:07:16
 # Count: 74
 
 mixed-port: 7890
@@ -50,47 +50,6 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: cdn83.valdino.ir
-  port: 2083
-  uuid: c8bbe725-3a23-49c8-b531-90422ea7a12e
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: cdn.altheora.ir
-- name: 'ARISTA #2'
-  type: vless
-  server: 23.227.38.74
-  port: 2083
-  uuid: f06b7460-1371-4dfa-a37d-be983ae74827
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: q27h5LVb4y.E6hg6rfynS.WoRkERS.dEv
-  ws-opts:
-    path: /
-- name: 'ARISTA #3'
-  type: vless
-  server: 91.107.188.129
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-- name: 'ARISTA #4'
-  type: vless
   server: 188.114.99.137
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
@@ -104,22 +63,7 @@ proxies:
     path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
-- name: 'ARISTA #5'
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #6'
+- name: 'ARISTA #2'
   type: vless
   server: 188.114.97.6
   port: 2083
@@ -134,7 +78,7 @@ proxies:
     path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
-- name: 'ARISTA #7'
+- name: 'ARISTA #3'
   type: vless
   server: 188.114.99.137
   port: 2083
@@ -149,22 +93,63 @@ proxies:
     path: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
     headers:
       Host: site.check-looks.space
-- name: 'ARISTA #8'
+- name: 'ARISTA #4'
   type: vless
-  server: 48.102.204.17
+  server: 23.227.38.74
   port: 2083
-  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
-  network: tcp
+  uuid: f06b7460-1371-4dfa-a37d-be983ae74827
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
   client-fingerprint: chrome
-  servername: www.amd.com
-  reality-opts:
-    public-key: YgWl7PTPUyepnWLa9bAy7P5KJP2aAqhBZ8btviIqFEY
-    short-id: "28dc0db9e90f71b4"
-- name: 'ARISTA #9'
+  servername: q27h5LVb4y.E6hg6rfynS.WoRkERS.dEv
+  ws-opts:
+    path: /
+- name: 'ARISTA #5'
+  type: vless
+  server: cdn83.valdino.ir
+  port: 2083
+  uuid: c8bbe725-3a23-49c8-b531-90422ea7a12e
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: cdn.altheora.ir
+- name: 'ARISTA #6'
+  type: vless
+  server: 188.114.97.6
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #7'
+  type: vless
+  server: 91.107.188.129
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+- name: 'ARISTA #8'
   type: vless
   server: 188.114.97.6
   port: 2083
@@ -179,6 +164,21 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: site.check-looks.space
+- name: 'ARISTA #9'
+  type: vless
+  server: 48.102.204.17
+  port: 2083
+  uuid: 55bd4521-3f45-4749-9855-6f37d0140984
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.amd.com
+  reality-opts:
+    public-key: YgWl7PTPUyepnWLa9bAy7P5KJP2aAqhBZ8btviIqFEY
+    short-id: "28dc0db9e90f71b4"
 - name: 'T.ME: @aristapanel #10'
   type: vless
   server: 187.52.41.236

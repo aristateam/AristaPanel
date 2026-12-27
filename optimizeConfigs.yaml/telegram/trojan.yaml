@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-27 00:38:52
-# Count: 8
+# Updated: 2026-12-27 01:07:25
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,17 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
+  server: 86.38.247.109
+  port: 2087
+  password: sshs8_6481354771
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: ul-singapore1.09vpn.com
+- name: 'ARISTA #2'
+  type: trojan
   server: 47.250.84.25
   port: 443
   password: 5931134d1cde66bf83a54acdfebe7ab2
@@ -59,7 +70,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 47.250.84.25
-- name: 'ARISTA #2'
+- name: 'ARISTA #3'
   type: trojan
   server: 107.174.218.92
   port: 8443
@@ -70,18 +81,6 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 107.174.218.92
-  client-fingerprint: chrome
-- name: 'ARISTA #3'
-  type: trojan
-  server: sclass-c2.catcat321.com
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: hk.catxstar.com
   client-fingerprint: chrome
 - name: 'ARISTA #4'
   type: trojan
@@ -94,35 +93,8 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: hk.catxstar.com
+  client-fingerprint: chrome
 - name: 'ARISTA #5'
-  type: trojan
-  server: 159.69.25.32
-  port: 2053
-  password: 790c6741-ea40-4af2-99e5-8eaf193d8acc
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
-    headers:
-      Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'ARISTA #6'
-  type: trojan
-  server: 86.38.247.109
-  port: 2087
-  password: sshs8_6481354771
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ul-singapore1.09vpn.com
-- name: 'ARISTA #7'
   type: trojan
   server: 146.75.59.186
   port: 443
@@ -137,7 +109,7 @@ proxies:
     path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
     headers:
       Host: copy_az_channel_NUFiLTER_6i.global.ssl.fastly.net.
-- name: 'ARISTA #8'
+- name: 'ARISTA #6'
   type: trojan
   server: ipfast.kingmna.com
   port: 443
@@ -152,6 +124,18 @@ proxies:
     path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
     headers:
       Host: copy_az_channel_NUFiLTER_10i.global.ssl.fastly.net.
+- name: 'ARISTA #7'
+  type: trojan
+  server: ipfaast1.kingmna.com
+  port: 443
+  password: q40A_5jyfqg8X1i__GcNfA
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: office.net
+  client-fingerprint: chrome
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -168,7 +152,6 @@ proxy-groups:
   - 'ARISTA #5'
   - 'ARISTA #6'
   - 'ARISTA #7'
-  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
