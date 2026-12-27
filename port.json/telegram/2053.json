@@ -1,5 +1,5 @@
 // TELEGRAM - Port 2053
-// Updated: 2026-12-27 12:12:47
+// Updated: 2026-12-27 12:40:38
 // Count: 1
 
 {
@@ -38,27 +38,19 @@
   ],
   "outbounds": [
     {
-      "type": "vless",
+      "type": "trojan",
       "tag": "ARISTA #1",
-      "server": "47.80.19.173",
+      "server": "159.69.25.32",
       "server_port": 2053,
-      "uuid": "319d5ffb-57e8-4bbd-ac0c-5d55d0c253de",
+      "password": "790c6741-ea40-4af2-99e5-8eaf193d8acc",
       "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "gateway.icloud.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms",
-          "short_id": "3c4041d3"
+      "transport": {
+        "type": "ws",
+        "path": "/tr/xgIpW572ghv1vWk0aW9?ed=2560",
+        "headers": {
+          "Host": "wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id"
         }
-      },
-      "flow": "xtls-rprx-vision"
+      }
     },
     {
       "type": "direct",
