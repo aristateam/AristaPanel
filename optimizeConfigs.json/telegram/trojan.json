@@ -1,5 +1,5 @@
 // TELEGRAM - TROJAN - ALL
-// Updated: 2026-12-27 16:11:41
+// Updated: 2026-12-27 16:38:20
 // Count: 7
 
 {
@@ -40,23 +40,48 @@
     {
       "type": "trojan",
       "tag": "ARISTA #1",
-      "server": "node-de-1.v2sv.top",
-      "server_port": 2083,
-      "password": "nodes-d18a284b",
+      "server": "151.101.56.255",
+      "server_port": 443,
+      "password": "MiTiVPN",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "node-de-1.v2sv.top",
+        "server_name": "ssl.fastly.com",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "ssl.fastly.com"
         }
       }
     },
     {
       "type": "trojan",
       "tag": "ARISTA #2",
+      "server": "www.wto.org",
+      "server_port": 8443,
+      "password": "ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "jiangjc.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #3",
       "server": "ipfast.kingmna.com",
       "server_port": 443,
       "password": "Z-jckziI1rW4yrUMorrv0Q",
@@ -80,23 +105,6 @@
     },
     {
       "type": "trojan",
-      "tag": "ARISTA #3",
-      "server": "node-nl-1.v2sv.top",
-      "server_port": 8443,
-      "password": "nodes-d18a284b",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "node-nl-1.v2sv.top",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "trojan",
       "tag": "ARISTA #4",
       "server": "ipfaast2.kingmna.com",
       "server_port": 443,
@@ -115,24 +123,17 @@
     {
       "type": "trojan",
       "tag": "ARISTA #5",
-      "server": "188.114.98.0",
-      "server_port": 443,
-      "password": "humanity",
+      "server": "node-nl-1.v2sv.top",
+      "server_port": 8443,
+      "password": "nodes-d18a284b",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "www.calmlunch.com",
+        "server_name": "node-nl-1.v2sv.top",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/assignment",
-        "headers": {
-          "Host": "www.calmlunch.com"
         }
       }
     },

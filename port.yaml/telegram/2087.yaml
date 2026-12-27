@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-27 14:44:55
-# Count: 1
+# Updated: 2026-12-27 16:38:08
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -49,16 +49,46 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: trojan
-  server: 86.38.247.109
+  type: vless
+  server: game.celvixo.ir
   port: 2087
-  password: sshs8_6481354771
-  network: tcp
+  uuid: ceda82ae-2f97-4b6b-8ab0-f51507dde620
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #2'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 6bee1578-8f25-4bb7-397a-1bd894b25e71
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #3'
+  type: vless
+  server: dl.bluemusic.us.ci
+  port: 2087
+  uuid: 7f63f25e-ebda-4768-815d-53316d8fba5e
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ul-singapore1.09vpn.com
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: dl.bluenetdm.dpdns.org
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -69,6 +99,8 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
+  - 'ARISTA #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

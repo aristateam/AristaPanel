@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2083
-// Updated: 2026-12-27 16:11:39
-// Count: 11
+// Updated: 2026-12-27 16:38:19
+// Count: 10
 
 {
   "log": {
@@ -40,6 +40,29 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
+      "server": "48.102.204.17",
+      "server_port": 2083,
+      "uuid": "55bd4521-3f45-4749-9855-6f37d0140984",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.amd.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "YgWl7PTPUyepnWLa9bAy7P5KJP2aAqhBZ8btviIqFEY",
+          "short_id": "28dc0db9e90f71b4"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
       "server": "91.99.154.170",
       "server_port": 2083,
       "uuid": "013322fc-ca88-4a0b-a362-01ded5d2199a",
@@ -65,31 +88,29 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #2",
-      "server": "188.114.99.137",
+      "tag": "ARISTA #3",
+      "server": "cdn83.valdino.ir",
       "server_port": 2083,
-      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "uuid": "c8bbe725-3a23-49c8-b531-90422ea7a12e",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "site.check-looks.space",
+        "server_name": "cdn.altheora.ir",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "qq"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
-        "headers": {
-          "Host": "site.check-looks.space"
-        }
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h3",
+          "h2",
+          "http/1.1"
+        ]
       }
     },
     {
       "type": "vless",
-      "tag": "ARISTA #3",
+      "tag": "ARISTA #4",
       "server": "188.114.99.137",
       "server_port": 2083,
       "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
@@ -113,30 +134,6 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #4",
-      "server": "188.114.97.6",
-      "server_port": 2083,
-      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "site.check-looks.space",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "site.check-looks.space"
-        }
-      }
-    },
-    {
-      "type": "vless",
       "tag": "ARISTA #5",
       "server": "188.114.97.6",
       "server_port": 2083,
@@ -153,7 +150,7 @@
       },
       "transport": {
         "type": "ws",
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
+        "path": "/",
         "headers": {
           "Host": "site.check-looks.space"
         }
@@ -186,51 +183,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #7",
-      "server": "cdn83.valdino.ir",
-      "server_port": 2083,
-      "uuid": "c8bbe725-3a23-49c8-b531-90422ea7a12e",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "cdn.altheora.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "alpn": [
-          "h3",
-          "h2",
-          "http/1.1"
-        ]
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #8",
-      "server": "48.102.204.17",
-      "server_port": 2083,
-      "uuid": "55bd4521-3f45-4749-9855-6f37d0140984",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.amd.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "YgWl7PTPUyepnWLa9bAy7P5KJP2aAqhBZ8btviIqFEY",
-          "short_id": "28dc0db9e90f71b4"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #9",
       "server": "23.227.38.74",
       "server_port": 2083,
       "uuid": "f06b7460-1371-4dfa-a37d-be983ae74827",
@@ -253,19 +205,50 @@
       }
     },
     {
-      "type": "trojan",
-      "tag": "ARISTA #10",
-      "server": "node-de-1.v2sv.top",
+      "type": "vless",
+      "tag": "ARISTA #8",
+      "server": "188.114.97.6",
       "server_port": 2083,
-      "password": "nodes-d18a284b",
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "node-de-1.v2sv.top",
+        "server_name": "site.check-looks.space",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
+        "headers": {
+          "Host": "site.check-looks.space"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #9",
+      "server": "188.114.99.137",
+      "server_port": 2083,
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "site.check-looks.space",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "qq"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
+        "headers": {
+          "Host": "site.check-looks.space"
         }
       }
     },
@@ -289,8 +272,7 @@
         "ARISTA #6",
         "ARISTA #7",
         "ARISTA #8",
-        "ARISTA #9",
-        "ARISTA #10"
+        "ARISTA #9"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
