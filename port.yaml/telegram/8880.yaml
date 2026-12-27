@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-27 21:14:11
-# Count: 1
+# Updated: 2026-12-27 21:39:20
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -49,6 +49,19 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
+  type: vmess
+  server: api.ir2.pishima.ir
+  port: 8880
+  uuid: 7457efa3-9614-702d-db13-61197cf7abb7
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: api.ir2.pishima.ir
+- name: 'ARISTA #2'
   type: vless
   server: 185.207.198.254
   port: 8880
@@ -71,6 +84,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
