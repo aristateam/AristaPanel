@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-27 09:08:27
-# Count: 2
+# Updated: 2026-12-27 09:39:57
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,21 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
+  server: dl.bluemusic.us.ci
+  port: 2087
+  uuid: 7f63f25e-ebda-4768-815d-53316d8fba5e
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: dl.bluenetdm.dpdns.org
+- name: 'ARISTA #2'
+  type: vless
   server: game.celvixo.ir
   port: 2087
   uuid: 756adb20-33b5-44a0-597f-72e66ccebebd
@@ -61,7 +76,20 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'ARISTA #2'
+- name: 'ARISTA #3'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 6bee1578-8f25-4bb7-397a-1bd894b25e71
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #4'
   type: trojan
   server: 86.38.247.109
   port: 2087
@@ -83,6 +111,8 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
+  - 'ARISTA #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
