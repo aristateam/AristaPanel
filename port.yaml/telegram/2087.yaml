@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-27 22:43:04
-# Count: 3
+# Updated: 2026-12-27 23:09:14
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -50,20 +50,6 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 87.120.92.186
-  port: 2087
-  uuid: 9acefc01-f649-42f8-a09e-9d62414f140b
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: edge
-  servername: maps.blog-forme.ru
-  reality-opts:
-    public-key: mbi4BZAuiq_L6pfhG2xxWmtosq0Z1Pzf18fvNSWKMxY
-    short-id: "3258252d44113e23"
-- name: 'ARISTA #2'
-  type: vless
   server: 13.250.27.50
   port: 2087
   uuid: bf5129f1-31f5-4edf-a07a-27ec31b26c1d
@@ -72,9 +58,12 @@ proxies:
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: chro…
+  client-fingerprint: chrome
   servername: app.caihuitong.online
-- name: 'ARISTA #3'
+  reality-opts:
+    public-key: bE_VLLLDleIGZ8-cWkz9JWpyzFUaOQHfPBOj0ZTSgBU
+    short-id: "57a64e59d90aba8d"
+- name: 'ARISTA #2'
   type: vless
   server: 3.35.54.14
   port: 2087
@@ -89,6 +78,34 @@ proxies:
   reality-opts:
     public-key: AAYhSMyOgyytc9fhznqZtWFV-XZJ9t1vwV6vzGaWUi0
     short-id: "3208691e9b9f3369"
+- name: 'ARISTA #3'
+  type: vless
+  server: 87.120.92.186
+  port: 2087
+  uuid: 9acefc01-f649-42f8-a09e-9d62414f140b
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: edge
+  servername: maps.blog-forme.ru
+  reality-opts:
+    public-key: mbi4BZAuiq_L6pfhG2xxWmtosq0Z1Pzf18fvNSWKMxY
+    short-id: "3258252d44113e23"
+- name: 'ARISTA #4'
+  type: vless
+  server: 93.183.127.54
+  port: 2087
+  uuid: 9acefc01-f649-42f8-a09e-9d62414f140b
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: edge
+  servername: harbor.blog-forme.ru
+  reality-opts:
+    public-key: mbi4BZAuiq_L6pfhG2xxWmtosq0Z1Pzf18fvNSWKMxY
+    short-id: "3258252d44113e23"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -101,6 +118,7 @@ proxy-groups:
   - 'ARISTA #1'
   - 'ARISTA #2'
   - 'ARISTA #3'
+  - 'ARISTA #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

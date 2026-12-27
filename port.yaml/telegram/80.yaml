@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-27 22:43:04
-# Count: 9
+# Updated: 2026-12-27 23:09:14
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -62,7 +62,7 @@ proxies:
   tcp-fast-open: true
   servername: 57.129.132.223
   ws-opts:
-    path: /vmess/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    path: /vmess/?ed#
     headers:
       Host: google.com
 - name: 'ARISTA #2'
@@ -79,7 +79,7 @@ proxies:
   tcp-fast-open: true
   servername: 57.129.132.223
   ws-opts:
-    path: /vmess/?ed#
+    path: /vmess/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: google.com
 - name: 'ARISTA #3'
@@ -93,46 +93,6 @@ proxies:
   skip-cert-verify: true
 - name: 'ARISTA #4'
   type: vless
-  server: ez-d9df06.ezaccess17ad840.workers.dev
-  port: 80
-  uuid: 50414e45-4c5f-5a45-5553-2c1a471ad89a
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  ws-opts:
-    path: /stream/PANEL_ZEUS/2c1a471ad89a
-    headers:
-      Host: ez-d9df06.ezaccess17ad840.workers.dev
-- name: 'ARISTA #5'
-  type: vless
-  server: 104.16.104.151
-  port: 80
-  uuid: 1f431db3-1918-4e7b-a855-c93485e11694
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: pari.parinazz.dpdns.org
-- name: 'ARISTA #6'
-  type: vless
-  server: 141.193.213.11
-  port: 80
-  uuid: fab7bf9c-ddb9-4563-8a04-fb01ce6c0fbf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /Telegram@TELEGRAM-MTMVPN+/?ed
-    headers:
-      Host: cs.laoyoutiao.link
-- name: 'ARISTA #7'
-  type: vless
   server: 152.228.162.19
   port: 80
   uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
@@ -142,7 +102,7 @@ proxies:
   skip-cert-verify: true
   ws-opts:
     path: /vless/
-- name: 'ARISTA #8'
+- name: 'ARISTA #5'
   type: vless
   server: helixgaming.ir
   port: 80
@@ -155,7 +115,33 @@ proxies:
     path: /
     headers:
       Host: play.google.com
-- name: 'ARISTA #9'
+- name: 'ARISTA #6'
+  type: vless
+  server: 104.16.104.151
+  port: 80
+  uuid: 1f431db3-1918-4e7b-a855-c93485e11694
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: pari.parinazz.dpdns.org
+- name: 'ARISTA #7'
+  type: vless
+  server: 141.193.213.11
+  port: 80
+  uuid: fab7bf9c-ddb9-4563-8a04-fb01ce6c0fbf
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /Telegram@TELEGRAM-MTMVPN+/?ed
+    headers:
+      Host: cs.laoyoutiao.link
+- name: 'ARISTA #8'
   type: vless
   server: sc-thenetherlands1.09vpn.com
   port: 80
@@ -185,7 +171,6 @@ proxy-groups:
   - 'ARISTA #6'
   - 'ARISTA #7'
   - 'ARISTA #8'
-  - 'ARISTA #9'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
