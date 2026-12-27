@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-27 23:09:14
-# Count: 7
+# Updated: 2026-12-27 23:39:29
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -50,57 +50,6 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: 188.114.97.6
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.calmlunch.com
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.calmlunch.com
-- name: 'ARISTA #2'
-  type: trojan
-  server: 188.114.97.6
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.calmlunch.com
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: //assignment
-    headers:
-      Host: www.calmlunch.com
-- name: 'ARISTA #3'
-  type: trojan
-  server: 188.114.97.6
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'ARISTA #4'
-  type: trojan
   server: 208.103.161.248
   port: 443
   password: m%69t%69vpn
@@ -117,7 +66,7 @@ proxies:
     path: /mitivpn?
     headers:
       Host: shah.miti.lifeStyle.
-- name: 'ARISTA #5'
+- name: 'ARISTA #2'
   type: trojan
   server: 216.24.57.245
   port: 443
@@ -135,6 +84,51 @@ proxies:
     path: /mitivpn?
     headers:
       Host: shah.miti.lifeStyle.
+- name: 'ARISTA #3'
+  type: trojan
+  server: 188.114.97.6
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.calmlunch.com
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.calmlunch.com
+- name: 'ARISTA #4'
+  type: trojan
+  server: 104.18.35.86
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumerOot.coM
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumerOot.coM.
+- name: 'ARISTA #5'
+  type: trojan
+  server: node-nl-1.v2sv.top
+  port: 8443
+  password: nodes-d18a284b
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: node-nl-1.v2sv.top
 - name: 'ARISTA #6'
   type: trojan
   server: 217.217.222.230
@@ -146,17 +140,6 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: hk.catxstar.com
-- name: 'ARISTA #7'
-  type: trojan
-  server: node-nl-1.v2sv.top
-  port: 8443
-  password: nodes-d18a284b
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: node-nl-1.v2sv.top
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -172,7 +155,6 @@ proxy-groups:
   - 'ARISTA #4'
   - 'ARISTA #5'
   - 'ARISTA #6'
-  - 'ARISTA #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-27 23:09:14
-# Count: 8
+# Updated: 2026-12-27 23:39:29
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -62,7 +62,7 @@ proxies:
   tcp-fast-open: true
   servername: 57.129.132.223
   ws-opts:
-    path: /vmess/?ed#
+    path: /vmess/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: google.com
 - name: 'ARISTA #2'
@@ -79,43 +79,10 @@ proxies:
   tcp-fast-open: true
   servername: 57.129.132.223
   ws-opts:
-    path: /vmess/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    path: /vmess/?ed#
     headers:
       Host: google.com
 - name: 'ARISTA #3'
-  type: vless
-  server: koe.montago-shop.ir
-  port: 80
-  uuid: d8dae5bb-3e09-43d4-a04f-da224cb80486
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #4'
-  type: vless
-  server: 152.228.162.19
-  port: 80
-  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-- name: 'ARISTA #5'
-  type: vless
-  server: helixgaming.ir
-  port: 80
-  uuid: 15080085-ffb4-474e-91b2-b09e6f702939
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: play.google.com
-- name: 'ARISTA #6'
   type: vless
   server: 104.16.104.151
   port: 80
@@ -128,7 +95,7 @@ proxies:
     path: /?ed=2560
     headers:
       Host: pari.parinazz.dpdns.org
-- name: 'ARISTA #7'
+- name: 'ARISTA #4'
   type: vless
   server: 141.193.213.11
   port: 80
@@ -141,7 +108,27 @@ proxies:
     path: /Telegram@TELEGRAM-MTMVPN+/?ed
     headers:
       Host: cs.laoyoutiao.link
-- name: 'ARISTA #8'
+- name: 'ARISTA #5'
+  type: vless
+  server: 152.228.162.19
+  port: 80
+  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+- name: 'ARISTA #6'
+  type: vless
+  server: koe.montago-shop.ir
+  port: 80
+  uuid: d8dae5bb-3e09-43d4-a04f-da224cb80486
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #7'
   type: vless
   server: sc-thenetherlands1.09vpn.com
   port: 80
@@ -170,7 +157,6 @@ proxy-groups:
   - 'ARISTA #5'
   - 'ARISTA #6'
   - 'ARISTA #7'
-  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
