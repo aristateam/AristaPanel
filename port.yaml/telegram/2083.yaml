@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2083
-# Updated: 2026-12-28 01:45:13
-# Count: 5
+# Updated: 2026-12-28 02:12:22
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -49,20 +49,18 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
-  type: vless
-  server: 188.114.99.137
+  type: vmess
+  server: 66.154.101.91
   port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
+  uuid: e0b310f1-df35-4b2a-8953-0e49e661ecb8
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
   udp: true
   skip-cert-verify: true
-  client-fingerprint: qq
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: site.check-looks.space
+  tcp-fast-open: true
+  servername: 66.154.101.91
 - name: 'ARISTA #2'
   type: vless
   server: 188.114.99.137
@@ -80,6 +78,21 @@ proxies:
       Host: site.check-looks.space
 - name: 'ARISTA #3'
   type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: qq
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #4'
+  type: vless
   server: 188.114.97.6
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
@@ -93,7 +106,7 @@ proxies:
     path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
   type: vless
   server: cdn83.valdino.ir
   port: 2083
@@ -108,7 +121,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: cdn.altheora.ir
-- name: 'ARISTA #5'
+- name: 'ARISTA #6'
   type: vless
   server: 188.114.97.6
   port: 2083
@@ -137,6 +150,7 @@ proxy-groups:
   - 'ARISTA #3'
   - 'ARISTA #4'
   - 'ARISTA #5'
+  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-28 01:45:13
-# Count: 2
+# Updated: 2026-12-28 02:12:22
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -77,6 +77,16 @@ proxies:
   reality-opts:
     public-key: DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms
     short-id: "3c4041d3"
+- name: 'ARISTA #3'
+  type: vless
+  server: 201.8.87.57
+  port: 2053
+  uuid: 4afb90bf-2c5a-4268-8860-84b4b071655d
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: media.flagmanvpn.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -88,6 +98,7 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
