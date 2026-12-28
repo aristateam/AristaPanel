@@ -1,5 +1,5 @@
 # COMBINED - Port 2052
-# Updated: 2026-12-28 00:13:41
+# Updated: 2026-12-28 00:42:28
 # Count: 40
 
 mixed-port: 7890
@@ -48,19 +48,22 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'ARISTA #1'
+- name: 'T.ME: @aristapanel #1'
   type: vless
-  server: 104.18.109.147
+  server: 85.198.87.160
   port: 2052
-  uuid: c29d39bd-92a4-45db-bb61-56013998617c
-  network: ws
-  tls: false
+  uuid: cc762291-9400-426b-893d-c946555e8686
+  network: grpc
+  tls: true
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /Telegram-XV2ry2?ed=2048
-    headers:
-      Host: www.speedtest.net.www.1google.com.bing.com.visa.com.tls.xv98.ip-ddns.com
+  client-fingerprint: ios
+  servername: gosuslugi.ru
+  grpc-opts:
+    grpc-service-name: api.v2.Channel
+  reality-opts:
+    public-key: yyF6G2jWNnOiePyRTGVhfDm0fOCWUdw45g4p_dUHuEY
+    short-id: "13c8b330e2fe57a2"
 - name: 'T.ME: @aristapanel #2'
   type: vless
   server: 104.26.0.1
@@ -587,7 +590,7 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'ARISTA #1'
+  - 'T.ME: @aristapanel #1'
   - 'T.ME: @aristapanel #2'
   - 'T.ME: @aristapanel #3'
   - 'T.ME: @aristapanel #4'

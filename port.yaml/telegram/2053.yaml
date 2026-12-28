@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-28 00:13:43
+# Updated: 2026-12-28 00:42:30
 # Count: 2
 
 mixed-port: 7890
@@ -50,32 +50,35 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 47.80.19.173
+  server: shadow3.hafezsportclub.ir
   port: 2053
-  uuid: 319d5ffb-57e8-4bbd-ac0c-5d55d0c253de
-  network: tcp
+  uuid: 19730f59-6b77-48e2-b1fe-90638b98deb2
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
+  alpn:
+  - h3
+  - h2
   client-fingerprint: chrome
-  servername: gateway.icloud.com
-  reality-opts:
-    public-key: DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms
-    short-id: "3c4041d3"
+  servername: shadow3.hafezsportclub.ir
 - name: 'ARISTA #2'
-  type: vless
-  server: 217.142.185.237
+  type: trojan
+  server: 159.69.25.32
   port: 2053
-  uuid: 5c03c190-b7e7-40ee-bdff-df71a1be8e29
+  password: 790c6741-ea40-4af2-99e5-8eaf193d8acc
   network: ws
-  tls: false
+  tls: true
   udp: true
   skip-cert-verify: true
+  tcp-fast-open: true
+  servername: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+  alpn:
+  - http/1.1
   ws-opts:
-    path: /
+    path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
-      Host: 217.142.185.237
+      Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test

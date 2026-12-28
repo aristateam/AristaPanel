@@ -1,6 +1,6 @@
 // COMBINED - Port 2053
-// Updated: 2026-12-28 00:14:00
-// Count: 11
+// Updated: 2026-12-28 00:42:44
+// Count: 13
 
 {
   "log": {
@@ -62,25 +62,23 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
-      "server": "47.80.19.173",
+      "server": "shadow3.hafezsportclub.ir",
       "server_port": 2053,
-      "uuid": "319d5ffb-57e8-4bbd-ac0c-5d55d0c253de",
+      "uuid": "19730f59-6b77-48e2-b1fe-90638b98deb2",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "gateway.icloud.com",
+        "server_name": "shadow3.hafezsportclub.ir",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         },
-        "reality": {
-          "enabled": true,
-          "public_key": "DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms",
-          "short_id": "3c4041d3"
-        }
-      },
-      "flow": "xtls-rprx-vision"
+        "alpn": [
+          "h3",
+          "h2"
+        ]
+      }
     },
     {
       "type": "vless",
@@ -178,36 +176,33 @@
     {
       "type": "vless",
       "tag": "ARISTA #7",
-      "server": "178.20.46.61",
+      "server": "179.253.95.179",
       "server_port": 2053,
-      "uuid": "ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426",
+      "uuid": "d78cfeb8-5286-4d0e-8fa8-96c0bd173a24",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "spbu.ru",
+        "server_name": "streamlive.portal-guard.com",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "qq"
+          "fingerprint": "firefox"
         },
-        "reality": {
-          "enabled": true,
-          "public_key": "e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ",
-          "short_id": "be6f7f3b9e3a816c"
-        }
-      },
-      "flow": "xtls-rprx-vision"
+        "alpn": [
+          "h2"
+        ]
+      }
     },
     {
       "type": "vless",
       "tag": "ARISTA #8",
-      "server": "2.26.52.146",
+      "server": "93.183.95.248",
       "server_port": 2053,
-      "uuid": "6cc640c4-6c30-47a0-92bb-e9b8251d188e",
+      "uuid": "8815a81c-84a6-45c0-b743-7c1cff740d64",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "www.asus.com",
+        "server_name": "feimoscow.com",
         "insecure": true,
         "utls": {
           "enabled": true,
@@ -215,13 +210,9 @@
         },
         "reality": {
           "enabled": true,
-          "public_key": "tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI",
-          "short_id": "a1b2c3d4e5f6a7b8"
+          "public_key": "C0k42AXgMqfZZwjn7gkgF8KRr75UzsooKcUDi24ghh4",
+          "short_id": "e63638a2133099dc"
         }
-      },
-      "transport": {
-        "type": "grpc",
-        "service_name": "grpc"
       }
     },
     {
@@ -249,28 +240,47 @@
     {
       "type": "vless",
       "tag": "ARISTA #10",
-      "server": "93.183.95.248",
+      "server": "2.26.52.146",
       "server_port": 2053,
-      "uuid": "8815a81c-84a6-45c0-b743-7c1cff740d64",
+      "uuid": "6cc640c4-6c30-47a0-92bb-e9b8251d188e",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "feimoscow.com",
+        "server_name": "www.asus.com",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
+          "fingerprint": "chrome"
         },
         "reality": {
           "enabled": true,
-          "public_key": "C0k42AXgMqfZZwjn7gkgF8KRr75UzsooKcUDi24ghh4",
-          "short_id": "e63638a2133099dc"
+          "public_key": "tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI",
+          "short_id": "a1b2c3d4e5f6a7b8"
         }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "grpc"
       }
     },
     {
       "type": "trojan",
       "tag": "ARISTA #11",
+      "server": "159.69.25.32",
+      "server_port": 2053,
+      "password": "790c6741-ea40-4af2-99e5-8eaf193d8acc",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/tr/xgIpW572ghv1vWk0aW9?ed=2560",
+        "headers": {
+          "Host": "wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #12",
       "server": "167.68.4.199",
       "server_port": 2053,
       "password": "Aimer",
@@ -305,7 +315,8 @@
         "ARISTA #8",
         "ARISTA #9",
         "ARISTA #10",
-        "ARISTA #11"
+        "ARISTA #11",
+        "ARISTA #12"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

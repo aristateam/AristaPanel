@@ -1,6 +1,6 @@
 # COMBINED - Port 2096
-# Updated: 2026-12-28 00:13:41
-# Count: 15
+# Updated: 2026-12-28 00:42:28
+# Count: 9
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,21 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
+  server: 46.203.233.127
+  port: 2096
+  uuid: 1617dab0-f4b7-448d-92b7-199e5c4e9f17
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.ep-exfork.ru
+  reality-opts:
+    public-key: uWoKxXeFb0l5-mZnpGpoW9lCY4KmOeayGklp2WUNgxA
+    short-id: "5e3aca4e"
+- name: 'ARISTA #2'
+  type: vless
   server: news.zoom.us
   port: 2096
   uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
@@ -63,7 +78,7 @@ proxies:
     path: /
     headers:
       Host: specialforces.asia
-- name: 'ARISTA #2'
+- name: 'ARISTA #3'
   type: vless
   server: 141.193.213.20
   port: 2096
@@ -78,7 +93,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
-- name: 'T.ME: @aristapanel #3'
+- name: 'T.ME: @aristapanel #4'
   type: vless
   server: 187.52.41.236
   port: 2096
@@ -92,115 +107,7 @@ proxies:
   reality-opts:
     public-key: DqcRkXEAPBVMHjRzO3Nh71MipvozvfluQCu-_WOuUXc
     short-id: "c39ac10c96e3f8e2"
-- name: 'T.ME: @aristapanel #4'
-  type: vless
-  server: 141.193.213.20
-  port: 2096
-  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: specialforces.asia
-  ws-opts:
-    path: /
-    headers:
-      Host: specialforces.asia
 - name: 'T.ME: @aristapanel #5'
-  type: vless
-  server: saas.sin.fan
-  port: 2096
-  uuid: 5d7b401c-78fa-4254-872e-6d42bf7e75ec
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: vp13.1145678.xyz
-  ws-opts:
-    path: /index/contentfp=chrome
-    headers:
-      Host: vp13.1145678.xyz
-- name: 'T.ME: @aristapanel #6'
-  type: vless
-  server: 45.86.75.64
-  port: 2096
-  uuid: d4ffad7c-b3aa-4e50-a095-a58c9130c5d5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: suomi.langio.online
-  reality-opts:
-    public-key: 0vwgUy-94RCgyIVDryV0QVB5pz02xp_bADY-tcYXBEU
-    short-id: "3e8d91c2bd510235"
-- name: 'T.ME: @aristapanel #7'
-  type: vless
-  server: 104.17.134.117
-  port: 2096
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: edge
-  servername: xx.jimobenpao.com
-  ws-opts:
-    path: /
-    headers:
-      Host: xx.jimobenpao.com
-- name: 'T.ME: @aristapanel #8'
-  type: vless
-  server: 31.59.210.148
-  port: 2096
-  uuid: d4ffad7c-b3aa-4e50-a095-a58c9130c5d5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: eesti.langio.online
-  reality-opts:
-    public-key: vVwMig69G1V__VsAAy_l8bG92SVA7YpvkQXOSBfWAhA
-    short-id: "9766c77e011a49ab"
-- name: 'T.ME: @aristapanel #9'
-  type: vless
-  server: 172.66.40.229
-  port: 2096
-  uuid: 4574ff5c-01b6-4eb2-a32a-aaaef69a3d62
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: freenettunneling.sahanwickraramasinghe.tech
-  ws-opts:
-    path: /
-    headers:
-      Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'T.ME: @aristapanel #10'
-  type: vless
-  server: ip.feywebsite.ir
-  port: 2096
-  uuid: ad356e93-cc14-417d-9f4e-32376d03f5b7
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: 07e357aa7e747ca4.hOzHeEn.Ir
-  ws-opts:
-    path: /ws?ed=2560
-    headers:
-      Host: greattehran.hozheen.ir
-- name: 'T.ME: @aristapanel #11'
   type: vless
   server: 8.39.125.92
   port: 2096
@@ -215,7 +122,7 @@ proxies:
     path: /7f0776a02fac
     headers:
       Host: frosty-clover-b8ea-df1f0206.pages.dev
-- name: 'T.ME: @aristapanel #12'
+- name: 'T.ME: @aristapanel #6'
   type: vless
   server: 191.217.215.228
   port: 2096
@@ -228,7 +135,7 @@ proxies:
   servername: st3b6e5.rumedia-cdn.com
   ws-opts:
     path: /cdn/v3/live
-- name: 'T.ME: @aristapanel #13'
+- name: 'T.ME: @aristapanel #7'
   type: vless
   server: 104.17.134.117
   port: 2096
@@ -243,7 +150,7 @@ proxies:
     path: /
     headers:
       Host: xx.jimobenpao.com
-- name: 'T.ME: @aristapanel #14'
+- name: 'T.ME: @aristapanel #8'
   type: vless
   server: 141.193.213.21
   port: 2096
@@ -260,7 +167,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
-- name: 'T.ME: @aristapanel #15'
+- name: 'T.ME: @aristapanel #9'
   type: vless
   server: 172.67.143.56
   port: 2096
@@ -288,19 +195,13 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
-  - 'T.ME: @aristapanel #3'
+  - 'ARISTA #3'
   - 'T.ME: @aristapanel #4'
   - 'T.ME: @aristapanel #5'
   - 'T.ME: @aristapanel #6'
   - 'T.ME: @aristapanel #7'
   - 'T.ME: @aristapanel #8'
   - 'T.ME: @aristapanel #9'
-  - 'T.ME: @aristapanel #10'
-  - 'T.ME: @aristapanel #11'
-  - 'T.ME: @aristapanel #12'
-  - 'T.ME: @aristapanel #13'
-  - 'T.ME: @aristapanel #14'
-  - 'T.ME: @aristapanel #15'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
