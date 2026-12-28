@@ -1,6 +1,6 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-28 10:45:35
-# Count: 18
+# Updated: 2026-12-28 11:14:41
+# Count: 19
 
 mixed-port: 7890
 allow-lan: false
@@ -88,19 +88,6 @@ proxies:
   servername: streamlive.portal-guard.com
 - name: 'ARISTA #4'
   type: vless
-  server: 141.193.213.21
-  port: 2053
-  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
-  ws-opts:
-    path: /
-- name: 'ARISTA #5'
-  type: vless
   server: 47.80.19.173
   port: 2053
   uuid: 319d5ffb-57e8-4bbd-ac0c-5d55d0c253de
@@ -114,6 +101,20 @@ proxies:
   reality-opts:
     public-key: DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms
     short-id: "3c4041d3"
+- name: 'ARISTA #5'
+  type: vless
+  server: 172.67.155.65
+  port: 2053
+  uuid: e6df2095-a73c-4043-8693-8d5a03686870
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: lucasjow.us.ci
+  ws-opts:
+    path: /cart/docs/www/proxyip
+    headers:
+      Host: lucasjow.us.ci
 - name: 'T.ME: @aristapanel #6'
   type: vless
   server: 141.133.198.106
@@ -286,6 +287,21 @@ proxies:
     public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
     short-id: "a1b2c3d4e5f6a7b8"
 - name: 'T.ME: @aristapanel #18'
+  type: vless
+  server: 95.163.232.67
+  port: 2053
+  uuid: 8639c538-cc6c-4acd-8bbe-0ba1cdbcd258
+  network: raw
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: 95.163.232.67
+  reality-opts:
+    public-key: P8GkIQ-c5ktdccmsfEPiiaEQdYXW4B2zeOX-HD0uHSM
+    short-id: "e2dd241a0a5c14f1"
+- name: 'T.ME: @aristapanel #19'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -327,6 +343,7 @@ proxy-groups:
   - 'T.ME: @aristapanel #16'
   - 'T.ME: @aristapanel #17'
   - 'T.ME: @aristapanel #18'
+  - 'T.ME: @aristapanel #19'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

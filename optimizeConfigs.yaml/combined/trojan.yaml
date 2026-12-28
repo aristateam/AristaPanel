@@ -1,5 +1,5 @@
 # COMBINED - TROJAN - ALL
-# Updated: 2026-12-28 10:45:49
+# Updated: 2026-12-28 11:14:55
 # Count: 86
 
 mixed-port: 7890
@@ -50,6 +50,32 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
+  server: be1.vpnjantit.com
+  port: 8443
+  password: hgjkkjk66-vpnjantit.com
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: be1.vpnjantit.com
+- name: 'ARISTA #2'
+  type: trojan
+  server: fi.zhabulik.ru
+  port: 443
+  password: WFer-5gN21nfHbVB2N8s71Z74EPUfzVj
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: fi.zhabulik.ru
+  client-fingerprint: firefox
+  alpn:
+  - h2
+  - http/1.1
+- name: 'ARISTA #3'
+  type: trojan
   server: 208.103.161.248
   port: 443
   password: m%69t%69vpn
@@ -66,7 +92,7 @@ proxies:
     path: /mitivpn?
     headers:
       Host: shah.miti.lifeStyle.
-- name: 'ARISTA #2'
+- name: 'ARISTA #4'
   type: trojan
   server: 216.24.57.245
   port: 443
@@ -84,41 +110,7 @@ proxies:
     path: /mitivpn?
     headers:
       Host: shah.miti.lifeStyle.
-- name: 'ARISTA #3'
-  type: trojan
-  server: node-nl-1.v2sv.top
-  port: 8443
-  password: nodes-d18a284b
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: node-nl-1.v2sv.top
-- name: 'ARISTA #4'
-  type: trojan
-  server: be1.vpnjantit.com
-  port: 8443
-  password: hgjkkjk66-vpnjantit.com
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: be1.vpnjantit.com
 - name: 'ARISTA #5'
-  type: trojan
-  server: vip.zetru.nl
-  port: 2083
-  password: xvwgZ8BFEJd4Cc%2Fhx5hatRpJhalFbeAfUgRX9nDK0GQ%3D
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-- name: 'ARISTA #6'
   type: trojan
   server: 217.217.222.230
   port: 20003
@@ -129,21 +121,28 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: hk.catxstar.com
-- name: 'ARISTA #7'
+- name: 'ARISTA #6'
   type: trojan
-  server: fi.zhabulik.ru
-  port: 443
-  password: WFer-5gN21nfHbVB2N8s71Z74EPUfzVj
+  server: ja262.magiclampcloud.cn
+  port: 59443
+  password: 43deb843e3f5da502d0b394995fc42d2
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: fi.zhabulik.ru
-  client-fingerprint: firefox
-  alpn:
-  - h2
-  - http/1.1
+  servername: ja262.magiclampcloud.cn
+- name: 'ARISTA #7'
+  type: trojan
+  server: node-nl-1.v2sv.top
+  port: 8443
+  password: nodes-d18a284b
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: node-nl-1.v2sv.top
 - name: 'T.ME: @aristapanel #8'
   type: trojan
   server: 45.129.228.124
@@ -1318,15 +1317,22 @@ proxies:
       Host: www.pleadcourt.org
 - name: 'T.ME: @aristapanel #80'
   type: trojan
-  server: 193.123.160.109
-  port: 8443
-  password: F3NzMNuYnG7akU2mSlBY
-  network: tcp
+  server: 199.232.78.160
+  port: 443
+  password: MiTiVPN
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 193.123.160.109
+  servername: ssl.fastly.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/NLSs---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN
+    headers:
+      Host: mitivpn-ss-mitivpn-----mitivpn.global.ssl.fastly.net
 - name: 'T.ME: @aristapanel #81'
   type: trojan
   server: 167.68.4.199

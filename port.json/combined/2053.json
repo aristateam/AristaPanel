@@ -1,6 +1,6 @@
 // COMBINED - Port 2053
-// Updated: 2026-12-28 10:45:58
-// Count: 18
+// Updated: 2026-12-28 11:15:05
+// Count: 19
 
 {
   "log": {
@@ -98,30 +98,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #4",
-      "server": "141.193.213.21",
-      "server_port": 2053,
-      "uuid": "8ccfaee8-d991-4218-8062-63c7a13c45e4",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "141.193.213.21"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #5",
       "server": "47.80.19.173",
       "server_port": 2053,
       "uuid": "319d5ffb-57e8-4bbd-ac0c-5d55d0c253de",
@@ -141,6 +117,30 @@
         }
       },
       "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #5",
+      "server": "172.67.155.65",
+      "server_port": 2053,
+      "uuid": "e6df2095-a73c-4043-8693-8d5a03686870",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "lucasjow.us.ci",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/cart/docs/www/proxyip",
+        "headers": {
+          "Host": "lucasjow.us.ci"
+        }
+      }
     },
     {
       "type": "vless",
@@ -389,8 +389,31 @@
       }
     },
     {
-      "type": "trojan",
+      "type": "vless",
       "tag": "ARISTA #17",
+      "server": "95.163.232.67",
+      "server_port": 2053,
+      "uuid": "8639c538-cc6c-4acd-8bbe-0ba1cdbcd258",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "95.163.232.67",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "P8GkIQ-c5ktdccmsfEPiiaEQdYXW4B2zeOX-HD0uHSM",
+          "short_id": "e2dd241a0a5c14f1"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #18",
       "server": "167.68.4.199",
       "server_port": 2053,
       "password": "Aimer",
@@ -431,7 +454,8 @@
         "ARISTA #14",
         "ARISTA #15",
         "ARISTA #16",
-        "ARISTA #17"
+        "ARISTA #17",
+        "ARISTA #18"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
