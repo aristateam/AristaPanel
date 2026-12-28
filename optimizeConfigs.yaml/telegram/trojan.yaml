@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-28 05:10:38
-# Count: 6
+# Updated: 2026-12-28 05:45:36
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -50,17 +50,6 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: node-nl-1.v2sv.top
-  port: 8443
-  password: nodes-d18a284b
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: node-nl-1.v2sv.top
-- name: 'ARISTA #2'
-  type: trojan
   server: 208.103.161.248
   port: 443
   password: m%69t%69vpn
@@ -77,7 +66,7 @@ proxies:
     path: /mitivpn?
     headers:
       Host: shah.miti.lifeStyle.
-- name: 'ARISTA #3'
+- name: 'ARISTA #2'
   type: trojan
   server: 216.24.57.245
   port: 443
@@ -95,6 +84,17 @@ proxies:
     path: /mitivpn?
     headers:
       Host: shah.miti.lifeStyle.
+- name: 'ARISTA #3'
+  type: trojan
+  server: 43.200.1.210
+  port: 443
+  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 43.200.1.210
 - name: 'ARISTA #4'
   type: trojan
   server: 217.217.222.230
@@ -108,32 +108,15 @@ proxies:
   servername: hk.catxstar.com
 - name: 'ARISTA #5'
   type: trojan
-  server: 43.200.1.210
-  port: 443
-  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  server: node-nl-1.v2sv.top
+  port: 8443
+  password: nodes-d18a284b
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 43.200.1.210
-- name: 'ARISTA #6'
-  type: trojan
-  server: 188.114.97.6
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
+  servername: node-nl-1.v2sv.top
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -148,7 +131,6 @@ proxy-groups:
   - 'ARISTA #3'
   - 'ARISTA #4'
   - 'ARISTA #5'
-  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
