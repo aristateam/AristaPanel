@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-28 16:12:33
-# Count: 2
+# Updated: 2026-12-28 16:43:11
+# Count: 1
 
 mixed-port: 7890
 allow-lan: false
@@ -63,21 +63,6 @@ proxies:
   reality-opts:
     public-key: WQhZMnljsxHuDLtQARxRT3PfjeUWeyGagb3iNpaEF0g
     short-id: "5df35bd583ca9bb0"
-- name: 'ARISTA #2'
-  type: vless
-  server: 135.126.114.57
-  port: 9443
-  uuid: a5073f2f-980e-4692-9228-2a9b9612641a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: sirnichki.online
-  reality-opts:
-    public-key: WQhZMnljsxHuDLtQARxRT3PfjeUWeyGagb3iNpaEF0g
-    short-id: "5df35bd583ca9bb0"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -88,7 +73,6 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
-  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
