@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-28 15:13:11
-# Count: 6
+# Updated: 2026-12-28 15:38:44
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,17 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
+  server: 43.200.1.210
+  port: 443
+  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 43.200.1.210
+- name: 'ARISTA #2'
+  type: trojan
   server: www.wto.org
   port: 8443
   password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
@@ -63,7 +74,63 @@ proxies:
     path: /
     headers:
       Host: jiangjc.pages.dev
-- name: 'ARISTA #2'
+- name: 'ARISTA #3'
+  type: trojan
+  server: 104.18.35.86
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumerOot.coM
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumerOot.coM.
+- name: 'ARISTA #4'
+  type: trojan
+  server: 188.114.97.6
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.calmlunch.com
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.calmlunch.com
+- name: 'ARISTA #5'
+  type: trojan
+  server: 217.217.222.230
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: hk.catxstar.com
+- name: 'ARISTA #6'
+  type: trojan
+  server: be1.vpnjantit.com
+  port: 8443
+  password: hgjkkjk66-vpnjantit.com
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: be1.vpnjantit.com
+- name: 'ARISTA #7'
   type: trojan
   server: 208.103.161.248
   port: 443
@@ -81,7 +148,7 @@ proxies:
     path: /mitivpn?
     headers:
       Host: shah.miti.lifeStyle.
-- name: 'ARISTA #3'
+- name: 'ARISTA #8'
   type: trojan
   server: 216.24.57.245
   port: 443
@@ -99,39 +166,6 @@ proxies:
     path: /mitivpn?
     headers:
       Host: shah.miti.lifeStyle.
-- name: 'ARISTA #4'
-  type: trojan
-  server: 217.217.222.230
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: hk.catxstar.com
-- name: 'ARISTA #5'
-  type: trojan
-  server: be1.vpnjantit.com
-  port: 8443
-  password: hgjkkjk66-vpnjantit.com
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: be1.vpnjantit.com
-- name: 'ARISTA #6'
-  type: trojan
-  server: ja262.magiclampcloud.cn
-  port: 59443
-  password: 43deb843e3f5da502d0b394995fc42d2
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ja262.magiclampcloud.cn
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -147,6 +181,8 @@ proxy-groups:
   - 'ARISTA #4'
   - 'ARISTA #5'
   - 'ARISTA #6'
+  - 'ARISTA #7'
+  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
