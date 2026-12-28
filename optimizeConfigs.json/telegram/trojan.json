@@ -1,6 +1,6 @@
 // TELEGRAM - TROJAN - ALL
-// Updated: 2026-12-28 13:39:11
-// Count: 6
+// Updated: 2026-12-28 14:09:23
+// Count: 7
 
 {
   "log": {
@@ -94,35 +94,6 @@
     {
       "type": "trojan",
       "tag": "ARISTA #3",
-      "server": "ja262.magiclampcloud.cn",
-      "server_port": 59443,
-      "password": "43deb843e3f5da502d0b394995fc42d2",
-      "domain_resolver": "google"
-    },
-    {
-      "type": "trojan",
-      "tag": "ARISTA #4",
-      "server": "fi.zhabulik.ru",
-      "server_port": 443,
-      "password": "WFer-5gN21nfHbVB2N8s71Z74EPUfzVj",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "fi.zhabulik.ru",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      }
-    },
-    {
-      "type": "trojan",
-      "tag": "ARISTA #5",
       "server": "217.217.222.230",
       "server_port": 20003,
       "password": "ca71cf46-cebd-42f1-8c1f-42f60dac6246",
@@ -134,6 +105,29 @@
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #4",
+      "server": "ja262.magiclampcloud.cn",
+      "server_port": 59443,
+      "password": "43deb843e3f5da502d0b394995fc42d2",
+      "domain_resolver": "google"
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #5",
+      "server": "www.wto.org",
+      "server_port": 8443,
+      "password": "ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "jiangjc.pages.dev"
         }
       }
     },
@@ -155,6 +149,27 @@
       }
     },
     {
+      "type": "trojan",
+      "tag": "ARISTA #7",
+      "server": "fi.zhabulik.ru",
+      "server_port": 443,
+      "password": "WFer-5gN21nfHbVB2N8s71Z74EPUfzVj",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "fi.zhabulik.ru",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -171,7 +186,8 @@
         "ARISTA #3",
         "ARISTA #4",
         "ARISTA #5",
-        "ARISTA #6"
+        "ARISTA #6",
+        "ARISTA #7"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
