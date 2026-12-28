@@ -1,5 +1,5 @@
 # COMBINED - Port 8443
-# Updated: 2026-12-28 02:12:20
+# Updated: 2026-12-28 02:39:58
 # Count: 254
 
 mixed-port: 7890
@@ -658,21 +658,6 @@ proxies:
     path: /lMnsZUN4/
 - name: 'ARISTA #37'
   type: vless
-  server: www.speedtest.net
-  port: 8443
-  uuid: dd3b59f1-1fa8-44f2-b188-45d8929a08ae
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ch2.talanetwork.eu.org
-  ws-opts:
-    path: /sg-melbi
-    headers:
-      Host: ch2.talanetwork.eu.org
-- name: 'ARISTA #38'
-  type: vless
   server: arubcheck2.footballfantasyforum.com
   port: 8443
   uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
@@ -685,21 +670,29 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: arubcheck2.footballfantasyforum.com
-- name: 'ARISTA #39'
+- name: 'ARISTA #38'
   type: vless
-  server: 48.102.35.157
+  server: 103.27.157.212
   port: 8443
-  uuid: 1d1eda2e-0bd7-4478-877b-1c5425c6c4dd
-  network: tcp
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: tradingview.com
-  reality-opts:
-    public-key: yr_opKG6DGTppNDXkk-DhGSYJZXbb9o-caexk2FZO38
-    short-id: "8f3c6e2a1b5d4f09"
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: de1.relaysurf.icu
+- name: 'ARISTA #39'
+  type: vless
+  server: tr.subscriptionservice.ir
+  port: 8443
+  uuid: 3e45751e-f658-4de4-a2da-66a2f0f18cee
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'ARISTA #40'
   type: vless
   server: 179.253.160.51
@@ -717,54 +710,22 @@ proxies:
     short-id: "d81829213f791f06"
 - name: 'ARISTA #41'
   type: vless
-  server: 143.203.216.2
+  server: 48.102.35.157
   port: 8443
-  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
+  uuid: 1d1eda2e-0bd7-4478-877b-1c5425c6c4dd
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: qq
-  servername: max.ru
+  client-fingerprint: chrome
+  servername: tradingview.com
   reality-opts:
-    public-key: EVrXNyxaF7gfm8gWVr8UtMOAluOn3nmZfKxPQn-5Fj0
-    short-id: "ddb96e4b4dc953d5"
+    public-key: yr_opKG6DGTppNDXkk-DhGSYJZXbb9o-caexk2FZO38
+    short-id: "8f3c6e2a1b5d4f09"
 - name: 'ARISTA #42'
   type: vless
-  server: 104.17.148.22
-  port: 8443
-  uuid: 06f8e342-d637-490e-9cb4-f47e2a53563e
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: tr63.msi-tech.ir
-  ws-opts:
-    path: /
-    headers:
-      Host: tr63.msi-tech.ir
-- name: 'ARISTA #43'
-  type: vless
-  server: 104.17.129.181
-  port: 8443
-  uuid: 9955847f-fa71-4179-8123-1a30c275f51a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: uk.safebridge.ir
-  ws-opts:
-    path: /
-    headers:
-      Host: uk.safebridge.ir
-- name: 'ARISTA #44'
-  type: vless
-  server: 103.27.157.221
+  server: 132.243.65.76
   port: 8443
   uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   network: xhttp
@@ -775,23 +736,38 @@ proxies:
   - h2
   - http/1.1
   client-fingerprint: chrome
-  servername: de2.relayhub.icu
-- name: 'ARISTA #45'
+  servername: ee2.relaysurf.icu
+- name: 'ARISTA #43'
   type: vless
-  server: 172.99.189.184
+  server: www.speedtest.net
   port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: dd3b59f1-1fa8-44f2-b188-45d8929a08ae
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ch2.talanetwork.eu.org
+  ws-opts:
+    path: /sg-melbi
+    headers:
+      Host: ch2.talanetwork.eu.org
+- name: 'ARISTA #44'
+  type: vless
+  server: 179.253.160.51
+  port: 8443
+  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: adfstat.yandex.ru
+  client-fingerprint: edge
+  servername: nl20.zelviroi.org
   reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: 'ARISTA #46'
+    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
+    short-id: "d81829213f791f06"
+- name: 'ARISTA #45'
   type: vless
   server: 104.17.148.22
   port: 8443
@@ -808,57 +784,82 @@ proxies:
     path: /
     headers:
       Host: tr63.msi-tech.ir
+- name: 'ARISTA #46'
+  type: vless
+  server: 104.17.129.181
+  port: 8443
+  uuid: 9955847f-fa71-4179-8123-1a30c275f51a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: uk.safebridge.ir
+  ws-opts:
+    path: /
+    headers:
+      Host: uk.safebridge.ir
 - name: 'ARISTA #47'
   type: vless
-  server: 179.253.160.51
+  server: 103.27.157.221
   port: 8443
-  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: de2.relayhub.icu
+- name: 'ARISTA #48'
+  type: vless
+  server: 172.99.189.184
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: nl20.zelviroi.org
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
   reality-opts:
-    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
-- name: 'ARISTA #48'
-  type: vless
-  server: tr.subscriptionservice.ir
-  port: 8443
-  uuid: 3e45751e-f658-4de4-a2da-66a2f0f18cee
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
 - name: 'ARISTA #49'
   type: vless
-  server: dl.tak3.uploadeliasiran01.ir
+  server: 104.17.148.22
   port: 8443
-  uuid: e0d32158-891e-41b0-9320-42ef9d51092d
-  network: tcp
+  uuid: 06f8e342-d637-490e-9cb4-f47e2a53563e
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - http/1.1
   client-fingerprint: chrome
-  servername: play.google.com
-  reality-opts:
-    public-key: 9UpuSUEgust4Chto6fjXmOSdMDWf_adp3Ps3_deyHTQ
-    short-id: "39b301abbc615e74"
+  servername: tr63.msi-tech.ir
+  ws-opts:
+    path: /
+    headers:
+      Host: tr63.msi-tech.ir
 - name: 'ARISTA #50'
   type: vless
-  server: dl.tak2.uploadeliasiran02.ir
+  server: 195.63.139.79
   port: 8443
-  uuid: 1bcfc840-a5ad-4a7e-8920-1788ffaacf28
+  uuid: 9acefc01-f649-42f8-a09e-9d62414f140b
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
+  flow: xtls-rprx-vision
   client-fingerprint: chrome
-  servername: play.google.com
+  servername: books.blog-forme.ru
   reality-opts:
-    public-key: 9UpuSUEgust4Chto6fjXmOSdMDWf_adp3Ps3_deyHTQ
-    short-id: "39b301abbc615e74"
+    public-key: nalACuCZjV1sZx7QOH6yAIDio8mFI0FgVKYQvQHBKS4
+    short-id: "fb3a5f2d4ca346ed"
 - name: 'ARISTA #51'
   type: vless
   server: dl.tak2.uploadeliasiran01.ir
@@ -875,19 +876,6 @@ proxies:
     short-id: "39b301abbc615e74"
 - name: 'ARISTA #52'
   type: vless
-  server: host.taghvimtime.ir
-  port: 8443
-  uuid: 501dd094-eb7e-4c52-9457-04333cc04744
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: host.taghvimtime.ir
-- name: 'ARISTA #53'
-  type: vless
   server: arubcheck2.footballfantasyforum.com
   port: 8443
   uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
@@ -900,7 +888,63 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: arubcheck2.footballfantasyforum.com
+- name: 'ARISTA #53'
+  type: vless
+  server: dl.tak3.uploadeliasiran01.ir
+  port: 8443
+  uuid: e0d32158-891e-41b0-9320-42ef9d51092d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: play.google.com
+  reality-opts:
+    public-key: 9UpuSUEgust4Chto6fjXmOSdMDWf_adp3Ps3_deyHTQ
+    short-id: "39b301abbc615e74"
 - name: 'ARISTA #54'
+  type: vless
+  server: dl.tak2.uploadeliasiran02.ir
+  port: 8443
+  uuid: 1bcfc840-a5ad-4a7e-8920-1788ffaacf28
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: play.google.com
+  reality-opts:
+    public-key: 9UpuSUEgust4Chto6fjXmOSdMDWf_adp3Ps3_deyHTQ
+    short-id: "39b301abbc615e74"
+- name: 'ARISTA #55'
+  type: vless
+  server: host.taghvimtime.ir
+  port: 8443
+  uuid: 501dd094-eb7e-4c52-9457-04333cc04744
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: host.taghvimtime.ir
+- name: 'ARISTA #56'
+  type: vless
+  server: 143.203.216.2
+  port: 8443
+  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: qq
+  servername: max.ru
+  reality-opts:
+    public-key: EVrXNyxaF7gfm8gWVr8UtMOAluOn3nmZfKxPQn-5Fj0
+    short-id: "ddb96e4b4dc953d5"
+- name: 'ARISTA #57'
   type: vless
   server: dl.tak3.uploadeliasiran01.ir
   port: 8443
@@ -914,7 +958,7 @@ proxies:
   reality-opts:
     public-key: 9UpuSUEgust4Chto6fjXmOSdMDWf_adp3Ps3_deyHTQ
     short-id: "39b301abbc615e74"
-- name: 'ARISTA #55'
+- name: 'ARISTA #58'
   type: vless
   server: dl.tak2.uploadeliasiran02.ir
   port: 8443
@@ -928,49 +972,6 @@ proxies:
   reality-opts:
     public-key: 9UpuSUEgust4Chto6fjXmOSdMDWf_adp3Ps3_deyHTQ
     short-id: "39b301abbc615e74"
-- name: 'ARISTA #56'
-  type: vless
-  server: 195.63.139.79
-  port: 8443
-  uuid: 9acefc01-f649-42f8-a09e-9d62414f140b
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: books.blog-forme.ru
-  reality-opts:
-    public-key: nalACuCZjV1sZx7QOH6yAIDio8mFI0FgVKYQvQHBKS4
-    short-id: "fb3a5f2d4ca346ed"
-- name: 'ARISTA #57'
-  type: vless
-  server: 103.27.157.212
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  servername: de1.relaysurf.icu
-- name: 'ARISTA #58'
-  type: vless
-  server: 132.243.65.76
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: ee2.relaysurf.icu
 - name: 'T.ME: @aristapanel #59'
   type: vless
   server: 132.243.65.36
@@ -1047,20 +1048,6 @@ proxies:
     short-id: "d4b7e8c1a9f2b3e5"
 - name: 'T.ME: @aristapanel #64'
   type: vless
-  server: us1.relaysurf.icu
-  port: 8443
-  uuid: 3a4a4cef-d1b9-4b7e-9f92-038208791fb9
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: us1.relaysurf.icu
-- name: 'T.ME: @aristapanel #65'
-  type: vless
   server: 23.162.152.214
   port: 8443
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -1074,7 +1061,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #66'
+- name: 'T.ME: @aristapanel #65'
   type: vless
   server: 187.52.41.236
   port: 8443
@@ -1089,7 +1076,7 @@ proxies:
   reality-opts:
     public-key: y7hllauNd5lt5j1z0tgMDMC8zewvaRJ-O8d2ZlXKi0w
     short-id: "28365f84b6d34939"
-- name: 'T.ME: @aristapanel #67'
+- name: 'T.ME: @aristapanel #66'
   type: vless
   server: 172.99.189.142
   port: 8443
@@ -1104,7 +1091,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #68'
+- name: 'T.ME: @aristapanel #67'
   type: vless
   server: 149.22.91.238
   port: 8443
@@ -1119,7 +1106,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #69'
+- name: 'T.ME: @aristapanel #68'
   type: vless
   server: 172.99.189.192
   port: 8443
@@ -1134,7 +1121,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #70'
+- name: 'T.ME: @aristapanel #69'
   type: vless
   server: 172.99.189.239
   port: 8443
@@ -1149,7 +1136,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #71'
+- name: 'T.ME: @aristapanel #70'
   type: vless
   server: 172.99.189.151
   port: 8443
@@ -1164,7 +1151,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #72'
+- name: 'T.ME: @aristapanel #71'
   type: vless
   server: 31.77.248.223
   port: 8443
@@ -1178,7 +1165,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: fi1.relaysurf.icu
-- name: 'T.ME: @aristapanel #73'
+- name: 'T.ME: @aristapanel #72'
   type: vless
   server: 172.99.189.129
   port: 8443
@@ -1193,7 +1180,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #74'
+- name: 'T.ME: @aristapanel #73'
   type: vless
   server: r9.pythonmakemigreat.wiki
   port: 8443
@@ -1206,7 +1193,7 @@ proxies:
   servername: stream.study.golangwikito.cfd
   reality-opts:
     public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-- name: 'T.ME: @aristapanel #75'
+- name: 'T.ME: @aristapanel #74'
   type: vless
   server: fi2.relayhub.icu
   port: 8443
@@ -1217,7 +1204,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: fi2.relayhub.icu
-- name: 'T.ME: @aristapanel #76'
+- name: 'T.ME: @aristapanel #75'
   type: vless
   server: 167.17.64.132
   port: 8443
@@ -1232,7 +1219,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #77'
+- name: 'T.ME: @aristapanel #76'
   type: vless
   server: 149.88.107.38
   port: 8443
@@ -1247,7 +1234,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #78'
+- name: 'T.ME: @aristapanel #77'
   type: vless
   server: 172.99.189.167
   port: 8443
@@ -1262,7 +1249,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #79'
+- name: 'T.ME: @aristapanel #78'
   type: vless
   server: r8.pythonmakemigreat.wiki
   port: 8443
@@ -1275,7 +1262,7 @@ proxies:
   servername: cdn.study.golangwikito.cfd
   reality-opts:
     public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-- name: 'T.ME: @aristapanel #80'
+- name: 'T.ME: @aristapanel #79'
   type: vless
   server: 172.99.189.219
   port: 8443
@@ -1290,7 +1277,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #81'
+- name: 'T.ME: @aristapanel #80'
   type: vless
   server: 132.243.65.220
   port: 8443
@@ -1304,7 +1291,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: ee3.relayhub.icu
-- name: 'T.ME: @aristapanel #82'
+- name: 'T.ME: @aristapanel #81'
   type: vless
   server: 167.17.64.120
   port: 8443
@@ -1319,7 +1306,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #83'
+- name: 'T.ME: @aristapanel #82'
   type: vless
   server: r7.pythonmakemigreat.wiki
   port: 8443
@@ -1333,7 +1320,7 @@ proxies:
   reality-opts:
     public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
     short-id: "40a4b9403abe554c"
-- name: 'T.ME: @aristapanel #84'
+- name: 'T.ME: @aristapanel #83'
   type: vless
   server: 79.110.54.6
   port: 8443
@@ -1348,7 +1335,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #85'
+- name: 'T.ME: @aristapanel #84'
   type: vless
   server: 45.88.182.244
   port: 8443
@@ -1361,7 +1348,7 @@ proxies:
   servername: stream.study.golangwikito.cfd
   reality-opts:
     public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
-- name: 'T.ME: @aristapanel #86'
+- name: 'T.ME: @aristapanel #85'
   type: vless
   server: 138.199.55.236
   port: 8443
@@ -1376,7 +1363,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #87'
+- name: 'T.ME: @aristapanel #86'
   type: vless
   server: 172.99.189.175
   port: 8443
@@ -1391,7 +1378,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #88'
+- name: 'T.ME: @aristapanel #87'
   type: vless
   server: 172.99.189.212
   port: 8443
@@ -1406,7 +1393,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #89'
+- name: 'T.ME: @aristapanel #88'
   type: vless
   server: 152.233.5.178
   port: 8443
@@ -1421,7 +1408,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #90'
+- name: 'T.ME: @aristapanel #89'
   type: vless
   server: kx7.pythonmakemigreat.wiki
   port: 8443
@@ -1435,7 +1422,7 @@ proxies:
   reality-opts:
     public-key: QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI
     short-id: "40a4b9403abe554c"
-- name: 'T.ME: @aristapanel #91'
+- name: 'T.ME: @aristapanel #90'
   type: vless
   server: 138.199.55.237
   port: 8443
@@ -1450,7 +1437,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #92'
+- name: 'T.ME: @aristapanel #91'
   type: vless
   server: 172.99.189.190
   port: 8443
@@ -1465,7 +1452,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #93'
+- name: 'T.ME: @aristapanel #92'
   type: vless
   server: 23.157.40.70
   port: 8443
@@ -1480,7 +1467,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #94'
+- name: 'T.ME: @aristapanel #93'
   type: vless
   server: 172.99.189.113
   port: 8443
@@ -1495,7 +1482,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'T.ME: @aristapanel #95'
+- name: 'T.ME: @aristapanel #94'
   type: vless
   server: 172.99.189.7
   port: 8443
@@ -1506,6 +1493,21 @@ proxies:
   skip-cert-verify: true
   flow: xtls-rprx-vision
   client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #95'
+  type: vless
+  server: 167.17.64.14
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
   servername: adfstat.yandex.ru
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
