@@ -1,6 +1,6 @@
 // COMBINED - Port 2053
-// Updated: 2026-12-28 12:40:55
-// Count: 14
+// Updated: 2026-12-28 13:12:12
+// Count: 16
 
 {
   "log": {
@@ -320,8 +320,60 @@
       }
     },
     {
-      "type": "trojan",
+      "type": "vless",
       "tag": "ARISTA #14",
+      "server": "193.223.106.53",
+      "server_port": 2053,
+      "uuid": "8ba62103-c35b-4014-a73a-d313a161b238",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "2ip.io",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "FtdsU_DLWDJ1Fk7NESJAy_S0ezFFL_gaslsFDF23KCw",
+          "short_id": "7fe0c1c54e89aaae"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "ApiMapsYandex"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #15",
+      "server": "2.27.59.175",
+      "server_port": 2053,
+      "uuid": "8ba62103-c35b-4014-a73a-d313a161b238",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bielefeld.de",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "FtdsU_DLWDJ1Fk7NESJAy_S0ezFFL_gaslsFDF23KCw",
+          "short_id": "7fe0c1c54e89aaae"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "ApiMapsYandex"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #16",
       "server": "167.68.4.199",
       "server_port": 2053,
       "password": "Aimer",
@@ -359,7 +411,9 @@
         "ARISTA #11",
         "ARISTA #12",
         "ARISTA #13",
-        "ARISTA #14"
+        "ARISTA #14",
+        "ARISTA #15",
+        "ARISTA #16"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
