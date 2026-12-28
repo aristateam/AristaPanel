@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-28 13:11:58
-# Count: 5
+# Updated: 2026-12-28 13:38:58
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -50,18 +50,34 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: game.celvixo.ir
+  server: 87.120.92.186
   port: 2087
-  uuid: 756adb20-33b5-44a0-597f-72e66ccebebd
-  network: ws
-  tls: false
+  uuid: 9acefc01-f649-42f8-a09e-9d62414f140b
+  network: xhttp
+  tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: edge
+  servername: maps.blog-forme.ru
+  reality-opts:
+    public-key: mbi4BZAuiq_L6pfhG2xxWmtosq0Z1Pzf18fvNSWKMxY
+    short-id: "3258252d44113e23"
+- name: 'ARISTA #2'
+  type: vless
+  server: 66.81.247.6
+  port: 2087
+  uuid: 51162c7a-c289-4a6a-abdb-6629f9b515cf
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
   ws-opts:
     path: /
     headers:
-      Host: cp.xelzano.ir
-- name: 'ARISTA #2'
+      Host: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+- name: 'ARISTA #3'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -74,7 +90,7 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'ARISTA #3'
+- name: 'ARISTA #4'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -87,7 +103,20 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 756adb20-33b5-44a0-597f-72e66ccebebd
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #6'
   type: vless
   server: 93.183.127.54
   port: 2087
@@ -98,20 +127,6 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: edge
   servername: harbor.blog-forme.ru
-  reality-opts:
-    public-key: mbi4BZAuiq_L6pfhG2xxWmtosq0Z1Pzf18fvNSWKMxY
-    short-id: "3258252d44113e23"
-- name: 'ARISTA #5'
-  type: vless
-  server: 87.120.92.186
-  port: 2087
-  uuid: 9acefc01-f649-42f8-a09e-9d62414f140b
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: edge
-  servername: maps.blog-forme.ru
   reality-opts:
     public-key: mbi4BZAuiq_L6pfhG2xxWmtosq0Z1Pzf18fvNSWKMxY
     short-id: "3258252d44113e23"
@@ -129,6 +144,7 @@ proxy-groups:
   - 'ARISTA #3'
   - 'ARISTA #4'
   - 'ARISTA #5'
+  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

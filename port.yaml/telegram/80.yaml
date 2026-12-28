@@ -1,6 +1,6 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-28 13:11:58
-# Count: 12
+# Updated: 2026-12-28 13:38:58
+# Count: 13
 
 mixed-port: 7890
 allow-lan: false
@@ -84,31 +84,43 @@ proxies:
       Host: google.com
 - name: 'ARISTA #3'
   type: vless
-  server: kna.montago-shop.ir
+  server: aisplay.ais.co.th
   port: 80
-  uuid: b674832d-7d03-4758-ae33-7af083a1e40e
-  network: tcp
+  uuid: 376a3c7f-f765-403d-ab16-b8ff7fed1f1a
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  ws-opts:
+    path: /yay
+    headers:
+      Host: d37bawnvqx75hf.cloudfront.net
 - name: 'ARISTA #4'
-  type: vless
-  server: nwa.cryo-networks.com
-  port: 80
-  uuid: b674832d-7d03-4758-ae33-7af083a1e40e
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'ARISTA #5'
   type: vless
   server: sc-thenetherlands1.09vpn.com
   port: 80
   uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws🇳🇱@FreakConfig
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  ws-opts:
+    path: /vless/
+    headers:
+      Host: sc-thenetherlands1.09vpn.com
+- name: 'ARISTA #5'
+  type: vless
+  server: 104.16.104.151
+  port: 80
+  uuid: 1f431db3-1918-4e7b-a855-c93485e11694
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: pari.parinazz.dpdns.org
 - name: 'ARISTA #6'
   type: vless
   server: sc-thenetherlands1.09vpn.com
@@ -124,60 +136,6 @@ proxies:
       Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #7'
   type: vless
-  server: 104.16.104.151
-  port: 80
-  uuid: 1f431db3-1918-4e7b-a855-c93485e11694
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: pari.parinazz.dpdns.org
-- name: 'ARISTA #8'
-  type: vless
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #9'
-  type: vless
-  server: ez-d9df06.ezaccess17ad840.workers.dev
-  port: 80
-  uuid: 50414e45-4c5f-5a45-5553-2c1a471ad89a
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  ws-opts:
-    path: /stream/PANEL_ZEUS/2c1a471ad89a
-    headers:
-      Host: ez-d9df06.ezaccess17ad840.workers.dev
-- name: 'ARISTA #10'
-  type: vless
-  server: ez-d9df06.ezaccess17ad840.workers.dev
-  port: 80
-  uuid: 50414e45-4c5f-5a45-5553-2c1a471ad89a
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  ws-opts:
-    path: /stream/PANEL_ZEUS/2c1a471ad89a
-    headers:
-      Host: ez-d9df06.ezaccess17ad840.workers.dev
-- name: 'ARISTA #11'
-  type: vless
   server: 152.228.162.19
   port: 80
   uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
@@ -187,7 +145,62 @@ proxies:
   skip-cert-verify: true
   ws-opts:
     path: /vless/
+- name: 'ARISTA #8'
+  type: vless
+  server: sc-thenetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  network: ws🇳🇱@FreakConfig
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #9'
+  type: vless
+  server: kna.montago-shop.ir
+  port: 80
+  uuid: b674832d-7d03-4758-ae33-7af083a1e40e
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #10'
+  type: vless
+  server: nwa.cryo-networks.com
+  port: 80
+  uuid: b674832d-7d03-4758-ae33-7af083a1e40e
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #11'
+  type: vless
+  server: ez-d9df06.ezaccess17ad840.workers.dev
+  port: 80
+  uuid: 50414e45-4c5f-5a45-5553-2c1a471ad89a
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  ws-opts:
+    path: /stream/PANEL_ZEUS/2c1a471ad89a
+    headers:
+      Host: ez-d9df06.ezaccess17ad840.workers.dev
 - name: 'ARISTA #12'
+  type: vless
+  server: ez-d9df06.ezaccess17ad840.workers.dev
+  port: 80
+  uuid: 50414e45-4c5f-5a45-5553-2c1a471ad89a
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  ws-opts:
+    path: /stream/PANEL_ZEUS/2c1a471ad89a
+    headers:
+      Host: ez-d9df06.ezaccess17ad840.workers.dev
+- name: 'ARISTA #13'
   type: vless
   server: e33xr.qzz.io
   port: 80
@@ -221,6 +234,7 @@ proxy-groups:
   - 'ARISTA #10'
   - 'ARISTA #11'
   - 'ARISTA #12'
+  - 'ARISTA #13'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
