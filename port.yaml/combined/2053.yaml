@@ -1,6 +1,6 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-28 19:08:18
-# Count: 15
+# Updated: 2026-12-28 19:41:47
+# Count: 14
 
 mixed-port: 7890
 allow-lan: false
@@ -66,41 +66,6 @@ proxies:
   - http/1.1
 - name: 'ARISTA #2'
   type: vless
-  server: 179.253.95.172
-  port: 2053
-  uuid: f1e1ac72-7611-4438-acd3-e33454773620
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: streamlive.portal-guard.com
-- name: 'ARISTA #3'
-  type: vless
-  server: 179.253.95.160
-  port: 2053
-  uuid: fbbdf872-2537-4cb3-bcf8-0b754789a7c2
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: streamlive.portal-guard.com
-- name: 'ARISTA #4'
-  type: vless
-  server: 179.253.95.188
-  port: 2053
-  uuid: 932fc3dd-5fb7-439b-8a2f-22280fdcea86
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: streamlive.portal-guard.com
-- name: 'ARISTA #5'
-  type: vless
   server: 141.193.213.21
   port: 2053
   uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
@@ -112,6 +77,37 @@ proxies:
   servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
   ws-opts:
     path: /
+- name: 'ARISTA #3'
+  type: vless
+  server: 179.253.95.172
+  port: 2053
+  uuid: f1e1ac72-7611-4438-acd3-e33454773620
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: streamlive.portal-guard.com
+- name: 'ARISTA #4'
+  type: vless
+  server: 179.253.95.160
+  port: 2053
+  uuid: fbbdf872-2537-4cb3-bcf8-0b754789a7c2
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: streamlive.portal-guard.com
+- name: 'ARISTA #5'
+  type: vless
+  server: res.romapanel.ir
+  port: 2053
+  uuid: d3a1fba3-6a40-4be7-99e3-bfe46cc78aad
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'T.ME: @aristapanel #6'
   type: vless
   server: 179.253.95.106
@@ -224,20 +220,6 @@ proxies:
     public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
     short-id: "fac9ca37589c58de"
 - name: 'T.ME: @aristapanel #14'
-  type: vless
-  server: 213.207.240.56
-  port: 2053
-  uuid: 8916ace0-484e-499d-bbbd-7d68e72e3f23
-  network: raw
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: www.aparat.com
-  reality-opts:
-    public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
-    short-id: "fac9ca37589c58de"
-- name: 'T.ME: @aristapanel #15'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -275,7 +257,6 @@ proxy-groups:
   - 'T.ME: @aristapanel #12'
   - 'T.ME: @aristapanel #13'
   - 'T.ME: @aristapanel #14'
-  - 'T.ME: @aristapanel #15'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
