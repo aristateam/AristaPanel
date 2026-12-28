@@ -1,6 +1,6 @@
 # GITHUB - Port 2053
-# Updated: 2026-12-28 10:16:22
-# Count: 15
+# Updated: 2026-12-28 10:45:42
+# Count: 16
 
 mixed-port: 7890
 allow-lan: false
@@ -237,20 +237,27 @@ proxies:
     short-id: "a1b2c3d4e5f6a7b8"
 - name: 'T.ME: @aristapanel #14'
   type: vless
-  server: 95.163.232.67
+  server: 179.253.95.172
   port: 2053
-  uuid: 8639c538-cc6c-4acd-8bbe-0ba1cdbcd258
-  network: raw
+  uuid: f1e1ac72-7611-4438-acd3-e33454773620
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
   client-fingerprint: firefox
-  servername: 95.163.232.67
-  reality-opts:
-    public-key: P8GkIQ-c5ktdccmsfEPiiaEQdYXW4B2zeOX-HD0uHSM
-    short-id: "e2dd241a0a5c14f1"
+  servername: streamlive.portal-guard.com
 - name: 'T.ME: @aristapanel #15'
+  type: vless
+  server: 179.253.95.160
+  port: 2053
+  uuid: fbbdf872-2537-4cb3-bcf8-0b754789a7c2
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: streamlive.portal-guard.com
+- name: 'T.ME: @aristapanel #16'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -289,6 +296,7 @@ proxy-groups:
   - 'T.ME: @aristapanel #13'
   - 'T.ME: @aristapanel #14'
   - 'T.ME: @aristapanel #15'
+  - 'T.ME: @aristapanel #16'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

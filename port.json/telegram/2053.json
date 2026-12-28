@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2053
-// Updated: 2026-12-28 10:16:41
-// Count: 3
+// Updated: 2026-12-28 10:45:59
+// Count: 4
 
 {
   "log": {
@@ -76,29 +76,49 @@
     {
       "type": "vless",
       "tag": "ARISTA #3",
-      "server": "dlfrgh1.asssgaryanshop.ir",
+      "server": "141.193.213.21",
       "server_port": 2053,
-      "uuid": "9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37",
+      "uuid": "8ccfaee8-d991-4218-8062-63c7a13c45e4",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "dlfrgh1.asssgaryanshop.ir",
+        "server_name": "F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "141.193.213.21"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #4",
+      "server": "47.80.19.173",
+      "server_port": 2053,
+      "uuid": "319d5ffb-57e8-4bbd-ac0c-5d55d0c253de",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "gateway.icloud.com",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         },
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "dlfrgh1.asssgaryanshop.ir"
+        "reality": {
+          "enabled": true,
+          "public_key": "DfFU5OG93GxB1x25Dl2BTkxKsBTFF4Su4PXYPbYvmms",
+          "short_id": "3c4041d3"
         }
-      }
+      },
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "direct",
@@ -114,7 +134,8 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3"
+        "ARISTA #3",
+        "ARISTA #4"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
