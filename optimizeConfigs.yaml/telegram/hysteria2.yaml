@@ -1,6 +1,6 @@
 # TELEGRAM - HYSTERIA2 - ALL
-# Updated: 2026-12-28 20:14:09
-# Count: 4
+# Updated: 2026-12-28 20:41:10
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -50,13 +50,23 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: hysteria2
+  server: 179.61.138.145
+  port: 36264
+  password: vpnjEY
+  sni: de2.jey.cc.cd
+  skip-cert-verify: true
+  fast-open: true
+  obfs: salamander
+  obfs-password: Telegram@vpnjey
+- name: 'ARISTA #2'
+  type: hysteria2
   server: 91.211.27.231
   port: 42848
   password: 04920673-035c-410d-94e4-5b1469d3fb6f
   sni: 91.211.27.231
   skip-cert-verify: true
   fast-open: true
-- name: 'ARISTA #2'
+- name: 'ARISTA #3'
   type: hysteria2
   server: hy1.kipfel.dev
   port: 33000
@@ -64,7 +74,7 @@ proxies:
   sni: hy1.kipfel.dev
   skip-cert-verify: true
   fast-open: true
-- name: 'ARISTA #3'
+- name: 'ARISTA #4'
   type: hysteria2
   server: 212.34.137.105
   port: 443
@@ -72,7 +82,7 @@ proxies:
   sni: shorts.blog-forme.ru
   skip-cert-verify: true
   fast-open: true
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
   type: hysteria2
   server: 51.81.87.73
   port: 2443
@@ -93,6 +103,7 @@ proxy-groups:
   - 'ARISTA #2'
   - 'ARISTA #3'
   - 'ARISTA #4'
+  - 'ARISTA #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
