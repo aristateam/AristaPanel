@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-28 00:42:30
-# Count: 2
+# Updated: 2026-12-28 01:07:10
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,23 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
+  server: dlfrgh1.asssgaryanshop.ir
+  port: 2053
+  uuid: 9d2c53e5-56dd-41e0-8abb-7e6bd64d2d37
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: dlfrgh1.asssgaryanshop.ir
+  ws-opts:
+    path: /ws
+    headers:
+      Host: dlfrgh1.asssgaryanshop.ir
+- name: 'ARISTA #2'
+  type: vless
   server: shadow3.hafezsportclub.ir
   port: 2053
   uuid: 19730f59-6b77-48e2-b1fe-90638b98deb2
@@ -62,7 +79,7 @@ proxies:
   - h2
   client-fingerprint: chrome
   servername: shadow3.hafezsportclub.ir
-- name: 'ARISTA #2'
+- name: 'ARISTA #3'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -90,6 +107,7 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
