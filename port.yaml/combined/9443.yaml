@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-28 06:44:05
-# Count: 9
+# Updated: 2026-12-28 07:07:46
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,20 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
+  server: 78.17.39.27
+  port: 9443
+  uuid: 67f34ab2-5c3f-4bd8-a9b2-f7f6633338a6
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: u_uo3UxJOOjVyAA_438Ao6Y9hnFQUgFxno_SqJWoOXE
+    short-id: "287769a7df6f6685"
+- name: 'ARISTA #2'
+  type: vless
   server: 45.194.66.124
   port: 9443
   uuid: a5073f2f-980e-4692-9228-2a9b9612641a
@@ -63,20 +77,6 @@ proxies:
   reality-opts:
     public-key: WQhZMnljsxHuDLtQARxRT3PfjeUWeyGagb3iNpaEF0g
     short-id: "5df35bd583ca9bb0"
-- name: 'ARISTA #2'
-  type: vless
-  server: 78.17.39.27
-  port: 9443
-  uuid: 67f34ab2-5c3f-4bd8-a9b2-f7f6633338a6
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: u_uo3UxJOOjVyAA_438Ao6Y9hnFQUgFxno_SqJWoOXE
-    short-id: "287769a7df6f6685"
 - name: 'T.ME: @aristapanel #3'
   type: vless
   server: pl1.alif-proxy.ru
@@ -152,16 +152,6 @@ proxies:
     short-id: "089727d3"
 - name: 'T.ME: @aristapanel #8'
   type: vless
-  server: 185.22.235.78
-  port: 9443
-  uuid: 009e50a6-b6fb-30c9-1444-25f5753bbcf6
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: datafiles.univerkes.site
-- name: 'T.ME: @aristapanel #9'
-  type: vless
   server: 194.55.239.21
   port: 9443
   uuid: 009e50a6-b6fb-30c9-1444-25f5753bbcf6
@@ -187,7 +177,6 @@ proxy-groups:
   - 'T.ME: @aristapanel #6'
   - 'T.ME: @aristapanel #7'
   - 'T.ME: @aristapanel #8'
-  - 'T.ME: @aristapanel #9'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

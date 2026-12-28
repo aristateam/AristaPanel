@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-28 06:44:08
-# Count: 1
+# Updated: 2026-12-28 07:07:47
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -62,6 +62,21 @@ proxies:
   reality-opts:
     public-key: mbi4BZAuiq_L6pfhG2xxWmtosq0Z1Pzf18fvNSWKMxY
     short-id: "3258252d44113e23"
+- name: 'ARISTA #2'
+  type: vless
+  server: 66.81.247.6
+  port: 2087
+  uuid: 51162c7a-c289-4a6a-abdb-6629f9b515cf
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
+  ws-opts:
+    path: /
+    headers:
+      Host: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -72,6 +87,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
