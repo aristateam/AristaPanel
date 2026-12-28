@@ -1,5 +1,5 @@
 // TELEGRAM - Port 2095
-// Updated: 2026-12-26 16:08:21
+// Updated: 2026-12-28 00:14:00
 // Count: 1
 
 {
@@ -38,13 +38,27 @@
   ],
   "outbounds": [
     {
-      "type": "shadowsocks",
+      "type": "vless",
       "tag": "ARISTA #1",
-      "server": "mci-mtn-2.coctus.ir",
+      "server": "206.15.53.212",
       "server_port": 2095,
-      "method": "chacha20-ietf-poly1305",
-      "password": "8JV0xfJyzNUm5-QAHCXCEURPreUA4tb8",
-      "domain_resolver": "google"
+      "uuid": "09465ee2-514f-415d-a6cb-0376b9929ab8",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.apple.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI",
+          "short_id": "3869d49a9a79e06a"
+        }
+      },
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "direct",
