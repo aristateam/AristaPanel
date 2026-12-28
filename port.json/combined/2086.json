@@ -1,5 +1,5 @@
 // COMBINED - Port 2086
-// Updated: 2026-12-28 03:09:44
+// Updated: 2026-12-28 15:13:15
 // Count: 1
 
 {
@@ -38,27 +38,20 @@
   ],
   "outbounds": [
     {
-      "type": "vless",
+      "type": "vmess",
       "tag": "ARISTA #1",
-      "server": "45.147.178.138",
+      "server": "163.192.11.87",
       "server_port": 2086,
-      "uuid": "0a4c7e94-9b13-4633-a0c9-00bd7d25eb85",
+      "uuid": "d42471c0-1e0a-49f2-888c-3629869e4d78",
+      "security": "auto",
       "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "tde2.hat.onl",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "qq"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "8Wm7HmrEFFmPb1YBujIdnoV2ebynl1wBMJp_v2oiwiM",
-          "short_id": "ce680883ad484149"
+      "transport": {
+        "type": "ws",
+        "path": "/d42471c0-1e0a-49f2-888c-3629869e4d78-vm",
+        "headers": {
+          "Host": "www.bing.com"
         }
-      },
-      "flow": "xtls-rprx-vision"
+      }
     },
     {
       "type": "direct",
