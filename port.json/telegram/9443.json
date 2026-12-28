@@ -1,6 +1,6 @@
 // TELEGRAM - Port 9443
-// Updated: 2026-12-28 04:41:09
-// Count: 1
+// Updated: 2026-12-28 05:10:42
+// Count: 2
 
 {
   "log": {
@@ -60,6 +60,29 @@
       }
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "45.194.66.124",
+      "server_port": 9443,
+      "uuid": "a5073f2f-980e-4692-9228-2a9b9612641a",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "sirnichki.online",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "WQhZMnljsxHuDLtQARxRT3PfjeUWeyGagb3iNpaEF0g",
+          "short_id": "5df35bd583ca9bb0"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -71,7 +94,8 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
