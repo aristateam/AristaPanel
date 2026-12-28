@@ -1,6 +1,6 @@
 # COMBINED - Port 2095
-# Updated: 2026-12-28 06:10:30
-# Count: 3
+# Updated: 2026-12-28 06:44:05
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -63,7 +63,22 @@ proxies:
   reality-opts:
     public-key: OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI
     short-id: "3869d49a9a79e06a"
-- name: 'T.ME: @aristapanel #2'
+- name: 'ARISTA #2'
+  type: vless
+  server: 80.174.7.16
+  port: 2095
+  uuid: 09465ee2-514f-415d-a6cb-0376b9929ab8
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.apple.com
+  reality-opts:
+    public-key: OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI
+    short-id: "3869d49a9a79e06a"
+- name: 'T.ME: @aristapanel #3'
   type: vless
   server: 188.114.98.6
   port: 2095
@@ -72,7 +87,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'T.ME: @aristapanel #3'
+- name: 'T.ME: @aristapanel #4'
   type: vless
   server: 108.162.198.178
   port: 2095
@@ -95,8 +110,9 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
-  - 'T.ME: @aristapanel #2'
+  - 'ARISTA #2'
   - 'T.ME: @aristapanel #3'
+  - 'T.ME: @aristapanel #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

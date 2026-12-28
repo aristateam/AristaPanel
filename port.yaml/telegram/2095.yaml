@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2095
-# Updated: 2026-12-28 06:10:32
-# Count: 1
+# Updated: 2026-12-28 06:44:08
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -63,6 +63,21 @@ proxies:
   reality-opts:
     public-key: OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI
     short-id: "3869d49a9a79e06a"
+- name: 'ARISTA #2'
+  type: vless
+  server: 80.174.7.16
+  port: 2095
+  uuid: 09465ee2-514f-415d-a6cb-0376b9929ab8
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.apple.com
+  reality-opts:
+    public-key: OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI
+    short-id: "3869d49a9a79e06a"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -73,6 +88,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
