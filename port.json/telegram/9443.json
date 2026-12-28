@@ -1,6 +1,6 @@
 // TELEGRAM - Port 9443
-// Updated: 2026-12-28 18:12:33
-// Count: 1
+// Updated: 2026-12-28 18:41:08
+// Count: 2
 
 {
   "log": {
@@ -61,6 +61,28 @@
       "flow": "xtls-rprx-vision"
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "78.17.39.27",
+      "server_port": 9443,
+      "uuid": "67f34ab2-5c3f-4bd8-a9b2-f7f6633338a6",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "u_uo3UxJOOjVyAA_438Ao6Y9hnFQUgFxno_SqJWoOXE",
+          "short_id": "287769a7df6f6685"
+        }
+      }
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -72,7 +94,8 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
