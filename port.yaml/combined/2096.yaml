@@ -1,6 +1,6 @@
 # COMBINED - Port 2096
-# Updated: 2026-12-28 03:09:29
-# Count: 12
+# Updated: 2026-12-28 03:39:50
+# Count: 11
 
 mixed-port: 7890
 allow-lan: false
@@ -65,19 +65,21 @@ proxies:
       Host: specialforces.asia
 - name: 'ARISTA #2'
   type: vless
-  server: 46.203.233.127
+  server: 141.193.213.21
   port: 2096
-  uuid: 1617dab0-f4b7-448d-92b7-199e5c4e9f17
-  network: tcp
+  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
+  alpn:
+  - h2
   client-fingerprint: chrome
-  servername: www.ep-exfork.ru
-  reality-opts:
-    public-key: uWoKxXeFb0l5-mZnpGpoW9lCY4KmOeayGklp2WUNgxA
-    short-id: "5e3aca4e"
+  servername: specialforces.asia
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: specialforces.asia
 - name: 'T.ME: @aristapanel #3'
   type: vless
   server: 187.52.41.236
@@ -124,6 +126,51 @@ proxies:
       Host: frosty-clover-b8ea-df1f0206.pages.dev
 - name: 'T.ME: @aristapanel #6'
   type: vless
+  server: 104.18.39.135
+  port: 2096
+  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: iok990.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: iok990.pages.dev
+- name: 'T.ME: @aristapanel #7'
+  type: vless
+  server: 104.19.168.19
+  port: 2096
+  uuid: ef413bb6-c1f1-4eb9-8b1e-d112ac195a1d
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: 1-5l3.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: 1-5l3.pages.dev
+- name: 'T.ME: @aristapanel #8'
+  type: vless
+  server: 104.17.145.43
+  port: 2096
+  uuid: bba95b1f-f48c-454b-897b-a6c6bc307df1
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: edge.yzkvm.top
+  ws-opts:
+    path: /fp=chrome
+    headers:
+      Host: edge.yzkvm.top
+- name: 'T.ME: @aristapanel #9'
+  type: vless
   server: 104.17.134.117
   port: 2096
   uuid: 54a84681-99f5-4cff-b42a-832746b0877d
@@ -137,24 +184,9 @@ proxies:
     path: /
     headers:
       Host: xx.jimobenpao.com
-- name: 'T.ME: @aristapanel #7'
+- name: 'T.ME: @aristapanel #10'
   type: vless
-  server: 172.64.153.109
-  port: 2096
-  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: mohammad38526.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: mohammad38526.pages.dev
-- name: 'T.ME: @aristapanel #8'
-  type: vless
-  server: 104.17.138.73
+  server: 104.26.14.111
   port: 2096
   uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
   network: ws
@@ -167,52 +199,7 @@ proxies:
     path: /
     headers:
       Host: alphefedo7865.pages.dev
-- name: 'T.ME: @aristapanel #9'
-  type: vless
-  server: 172.67.251.78
-  port: 2096
-  uuid: ef413bb6-c1f1-4eb9-8b1e-d112ac195a1d
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: 1-5l3.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: 1-5l3.pages.dev
-- name: 'T.ME: @aristapanel #10'
-  type: vless
-  server: 172.64.153.41
-  port: 2096
-  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: iok990.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: iok990.pages.dev
 - name: 'T.ME: @aristapanel #11'
-  type: vless
-  server: 104.17.153.207
-  port: 2096
-  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ahmad99hoseini.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: ahmad99hoseini.pages.dev
-- name: 'T.ME: @aristapanel #12'
   type: vless
   server: 172.67.143.56
   port: 2096
@@ -249,7 +236,6 @@ proxy-groups:
   - 'T.ME: @aristapanel #9'
   - 'T.ME: @aristapanel #10'
   - 'T.ME: @aristapanel #11'
-  - 'T.ME: @aristapanel #12'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

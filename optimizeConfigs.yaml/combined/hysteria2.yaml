@@ -1,6 +1,6 @@
 # COMBINED - HYSTERIA2 - ALL
-# Updated: 2026-12-28 03:09:38
-# Count: 153
+# Updated: 2026-12-28 03:39:59
+# Count: 154
 
 mixed-port: 7890
 allow-lan: false
@@ -50,14 +50,6 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: hysteria2
-  server: 23.82.99.162
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: dal3.freeguard.org
-  skip-cert-verify: true
-  fast-open: true
-- name: 'ARISTA #2'
-  type: hysteria2
   server: 172.239.237.61
   port: 47751
   password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
@@ -66,17 +58,17 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
-- name: 'ARISTA #3'
+- name: 'ARISTA #2'
   type: hysteria2
-  server: 84.38.185.57
-  port: 36109
-  password: 1798670539%3A4d35323b-a292-4fc3-b61d-2d9dc5b51cfe%3AlZjQyqw25Ig4OsD1SaoOdeXfquAw56wka3ru_vqFayY
-  sni: nl3.lumacache.com
+  server: 147.45.149.88
+  port: 8443
+  password: NL2026hy
+  sni: nl.nobelchat.ru
   skip-cert-verify: true
   fast-open: true
   obfs: salamander
-  obfs-password: 9bb2b3afa0f45b0a269b715272dfddf83fada486866b1d2f
-- name: 'ARISTA #4'
+  obfs-password: SalamanderNL2026
+- name: 'ARISTA #3'
   type: hysteria2
   server: 134.65.224.86
   port: 33000
@@ -84,12 +76,20 @@ proxies:
   sni: hy1.kipfel.dev
   skip-cert-verify: true
   fast-open: true
-- name: 'ARISTA #5'
+- name: 'ARISTA #4'
   type: hysteria2
   server: 171.22.183.158
   port: 42848
   password: 04920673-035c-410d-94e4-5b1469d3fb6f
   sni: 171.22.183.158
+  skip-cert-verify: true
+  fast-open: true
+- name: 'ARISTA #5'
+  type: hysteria2
+  server: 23.82.99.162
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: dal3.freeguard.org
   skip-cert-verify: true
   fast-open: true
 - name: 'T.ME: @aristapanel #6'
@@ -1312,6 +1312,16 @@ proxies:
   sni: 127.0.0.1
   skip-cert-verify: true
   fast-open: true
+- name: 'T.ME: @aristapanel #154'
+  type: hysteria2
+  server: 24.233.8.109
+  port: 443
+  password: 8294f130408299df8cab08c80bf6f819
+  sni: www.bing.com
+  skip-cert-verify: true
+  fast-open: true
+  obfs: salamander
+  obfs-password: c8827ab99e316c5bd414e21afa915ddf
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -1474,6 +1484,7 @@ proxy-groups:
   - 'T.ME: @aristapanel #151'
   - 'T.ME: @aristapanel #152'
   - 'T.ME: @aristapanel #153'
+  - 'T.ME: @aristapanel #154'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

@@ -1,5 +1,5 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-28 03:09:31
+# Updated: 2026-12-28 03:39:52
 # Count: 8
 
 mixed-port: 7890
@@ -62,7 +62,9 @@ proxies:
   tcp-fast-open: true
   servername: 57.129.132.223
   ws-opts:
-    path: /vmess/
+    path: /vmess/?ed#
+    headers:
+      Host: google.com
 - name: 'ARISTA #2'
   type: vmess
   server: 57.129.132.223
@@ -81,23 +83,6 @@ proxies:
     headers:
       Host: google.com
 - name: 'ARISTA #3'
-  type: vmess
-  server: 57.129.132.223
-  port: 80
-  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 57.129.132.223
-  ws-opts:
-    path: /vmess/?ed#
-    headers:
-      Host: google.com
-- name: 'ARISTA #4'
   type: vless
   server: sc-thenetherlands1.09vpn.com
   port: 80
@@ -110,7 +95,7 @@ proxies:
     path: /vless/
     headers:
       Host: sc-thenetherlands1.09vpn.com
-- name: 'ARISTA #5'
+- name: 'ARISTA #4'
   type: vless
   server: 152.228.162.19
   port: 80
@@ -121,6 +106,20 @@ proxies:
   skip-cert-verify: true
   ws-opts:
     path: /vless/
+- name: 'ARISTA #5'
+  type: vless
+  server: ez-d9df06.ezaccess17ad840.workers.dev
+  port: 80
+  uuid: 50414e45-4c5f-5a45-5553-2c1a471ad89a
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  ws-opts:
+    path: /stream/PANEL_ZEUS/2c1a471ad89a
+    headers:
+      Host: ez-d9df06.ezaccess17ad840.workers.dev
 - name: 'ARISTA #6'
   type: vless
   server: koe.montago-shop.ir
