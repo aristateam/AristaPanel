@@ -1,5 +1,5 @@
 # TELEGRAM - Port 80
-# Updated: 2026-12-28 05:45:18
+# Updated: 2026-12-28 06:10:32
 # Count: 7
 
 mixed-port: 7890
@@ -50,23 +50,6 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vmess
-  server: 57.128.164.21
-  port: 80
-  uuid: 256889bd-87f7-4cb5-8842-c4fe42a11829
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 57.128.164.21
-  ws-opts:
-    path: /d3d3LmlyYW5ob3N0LmNvbQ==?ed=2560
-    headers:
-      Host: https.http.www.net.com.ramseyv2.ir.
-- name: 'ARISTA #2'
-  type: vmess
   server: 57.129.132.223
   port: 80
   uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
@@ -79,9 +62,18 @@ proxies:
   tcp-fast-open: true
   servername: 57.129.132.223
   ws-opts:
-    path: /vmess/?ed#
-    headers:
-      Host: google.com
+    path: /vmess/
+- name: 'ARISTA #2'
+  type: vless
+  server: 152.228.162.19
+  port: 80
+  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /vless/
 - name: 'ARISTA #3'
   type: vless
   server: sc-thenetherlands1.09vpn.com
@@ -97,6 +89,15 @@ proxies:
       Host: sc-thenetherlands1.09vpn.com
 - name: 'ARISTA #4'
   type: vless
+  server: koe.montago-shop.ir
+  port: 80
+  uuid: d8dae5bb-3e09-43d4-a04f-da224cb80486
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'ARISTA #5'
+  type: vless
   server: 104.16.104.151
   port: 80
   uuid: 1f431db3-1918-4e7b-a855-c93485e11694
@@ -108,7 +109,7 @@ proxies:
     path: /?ed=2560
     headers:
       Host: pari.parinazz.dpdns.org
-- name: 'ARISTA #5'
+- name: 'ARISTA #6'
   type: vless
   server: 141.193.213.11
   port: 80
@@ -121,15 +122,6 @@ proxies:
     path: /Telegram@TELEGRAM-MTMVPN+/?ed
     headers:
       Host: cs.laoyoutiao.link
-- name: 'ARISTA #6'
-  type: vless
-  server: koe.montago-shop.ir
-  port: 80
-  uuid: d8dae5bb-3e09-43d4-a04f-da224cb80486
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
 - name: 'ARISTA #7'
   type: vless
   server: sc-thenetherlands1.09vpn.com
