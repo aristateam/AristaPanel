@@ -1,6 +1,6 @@
 # TELEGRAM - HYSTERIA2 - ALL
-# Updated: 2026-12-28 08:43:10
-# Count: 2
+# Updated: 2026-12-28 09:10:09
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -58,6 +58,14 @@ proxies:
   fast-open: true
 - name: 'ARISTA #2'
   type: hysteria2
+  server: 91.211.27.231
+  port: 42848
+  password: 04920673-035c-410d-94e4-5b1469d3fb6f
+  sni: 91.211.27.231
+  skip-cert-verify: true
+  fast-open: true
+- name: 'ARISTA #3'
+  type: hysteria2
   server: hy1.kipfel.dev
   port: 33000
   password: 21a94b87-449a-4542-8537-af5f97599d5b
@@ -75,6 +83,7 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
