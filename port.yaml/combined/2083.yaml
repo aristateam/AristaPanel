@@ -1,6 +1,6 @@
 # COMBINED - Port 2083
-# Updated: 2026-12-28 01:07:09
-# Count: 78
+# Updated: 2026-12-28 01:45:10
+# Count: 77
 
 mixed-port: 7890
 allow-lan: false
@@ -78,6 +78,21 @@ proxies:
       Host: site.check-looks.space
 - name: 'ARISTA #3'
   type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: qq
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #4'
+  type: vless
   server: 188.114.97.6
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
@@ -91,7 +106,7 @@ proxies:
     path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
   type: vless
   server: cdn83.valdino.ir
   port: 2083
@@ -106,7 +121,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: cdn.altheora.ir
-- name: 'ARISTA #5'
+- name: 'ARISTA #6'
   type: vless
   server: 188.114.97.6
   port: 2083
@@ -116,21 +131,6 @@ proxies:
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #6'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
   servername: site.check-looks.space
   ws-opts:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
@@ -1179,18 +1179,6 @@ proxies:
     path: /
     headers:
       Host: pilot4f8f.pages.dev
-- name: 'ARISTA #78'
-  type: trojan
-  server: vip.zetru.nl
-  port: 2083
-  password: xvwgZ8BFEJd4Cc%2Fhx5hatRpJhalFbeAfUgRX9nDK0GQ%3D
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -1277,7 +1265,6 @@ proxy-groups:
   - 'T.ME: @aristapanel #75'
   - 'T.ME: @aristapanel #76'
   - 'T.ME: @aristapanel #77'
-  - 'ARISTA #78'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
