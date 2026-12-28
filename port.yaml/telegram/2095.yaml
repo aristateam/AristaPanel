@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2095
-# Updated: 2026-12-28 08:11:33
+# Updated: 2026-12-28 17:11:08
 # Count: 1
 
 mixed-port: 7890
@@ -50,13 +50,19 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 188.114.98.6
+  server: 201.58.153.66
   port: 2095
-  uuid: c5b9de21-da72-447f-ab72-a216cfb98370
-  network: httpupgrade
-  tls: false
+  uuid: 62042f4d-edda-48f7-9988-6e4e99c2ee2b
+  network: tcp
+  tls: true
   udp: true
   skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: igra.njservice.ru
+  reality-opts:
+    public-key: rK1-GO3M7h-87QfV7vTL8RrlyAH9YJbYQgAx-czi-gs
+    short-id: "4cc13b9ea2272f0e"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test

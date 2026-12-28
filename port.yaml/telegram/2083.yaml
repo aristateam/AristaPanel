@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2083
-# Updated: 2026-12-28 16:43:11
-# Count: 6
+# Updated: 2026-12-28 17:11:08
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -62,22 +62,18 @@ proxies:
   tcp-fast-open: true
   servername: 66.154.101.91
 - name: 'ARISTA #2'
-  type: vless
-  server: 188.114.99.137
+  type: vmess
+  server: 66.154.101.91
   port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
+  uuid: e0b310f1-df35-4b2a-8953-0e49e661ecb8
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
   udp: true
   skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: firefox
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
+  tcp-fast-open: true
+  servername: 66.154.101.91
 - name: 'ARISTA #3'
   type: vless
   server: 188.114.97.6
@@ -102,10 +98,9 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: qq
   servername: site.check-looks.space
   ws-opts:
-    path: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
+    path: /
     headers:
       Host: site.check-looks.space
 - name: 'ARISTA #5'
@@ -124,6 +119,21 @@ proxies:
     headers:
       Host: site.check-looks.space
 - name: 'ARISTA #6'
+  type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: qq
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #7'
   type: vless
   server: 188.114.97.6
   port: 2083
@@ -153,6 +163,7 @@ proxy-groups:
   - 'ARISTA #4'
   - 'ARISTA #5'
   - 'ARISTA #6'
+  - 'ARISTA #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

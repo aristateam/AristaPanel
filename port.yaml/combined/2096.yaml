@@ -1,6 +1,6 @@
 # COMBINED - Port 2096
-# Updated: 2026-12-28 16:43:09
-# Count: 9
+# Updated: 2026-12-28 17:11:07
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -50,7 +50,7 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: dl3.viramiss.ir
+  server: dl4.viraku.ir
   port: 2096
   uuid: 81d425a5-d456-4e0a-bf77-e6b5904e5a69
   network: xhttp
@@ -64,7 +64,7 @@ proxies:
     short-id: "a3d8fe580e902db4"
 - name: 'ARISTA #2'
   type: vless
-  server: dl4.viraku.ir
+  server: dl3.viramiss.ir
   port: 2096
   uuid: 81d425a5-d456-4e0a-bf77-e6b5904e5a69
   network: xhttp
@@ -78,21 +78,6 @@ proxies:
     short-id: "a3d8fe580e902db4"
 - name: 'ARISTA #3'
   type: vless
-  server: 141.193.213.20
-  port: 2096
-  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: specialforces.asia
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: specialforces.asia
-- name: 'ARISTA #4'
-  type: vless
   server: 141.193.213.21
   port: 2096
   uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
@@ -102,6 +87,21 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h2
+  client-fingerprint: chrome
+  servername: specialforces.asia
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: specialforces.asia
+- name: 'ARISTA #4'
+  type: vless
+  server: 141.193.213.20
+  port: 2096
+  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
   client-fingerprint: chrome
   servername: specialforces.asia
   ws-opts:
@@ -125,20 +125,6 @@ proxies:
       Host: specialforces.asia
 - name: 'T.ME: @aristapanel #6'
   type: vless
-  server: 187.52.41.236
-  port: 2096
-  uuid: c7e6ab00-89dd-48b5-acf0-759eb3ade519
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: 187.52.41.236
-  reality-opts:
-    public-key: DqcRkXEAPBVMHjRzO3Nh71MipvozvfluQCu-_WOuUXc
-    short-id: "c39ac10c96e3f8e2"
-- name: 'T.ME: @aristapanel #7'
-  type: vless
   server: 95.163.232.177
   port: 2096
   uuid: b58595d4-6d66-4d5b-abdb-dcb1105ca1c5
@@ -152,7 +138,7 @@ proxies:
   reality-opts:
     public-key: TE8g5zT_LbCNCcHJ2jdWmviyIUKzbGIH1K9Ii8oCFhs
     short-id: "8a2ea7b1b6469e8b"
-- name: 'T.ME: @aristapanel #8'
+- name: 'T.ME: @aristapanel #7'
   type: vless
   server: 8.39.125.92
   port: 2096
@@ -167,7 +153,7 @@ proxies:
     path: /7f0776a02fac
     headers:
       Host: frosty-clover-b8ea-df1f0206.pages.dev
-- name: 'T.ME: @aristapanel #9'
+- name: 'T.ME: @aristapanel #8'
   type: vless
   server: 172.67.143.56
   port: 2096
@@ -201,7 +187,6 @@ proxy-groups:
   - 'T.ME: @aristapanel #6'
   - 'T.ME: @aristapanel #7'
   - 'T.ME: @aristapanel #8'
-  - 'T.ME: @aristapanel #9'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
