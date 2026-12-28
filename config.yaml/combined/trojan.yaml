@@ -1,5 +1,5 @@
 # COMBINED - TROJAN - ALL
-# Updated: 2026-12-28 21:09:01
+# Updated: 2026-12-28 21:44:12
 # Count: 90
 
 mixed-port: 7890
@@ -50,27 +50,20 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: 216.24.57.245
+  server: 43.200.1.210
   port: 443
-  password: mitivpn
-  network: ws
+  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: shah.miti.lifeStyle
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /mitivpn?
-    headers:
-      Host: shah.miti.lifeStyle.
+  servername: 43.200.1.210
 - name: 'ARISTA #2'
   type: trojan
   server: 208.103.161.248
   port: 443
-  password: mitivpn
+  password: m%69t%69vpn
   network: ws
   tls: true
   udp: true
@@ -98,19 +91,19 @@ proxies:
   client-fingerprint: chrome
 - name: 'ARISTA #4'
   type: trojan
-  server: 104.16.72.101
+  server: 172.64.152.23
   port: 443
-  password: 6c862415-30d2-4813-8e49-42e99a0bd415
+  password: humanity
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: space.byu.id.yxls.eu.cc
+  servername: www.calmlunch.com
   ws-opts:
-    path: /us-gllc@ThePackageCom
+    path: /assignment
     headers:
-      Host: space.byu.id.yxls.eu.cc
+      Host: www.calmlunch.com
 - name: 'ARISTA #5'
   type: trojan
   server: 104.18.35.86
@@ -161,27 +154,23 @@ proxies:
   - http/1.1
 - name: 'ARISTA #8'
   type: trojan
-  server: be1.vpnjantit.com
-  port: 8443
-  password: hgjkkjk66-vpnjantit.com
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: be1.vpnjantit.com
-- name: 'ARISTA #9'
-  type: trojan
-  server: 43.200.1.210
+  server: 216.24.57.245
   port: 443
-  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
-  network: tcp
+  password: mitivpn
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 43.200.1.210
-- name: 'T.ME: @aristapanel #10'
+  servername: shah.miti.lifeStyle
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /mitivpn?
+    headers:
+      Host: shah.miti.lifeStyle.
+- name: 'T.ME: @aristapanel #9'
   type: trojan
   server: proxy.csctvawtfagent.com
   port: 443
@@ -196,7 +185,7 @@ proxies:
     path: /trojan-cf
     headers:
       Host: proxy.csctvawtfagent.com
-- name: 'T.ME: @aristapanel #11'
+- name: 'T.ME: @aristapanel #10'
   type: trojan
   server: ali-panel-1.terhav.workers.dev
   port: 443
@@ -212,6 +201,21 @@ proxies:
     path: /vertex
     headers:
       Host: ali-panel-1.terhav.workers.dev
+- name: 'T.ME: @aristapanel #11'
+  type: trojan
+  server: 104.16.72.101
+  port: 443
+  password: 6c862415-30d2-4813-8e49-42e99a0bd415
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: space.byu.id.yxls.eu.cc
+  ws-opts:
+    path: /us-gllc@ThePackageCom
+    headers:
+      Host: space.byu.id.yxls.eu.cc
 - name: 'T.ME: @aristapanel #12'
   type: trojan
   server: 199.232.78.160
@@ -1506,7 +1510,7 @@ proxy-groups:
   - 'ARISTA #6'
   - 'ARISTA #7'
   - 'ARISTA #8'
-  - 'ARISTA #9'
+  - 'T.ME: @aristapanel #9'
   - 'T.ME: @aristapanel #10'
   - 'T.ME: @aristapanel #11'
   - 'T.ME: @aristapanel #12'
