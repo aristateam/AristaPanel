@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-28 11:15:00
-# Count: 7
+# Updated: 2026-12-28 11:40:05
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -50,31 +50,16 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: be1.vpnjantit.com
-  port: 8443
-  password: hgjkkjk66-vpnjantit.com
+  server: 217.217.222.230
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: be1.vpnjantit.com
+  servername: hk.catxstar.com
 - name: 'ARISTA #2'
-  type: trojan
-  server: fi.zhabulik.ru
-  port: 443
-  password: WFer-5gN21nfHbVB2N8s71Z74EPUfzVj
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: fi.zhabulik.ru
-  client-fingerprint: firefox
-  alpn:
-  - h2
-  - http/1.1
-- name: 'ARISTA #3'
   type: trojan
   server: 208.103.161.248
   port: 443
@@ -92,7 +77,7 @@ proxies:
     path: /mitivpn?
     headers:
       Host: shah.miti.lifeStyle.
-- name: 'ARISTA #4'
+- name: 'ARISTA #3'
   type: trojan
   server: 216.24.57.245
   port: 443
@@ -110,39 +95,83 @@ proxies:
     path: /mitivpn?
     headers:
       Host: shah.miti.lifeStyle.
+- name: 'ARISTA #4'
+  type: trojan
+  server: fi.zhabulik.ru
+  port: 443
+  password: WFer-5gN21nfHbVB2N8s71Z74EPUfzVj
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: fi.zhabulik.ru
+  client-fingerprint: firefox
+  alpn:
+  - h2
+  - http/1.1
 - name: 'ARISTA #5'
   type: trojan
-  server: 217.217.222.230
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  network: tcp
+  server: 159.69.25.32
+  port: 2053
+  password: 790c6741-ea40-4af2-99e5-8eaf193d8acc
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: hk.catxstar.com
+  servername: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
+    headers:
+      Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
 - name: 'ARISTA #6'
   type: trojan
-  server: ja262.magiclampcloud.cn
-  port: 59443
-  password: 43deb843e3f5da502d0b394995fc42d2
+  server: 47.250.84.25
+  port: 443
+  password: 5931134d1cde66bf83a54acdfebe7ab2
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: ja262.magiclampcloud.cn
+  servername: 47.250.84.25
 - name: 'ARISTA #7'
   type: trojan
-  server: node-nl-1.v2sv.top
-  port: 8443
-  password: nodes-d18a284b
-  network: tcp
+  server: 104.18.35.86
+  port: 443
+  password: humanity
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: node-nl-1.v2sv.top
+  servername: www.volumerOot.coM
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumerOot.coM.
+- name: 'ARISTA #8'
+  type: trojan
+  server: 188.114.97.6
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.calmlunch.com
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.calmlunch.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -159,6 +188,7 @@ proxy-groups:
   - 'ARISTA #5'
   - 'ARISTA #6'
   - 'ARISTA #7'
+  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
