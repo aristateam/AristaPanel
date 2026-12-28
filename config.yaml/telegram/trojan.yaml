@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-28 02:40:00
-# Count: 6
+# Updated: 2026-12-28 03:09:30
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -50,32 +50,6 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: 217.217.222.230
-  port: 20003
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: hk.catxstar.com
-- name: 'ARISTA #2'
-  type: trojan
-  server: 141.193.213.172
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.calmlunch.com
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.calmlunch.com
-- name: 'ARISTA #3'
-  type: trojan
   server: 208.103.161.248
   port: 443
   password: m%69t%69vpn
@@ -92,7 +66,7 @@ proxies:
     path: /mitivpn?
     headers:
       Host: shah.miti.lifeStyle.
-- name: 'ARISTA #4'
+- name: 'ARISTA #2'
   type: trojan
   server: 216.24.57.245
   port: 443
@@ -110,6 +84,35 @@ proxies:
     path: /mitivpn?
     headers:
       Host: shah.miti.lifeStyle.
+- name: 'ARISTA #3'
+  type: trojan
+  server: fi.zhabulik.ru
+  port: 443
+  password: WFer-5gN21nfHbVB2N8s71Z74EPUfzVj
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: fi.zhabulik.ru
+  client-fingerprint: firefox
+  alpn:
+  - h2
+  - http/1.1
+- name: 'ARISTA #4'
+  type: trojan
+  server: eu1.px.enzonic.com
+  port: 21402
+  password: CiK7coMJSTGbfhRFYJGCDJQM
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: eu1.px.enzonic.com
+  alpn:
+  - h2
+  - http/1.1
 - name: 'ARISTA #5'
   type: trojan
   server: 43.200.1.210
@@ -123,6 +126,23 @@ proxies:
   servername: 43.200.1.210
 - name: 'ARISTA #6'
   type: trojan
+  server: 159.69.25.32
+  port: 2053
+  password: 790c6741-ea40-4af2-99e5-8eaf193d8acc
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
+    headers:
+      Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+- name: 'ARISTA #7'
+  type: trojan
   server: node-nl-1.v2sv.top
   port: 8443
   password: nodes-d18a284b
@@ -132,6 +152,17 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: node-nl-1.v2sv.top
+- name: 'ARISTA #8'
+  type: trojan
+  server: 217.217.222.230
+  port: 20003
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: hk.catxstar.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -147,6 +178,8 @@ proxy-groups:
   - 'ARISTA #4'
   - 'ARISTA #5'
   - 'ARISTA #6'
+  - 'ARISTA #7'
+  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
