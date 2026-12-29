@@ -1,4 +1,5 @@
 import os
+import shutil
 import re
 import json
 import base64
@@ -701,7 +702,7 @@ class ConfigToYAMLConverter:
 
     def convert_all_configs(self, source_dir, output_dir, source_name):
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-        filepath = os.path.join(source_dir, 'ALL', 'ALL.txt')
+        filepath = os.path.join(source_dir, 'ALL')
         if not os.path.isfile(filepath):
             return
         configs = self.read_config_file(filepath)
@@ -710,9 +711,9 @@ class ConfigToYAMLConverter:
             converted = self.convert_config_to_clashmeta(config, idx)
             if converted:
                 converted_configs.append(converted)
-        output_all_dir = os.path.join(output_dir, 'ALL')
-        os.makedirs(output_all_dir, exist_ok=True)
-        output_filename = os.path.join(output_all_dir, 'ALL.yaml')
+        output_filename = os.path.join(output_dir, 'ALL')
+        if os.path.isdir(output_filename):
+            shutil.rmtree(output_filename)
         proxy_groups = self.build_proxy_groups(converted_configs)
         yaml_content = self.build_base_config()
         yaml_content['proxies'] = converted_configs
@@ -734,7 +735,7 @@ class ConfigToYAMLConverter:
             filepath = os.path.join(source_dir, f'{category}.txt')
             if os.path.isfile(filepath):
                 summary_data['categories'][category] = {'ALL': len(self.read_config_file(filepath))}
-        all_filepath = os.path.join(source_dir, 'ALL', 'ALL.txt')
+        all_filepath = os.path.join(source_dir, 'ALL')
         if os.path.isfile(all_filepath):
             summary_data['ALL'] = {'ALL': len(self.read_config_file(all_filepath))}
         output_filename = os.path.join(output_dir, f"{source_name}_summary.yaml")
