@@ -72,32 +72,19 @@ class ConfigEnricher:
         return api_input.lower()
 
     def _generate_url_patterns(self, domain: str, ip: str) -> List[str]:
-        # Try the documented endpoint for each configured provider first.
-        known_endpoints = {
-            "api.iplocation.net": "https://api.iplocation.net/?ip={ip}",
-            "freeipapi.com": "https://freeipapi.com/api/json/{ip}",
-            "ip-api.com": "https://ip-api.com/json/{ip}?fields=status,message,country,countryCode",
-            "ipapi.co": "https://ipapi.co/{ip}/json/"
-        }
-
         patterns = []
-        known_endpoint = known_endpoints.get(domain)
-        if known_endpoint:
-            patterns.append(known_endpoint.format(ip=ip))
-
-        # Keep endpoint discovery as a compatibility fallback, but avoid the
-        # previous 42 speculative URLs per provider and IP.
-        fallback_templates = [
-            "/{ip}/json",
-            "/json/{ip}",
-            "/api/{ip}",
-            "/?ip={ip}"
+        protocols = ['https', 'http']
+        path_templates = [
+            '?ip={ip}', '/?ip={ip}', '/{ip}', '/{ip}/json', '/{ip}/json/',
+            '/json/{ip}', '/json?ip={ip}', '/api/{ip}', '/api/json/{ip}',
+            '/api?ip={ip}', '/v1/{ip}', '/v1/json/{ip}', '/v2/{ip}',
+            '/lookup/{ip}', '/geoip/{ip}', '/locate/{ip}', '/ip/{ip}',
+            '/query/{ip}', '/{ip}.json', '/ip-country?ip={ip}',
+            '?cmd=ip-country&ip={ip}'
         ]
-        for template in fallback_templates:
-            candidate = f"https://{domain}{template.format(ip=ip)}"
-            if candidate not in patterns:
-                patterns.append(candidate)
-
+        for protocol in protocols:
+            for template in path_templates:
+                patterns.append(f'{protocol}://{domain}{template.format(ip=ip)}')
         return patterns
 
     def _extract_country_data(self, data: dict) -> Tuple[str, str]:
@@ -250,7 +237,7 @@ class ConfigEnricher:
         for url in url_patterns:
             if semaphore:
                 with semaphore:
-                    data, retry_after = self._test_url(url, retries=1)
+                    data, retry_after = self._test_url(url)
             else:
                 data, retry_after = self._test_url(url, retries=1)
 
@@ -315,73 +302,47 @@ class ConfigEnricher:
         with self.cache_lock:
             if address in self.resolved_locations:
                 return self.resolved_locations[address]
-
         try:
             ip = socket.gethostbyname(address)
-        except socket.gaierror as e:
-            logger.warning(f"Cannot resolve: {address} - {e}")
+        except socket.gaierror as exc:
+            logger.warning("Cannot resolve: %s - %s", address, exc)
             previous = self.previous_locations.get(address)
             result = tuple(previous) if previous else ("", "")
             with self.cache_lock:
                 self.resolved_locations[address] = result
             return result
-
         answers: List[Tuple[int, str, str]] = []
-        active_apis = [
-            (idx, api_config)
-            for idx, api_config in enumerate(self.location_apis)
-            if api_config['domain'] not in self.disabled_domains
-        ]
-
-        # Query providers concurrently while retaining the existing consensus
-        # selection and per-domain rate/concurrency protections.
-        if active_apis:
-            with ThreadPoolExecutor(max_workers=min(4, len(active_apis))) as executor:
-                results = executor.map(
-                    lambda item: (
-                        item[0],
-                        self.get_location_from_api(ip, item[1])
-                    ),
-                    active_apis
-                )
-                for idx, (country_code, country) in results:
-                    if country_code and country and len(country_code) == 2:
-                        answers.append((idx, country_code, country))
-
+        for idx, api_config in enumerate(self.location_apis):
+            if api_config['domain'] in self.disabled_domains:
+                continue
+            country_code, country_name = self.get_location_from_api(ip, api_config)
+            if country_code and country_name and len(country_code) == 2:
+                answers.append((idx, country_code, country_name))
         if answers:
             counts = Counter(code for _, code, _ in answers)
             top_count = max(counts.values())
             top_codes = {code for code, count in counts.items() if count == top_count}
-            best = min((a for a in answers if a[1] in top_codes), key=lambda a: a[0])
+            best = min((item for item in answers if item[1] in top_codes), key=lambda item: item[0])
             chosen_code, country_name = best[1], best[2]
-
             try:
-                flag = ''.join(chr(0x1F1E6 + ord(c.upper()) - ord('A')) for c in chosen_code)
+                flag = ''.join(chr(0x1F1E6 + ord(char.upper()) - ord('A')) for char in chosen_code)
             except Exception:
                 flag = "🏳️"
-
             result = (flag, country_name)
             with self.cache_lock:
                 self.resolved_locations[address] = result
-            logger.debug(
-                f"{address} -> {flag} {country_name} (agreement {counts[chosen_code]}/{len(answers)})"
-            )
+            logger.debug("%s -> %s %s (agreement %s/%s)", address, flag, country_name, counts[chosen_code], len(answers))
             return result
-
         previous = self.previous_locations.get(address)
         if previous:
-            logger.info(f"No geolocation API answered for {address} this run; keeping previous result")
+            logger.info("No geolocation API answered for %s; keeping previous result", address)
             result = tuple(previous)
-            with self.cache_lock:
-                self.resolved_locations[address] = result
-            return result
-
-        logger.warning(f"Location unknown for {address}")
-        result = ("", "")
+        else:
+            logger.warning("Location unknown for %s", address)
+            result = ("", "")
         with self.cache_lock:
             self.resolved_locations[address] = result
         return result
-
 
     def _load_previous_locations(self):
         try:

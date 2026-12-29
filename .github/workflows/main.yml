@@ -36,16 +36,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests beautifulsoup4 pyyaml aiohttp
 
-      - name: Install Xray Core
-        run: |
-          set -euo pipefail
-          download_url="$(curl -fsSL https://api.github.com/repos/XTLS/Xray-core/releases/latest | jq -r '.assets[] | select(.name == "Xray-linux-64.zip") | .browser_download_url' | head -n 1)"
-          test -n "$download_url" && test "$download_url" != "null"
-          curl -fsSL --retry 3 --retry-delay 2 "$download_url" -o /tmp/xray.zip
-          unzip -o /tmp/xray.zip xray geoip.dat geosite.dat -d /tmp/xray
-          sudo install -m 0755 /tmp/xray/xray /usr/local/bin/xray
-          xray version
-
       - name: Validate Python modules and SmartConfigMixer
         run: |
           python - <<'PY'
@@ -62,10 +52,6 @@ jobs:
               "Arista/combine.py",
               "Arista/Security.py",
               "Arista/config_parser.py",
-              "Arista/transport_builder.py",
-              "Arista/testing_utils.py",
-              "Arista/xray_settings.py",
-              "Arista/xray_config_tester.py",
               "Arista/country_enricher.py"
           ]
 

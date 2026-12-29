@@ -4,9 +4,6 @@ The following modules are adapted from:
 https://github.com/4n0nymou3/multi-proxy-config-fetcher
 
 - Arista/config_parser.py
-- Arista/transport_builder.py
-- Arista/testing_utils.py
-- Arista/xray_config_tester.py
 - Arista/country_enricher.py (GeoIP enrichment implementation)
 
 The upstream project is distributed under the MIT License. The license text is reproduced below.

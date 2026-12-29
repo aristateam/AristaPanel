@@ -18,17 +18,14 @@ from collections import OrderedDict
 
 try:
     from Arista.country_enricher import ConfigEnricher
-    from Arista.xray_config_tester import test_configs_with_xray
 except ImportError:
     from country_enricher import ConfigEnricher
-    from xray_config_tester import test_configs_with_xray
 
 _COUNTRY_ENRICHER = ConfigEnricher()
 
 
-def enrich_and_test_configs(configs):
-    enriched = _COUNTRY_ENRICHER.enrich_configs(configs)
-    return test_configs_with_xray(enriched)
+def enrich_configs(configs):
+    return _COUNTRY_ENRICHER.enrich_configs(configs)
 
 
 class LRUCache:
@@ -2163,7 +2160,7 @@ class TelegramConfigExtractor:
             f"{health_stats['unchecked']}"
         )
 
-        output_configs = enrich_and_test_configs(output_configs)
+        output_configs = enrich_configs(output_configs)
 
         categories = self.categorize(
             output_configs
