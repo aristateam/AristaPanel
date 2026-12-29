@@ -1,5 +1,10 @@
 name: Update Arista Configs
 
+# Serialize config-generation runs to prevent concurrent commits to generated files.
+concurrency:
+  group: aristapanel-config-generation-main
+  cancel-in-progress: false
+
 on:
   workflow_dispatch:
 
@@ -875,9 +880,28 @@ jobs:
       - name: Push changes (safe mode)
         if: steps.check_changes.outputs.changes == 'true'
         run: |
-          git fetch origin main
-          git rebase origin/main || true
-          git push origin HEAD:main
+          set -e
+          for attempt in 1 2 3; do
+            echo "Push attempt ${attempt}/3"
+            git fetch origin main
+
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "::error::Cannot rebase generated outputs onto origin/main because of a content conflict. No conflicted files will be pushed."
+              exit 1
+            fi
+
+            if git push origin HEAD:main; then
+              echo "Generated outputs pushed successfully."
+              exit 0
+            fi
+
+            echo "Push rejected; refreshing origin/main before retry."
+            sleep 2
+          done
+
+          echo "::error::Push failed after 3 attempts."
+          exit 1
 
       - name: Verify stats payload before notification
         run: |
