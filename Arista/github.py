@@ -13,6 +13,11 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from collections import OrderedDict
 
+try:
+    from Arista.country_flag import enrich_configs_with_country
+except ImportError:
+    from country_flag import enrich_configs_with_country
+
 
 class LRUCache:
     def __init__(self, capacity=10000):
@@ -1113,6 +1118,8 @@ class GitHubConfigExtractor:
         print(
             f"UDP/QUIC configs retained without TCP test: {len(udp_exempt_configs)}"
         )
+
+        output_configs = enrich_configs_with_country(output_configs)
 
         categories = self.categorize(
             output_configs
