@@ -385,9 +385,12 @@ def test_configs_with_xray(configs: List[str]) -> List[str]:
             rounds=settings.XRAY_TESTER_ROUNDS,
             batch_size=settings.XRAY_TESTER_BATCH_SIZE,
         )
-        supported = tester.tester.is_supported_protocol
-        testable = [cfg for cfg in configs if supported(cfg)]
-        bypassed = [cfg for cfg in configs if not supported(cfg)]
+        xray_prefixes = ("vmess://", "vless://", "trojan://", "ss://")
+        testable = [
+            cfg for cfg in configs
+            if isinstance(cfg, str) and cfg.lower().startswith(xray_prefixes)
+        ]
+        bypassed = [cfg for cfg in configs if cfg not in testable]
         if not testable:
             return list(configs)
         working = tester.test_all(testable)
