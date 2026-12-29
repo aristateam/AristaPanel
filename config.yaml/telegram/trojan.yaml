@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-29 02:43:21
-# Count: 5
+# Updated: 2026-12-29 03:14:20
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -67,31 +67,19 @@ proxies:
       Host: www.ignitelimit.com
 - name: 'ARISTA #2'
   type: trojan
-  server: be1.vpnjantit.com
-  port: 8443
-  password: hgjkkjk66-vpnjantit.com
+  server: eu1.px.enzonic.com
+  port: 21402
+  password: CiK7coMJSTGbfhRFYJGCDJQM
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: be1.vpnjantit.com
-- name: 'ARISTA #3'
-  type: trojan
-  server: fi.zhabulik.ru
-  port: 443
-  password: WFer-5gN21nfHbVB2N8s71Z74EPUfzVj
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: fi.zhabulik.ru
-  client-fingerprint: firefox
+  servername: eu1.px.enzonic.com
   alpn:
   - h2
   - http/1.1
-- name: 'ARISTA #4'
+- name: 'ARISTA #3'
   type: trojan
   server: www.wto.org
   port: 8443
@@ -106,20 +94,17 @@ proxies:
     path: /
     headers:
       Host: jiangjc.pages.dev
-- name: 'ARISTA #5'
+- name: 'ARISTA #4'
   type: trojan
-  server: eu1.px.enzonic.com
-  port: 21402
-  password: CiK7coMJSTGbfhRFYJGCDJQM
+  server: be1.vpnjantit.com
+  port: 8443
+  password: hgjkkjk66-vpnjantit.com
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: eu1.px.enzonic.com
-  alpn:
-  - h2
-  - http/1.1
+  servername: be1.vpnjantit.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -133,7 +118,6 @@ proxy-groups:
   - 'ARISTA #2'
   - 'ARISTA #3'
   - 'ARISTA #4'
-  - 'ARISTA #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
