@@ -372,6 +372,7 @@ def test_configs_with_xray(configs: List[str]) -> List[str]:
     if not settings.ENABLE_XRAY_TESTER:
         return list(configs)
     try:
+        run_preflight_checks(settings.XRAY_PATH)
         urls = get_usable_test_urls(settings.XRAY_TESTER_URLS)
         if not urls:
             logger.warning("No usable Xray test endpoints; preserving current filtered configs.")
