@@ -440,12 +440,16 @@ jobs:
           import sys
 
           groups = ("combined", "github", "telegram")
+          allowed_protocols = {"vless", "vmess", "trojan", "ss", "hysteria2"}
           checked = 0
           for group in groups:
               source_dir = Path("configs.txt") / group
-              source_files = sorted(source_dir.glob("*.txt"))
+              source_files = sorted(
+                  path for path in source_dir.glob("*.txt")
+                  if path.stem.lower() in allowed_protocols
+              )
               if not source_files:
-                  raise SystemExit(f"No source protocol files found: {source_dir}")
+                  raise SystemExit(f"No allowed source protocol files found: {source_dir}")
               for source in source_files:
                   path = Path("Security.txt") / group / f"{source.stem}.txt"
                   if not path.is_file() or not path.stat().st_size:
