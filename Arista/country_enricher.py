@@ -429,6 +429,7 @@ class ConfigEnricher:
     def _append_country(config: str, flag: str, country: str) -> str:
         import base64
         from urllib.parse import quote, unquote
+
         suffix = f"{flag} {country}"
         if config.lower().startswith("vmess://"):
             try:
@@ -447,12 +448,13 @@ class ConfigEnricher:
                 return "vmess://" + encoded
             except Exception:
                 return config
+
         base, sep, fragment = config.partition("#")
         old = unquote(fragment) if sep else ""
         if old.endswith(suffix):
             return config
         tag = f"{old} {suffix}".strip()
-        return base + "#" + quote(tag, safe="!    def process_configs(self, input_file: str, output_file: str):'()*+,;=:@/?-._~")
+        return base + "#" + quote(tag, safe="!()*+,;=:@/?-._~")
 
     def enrich_configs(self, configs: List[str]) -> List[str]:
         if not configs:
