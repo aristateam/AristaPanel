@@ -19,21 +19,28 @@ class CountryEnrichmentTests(unittest.TestCase):
     def tearDown(self):
         self.temp_dir.cleanup()
 
-    def test_existing_uri_tag_is_preserved_and_suffix_is_idempotent(self):
+    def test_arista_uri_tag_is_preserved_and_suffix_is_idempotent(self):
         source = (
             "vless://123e4567-e89b-12d3-a456-426614174000"
-            "@example.com:443?security=tls&type=ws#Original%20Node"
+            "@example.com:443?security=tls&type=ws#arista"
         )
         once = self.enricher._append_country(source, "🇩🇪", "Germany")
         twice = self.enricher._append_country(once, "🇩🇪", "Germany")
         self.assertEqual(once, twice)
-        self.assertIn("Original%20Node", once)
-        self.assertIn("%F0%9F%87%A9%F0%9F%87%AA", once)
+        self.assertTrue(once.endswith("%23arista%F0%9F%87%A9%F0%9F%87%AAde"))
 
-    def test_vmess_ps_is_preserved(self):
+    def test_aristapanel_uri_tag_is_preserved(self):
+        source = (
+            "vless://123e4567-e89b-12d3-a456-426614174000"
+            "@example.com:443?security=tls&type=ws#%40aristapanel"
+        )
+        result = self.enricher._append_country(source, "🇩🇪", "Germany")
+        self.assertTrue(result.endswith("%23%40aristapanel%F0%9F%87%A9%F0%9F%87%AAde"))
+
+    def test_vmess_arista_tag_gets_country_suffix(self):
         payload = {
             "v": "2",
-            "ps": "Original VMess",
+            "ps": "arista",
             "add": "example.com",
             "port": "443",
             "id": "123e4567-e89b-12d3-a456-426614174000",
@@ -48,7 +55,7 @@ class CountryEnrichmentTests(unittest.TestCase):
         result_payload = result.split("://", 1)[1]
         result_payload += "=" * (-len(result_payload) % 4)
         decoded = json.loads(base64.urlsafe_b64decode(result_payload))
-        self.assertEqual(decoded["ps"], "Original VMess 🇩🇪 Germany")
+        self.assertEqual(decoded["ps"], "arista🇩🇪de")
 
     def test_unknown_country_leaves_config_unchanged(self):
         source = "vless://123e4567-e89b-12d3-a456-426614174000@example.com:443#KeepMe"
