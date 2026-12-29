@@ -1291,7 +1291,7 @@ async function processTextCommand(chatId, userId, text) {
   const state = getUserState(userId);
 
   if (cmd === "security" || cmd === "امنیتی" || cmd === "سکیوریتی") {
-    await sendMessage(chatId, "🛡️ <b>اشتراک‌های Security</b>\\n\\nفرمت خروجی را انتخاب کنید:", securityFormatMenu());
+    await sendMessage(chatId, "🛡️ <b>اشتراک‌های Security</b>\n\nفرمت خروجی را انتخاب کنید:", securityFormatMenu());
     return true;
   }
 
@@ -1656,7 +1656,7 @@ async function callbackHandler(query) {
   }
 
   if (data === "security_menu") {
-    return editMessage(chatId, msgId, "🛡️ <b>اشتراک‌های Security</b>\\n\\nفرمت خروجی را انتخاب کنید:", securityFormatMenu());
+    return editMessage(chatId, msgId, "🛡️ <b>اشتراک‌های Security</b>\n\nفرمت خروجی را انتخاب کنید:", securityFormatMenu());
   }
 
   if (data.startsWith("securityfmt|")) {
@@ -1676,7 +1676,7 @@ async function callbackHandler(query) {
     const link = buildSecuritySubscriptionUrl(format, source, protocol);
     if (!link) return editMessage(chatId, msgId, "❌ لینک Security معتبر نیست.", mainMenu());
     setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: link, backData: "security_menu" });
-    return editMessage(chatId, msgId, "✅ لینک Security آماده است.\\n\\nبرای دریافت روی دکمه زیر بزنید.", subscriptionConfirmKeyboard("security_menu"));
+    return editMessage(chatId, msgId, "✅ لینک Security آماده است.\n\nبرای دریافت روی دکمه زیر بزنید.", subscriptionConfirmKeyboard("security_menu"));
   }
 
   if (data.startsWith("feature|")) {
