@@ -117,8 +117,13 @@ def is_secure_config(raw):
             security = str(data.get("tls") or "").strip().lower()
             return security in {"tls", "reality"}
 
-        if scheme in {"vless", "trojan"}:
+        if scheme == "vless":
             security = str(params.get("security") or "").strip().lower()
+            return security in {"tls", "reality"}
+
+        if scheme == "trojan":
+            # Trojan's transport is TLS by protocol; reject an explicit none value.
+            security = str(params.get("security") or "tls").strip().lower()
             return security in {"tls", "reality"}
 
         return False
