@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-29 22:43:10
-# Count: 5
+# Updated: 2026-12-29 23:16:42
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -48,49 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇫🇷fr #1'
-  type: trojan
-  server: eu1.px.enzonic.com
-  port: 21402
-  password: CiK7coMJSTGbfhRFYJGCDJQM
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: eu1.px.enzonic.com
-  alpn:
-  - h2
-  - http/1.1
-- name: 'arista🇺🇸us #2'
-  type: trojan
-  server: http.dev
-  port: 443
-  password: 01bb2e90-b0a3-8fea-2e5e-111cea1e3e7a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: d1.charlie4871.workers.dev
-  client-fingerprint: chrome
-  ws-opts:
-    path: /eyJqdW5rIjoicldPWDJWSXdWbHciLCJwcm90b2NvbCI6InRyIiwibW9kZSI6InByb3h5aXAiLCJwYW5lbElQcyI6W10sInJlbGF5SWR4IjoxfQ==
-    headers:
-      Host: d1.charlie4871.workers.dev
-- name: 'arista🇸🇬sg #3'
-  type: trojan
-  server: 45.135.228.80
-  port: 443
-  password: UX82473651
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: faithful-lemming.otter826.click
-  client-fingerprint: chrome
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #1'
   type: trojan
   server: www.wto.org
   port: 8443
@@ -105,7 +63,7 @@ proxies:
     path: /
     headers:
       Host: jiangjc.pages.dev
-- name: 'arista🇩🇪de #5'
+- name: 'arista🇩🇪de #2'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -122,6 +80,32 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+- name: 'arista🇫🇷fr #3'
+  type: trojan
+  server: eu1.px.enzonic.com
+  port: 21402
+  password: CiK7coMJSTGbfhRFYJGCDJQM
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: eu1.px.enzonic.com
+  alpn:
+  - h2
+  - http/1.1
+- name: 'arista🇸🇬sg #4'
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  password: UX82473651
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: faithful-lemming.otter826.click
+  client-fingerprint: chrome
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -131,11 +115,10 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇫🇷fr #1'
-  - 'arista🇺🇸us #2'
-  - 'arista🇸🇬sg #3'
-  - 'arista🇺🇸us #4'
-  - 'arista🇩🇪de #5'
+  - 'arista🇺🇸us #1'
+  - 'arista🇩🇪de #2'
+  - 'arista🇫🇷fr #3'
+  - 'arista🇸🇬sg #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
