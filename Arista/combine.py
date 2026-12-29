@@ -1,4 +1,5 @@
 import os
+import shutil
 import hashlib
 import json
 import base64
@@ -189,18 +190,16 @@ class ConfigCombiner:
             )
             if unique_configs:
                 all_configs[category] = unique_configs
-        all_dir = os.path.join(base_path, "ALL")
-        os.makedirs(all_dir, exist_ok=True)
-        for filename in os.listdir(all_dir):
-            if filename.endswith(".txt") and filename[:-4].isdigit():
-                os.remove(os.path.join(all_dir, filename))
+        all_path = os.path.join(base_path, "ALL")
+        if os.path.isdir(all_path):
+            shutil.rmtree(all_path)
         flattened = self.deduplicate([
             config
             for configs in all_configs.values()
             for config in configs
         ])
         self.write_config_file(
-            os.path.join(all_dir, "ALL.txt"),
+            all_path,
             f"{source_name.upper()} - ALL - ALL",
             flattened,
             len(flattened),
@@ -285,9 +284,9 @@ class ConfigCombiner:
                 filepath = os.path.join(base_dir, f"{category}.txt")
                 if os.path.isfile(filepath):
                     print(f"  {category}.txt")
-            all_filepath = os.path.join(base_dir, "ALL", "ALL.txt")
+            all_filepath = os.path.join(base_dir, "ALL")
             if os.path.isfile(all_filepath):
-                print("  ALL/ALL.txt")
+                print("  ALL")
         
         print("\n" + "=" * 60)
         return all_combined_list
