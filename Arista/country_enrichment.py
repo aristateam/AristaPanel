@@ -33,7 +33,11 @@ def country_code_from_flag(flag):
 
 def source_tag(config, source):
     fragment = ""
-    if "#" in config:
+    if config.lower().startswith("vmess://"):
+        decoded = parser.decode_vmess(config)
+        if isinstance(decoded, dict):
+            fragment = str(decoded.get("ps") or decoded.get("name") or "").lower()
+    elif "#" in config:
         fragment = unquote(config.split("#", 1)[1]).lower()
     if "@aristapanel" in fragment or "t.me" in fragment:
         return "@aristapanel"
