@@ -159,8 +159,7 @@
 
 در این بخش، خروجی‌ها بر اساس **نوع پردازش، فرمت فایل، منبع و پروتکل** به‌صورت مستقل تفکیک شده‌اند. ستون **ALL** شامل تمام پروتکل‌های همان منبع است.
 
-<details>
-<summary>📦 <b>خروجی‌های اصلی (نرمال)</b></summary>
+### 📦 **خروجی‌های اصلی (نرمال)**
 
 خروجی‌های استاندارد پروژه بدون حذف یا جایگزینی، مستقل از خروجی‌های SmartConfigMixer و optimizeConfigs در دسترس هستند.
 
@@ -203,10 +202,9 @@
 
 </details>
 
-</details>
+---
 
-<details>
-<summary>🛡️ <b>خروجی‌های Security</b></summary>
+### 🛡️ **خروجی‌های Security**
 
 خروجی‌های Security پس از اعمال فیلترهای امنیتی اختصاصی تولید می‌شوند و از خروجی‌های نرمال مستقل هستند. این بخش فقط شامل کانفیگ‌های معتبر با تنظیمات امنیتی مورد تأیید پروژه است.
 
@@ -245,12 +243,9 @@
 
 </details>
 
-</details>
-
 ---
 
-<details>
-<summary>🧩 <b>SmartConfigMixer</b></summary>
+### 🧩 **SmartConfigMixer**
 
 <details>
 <summary>📱 <b>کانفیگ‌های TXT</b></summary>
@@ -291,10 +286,7 @@
 
 </details>
 
-</details>
-
-<details>
-<summary>⚙️ <b>optimizeConfigs</b></summary>
+### ⚙️ **optimizeConfigs**
 
 <details>
 <summary>📱 <b>کانفیگ‌های TXT</b></summary>
@@ -332,8 +324,6 @@
 | **تلگرام** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/telegram/vless.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/telegram/vmess.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/telegram/trojan.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/telegram/ss.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/telegram/hysteria2.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/telegram/ALL) |
 | **گیت‌هاب** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/github/vless.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/github/vmess.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/github/trojan.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/github/ss.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/github/hysteria2.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/github/ALL) |
 | **ترکیبی** | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/combined/vless.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/combined/vmess.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/combined/trojan.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/combined/ss.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/combined/hysteria2.yaml) | [📥](https://raw.githubusercontent.com/aristateam/AristaPanel/refs/heads/main/optimizeConfigs.yaml/combined/ALL) |
-
-</details>
 
 </details>
 
