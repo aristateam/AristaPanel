@@ -447,9 +447,9 @@ class ConfigEnricher:
         def source_tag(value: str) -> str:
             value = unquote(str(value or '')).strip().lower()
             if value.startswith(('@aristapanel', '#@aristapanel', 't.me: @aristapanel')):
-                return '@aristapanel'
+                return '#@aristapanel'
             if value.startswith(('arista', '#arista')):
-                return 'arista'
+                return '#arista'
             return ''
 
         if config.lower().startswith("vmess://"):
@@ -479,7 +479,7 @@ class ConfigEnricher:
         tag = source_tag(fragment)
         if not tag:
             return config
-        new_name = f"{tag}{flag}{country_code}"
+        new_name = f"{tag.lstrip(chr(35))}{flag}{country_code}"
         if unquote(fragment) == new_name:
             return config
         return base + "#" + quote(new_name, safe="!()*+,;=:@/?-._~")
