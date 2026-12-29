@@ -1160,11 +1160,11 @@ class GitHubConfigExtractor:
 
         enrichment_started = time.monotonic()
         print(
-            f"Starting GeoIP enrichment and Xray testing for {len(output_configs)} configs..."
+            f"Starting GeoIP enrichment for {len(output_configs)} configs..."
         )
         output_configs = enrich_configs(output_configs)
         print(
-            f"GeoIP enrichment and Xray testing completed in "
+            f"GeoIP enrichment completed in "
             f"{time.monotonic() - enrichment_started:.1f}s."
         )
 
