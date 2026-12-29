@@ -1,5 +1,5 @@
 // TELEGRAM - Port 8443
-// Updated: 2026-12-29 07:57:23
+// Updated: 2026-12-29 08:08:40
 // Count: 25
 
 {
@@ -38,24 +38,29 @@
   ],
   "outbounds": [
     {
-      "type": "vless",
+      "type": "vmess",
       "tag": "ARISTA #1",
-      "server": "arubcheck2.footballfantasyforum.com",
+      "server": "188.114.97.6",
       "server_port": 8443,
-      "uuid": "01446051-b2fc-4f3d-a85c-7c211e6d5da9",
+      "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+      "security": "auto",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "arubcheck2.footballfantasyforum.com",
+        "server_name": "v2ray1.dozapp.xyz",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         },
         "alpn": [
-          "h2",
           "http/1.1"
         ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/lMnsZUN4/",
+        "headers": {}
       }
     },
     {
@@ -90,31 +95,6 @@
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "download.nvidia.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "FOQzn10eHqu4F5xOxiXW2bTDG8lH4TdOXP6A5rDqKFk"
-        }
-      },
-      "transport": {
-        "type": "grpc",
-        "service_name": "TunService"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #4",
-      "server": "130.49.11.5",
-      "server_port": 8443,
-      "uuid": "6eb14340-a12c-fa34-bfac-12544f895c79",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
         "server_name": "cdn.steamstatic.com",
         "insecure": true,
         "utls": {
@@ -133,8 +113,8 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #5",
-      "server": "81.2.237.88",
+      "tag": "ARISTA #4",
+      "server": "arubcheck2.footballfantasyforum.com",
       "server_port": 8443,
       "uuid": "01446051-b2fc-4f3d-a85c-7c211e6d5da9",
       "domain_resolver": "google",
@@ -154,35 +134,14 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #6",
-      "server": "31.77.56.117",
+      "tag": "ARISTA #5",
+      "server": "130.49.11.5",
       "server_port": 8443,
-      "uuid": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7",
+      "uuid": "6eb14340-a12c-fa34-bfac-12544f895c79",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "pl1.relayhub.icu",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #7",
-      "server": "80.173.74.191",
-      "server_port": 8443,
-      "uuid": "de1a5304-526f-4707-a9bc-c17b0f0df2a3",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.google.com",
+        "server_name": "download.nvidia.com",
         "insecure": true,
         "utls": {
           "enabled": true,
@@ -190,15 +149,17 @@
         },
         "reality": {
           "enabled": true,
-          "public_key": "1SCVqx_7s9OAUBQwBXNpLkHsUuCz88hbdYdXdVIp5GE",
-          "short_id": "12705a539b7549cf"
+          "public_key": "FOQzn10eHqu4F5xOxiXW2bTDG8lH4TdOXP6A5rDqKFk"
         }
       },
-      "flow": "xtls-rprx-vision"
+      "transport": {
+        "type": "grpc",
+        "service_name": "TunService"
+      }
     },
     {
       "type": "vless",
-      "tag": "ARISTA #8",
+      "tag": "ARISTA #6",
       "server": "dl3.viraloz.ir",
       "server_port": 8443,
       "uuid": "81d425a5-d456-4e0a-bf77-e6b5904e5a69",
@@ -225,7 +186,90 @@
     },
     {
       "type": "vless",
+      "tag": "ARISTA #7",
+      "server": "48.102.35.157",
+      "server_port": 8443,
+      "uuid": "1d1eda2e-0bd7-4478-877b-1c5425c6c4dd",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "tradingview.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "yr_opKG6DGTppNDXkk-DhGSYJZXbb9o-caexk2FZO38",
+          "short_id": "8f3c6e2a1b5d4f09"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #8",
+      "server": "132.243.221.183",
+      "server_port": 8443,
+      "uuid": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "nl3.relayhub.icu",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    {
+      "type": "vless",
       "tag": "ARISTA #9",
+      "server": "sw3.abyssguard.online",
+      "server_port": 8443,
+      "uuid": "f4826dca-0f6a-4441-9a04-ec25b016eab5",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "sw3.abyssguard.online",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "qq"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #10",
+      "server": "81.2.237.88",
+      "server_port": 8443,
+      "uuid": "01446051-b2fc-4f3d-a85c-7c211e6d5da9",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "arubcheck2.footballfantasyforum.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #11",
       "server": "185.103.164.69",
       "server_port": 8443,
       "uuid": "43875cea-4940-4e9c-8362-b3858171968f",
@@ -251,27 +295,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #10",
-      "server": "host.taghvimtime.ir",
-      "server_port": 8443,
-      "uuid": "501dd094-eb7e-4c52-9457-04333cc04744",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "host.taghvimtime.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "alpn": [
-          "h2"
-        ]
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #11",
+      "tag": "ARISTA #12",
       "server": "144.31.225.104",
       "server_port": 8443,
       "uuid": "4aa54b4c-55b0-42c7-8b30-d3847a9b0dde",
@@ -289,7 +313,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #12",
+      "tag": "ARISTA #13",
       "server": "107.158.254.10",
       "server_port": 8443,
       "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
@@ -312,37 +336,14 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #13",
-      "server": "48.102.35.157",
-      "server_port": 8443,
-      "uuid": "1d1eda2e-0bd7-4478-877b-1c5425c6c4dd",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "tradingview.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "yr_opKG6DGTppNDXkk-DhGSYJZXbb9o-caexk2FZO38",
-          "short_id": "8f3c6e2a1b5d4f09"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
       "tag": "ARISTA #14",
-      "server": "132.243.221.183",
+      "server": "31.77.56.117",
       "server_port": 8443,
       "uuid": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "nl3.relayhub.icu",
+        "server_name": "pl1.relayhub.icu",
         "insecure": true,
         "utls": {
           "enabled": true,
@@ -357,72 +358,92 @@
     {
       "type": "vless",
       "tag": "ARISTA #15",
-      "server": "sw3.abyssguard.online",
+      "server": "host.taghvimtime.ir",
       "server_port": 8443,
-      "uuid": "f4826dca-0f6a-4441-9a04-ec25b016eab5",
+      "uuid": "501dd094-eb7e-4c52-9457-04333cc04744",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "sw3.abyssguard.online",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "qq"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #16",
-      "server": "104.17.145.43",
-      "server_port": 8443,
-      "uuid": "9955847f-fa71-4179-8123-1a30c275f51a",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "uk.safebridge.ir",
+        "server_name": "host.taghvimtime.ir",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
-        "headers": {
-          "Host": "uk.safebridge.ir"
+        },
+        "alpn": [
+          "h2"
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #16",
+      "server": "dl.tak2.uploadeliasiran02.ir",
+      "server_port": 8443,
+      "uuid": "9e4bb1af-3981-4028-a3a1-b1c67557526a",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "play.google.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "9UpuSUEgust4Chto6fjXmOSdMDWf_adp3Ps3_deyHTQ",
+          "short_id": "39b301abbc615e74"
         }
       }
     },
     {
       "type": "vless",
       "tag": "ARISTA #17",
-      "server": "8.39.125.60",
+      "server": "80.173.74.191",
       "server_port": 8443,
-      "uuid": "40a6146d-c4e3-4e2d-87e4-ab5ad161ecce",
+      "uuid": "de1a5304-526f-4707-a9bc-c17b0f0df2a3",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "shshjsidi.pages.dev",
+        "server_name": "www.google.com",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "1SCVqx_7s9OAUBQwBXNpLkHsUuCz88hbdYdXdVIp5GE",
+          "short_id": "12705a539b7549cf"
         }
       },
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "shshjsidi.pages.dev"
-        }
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #18",
+      "server": "31.77.30.169",
+      "server_port": 8443,
+      "uuid": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "ee1.relayhub.icu",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
       }
     },
     {
       "type": "trojan",
-      "tag": "ARISTA #18",
+      "tag": "ARISTA #19",
       "server": "be1.vpnjantit.com",
       "server_port": 8443,
       "password": "hgjkkjk66-vpnjantit.com",
@@ -439,7 +460,7 @@
     },
     {
       "type": "hysteria2",
-      "tag": "ARISTA #19",
+      "tag": "ARISTA #20",
       "server": "147.45.149.88",
       "server_port": 8443,
       "password": "NL2026hy",
@@ -488,7 +509,8 @@
         "ARISTA #16",
         "ARISTA #17",
         "ARISTA #18",
-        "ARISTA #19"
+        "ARISTA #19",
+        "ARISTA #20"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

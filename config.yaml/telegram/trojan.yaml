@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-29 07:57:10
-# Count: 7
+# Updated: 2026-12-29 08:08:26
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,59 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
+  server: node-ca.connectsuite.org
+  port: 53581
+  password: fdfb104d626142aa978368804a6d4032
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: node-ca.connectsuite.org
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  - http/1.1
+- name: 'ARISTA #2'
+  type: trojan
+  server: 172.67.180.92
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.multiplydose.com
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.multiplydose.com
+- name: 'ARISTA #3'
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  password: UX82473651
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: faithful-lemming.otter826.click
+  client-fingerprint: chrome
+- name: 'ARISTA #4'
+  type: trojan
+  server: be1.vpnjantit.com
+  port: 8443
+  password: hgjkkjk66-vpnjantit.com
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: be1.vpnjantit.com
+- name: 'ARISTA #5'
+  type: trojan
   server: 188.114.97.6
   port: 443
   password: humanity
@@ -65,23 +118,7 @@ proxies:
     path: //assignment
     headers:
       Host: www.ignitelimit.com
-- name: 'ARISTA #2'
-  type: trojan
-  server: begof-qua3.shsshbssvsb.workers.dev
-  port: 443
-  password: 22705007-a023-4356-a056-19b2817e44f8
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: begof-qua3.shsshbssvsb.workers.dev
-  client-fingerprint: safari
-  ws-opts:
-    path: /stream/DEVCOP/19b2817e44f8/loc-0?ed=2048
-    headers:
-      Host: begof-qua3.shsshbssvsb.workers.dev
-- name: 'ARISTA #3'
+- name: 'ARISTA #6'
   type: trojan
   server: 104.18.35.86
   port: 443
@@ -98,59 +135,6 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumerOot.coM.
-- name: 'ARISTA #4'
-  type: trojan
-  server: be1.vpnjantit.com
-  port: 8443
-  password: hgjkkjk66-vpnjantit.com
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: be1.vpnjantit.com
-- name: 'ARISTA #5'
-  type: trojan
-  server: 208.103.161.248
-  port: 443
-  password: m%69t%69vpn
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: shah.miti.lifeStyle
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /mitivpn?
-    headers:
-      Host: shah.miti.lifeStyle.
-- name: 'ARISTA #6'
-  type: trojan
-  server: ipfaast2.kingmna.com
-  port: 443
-  password: q40A_5jyfqg8X1i__GcNfA
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: office.net
-  client-fingerprint: chrome
-- name: 'ARISTA #7'
-  type: trojan
-  server: 45.135.228.80
-  port: 443
-  password: UX82473651
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: faithful-lemming.otter826.click
-  client-fingerprint: chrome
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -166,7 +150,6 @@ proxy-groups:
   - 'ARISTA #4'
   - 'ARISTA #5'
   - 'ARISTA #6'
-  - 'ARISTA #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
