@@ -16,6 +16,11 @@ from urllib.parse import urlparse, parse_qs, unquote, quote
 from bs4 import BeautifulSoup
 from collections import OrderedDict
 
+try:
+    from Arista.country_flag import enrich_configs_with_country
+except ImportError:
+    from country_flag import enrich_configs_with_country
+
 
 class LRUCache:
     def __init__(self, capacity=10000):
@@ -2148,6 +2153,8 @@ class TelegramConfigExtractor:
             f"  → Unchecked: "
             f"{health_stats['unchecked']}"
         )
+
+        output_configs = enrich_configs_with_country(output_configs)
 
         categories = self.categorize(
             output_configs
