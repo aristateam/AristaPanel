@@ -3,6 +3,7 @@ import ipaddress
 import json
 import math
 import os
+import shutil
 import random
 import re
 from collections import Counter, defaultdict
@@ -960,13 +961,11 @@ class SmartConfigMixer:
             if configs:
                 category_data[protocol] = configs
             cls.write_configs(os.path.join(output_root, source, f"{protocol}.txt"), f"{source.upper()} - ALL - {protocol.upper()}", configs)
-        all_dir = os.path.join(output_root, source, "ALL")
-        os.makedirs(all_dir, exist_ok=True)
-        for filename in os.listdir(all_dir):
-            if filename.endswith(".txt") and filename[:-4].isdigit():
-                os.remove(os.path.join(all_dir, filename))
+        all_path = os.path.join(output_root, source, "ALL")
+        if os.path.isdir(all_path):
+            shutil.rmtree(all_path)
         flat = cls.deduplicate([item for values in category_data.values() for item in values])
-        cls.write_configs(os.path.join(all_dir, "ALL.txt"), f"{source.upper()} - ALL - ALL", flat)
+        cls.write_configs(all_path, f"{source.upper()} - ALL - ALL", flat)
         return category_data
 
     @classmethod
