@@ -389,6 +389,25 @@
 
 ---
 
+## 📱 AristaVpn | کلاینت رسمی اندروید آریستا
+
+**AristaVpn** کلاینت اختصاصی اندروید برای استفاده از سابسکریپشن‌های **AristaPanel** است. این برنامه با موتور **Xray**، امکان وارد کردن و اجرای اشتراک‌های AristaPanel را در محیط اندروید فراهم می‌کند.
+
+- 📥 دریافت و به‌روزرسانی سابسکریپشن‌های AristaPanel
+- 🔐 اتصال به سرورها با موتور Xray
+- 📱 نسخه اندروید با شناسه برنامه اختصاصی AristaVpn
+
+<p align="center">
+  <a href="https://github.com/aristateam/AristaVpn_Android">
+    <img src="https://img.shields.io/badge/Source_Code-AristaVpn-181717?style=for-the-badge&logo=github&logoColor=white" alt="AristaVpn Source Code">
+  </a>
+  <a href="https://github.com/aristateam/AristaVpn_Android/releases">
+    <img src="https://img.shields.io/badge/Download-Latest_Release-2ea44f?style=for-the-badge&logo=android&logoColor=white" alt="Download AristaVpn">
+  </a>
+</p>
+
+---
+
 ## 📱 کلاینت‌های پشتیبانی‌شده
 
 برای استفاده از خروجی‌های AriataPanel می‌توانید از کلاینت‌های زیر استفاده کنید:
