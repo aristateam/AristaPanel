@@ -1,0 +1,33 @@
+name: Country and Xray pipeline tests
+
+on:
+  pull_request:
+    paths:
+      - "Arista/**"
+      - "tests/**"
+      - ".github/workflows/country-xray-tests.yml"
+  push:
+    branches:
+      - "feature/country-flag-enrichment"
+    paths:
+      - "Arista/**"
+      - "tests/**"
+      - ".github/workflows/country-xray-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - name: Install test dependencies
+        run: python -m pip install requests
+      - name: Compile pipeline modules
+        run: python -m compileall -q Arista
+      - name: Run country and Xray tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
