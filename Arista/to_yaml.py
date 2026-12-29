@@ -667,7 +667,7 @@ class ConfigToYAMLConverter:
     def convert_source_configs(self, source_dir, output_dir, source_name, include_auxiliary=True):
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         os.makedirs(output_dir, exist_ok=True)
-        categories = self.categories if include_auxiliary else ['hysteria2', 'ss', 'trojan', 'vless', 'vmess']
+        categories = self.categories if include_auxiliary or source_dir.replace('\\\\', '/').startswith('Security.txt/') else ['hysteria2', 'ss', 'trojan', 'vless', 'vmess']
         for category in categories:
             legacy_dir = os.path.join(output_dir, category)
             if os.path.isdir(legacy_dir):
@@ -754,7 +754,10 @@ class ConfigToYAMLConverter:
             ('SmartConfigMixer.txt/github', 'SmartConfigMixer.yaml/github', 'github'),
             ('optimizeConfigs.txt/combined', 'optimizeConfigs.yaml/combined', 'combined'),
             ('optimizeConfigs.txt/telegram', 'optimizeConfigs.yaml/telegram', 'telegram'),
-            ('optimizeConfigs.txt/github', 'optimizeConfigs.yaml/github', 'github')
+            ('optimizeConfigs.txt/github', 'optimizeConfigs.yaml/github', 'github'),
+            ('Security.txt/combined', 'Security.yaml/combined', 'combined'),
+            ('Security.txt/telegram', 'Security.yaml/telegram', 'telegram'),
+            ('Security.txt/github', 'Security.yaml/github', 'github')
         ]
 
         for source_dir, output_dir, source_name in sources:
