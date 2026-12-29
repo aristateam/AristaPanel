@@ -1290,6 +1290,11 @@ async function processTextCommand(chatId, userId, text) {
   const cmd = getCommand(text);
   const state = getUserState(userId);
 
+  if (cmd === "security" || cmd === "امنیتی" || cmd === "سکیوریتی") {
+    await sendMessage(chatId, "🛡️ <b>اشتراک‌های Security</b>\\n\\nفرمت خروجی را انتخاب کنید:", securityFormatMenu());
+    return true;
+  }
+
   const quickClient = detectQuickClient(text);
   if (quickClient) {
     const link = getQuickLink(quickClient);
@@ -1441,11 +1446,6 @@ async function processTextCommand(chatId, userId, text) {
 
   if (cmd === "protocol" || cmd === "پروتکل") {
     await sendMessage(chatId, "🧩 <b>اشتراک بر اساس پروتکل</b>\n\nلطفاً نوع خروجی مورد نظر خود را انتخاب کنید:", protocolFormatMenu());
-    return true;
-  }
-
-  if (cmd === "security" || cmd === "امنیتی" || cmd === "سکیوریتی") {
-    await sendMessage(chatId, "🛡️ <b>اشتراک‌های Security</b>\\n\\nفرمت خروجی را انتخاب کنید:", securityFormatMenu());
     return true;
   }
 
