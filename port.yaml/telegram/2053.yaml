@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-29 15:09:50
-# Count: 3
+# Updated: 2026-12-29 15:43:22
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,30 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
+  server: 179.253.95.181
+  port: 2053
+  uuid: 932fc3dd-5fb7-439b-8a2f-22280fdcea86
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: streamlive.portal-guard.com
+- name: 'ARISTA #2'
+  type: vless
+  server: 179.253.95.137
+  port: 2053
+  uuid: 786a8581-f9a3-4511-826f-8de315de4e52
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: streamlive.portal-guard.com
+- name: 'ARISTA #3'
+  type: vless
   server: 213.207.240.56
   port: 2053
   uuid: 8916ace0-484e-499d-bbbd-7d68e72e3f23
@@ -62,28 +86,17 @@ proxies:
   reality-opts:
     public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
     short-id: "fac9ca37589c58de"
-- name: 'ARISTA #2'
+- name: 'ARISTA #4'
   type: vless
-  server: 179.253.95.181
-  port: 2053
-  uuid: 932fc3dd-5fb7-439b-8a2f-22280fdcea86
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: streamlive.portal-guard.com
-- name: 'ARISTA #3'
-  type: vless
-  server: 179.253.95.137
+  server: 179.253.95.154
   port: 2053
   uuid: 786a8581-f9a3-4511-826f-8de315de4e52
   network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
   client-fingerprint: chrome
   servername: streamlive.portal-guard.com
 proxy-groups:
@@ -98,6 +111,7 @@ proxy-groups:
   - 'ARISTA #1'
   - 'ARISTA #2'
   - 'ARISTA #3'
+  - 'ARISTA #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
