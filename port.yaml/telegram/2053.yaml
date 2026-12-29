@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-29 08:08:26
-# Count: 3
+# Updated: 2026-12-29 08:28:34
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -72,20 +72,6 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: streamlive.portal-guard.com
-- name: 'ARISTA #3'
-  type: vless
-  server: 93.183.95.248
-  port: 2053
-  uuid: 8815a81c-84a6-45c0-b743-7c1cff740d64
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: feimoscow.com
-  reality-opts:
-    public-key: C0k42AXgMqfZZwjn7gkgF8KRr75UzsooKcUDi24ghh4
-    short-id: "e63638a2133099dc"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -97,7 +83,6 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
-  - 'ARISTA #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
