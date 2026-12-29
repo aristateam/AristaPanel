@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-29 11:12:31
-# Count: 6
+# Updated: 2026-12-29 11:39:23
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -50,18 +50,27 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 216.24.57.1
+  server: 179.253.95.172
   port: 2053
-  uuid: 27404e59-27c4-2826-77ee-3290b4980f42
-  network: tcp
+  uuid: f1e1ac72-7611-4438-acd3-e33454773620
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  servername: 216.24.57.1
+  client-fingerprint: firefox
+  servername: streamlive.portal-guard.com
 - name: 'ARISTA #2'
+  type: vless
+  server: 179.253.95.160
+  port: 2053
+  uuid: fbbdf872-2537-4cb3-bcf8-0b754789a7c2
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: streamlive.portal-guard.com
+- name: 'ARISTA #3'
   type: vless
   server: 179.253.95.181
   port: 2053
@@ -74,7 +83,7 @@ proxies:
   - h2
   client-fingerprint: chrome
   servername: streamlive.portal-guard.com
-- name: 'ARISTA #3'
+- name: 'ARISTA #4'
   type: vless
   server: 179.253.95.137
   port: 2053
@@ -85,7 +94,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: streamlive.portal-guard.com
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
   type: vless
   server: 213.207.240.56
   port: 2053
@@ -99,28 +108,6 @@ proxies:
   reality-opts:
     public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
     short-id: "fac9ca37589c58de"
-- name: 'ARISTA #5'
-  type: vless
-  server: 179.253.95.172
-  port: 2053
-  uuid: f1e1ac72-7611-4438-acd3-e33454773620
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: streamlive.portal-guard.com
-- name: 'ARISTA #6'
-  type: vless
-  server: 179.253.95.160
-  port: 2053
-  uuid: fbbdf872-2537-4cb3-bcf8-0b754789a7c2
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: streamlive.portal-guard.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -135,7 +122,6 @@ proxy-groups:
   - 'ARISTA #3'
   - 'ARISTA #4'
   - 'ARISTA #5'
-  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
