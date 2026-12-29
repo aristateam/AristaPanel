@@ -904,9 +904,9 @@ class TelegramConfigExtractor:
     def tag_config(
         self,
         config,
-        tag="arista"
+        tag="#arista"
     ):
-        tag = "arista"
+        tag = "#arista"
 
         if isinstance(config, dict):
             config = dict(config)
@@ -960,7 +960,7 @@ class TelegramConfigExtractor:
             1
         )[0]
 
-        return f"{base}#{tag}"
+        return f"{base}#{tag.lstrip(chr(35))}"
 
     def normalize_config(self, config):
         if isinstance(config, dict):
@@ -1968,7 +1968,7 @@ class TelegramConfigExtractor:
 
             tagged_config = self.tag_config(
                 config,
-                "arista"
+                "#arista"
             )
 
             if self.validate_config(
