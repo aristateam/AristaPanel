@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-29 17:10:52
-# Count: 7
+# Updated: 2026-12-29 19:47:38
+# Count: 1
 
 mixed-port: 7890
 allow-lan: false
@@ -48,97 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'ARISTA #1'
-  type: vless
-  server: 108.165.164.112
-  port: 9443
-  uuid: ef8ced2d-38a2-456a-95bc-a4b4ffebf097
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: z3RLIQX-j_dCv4yBY0nKm5Kg0HQ5vaJ4PnnH9z7WME4
-    short-id: "24ac30913687cca6"
-- name: 'ARISTA #2'
-  type: vless
-  server: 108.165.164.112
-  port: 9443
-  uuid: ef8ced2d-38a2-456a-95bc-a4b4ffebf097
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: z3RLIQX-j_dCv4yBY0nKm5Kg0HQ5vaJ4PnnH9z7WME4
-    short-id: "24ac30913687cca6"
-- name: 'ARISTA #3'
-  type: vless
-  server: 108.165.164.112
-  port: 9443
-  uuid: ef8ced2d-38a2-456a-95bc-a4b4ffebf097
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: z3RLIQX-j_dCv4yBY0nKm5Kg0HQ5vaJ4PnnH9z7WME4
-    short-id: "24ac30913687cca6"
-- name: 'ARISTA #4'
-  type: vless
-  server: 108.165.164.112
-  port: 9443
-  uuid: ef8ced2d-38a2-456a-95bc-a4b4ffebf097
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: z3RLIQX-j_dCv4yBY0nKm5Kg0HQ5vaJ4PnnH9z7WME4
-    short-id: "24ac30913687cca6"
-- name: 'T.ME: @aristapanel #5'
-  type: vless
-  server: 45.194.66.124
-  port: 9443
-  uuid: a5073f2f-980e-4692-9228-2a9b9612641a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: sirnichki.online
-  reality-opts:
-    public-key: WQhZMnljsxHuDLtQARxRT3PfjeUWeyGagb3iNpaEF0g
-    short-id: "5df35bd583ca9bb0"
-- name: 'T.ME: @aristapanel #6'
-  type: vless
-  server: 45.194.66.117
-  port: 9443
-  uuid: 16390237-db45-4698-989e-51c12d9327ad
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: sirnichki.online
-  reality-opts:
-    public-key: t5LMUYAWTDKeQeWdxgmxJ5HxxxsYCLdo5SrnUay-OTo
-    short-id: "4de271fe8843f745"
-- name: 'T.ME: @aristapanel #7'
+- name: '@aristapanel🇷🇺ru #1'
   type: vless
   server: anycast-download.msemse.ru
   port: 9443
@@ -162,13 +72,7 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'ARISTA #1'
-  - 'ARISTA #2'
-  - 'ARISTA #3'
-  - 'ARISTA #4'
-  - 'T.ME: @aristapanel #5'
-  - 'T.ME: @aristapanel #6'
-  - 'T.ME: @aristapanel #7'
+  - '@aristapanel🇷🇺ru #1'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

@@ -1,6 +1,6 @@
 # TELEGRAM - HYSTERIA2 - ALL
-# Updated: 2026-12-29 17:11:13
-# Count: 6
+# Updated: 2026-12-29 19:48:01
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'ARISTA #1'
+- name: 'arista🇳🇱nl #1'
   type: hysteria2
   server: 171.22.183.158
   port: 42848
@@ -56,15 +56,23 @@ proxies:
   sni: 171.22.183.158
   skip-cert-verify: true
   fast-open: true
-- name: 'ARISTA #2'
+- name: 'arista🇳🇬ng #2'
   type: hysteria2
-  server: 51.81.87.73
+  server: 103.97.91.17
   port: 2443
   password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: rs6.freeguard.org
+  sni: la.freeguard.org
   skip-cert-verify: true
   fast-open: true
-- name: 'ARISTA #3'
+- name: 'arista🇵🇱pl #3'
+  type: hysteria2
+  server: 91.211.27.231
+  port: 42848
+  password: 04920673-035c-410d-94e4-5b1469d3fb6f
+  sni: 91.211.27.231
+  skip-cert-verify: true
+  fast-open: true
+- name: 'arista🇩🇪de #4'
   type: hysteria2
   server: 45.132.245.195
   port: 57733
@@ -72,7 +80,7 @@ proxies:
   sni: qq.edgeo.site
   skip-cert-verify: true
   fast-open: true
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
   type: hysteria2
   server: 2a0f:5707:aaf1:11a6::1
   port: 36264
@@ -82,22 +90,6 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: Telegram@vpnjey
-- name: 'ARISTA #5'
-  type: hysteria2
-  server: 103.97.91.17
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: la.freeguard.org
-  skip-cert-verify: true
-  fast-open: true
-- name: 'ARISTA #6'
-  type: hysteria2
-  server: 91.211.27.231
-  port: 42848
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
-  sni: 91.211.27.231
-  skip-cert-verify: true
-  fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -107,12 +99,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'ARISTA #1'
-  - 'ARISTA #2'
-  - 'ARISTA #3'
-  - 'ARISTA #4'
+  - 'arista🇳🇱nl #1'
+  - 'arista🇳🇬ng #2'
+  - 'arista🇵🇱pl #3'
+  - 'arista🇩🇪de #4'
   - 'ARISTA #5'
-  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
