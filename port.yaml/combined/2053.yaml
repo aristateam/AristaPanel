@@ -1,5 +1,5 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-29 00:40:57
+# Updated: 2026-12-29 01:12:16
 # Count: 12
 
 mixed-port: 7890
@@ -66,19 +66,6 @@ proxies:
   - http/1.1
 - name: 'ARISTA #2'
   type: vless
-  server: 179.253.95.154
-  port: 2053
-  uuid: 786a8581-f9a3-4511-826f-8de315de4e52
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: streamlive.portal-guard.com
-- name: 'ARISTA #3'
-  type: vless
   server: 179.253.95.172
   port: 2053
   uuid: f1e1ac72-7611-4438-acd3-e33454773620
@@ -88,7 +75,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: firefox
   servername: streamlive.portal-guard.com
-- name: 'ARISTA #4'
+- name: 'ARISTA #3'
   type: vless
   server: 179.253.95.160
   port: 2053
@@ -99,9 +86,22 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: firefox
   servername: streamlive.portal-guard.com
-- name: 'T.ME: @aristapanel #5'
+- name: 'T.ME: @aristapanel #4'
   type: vless
   server: 179.253.95.106
+  port: 2053
+  uuid: 786a8581-f9a3-4511-826f-8de315de4e52
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: firefox
+  servername: streamlive.portal-guard.com
+- name: 'T.ME: @aristapanel #5'
+  type: vless
+  server: 179.253.95.154
   port: 2053
   uuid: 786a8581-f9a3-4511-826f-8de315de4e52
   network: xhttp
@@ -229,7 +229,7 @@ proxy-groups:
   - 'T.ME: @aristapanel #1'
   - 'ARISTA #2'
   - 'ARISTA #3'
-  - 'ARISTA #4'
+  - 'T.ME: @aristapanel #4'
   - 'T.ME: @aristapanel #5'
   - 'T.ME: @aristapanel #6'
   - 'T.ME: @aristapanel #7'

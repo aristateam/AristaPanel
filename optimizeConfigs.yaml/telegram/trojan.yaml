@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-29 00:41:11
-# Count: 10
+# Updated: 2026-12-29 01:12:29
+# Count: 11
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,42 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
+  server: eu1.px.enzonic.com
+  port: 21402
+  password: CiK7coMJSTGbfhRFYJGCDJQM
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: eu1.px.enzonic.com
+  alpn:
+  - h2
+  - http/1.1
+- name: 'ARISTA #2'
+  type: trojan
+  server: be1.vpnjantit.com
+  port: 8443
+  password: hgjkkjk66-vpnjantit.com
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: be1.vpnjantit.com
+- name: 'ARISTA #3'
+  type: trojan
+  server: 43.200.1.210
+  port: 443
+  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 43.200.1.210
+- name: 'ARISTA #4'
+  type: trojan
   server: 188.114.97.6
   port: 443
   password: humanity
@@ -65,43 +101,48 @@ proxies:
     path: //assignment
     headers:
       Host: www.ignitelimit.com
-- name: 'ARISTA #2'
-  type: trojan
-  server: eu1.px.enzonic.com
-  port: 21402
-  password: CiK7coMJSTGbfhRFYJGCDJQM
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: eu1.px.enzonic.com
-  alpn:
-  - h2
-  - http/1.1
-- name: 'ARISTA #3'
-  type: trojan
-  server: be1.vpnjantit.com
-  port: 8443
-  password: hgjkkjk66-vpnjantit.com
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: be1.vpnjantit.com
-- name: 'ARISTA #4'
-  type: trojan
-  server: 47.250.84.25
-  port: 443
-  password: 5931134d1cde66bf83a54acdfebe7ab2
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 47.250.84.25
 - name: 'ARISTA #5'
+  type: trojan
+  server: 188.114.97.6
+  port: 443
+  password: humanity
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 188.114.97.6
+  alpn:
+  - http/1.1
+- name: 'ARISTA #6'
+  type: trojan
+  server: 104.18.35.86
+  port: 443
+  password: humanity
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.18.35.86
+  alpn:
+  - http/1.1
+- name: 'ARISTA #7'
+  type: trojan
+  server: www.wto.org
+  port: 8443
+  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: jiangjc.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: jiangjc.pages.dev
+- name: 'ARISTA #8'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -118,69 +159,52 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'ARISTA #6'
-  type: trojan
-  server: node-nl-1.v2sv.top
-  port: 8443
-  password: nodes-d18a284b
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: node-nl-1.v2sv.top
-- name: 'ARISTA #7'
-  type: trojan
-  server: 43.200.1.210
-  port: 443
-  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 43.200.1.210
-- name: 'ARISTA #8'
-  type: trojan
-  server: 188.114.97.6
-  port: 443
-  password: humanity
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 188.114.97.6
-  alpn:
-  - http/1.1
 - name: 'ARISTA #9'
   type: trojan
-  server: 104.18.35.86
+  server: ipfast.kingmna.com
   port: 443
-  password: humanity
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 104.18.35.86
-  alpn:
-  - http/1.1
-- name: 'ARISTA #10'
-  type: trojan
-  server: www.wto.org
-  port: 8443
-  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
+  password: Z-jckziI1rW4yrUMorrv0Q
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: jiangjc.pages.dev
+  servername: cdn.akamai.steamstatic.com
   ws-opts:
-    path: /
+    path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
     headers:
-      Host: jiangjc.pages.dev
+      Host: loosnsj5aboijji.global.ssl.fastly.net
+- name: 'ARISTA #10'
+  type: trojan
+  server: 188.42.145.180
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: edge
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'ARISTA #11'
+  type: trojan
+  server: 188.114.97.6
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.pleadcourt.org
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -200,6 +224,7 @@ proxy-groups:
   - 'ARISTA #8'
   - 'ARISTA #9'
   - 'ARISTA #10'
+  - 'ARISTA #11'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
