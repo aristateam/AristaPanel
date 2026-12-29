@@ -578,7 +578,7 @@ jobs:
                           raise SystemExit(f"Missing or empty converted Security output: {path}")
 
                   json_text = json_path.read_text(encoding="utf-8")
-                  json_text = re.sub(r"(?m)^\\s*//.*?$", "", json_text)
+                  json_text = re.sub(r"(?m)^\s*//.*?$", "", json_text)
                   try:
                       json_data = json.loads(json_text)
                   except Exception as exc:
@@ -604,7 +604,7 @@ jobs:
                       raise SystemExit(f"Missing or empty converted Security aggregate: {path}")
                   if path.suffix == "":
                       if path.parent.parent.name == "Security.json":
-                          data = json.loads(re.sub(r"(?m)^\\s*//.*?$", "", path.read_text(encoding="utf-8")))
+                          data = json.loads(re.sub(r"(?m)^\s*//.*?$", "", path.read_text(encoding="utf-8")))
                           if not isinstance(data, dict) or not isinstance(data.get("outbounds"), list):
                               raise SystemExit(f"Invalid Sing-box aggregate: {path}")
                       else:
