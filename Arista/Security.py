@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Filter insecure proxy links and write the secure set to Security.txt."""
+"""Filter insecure proxy links into a configs.txt-compatible directory tree."""
 import base64
 import json
 import re
@@ -8,8 +8,9 @@ from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-INPUT_FILE = ROOT / "configs.txt" / "combined" / "ALL" / "ALL.txt"
-OUTPUT_FILE = ROOT / "Security.txt"
+INPUT_ROOT = ROOT / "configs.txt"
+OUTPUT_ROOT = ROOT / "Security"
+SOURCE_GROUPS = ("combined", "github", "telegram")
 
 SS_CIPHERS = {
     "aes-128-gcm", "aes-192-gcm", "aes-256-gcm",
@@ -142,8 +143,8 @@ def read_config_lines(path):
     return lines
 
 
-def generate_security_file():
-    configs = read_config_lines(INPUT_FILE)
+def write_output(path, group, protocol, configs):
+    path.parent.mkdir(parents=True, exist_ok=True)
     secure = []
     seen = set()
     for config in configs:
@@ -153,18 +154,66 @@ def generate_security_file():
 
     timestamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S %Z")
     header = [
-        "# ARISTA - SECURE CONFIGURATIONS",
+        f"# ARISTA - SECURITY - {group.upper()} - {protocol.upper()}",
         f"# Updated: {timestamp}",
         f"# Count: {len(secure)}",
         "",
     ]
-    OUTPUT_FILE.write_text("\n".join(header + secure) + "\n", encoding="utf-8")
+    path.write_text("\\n".join(header + secure) + "\\n", encoding="utf-8")
+    return len(configs), len(secure)
+
+
+def generate_security_outputs():
+    total_input = 0
+    total_secure = 0
+    generated_files = 0
+
+    for group in SOURCE_GROUPS:
+        source_dir = INPUT_ROOT / group
+        output_dir = OUTPUT_ROOT / group
+        if not source_dir.is_dir():
+            raise FileNotFoundError(f"Source group not found: {source_dir}")
+
+        group_configs = []
+        protocol_files = sorted(source_dir.glob("*.txt"))
+        if not protocol_files:
+            raise FileNotFoundError(f"No protocol TXT files found in: {source_dir}")
+
+        for source_file in protocol_files:
+            configs = read_config_lines(source_file)
+            input_count, secure_count = write_output(
+                output_dir / source_file.name,
+                group,
+                source_file.stem,
+                configs,
+            )
+            group_configs.extend(configs)
+            total_input += input_count
+            total_secure += secure_count
+            generated_files += 1
+            print(
+                f"{group}/{source_file.name}: "
+                f"{secure_count} secure, {input_count - secure_count} filtered."
+            )
+
+        all_input, all_secure = write_output(
+            output_dir / "ALL" / "ALL.txt",
+            group,
+            "all",
+            group_configs,
+        )
+        generated_files += 1
+        print(
+            f"{group}/ALL/ALL.txt: "
+            f"{all_secure} secure, {all_input - all_secure} filtered."
+        )
+
     print(
-        f"Security filter completed: {len(secure)} secure, "
-        f"{len(configs) - len(secure)} filtered, {len(configs)} total."
+        f"Security filter completed: {total_secure} secure, "
+        f"{total_input - total_secure} filtered, {total_input} total "
+        f"across {generated_files} output files."
     )
-    print(f"Output: {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":
-    generate_security_file()
+    generate_security_outputs()
