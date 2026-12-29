@@ -159,7 +159,7 @@ def write_output(path, group, protocol, configs):
         f"# Count: {len(secure)}",
         "",
     ]
-    path.write_text("\\n".join(header + secure) + "\\n", encoding="utf-8")
+    path.write_text("\n".join(header + secure) + "\n", encoding="utf-8")
     return len(configs), len(secure)
 
 
