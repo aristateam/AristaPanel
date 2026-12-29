@@ -1,11 +1,127 @@
-name: ARISTA - SECURITY - TELEGRAM - TROJAN
-updated: 2026-12-29 08:37:20 UTC
-count: 7
-configs:
-- trojan://UX82473651@45.135.228.80:443?sni=faithful-lemming.otter826.click&type=tcp&fp=chrome#ARISTA
-- trojan://humanity@188.114.97.6:443?path=%2Fassignment&security=tls&alpn=http%2F1.1&insecure=0&host=www.trusteeforward.com&fp=chrome&ech=cloudflare-ech.com%2Budp%3A%2F%2F1.1.1.1&type=ws&allowInsecure=0&sni=www.trusteeforward.com#ARISTA
-- trojan://22705007-a023-4356-a056-19b2817e44f8@begof-qua3.shsshbssvsb.workers.dev:443?path=%2Fstream%2FDEVCOP%2F19b2817e44f8%2Floc-0%3Fed%3D2048&security=tls&insecure=0&host=begof-qua3.shsshbssvsb.workers.dev&fp=safari&type=ws&allowInsecure=0&sni=begof-qua3.shsshbssvsb.workers.dev#ARISTA
-- trojan://humanity@188.114.97.6:443?path=%2F%2Fassignment&security=tls&alpn=http%2F1.1&fm=%7B%22tcp%22%3A%5B%7B%22type%22%3A%22fragment%22%2C%22settings%22%3A%7B%22packets%22%3A%22tlshello%22%2C%22lengths%22%3A%5B%220%22%2C%22104%22%5D%7D%7D%5D%7D&insecure=0&host=www.ignitelimit.com&type=ws&allowInsecure=0&sni=www.ignitelimit.com#ARISTA
-- trojan://humanity@172.67.180.92:443?security=tls&sni=www.multiplydose.com&type=ws&host=www.multiplydose.com&path=%2Fassignment#ARISTA
-- trojan://fdfb104d626142aa978368804a6d4032@node-ca.connectsuite.org:53581?security=tls&alpn=h2%2Chttp%2F1.1&headerType=none&fp=chrome&type=tcp#ARISTA
-- trojan://hgjkkjk66-vpnjantit.com@be1.vpnjantit.com:8443?security=tls&sni=be1.vpnjantit.com&type=tcp&headerType=none#ARISTA
+# TELEGRAM - TROJAN - ALL
+# Updated: 2026-12-29 09:22:12
+# Count: 3
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+  - 178.22.122.100
+  - 185.51.200.2
+  - 10.202.10.202
+  nameserver:
+  - https://dns.shecan.ir/dns-query
+  - https://dns.403.online/dns-query
+  - https://dns.begzar.ir/dns-query
+  - tls://dns.shecan.ir
+  - tls://dns.403.online
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  - tls://1.1.1.1
+  - tls://8.8.8.8
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: true
+  sniff:
+    TLS:
+      ports:
+      - 443
+      - 8443
+    HTTP:
+      ports:
+      - 80
+      - 8080
+      - 8880
+    QUIC:
+      ports:
+      - 443
+      - 8443
+rules:
+- MATCH,🎯 ARISTA CORE
+proxies:
+- name: 'ARISTA #1'
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  password: UX82473651
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: faithful-lemming.otter826.click
+  client-fingerprint: chrome
+- name: 'ARISTA #2'
+  type: trojan
+  server: 188.114.97.6
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.ignitelimit.com
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: //assignment
+    headers:
+      Host: www.ignitelimit.com
+- name: 'ARISTA #3'
+  type: trojan
+  server: node-ca.connectsuite.org
+  port: 53581
+  password: fdfb104d626142aa978368804a6d4032
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: node-ca.connectsuite.org
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  - http/1.1
+proxy-groups:
+- name: 🚀 ARISTA LOW LATENCY
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 50
+  lazy: true
+  timeout: 3000
+  proxies: &id001
+  - 'ARISTA #1'
+  - 'ARISTA #2'
+  - 'ARISTA #3'
+- name: 🎬 ARISTA STREAM
+  type: fallback
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  lazy: true
+  proxies: *id001
+- name: ⚖️ ARISTA BALANCE
+  type: load-balance
+  strategy: consistent-hashing
+  url: http://www.gstatic.com/generate_204
+  interval: 300
+  lazy: true
+  proxies: *id001
+- name: 🎯 ARISTA CORE
+  type: select
+  proxies:
+  - 🚀 ARISTA LOW LATENCY
+  - 🎬 ARISTA STREAM
+  - ⚖️ ARISTA BALANCE
+  - DIRECT
+  - REJECT
