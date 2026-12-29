@@ -433,26 +433,38 @@ jobs:
       - name: Generate secure configurations
         run: python Arista/Security.py
 
-      - name: Validate Security.txt output
+      - name: Validate Security directory outputs
         run: |
           python - <<'PY'
           from pathlib import Path
 
-          output = Path("Security.txt")
-          if not output.is_file() or not output.stat().st_size:
-              raise SystemExit("Security.txt was not generated or is empty.")
+          groups = ("combined", "github", "telegram")
+          checked = 0
 
-          lines = output.read_text(encoding="utf-8").splitlines()
-          count_line = next((line for line in lines if line.startswith("# Count: ")), None)
-          if count_line is None:
-              raise SystemExit("Security.txt is missing its count header.")
+          def validate(path):
+              if not path.is_file() or not path.stat().st_size:
+                  raise SystemExit(f"Missing or empty security output: {path}")
+              lines = path.read_text(encoding="utf-8").splitlines()
+              count_line = next((line for line in lines if line.startswith("# Count: ")), None)
+              if count_line is None:
+                  raise SystemExit(f"Missing count header: {path}")
+              actual = sum(1 for line in lines if line.strip() and not line.startswith("#"))
+              expected = int(count_line.split(":", 1)[1].strip())
+              if actual != expected:
+                  raise SystemExit(f"Count mismatch in {path}: header={expected}, actual={actual}")
 
-          actual = sum(1 for line in lines if line.strip() and not line.startswith("#"))
-          expected = int(count_line.split(":", 1)[1].strip())
-          if actual != expected:
-              raise SystemExit(f"Security.txt count mismatch: header={expected}, actual={actual}")
+          for group in groups:
+              source_dir = Path("configs.txt") / group
+              output_dir = Path("Security") / group
+              for source in sorted(source_dir.glob("*.txt")):
+                  validate(output_dir / source.name)
+                  checked += 1
+              validate(output_dir / "ALL" / "ALL.txt")
+              checked += 1
 
-          print(f"Security.txt validation passed: {actual} configurations.")
+          if checked == 0:
+              raise SystemExit("No security outputs were validated.")
+          print(f"Security directory validation passed: {checked} files.")
           PY
 
       - name: Validate combined TXT paths
