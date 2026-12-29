@@ -1,5 +1,5 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-29 13:44:04
+# Updated: 2026-12-29 14:25:32
 # Count: 6
 
 mixed-port: 7890
@@ -50,37 +50,6 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: proxy.csctvawtfagent.com
-  port: 443
-  password: SvCfTrojanbcdd0a945ddc
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: proxy.csctvawtfagent.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /trojan-cf
-    headers:
-      Host: proxy.csctvawtfagent.com
-- name: 'ARISTA #2'
-  type: trojan
-  server: proxy.csctvawtfagent.com
-  port: 443
-  password: SvCfTrojanbcdd0a945ddc
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: proxy.csctvawtfagent.com
-  ws-opts:
-    path: /trojan-cf
-    headers:
-      Host: proxy.csctvawtfagent.com
-- name: 'ARISTA #3'
-  type: trojan
   server: 188.114.97.6
   port: 443
   password: humanity
@@ -96,32 +65,53 @@ proxies:
     path: //assignment
     headers:
       Host: www.ignitelimit.com
+- name: 'ARISTA #2'
+  type: trojan
+  server: proxy.csctvawtfagent.com
+  port: 443
+  password: SvCfTrojanbcdd0a945ddc
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: proxy.csctvawtfagent.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /trojan-cf
+    headers:
+      Host: proxy.csctvawtfagent.com
+- name: 'ARISTA #3'
+  type: trojan
+  server: proxy.csctvawtfagent.com
+  port: 443
+  password: SvCfTrojanbcdd0a945ddc
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: proxy.csctvawtfagent.com
+  ws-opts:
+    path: /trojan-cf
+    headers:
+      Host: proxy.csctvawtfagent.com
 - name: 'ARISTA #4'
   type: trojan
-  server: 43.200.1.210
+  server: 172.67.180.92
   port: 443
-  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
-  network: tcp
+  password: humanity
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 43.200.1.210
+  servername: www.multiplydose.com
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.multiplydose.com
 - name: 'ARISTA #5'
-  type: trojan
-  server: eu1.px.enzonic.com
-  port: 21402
-  password: CiK7coMJSTGbfhRFYJGCDJQM
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: eu1.px.enzonic.com
-  alpn:
-  - h2
-  - http/1.1
-- name: 'ARISTA #6'
   type: trojan
   server: 45.135.228.80
   port: 443
@@ -133,6 +123,17 @@ proxies:
   tcp-fast-open: true
   servername: faithful-lemming.otter826.click
   client-fingerprint: chrome
+- name: 'ARISTA #6'
+  type: trojan
+  server: 43.200.1.210
+  port: 443
+  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 43.200.1.210
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
