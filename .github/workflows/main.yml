@@ -566,7 +566,6 @@ jobs:
           import yaml
 
           groups = ("combined", "github", "telegram")
-          protocols = sorted(path.stem for path in (Path("configs.txt") / "combined").glob("*.txt"))
           checked = 0
 
           for group in groups:
@@ -604,7 +603,7 @@ jobs:
                   if not path.is_file() or not path.stat().st_size:
                       raise SystemExit(f"Missing or empty converted Security aggregate: {path}")
                   if path.suffix == "":
-                      if path.parent.name == "Security.json":
+                      if path.parent.parent.name == "Security.json":
                           data = json.loads(re.sub(r"(?m)^\\s*//.*?$", "", path.read_text(encoding="utf-8")))
                           if not isinstance(data, dict) or not isinstance(data.get("outbounds"), list):
                               raise SystemExit(f"Invalid Sing-box aggregate: {path}")
