@@ -1,6 +1,6 @@
 # COMBINED - Port 2087
-# Updated: 2026-12-29 00:06:25
-# Count: 15
+# Updated: 2026-12-29 00:40:57
+# Count: 14
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,19 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 756adb20-33b5-44a0-597f-72e66ccebebd
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'ARISTA #2'
+  type: vless
   server: 87.120.92.186
   port: 2087
   uuid: 9acefc01-f649-42f8-a09e-9d62414f140b
@@ -62,19 +75,6 @@ proxies:
   reality-opts:
     public-key: mbi4BZAuiq_L6pfhG2xxWmtosq0Z1Pzf18fvNSWKMxY
     short-id: "3258252d44113e23"
-- name: 'ARISTA #2'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 756adb20-33b5-44a0-597f-72e66ccebebd
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
 - name: 'T.ME: @aristapanel #3'
   type: vless
   server: 5.231.240.131
@@ -232,17 +232,6 @@ proxies:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
 - name: 'T.ME: @aristapanel #14'
   type: trojan
-  server: 86.38.247.109
-  port: 2087
-  password: sshs8_6481354771
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ul-singapore1.09vpn.com
-- name: 'T.ME: @aristapanel #15'
-  type: trojan
   server: waysi.waysi6688.workers.dev
   port: 2087
   password: "eabf1999fefbb7d2"
@@ -282,7 +271,6 @@ proxy-groups:
   - 'T.ME: @aristapanel #12'
   - 'T.ME: @aristapanel #13'
   - 'T.ME: @aristapanel #14'
-  - 'T.ME: @aristapanel #15'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
