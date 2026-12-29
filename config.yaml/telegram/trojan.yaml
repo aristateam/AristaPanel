@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-29 01:12:18
-# Count: 11
+# Updated: 2026-12-29 01:40:58
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,23 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
+  server: 159.69.25.32
+  port: 2053
+  password: 790c6741-ea40-4af2-99e5-8eaf193d8acc
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
+    headers:
+      Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+- name: 'ARISTA #2'
+  type: trojan
   server: eu1.px.enzonic.com
   port: 21402
   password: CiK7coMJSTGbfhRFYJGCDJQM
@@ -62,29 +79,7 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 'ARISTA #2'
-  type: trojan
-  server: be1.vpnjantit.com
-  port: 8443
-  password: hgjkkjk66-vpnjantit.com
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: be1.vpnjantit.com
 - name: 'ARISTA #3'
-  type: trojan
-  server: 43.200.1.210
-  port: 443
-  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 43.200.1.210
-- name: 'ARISTA #4'
   type: trojan
   server: 188.114.97.6
   port: 443
@@ -101,6 +96,21 @@ proxies:
     path: //assignment
     headers:
       Host: www.ignitelimit.com
+- name: 'ARISTA #4'
+  type: trojan
+  server: www.wto.org
+  port: 8443
+  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: jiangjc.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: jiangjc.pages.dev
 - name: 'ARISTA #5'
   type: trojan
   server: 188.114.97.6
@@ -129,82 +139,15 @@ proxies:
   - http/1.1
 - name: 'ARISTA #7'
   type: trojan
-  server: www.wto.org
+  server: be1.vpnjantit.com
   port: 8443
-  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
-  network: ws
+  password: hgjkkjk66-vpnjantit.com
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: jiangjc.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: jiangjc.pages.dev
-- name: 'ARISTA #8'
-  type: trojan
-  server: 159.69.25.32
-  port: 2053
-  password: 790c6741-ea40-4af2-99e5-8eaf193d8acc
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
-    headers:
-      Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'ARISTA #9'
-  type: trojan
-  server: ipfast.kingmna.com
-  port: 443
-  password: Z-jckziI1rW4yrUMorrv0Q
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: cdn.akamai.steamstatic.com
-  ws-opts:
-    path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
-    headers:
-      Host: loosnsj5aboijji.global.ssl.fastly.net
-- name: 'ARISTA #10'
-  type: trojan
-  server: 188.42.145.180
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: edge
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'ARISTA #11'
-  type: trojan
-  server: 188.114.97.6
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
+  servername: be1.vpnjantit.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -221,10 +164,6 @@ proxy-groups:
   - 'ARISTA #5'
   - 'ARISTA #6'
   - 'ARISTA #7'
-  - 'ARISTA #8'
-  - 'ARISTA #9'
-  - 'ARISTA #10'
-  - 'ARISTA #11'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
