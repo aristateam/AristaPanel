@@ -340,7 +340,7 @@ class GitHubConfigExtractor:
 
         return False
 
-    def tag_config(self, config, tag="@aristapanel"):
+    def tag_config(self, config, tag="#@aristapanel"):
         if isinstance(config, dict):
             config = dict(config)
             config['ps'] = tag
@@ -382,7 +382,7 @@ class GitHubConfigExtractor:
 
         base = config_str.split('#', 1)[0]
 
-        return f"{base}#{tag}"
+        return f"{base}#{tag.lstrip(chr(35))}"
 
     def normalize_config(self, config):
         if isinstance(config, dict):
