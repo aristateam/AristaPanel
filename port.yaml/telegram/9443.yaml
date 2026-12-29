@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-29 14:41:56
-# Count: 1
+# Updated: 2026-12-29 15:09:50
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -63,6 +63,36 @@ proxies:
   reality-opts:
     public-key: z3RLIQX-j_dCv4yBY0nKm5Kg0HQ5vaJ4PnnH9z7WME4
     short-id: "24ac30913687cca6"
+- name: 'ARISTA #2'
+  type: vless
+  server: 108.165.164.112
+  port: 9443
+  uuid: ef8ced2d-38a2-456a-95bc-a4b4ffebf097
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: z3RLIQX-j_dCv4yBY0nKm5Kg0HQ5vaJ4PnnH9z7WME4
+    short-id: "24ac30913687cca6"
+- name: 'ARISTA #3'
+  type: vless
+  server: 108.165.164.112
+  port: 9443
+  uuid: ef8ced2d-38a2-456a-95bc-a4b4ffebf097
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: z3RLIQX-j_dCv4yBY0nKm5Kg0HQ5vaJ4PnnH9z7WME4
+    short-id: "24ac30913687cca6"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -73,6 +103,8 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
+  - 'ARISTA #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
