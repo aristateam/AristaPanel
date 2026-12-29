@@ -568,9 +568,10 @@ jobs:
           groups = ("combined", "github", "telegram")
           checked = 0
 
+          security_protocols = ("vless", "vmess", "trojan", "ss", "hysteria2")
+
           for group in groups:
-              source_protocols = sorted(path.stem for path in (Path("configs.txt") / group).glob("*.txt"))
-              for protocol in source_protocols:
+              for protocol in security_protocols:
                   json_path = Path("Security.json") / group / f"{protocol}.json"
                   yaml_path = Path("Security.yaml") / group / f"{protocol}.yaml"
                   for path in (json_path, yaml_path):
