@@ -57,19 +57,20 @@ def _server_address(config):
     base = value.split("#", 1)[0]
     try:
         parsed = urlsplit(base)
-        if parsed.hostname:
-            return parsed.hostname.strip("[]")
-
-        # Legacy Shadowsocks links may contain the entire method/password@host
-        # payload in base64 rather than an authority visible to urlsplit().
         if parsed.scheme.lower() == "ss":
+            # SIP002 links expose the server after @; legacy links encode the
+            # complete method:password@server:port payload as base64.
+            if "@" in base.split("://", 1)[1]:
+                return parsed.hostname.strip("[]") if parsed.hostname else ""
             payload = base.split("://", 1)[1]
-            payload = payload.rsplit("@", 1)[0] if "@" in payload else payload
             payload += "=" * (-len(payload) % 4)
             decoded = base64.urlsafe_b64decode(payload).decode("utf-8")
             if "@" in decoded:
                 authority = decoded.rsplit("@", 1)[1]
                 return urlsplit("ss://" + authority).hostname or ""
+            return ""
+        if parsed.hostname:
+            return parsed.hostname.strip("[]")
     except (ValueError, TypeError, UnicodeDecodeError):
         return ""
     return ""
