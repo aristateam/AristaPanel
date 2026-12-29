@@ -8,7 +8,8 @@ const CONFIG_SOURCES = {
   BOTH: "both"
 };
 
-telegram: {
+const CONFIG_URLS = {
+  telegram: {
     vless: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/telegram/vless.txt",
     vmess: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/telegram/vmess.txt",
     ss: "https://github.com/aristateam/AristaPanel/raw/refs/heads/main/configs.txt/telegram/ss.txt",
