@@ -340,7 +340,7 @@ class GitHubConfigExtractor:
 
         return False
 
-    def tag_config(self, config, tag="T.ME: @aristapanel"):
+    def tag_config(self, config, tag="@aristapanel"):
         if isinstance(config, dict):
             config = dict(config)
             config['ps'] = tag
