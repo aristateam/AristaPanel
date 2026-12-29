@@ -183,7 +183,11 @@ def generate_security_outputs():
             raise FileNotFoundError(f"Source group not found: {source_dir}")
 
         group_configs = []
-        protocol_files = sorted(source_dir.glob("*.txt"))
+        allowed_protocols = {"vless", "vmess", "trojan", "ss", "hysteria2"}
+        protocol_files = sorted(
+            path for path in source_dir.glob("*.txt")
+            if path.stem.lower() in allowed_protocols
+        )
         if not protocol_files:
             raise FileNotFoundError(f"No protocol TXT files found in {source_dir}")
 
