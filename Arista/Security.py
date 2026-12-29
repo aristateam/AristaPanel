@@ -5,11 +5,18 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
+import shutil
+import yaml
 from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 INPUT_ROOT = ROOT / "configs.txt"
-OUTPUT_ROOT = ROOT / "Security"
+OUTPUT_ROOTS = {
+    "txt": ROOT / "Security.txt",
+    "json": ROOT / "Security.json",
+    "yaml": ROOT / "Security.yaml",
+}
+LEGACY_OUTPUT_ROOT = ROOT / "Security"
 SOURCE_GROUPS = ("combined", "github", "telegram")
 
 SS_CIPHERS = {
@@ -143,8 +150,7 @@ def read_config_lines(path):
     return lines
 
 
-def write_output(path, group, protocol, configs):
-    path.parent.mkdir(parents=True, exist_ok=True)
+def write_output(group, protocol, configs, timestamp):
     secure = []
     seen = set()
     for config in configs:
@@ -152,14 +158,36 @@ def write_output(path, group, protocol, configs):
             seen.add(config)
             secure.append(config)
 
-    timestamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S %Z")
+    metadata = {
+        "name": f"ARISTA - SECURITY - {group.upper()} - {protocol.upper()}",
+        "updated": timestamp,
+        "count": len(secure),
+        "configs": secure,
+    }
+
+    txt_path = OUTPUT_ROOTS["txt"] / group / f"{protocol}.txt"
+    txt_path.parent.mkdir(parents=True, exist_ok=True)
     header = [
         f"# ARISTA - SECURITY - {group.upper()} - {protocol.upper()}",
         f"# Updated: {timestamp}",
         f"# Count: {len(secure)}",
         "",
     ]
-    path.write_text("\n".join(header + secure) + "\n", encoding="utf-8")
+    txt_path.write_text("\n".join(header + secure) + "\n", encoding="utf-8")
+
+    json_path = OUTPUT_ROOTS["json"] / group / f"{protocol}.json"
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(
+        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    yaml_path = OUTPUT_ROOTS["yaml"] / group / f"{protocol}.yaml"
+    yaml_path.parent.mkdir(parents=True, exist_ok=True)
+    yaml_path.write_text(
+        yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False, default_flow_style=False),
+        encoding="utf-8",
+    )
     return len(configs), len(secure)
 
 
@@ -167,10 +195,16 @@ def generate_security_outputs():
     total_input = 0
     total_secure = 0
     generated_files = 0
+    timestamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S %Z")
+
+    # Remove only the previous Security directory layout; all source and
+    # unrelated project outputs remain untouched.
+    shutil.rmtree(LEGACY_OUTPUT_ROOT, ignore_errors=True)
+    for output_root in OUTPUT_ROOTS.values():
+        output_root.mkdir(parents=True, exist_ok=True)
 
     for group in SOURCE_GROUPS:
         source_dir = INPUT_ROOT / group
-        output_dir = OUTPUT_ROOT / group
         if not source_dir.is_dir():
             raise FileNotFoundError(f"Source group not found: {source_dir}")
 
@@ -181,37 +215,76 @@ def generate_security_outputs():
 
         for source_file in protocol_files:
             configs = read_config_lines(source_file)
+            protocol = source_file.stem
             input_count, secure_count = write_output(
-                output_dir / source_file.name,
                 group,
-                source_file.stem,
+                protocol,
                 configs,
+                timestamp,
             )
             group_configs.extend(configs)
             total_input += input_count
             total_secure += secure_count
-            generated_files += 1
+            generated_files += 3
             print(
-                f"{group}/{source_file.name}: "
-                f"{secure_count} secure, {input_count - secure_count} filtered."
+                f"{group}/{protocol}: "
+                f"{secure_count} secure, {input_count - secure_count} filtered "
+                f"(TXT/JSON/YAML)."
             )
 
         all_input, all_secure = write_output(
-            output_dir / "ALL" / "ALL.txt",
             group,
-            "all",
+            "ALL/ALL",
             group_configs,
+            timestamp,
         )
-        generated_files += 1
+        # The aggregate is stored under the same ALL/ALL.ext convention used
+        # by the other project output trees.
+        for extension, output_root in OUTPUT_ROOTS.items():
+            generated = output_root / group / "ALL" / f"ALL.{extension}"
+            if extension == "txt":
+                header = [
+                    f"# ARISTA - SECURITY - {group.upper()} - ALL",
+                    f"# Updated: {timestamp}",
+                    f"# Count: {all_secure}",
+                    "",
+                ]
+                filtered = []
+                seen = set()
+                for config in group_configs:
+                    if is_secure_config(config) and config not in seen:
+                        seen.add(config)
+                        filtered.append(config)
+                generated.write_text("\n".join(header + filtered) + "\n", encoding="utf-8")
+            else:
+                filtered = []
+                seen = set()
+                for config in group_configs:
+                    if is_secure_config(config) and config not in seen:
+                        seen.add(config)
+                        filtered.append(config)
+                metadata = {
+                    "name": f"ARISTA - SECURITY - {group.upper()} - ALL",
+                    "updated": timestamp,
+                    "count": len(filtered),
+                    "configs": filtered,
+                }
+                if extension == "json":
+                    generated.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                else:
+                    generated.write_text(yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False, default_flow_style=False), encoding="utf-8")
+
+        generated_files += 3
         print(
-            f"{group}/ALL/ALL.txt: "
-            f"{all_secure} secure, {all_input - all_secure} filtered."
+            f"{group}/ALL/ALL: "
+            f"{all_secure} secure, {all_input - all_secure} filtered "
+            f"(TXT/JSON/YAML)."
         )
 
     print(
         f"Security filter completed: {total_secure} secure, "
         f"{total_input - total_secure} filtered, {total_input} total "
-        f"across {generated_files} output files."
+        f"across {generated_files} output files in three formats."
     )
 
 
