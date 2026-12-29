@@ -484,7 +484,7 @@ jobs:
                       checked += 1
 
               for folder, extension in formats.values():
-                  validate(Path(folder) / group / "ALL" / f"ALL{extension}", extension)
+                  validate(Path(folder) / group / "ALL", extension)
                   checked += 1
 
           if checked == 0:
@@ -533,7 +533,7 @@ jobs:
                   if not os.path.isfile(filepath):
                       print(f"::error::Missing SmartConfigMixer output: {filepath}")
                       sys.exit(1)
-              all_filepath = os.path.join(source_dir, "ALL", "ALL.txt")
+              all_filepath = os.path.join(source_dir, "ALL")
               if not os.path.isfile(all_filepath):
                   print(f"::error::Missing SmartConfigMixer aggregate: {all_filepath}")
                   sys.exit(1)
@@ -606,7 +606,7 @@ jobs:
                       if not os.path.isfile(filepath):
                           print(f"::error::Missing converted output: {filepath}")
                           sys.exit(1)
-                  all_filepath = os.path.join(source_dir, "ALL", f"ALL{extension}")
+                  all_filepath = os.path.join(source_dir, "ALL")
                   if not os.path.isfile(all_filepath):
                       print(f"::error::Missing converted aggregate: {all_filepath}")
                       sys.exit(1)
