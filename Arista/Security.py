@@ -232,16 +232,26 @@ def generate_security_outputs():
                 f"(TXT/JSON/YAML)."
             )
 
-        all_input, all_secure = write_output(
-            group,
-            "ALL/ALL",
-            group_configs,
-            timestamp,
-        )
-        # The aggregate is stored under the same ALL/ALL.ext convention used
-        # by the other project output trees.
+        filtered = []
+        seen = set()
+        for config in group_configs:
+            if is_secure_config(config) and config not in seen:
+                seen.add(config)
+                filtered.append(config)
+        all_input = len(group_configs)
+        all_secure = len(filtered)
+
+        metadata = {
+            "name": f"ARISTA - SECURITY - {group.upper()} - ALL",
+            "updated": timestamp,
+            "count": all_secure,
+            "configs": filtered,
+        }
         for extension, output_root in OUTPUT_ROOTS.items():
-            generated = output_root / group / "ALL" / f"ALL.{extension}"
+            generated = output_root / group / "ALL"
+            if generated.is_dir():
+                shutil.rmtree(generated)
+            generated.parent.mkdir(parents=True, exist_ok=True)
             if extension == "txt":
                 header = [
                     f"# ARISTA - SECURITY - {group.upper()} - ALL",
@@ -249,34 +259,21 @@ def generate_security_outputs():
                     f"# Count: {all_secure}",
                     "",
                 ]
-                filtered = []
-                seen = set()
-                for config in group_configs:
-                    if is_secure_config(config) and config not in seen:
-                        seen.add(config)
-                        filtered.append(config)
                 generated.write_text("\n".join(header + filtered) + "\n", encoding="utf-8")
+            elif extension == "json":
+                generated.write_text(
+                    json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
             else:
-                filtered = []
-                seen = set()
-                for config in group_configs:
-                    if is_secure_config(config) and config not in seen:
-                        seen.add(config)
-                        filtered.append(config)
-                metadata = {
-                    "name": f"ARISTA - SECURITY - {group.upper()} - ALL",
-                    "updated": timestamp,
-                    "count": len(filtered),
-                    "configs": filtered,
-                }
-                if extension == "json":
-                    generated.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-                else:
-                    generated.write_text(yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False, default_flow_style=False), encoding="utf-8")
+                generated.write_text(
+                    yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False, default_flow_style=False),
+                    encoding="utf-8",
+                )
 
         generated_files += 3
         print(
-            f"{group}/ALL/ALL: "
+            f"{group}/ALL: "
             f"{all_secure} secure, {all_input - all_secure} filtered "
             f"(TXT/JSON/YAML)."
         )
