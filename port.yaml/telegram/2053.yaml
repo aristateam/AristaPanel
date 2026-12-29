@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-29 10:35:44
+# Updated: 2026-12-29 11:12:31
 # Count: 6
 
 mixed-port: 7890
@@ -50,18 +50,17 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 213.207.240.56
+  server: 216.24.57.1
   port: 2053
-  uuid: 8916ace0-484e-499d-bbbd-7d68e72e3f23
+  uuid: 27404e59-27c4-2826-77ee-3290b4980f42
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: www.aparat.com
-  reality-opts:
-    public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
-    short-id: "fac9ca37589c58de"
+  alpn:
+  - h2
+  - http/1.1
+  servername: 216.24.57.1
 - name: 'ARISTA #2'
   type: vless
   server: 179.253.95.181
@@ -88,17 +87,18 @@ proxies:
   servername: streamlive.portal-guard.com
 - name: 'ARISTA #4'
   type: vless
-  server: 179.253.95.154
+  server: 213.207.240.56
   port: 2053
-  uuid: 786a8581-f9a3-4511-826f-8de315de4e52
-  network: xhttp
+  uuid: 8916ace0-484e-499d-bbbd-7d68e72e3f23
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
   client-fingerprint: chrome
-  servername: streamlive.portal-guard.com
+  servername: www.aparat.com
+  reality-opts:
+    public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
+    short-id: "fac9ca37589c58de"
 - name: 'ARISTA #5'
   type: vless
   server: 179.253.95.172
