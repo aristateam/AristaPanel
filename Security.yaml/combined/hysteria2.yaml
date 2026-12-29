@@ -1,5 +1,5 @@
 # COMBINED - HYSTERIA2 - ALL
-# Updated: 2026-12-29 19:47:58
+# Updated: 2026-12-29 20:15:28
 # Count: 127
 
 mixed-port: 7890
@@ -48,7 +48,15 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇳🇱nl #1'
+- name: 'arista🇩🇪de #1'
+  type: hysteria2
+  server: 45.132.245.195
+  port: 57733
+  password: f50c6965-df53-46fb-8015-bb7633af6835
+  sni: qq.edgeo.site
+  skip-cert-verify: true
+  fast-open: true
+- name: 'arista🇳🇱nl #2'
   type: hysteria2
   server: 171.22.183.158
   port: 42848
@@ -56,7 +64,7 @@ proxies:
   sni: 171.22.183.158
   skip-cert-verify: true
   fast-open: true
-- name: 'arista🇳🇬ng #2'
+- name: 'arista🇳🇬ng #3'
   type: hysteria2
   server: 103.97.91.17
   port: 2443
@@ -64,20 +72,12 @@ proxies:
   sni: la.freeguard.org
   skip-cert-verify: true
   fast-open: true
-- name: 'arista🇵🇱pl #3'
+- name: 'arista🇵🇱pl #4'
   type: hysteria2
   server: 91.211.27.231
   port: 42848
   password: 04920673-035c-410d-94e4-5b1469d3fb6f
   sni: 91.211.27.231
-  skip-cert-verify: true
-  fast-open: true
-- name: 'arista🇩🇪de #4'
-  type: hysteria2
-  server: 45.132.245.195
-  port: 57733
-  password: f50c6965-df53-46fb-8015-bb7633af6835
-  sni: qq.edgeo.site
   skip-cert-verify: true
   fast-open: true
 - name: 'ARISTA #5'
@@ -1054,27 +1054,17 @@ proxies:
   sni: www.bing.com
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇸🇬sg #124'
+- name: '@aristapanel🇷🇺ru #124'
   type: hysteria2
-  server: 66.42.62.253
+  server: 84.38.185.57
   port: 443
-  password: lcukeQcjj91y5esgo4RzHjczY4Dv4UJy
-  sni: www.cloudflare.com
+  password: "1798670539"
+  sni: nl3.lumacache.com
   skip-cert-verify: true
   fast-open: true
   obfs: salamander
-  obfs-password: DjFbPdJgVUbY3WtH3TgAn6T5Mkxqw6OY
+  obfs-password: 9bb2b3afa0f45b0a269b715272dfddf83fada486866b1d2f
 - name: '@aristapanel🇩🇪de #125'
-  type: hysteria2
-  server: 89.163.239.238
-  port: 443
-  password: capadm541bb988
-  sni: vpn.local
-  skip-cert-verify: true
-  fast-open: true
-  obfs: salamander
-  obfs-password: salamander
-- name: '@aristapanel🇩🇪de #126'
   type: hysteria2
   server: 179.61.138.145
   port: 443
@@ -1084,6 +1074,16 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: Telegram@vpnjey
+- name: '@aristapanel🇷🇺ru #126'
+  type: hysteria2
+  server: 84.38.185.57
+  port: 443
+  password: "1798449136"
+  sni: us3.lumacache.com
+  skip-cert-verify: true
+  fast-open: true
+  obfs: salamander
+  obfs-password: fbc3a41c559ee748addc954c9528734684c2235f486fed5d
 - name: '@aristapanel🇹🇼tw #127'
   type: hysteria2
   server: vpn-tw-002.fastervpn.world
@@ -1101,10 +1101,10 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇳🇱nl #1'
-  - 'arista🇳🇬ng #2'
-  - 'arista🇵🇱pl #3'
-  - 'arista🇩🇪de #4'
+  - 'arista🇩🇪de #1'
+  - 'arista🇳🇱nl #2'
+  - 'arista🇳🇬ng #3'
+  - 'arista🇵🇱pl #4'
   - 'ARISTA #5'
   - '@aristapanel🇷🇺ru #6'
   - '@aristapanel🇨🇭ch #7'
@@ -1224,9 +1224,9 @@ proxy-groups:
   - '@aristapanel🇩🇪de #121'
   - '@aristapanel🇳🇱nl #122'
   - '@aristapanel🇰🇷kr #123'
-  - '@aristapanel🇸🇬sg #124'
+  - '@aristapanel🇷🇺ru #124'
   - '@aristapanel🇩🇪de #125'
-  - '@aristapanel🇩🇪de #126'
+  - '@aristapanel🇷🇺ru #126'
   - '@aristapanel🇹🇼tw #127'
 - name: 🎬 ARISTA STREAM
   type: fallback
