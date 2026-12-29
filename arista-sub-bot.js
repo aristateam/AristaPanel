@@ -125,7 +125,7 @@ function getQuickLink(client) {
 function getFeatureUrl(feature, format, source, protocol = "ALL") {
   if (!["smart", "optimize"].includes(feature) || !isValidFormat(format) || !isValidSource(source) || !FEATURE_PROTOCOLS.includes(protocol)) return null;
   const folder = feature === "smart" ? "SmartConfigMixer" : "optimizeConfigs";
-  const path = protocol === "ALL" ? `${source}/ALL/ALL.${format}` : `${source}/${protocol}.${format}`;
+  const path = protocol === "ALL" ? `${source}/ALL` : `${source}/${protocol}.${format}`;
   return `${CONFIG.GITHUB_RAW}${folder}.${format}/${path}`;
 }
 
