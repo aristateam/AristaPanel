@@ -435,7 +435,23 @@ class ConfigEnricher:
         import base64
         from urllib.parse import quote, unquote
 
-        suffix = f"{flag} {country}"
+        country_code = ''.join(
+            chr(ord(char) - 0x1F1E6 + ord('A'))
+            for char in flag
+            if 0x1F1E6 <= ord(char) <= 0x1F1FF
+        )
+        if len(country_code) != 2:
+            return config
+        country_code = country_code.lower()
+
+        def source_tag(value: str) -> str:
+            value = unquote(str(value or '')).strip().lower()
+            if value.startswith(('@aristapanel', '#@aristapanel', 't.me: @aristapanel')):
+                return '@aristapanel'
+            if value.startswith(('arista', '#arista')):
+                return 'arista'
+            return ''
+
         if config.lower().startswith("vmess://"):
             try:
                 payload = config.split("://", 1)[1].strip()
@@ -443,10 +459,13 @@ class ConfigEnricher:
                 data = json.loads(base64.urlsafe_b64decode(payload).decode("utf-8"))
                 if not isinstance(data, dict):
                     return config
-                old = str(data.get("ps") or "")
-                if old.endswith(suffix):
+                tag = source_tag(data.get("ps"))
+                if not tag:
                     return config
-                data["ps"] = f"{old} {suffix}".strip()
+                new_name = f"{tag}{flag}{country_code}"
+                if data.get("ps") == new_name:
+                    return config
+                data["ps"] = new_name
                 encoded = base64.urlsafe_b64encode(
                     json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
                 ).decode("ascii").rstrip("=")
@@ -455,11 +474,15 @@ class ConfigEnricher:
                 return config
 
         base, sep, fragment = config.partition("#")
-        old = unquote(fragment) if sep else ""
-        if old.endswith(suffix):
+        if not sep:
             return config
-        tag = f"{old} {suffix}".strip()
-        return base + "#" + quote(tag, safe="!()*+,;=:@/?-._~")
+        tag = source_tag(fragment)
+        if not tag:
+            return config
+        new_name = f"{tag}{flag}{country_code}"
+        if unquote(fragment) == new_name:
+            return config
+        return base + "#" + quote(new_name, safe="!()*+,;=:@/?-._~")
 
     def enrich_configs(self, configs: List[str]) -> List[str]:
         if not configs:
