@@ -2,6 +2,7 @@ import base64
 import json
 import os
 import re
+import shutil
 from pathlib import Path
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urlsplit, urlunsplit
 
@@ -505,7 +506,9 @@ def write_outputs(results):
                     if content:
                         content += "\n"
                     if protocol == "ALL":
-                        output_path = root / source / "ALL" / "ALL.txt"
+                        output_path = root / source / "ALL"
+                        if output_path.is_dir():
+                            shutil.rmtree(output_path)
                         output_path.parent.mkdir(parents=True, exist_ok=True)
                     else:
                         output_path = root / source / f"{protocol}.txt"
