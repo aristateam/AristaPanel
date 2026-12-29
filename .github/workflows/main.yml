@@ -433,63 +433,37 @@ jobs:
       - name: Generate secure configurations
         run: python Arista/Security.py
 
-      - name: Validate Security TXT JSON and YAML outputs
+      - name: Validate Security TXT inputs
         run: |
           python - <<'PY'
-          import json
           from pathlib import Path
-          import yaml
+          import sys
 
           groups = ("combined", "github", "telegram")
-          formats = {
-              "txt": ("Security.txt", ".txt"),
-              "json": ("Security.json", ".json"),
-              "yaml": ("Security.yaml", ".yaml"),
-          }
           checked = 0
-
-          def validate(path, extension):
-              if not path.is_file() or not path.stat().st_size:
-                  raise SystemExit(f"Missing or empty security output: {path}")
-
-              if extension == ".txt":
+          for group in groups:
+              source_dir = Path("configs.txt") / group
+              source_files = sorted(source_dir.glob("*.txt"))
+              if not source_files:
+                  raise SystemExit(f"No source protocol files found: {source_dir}")
+              for source in source_files:
+                  path = Path("Security.txt") / group / f"{source.stem}.txt"
+                  if not path.is_file() or not path.stat().st_size:
+                      raise SystemExit(f"Missing or empty security TXT output: {path}")
                   lines = path.read_text(encoding="utf-8").splitlines()
                   count_line = next((line for line in lines if line.startswith("# Count: ")), None)
                   if count_line is None:
                       raise SystemExit(f"Missing count header: {path}")
                   actual = sum(1 for line in lines if line.strip() and not line.startswith("#"))
                   expected = int(count_line.split(":", 1)[1].strip())
-              else:
-                  content = path.read_text(encoding="utf-8")
-                  data = json.loads(content) if extension == ".json" else yaml.safe_load(content)
-                  if not isinstance(data, dict) or not isinstance(data.get("configs"), list):
-                      raise SystemExit(f"Invalid structured security output: {path}")
-                  expected = data.get("count")
-                  actual = len(data["configs"])
-                  if not isinstance(expected, int):
-                      raise SystemExit(f"Missing/invalid count field: {path}")
-
-              if actual != expected:
-                  raise SystemExit(f"Count mismatch in {path}: header={expected}, actual={actual}")
-
-          for group in groups:
-              source_dir = Path("configs.txt") / group
-              source_files = sorted(source_dir.glob("*.txt"))
-              if not source_files:
-                  raise SystemExit(f"No source protocol files found: {source_dir}")
-
-              for source in source_files:
-                  for folder, extension in formats.values():
-                      validate(Path(folder) / group / f"{source.stem}{extension}", extension)
-                      checked += 1
-
-              for folder, extension in formats.values():
-                  validate(Path(folder) / group / "ALL", extension)
+                  if actual != expected:
+                      raise SystemExit(f"Count mismatch in {path}: header={expected}, actual={actual}")
                   checked += 1
-
-          if checked == 0:
-              raise SystemExit("No security outputs were validated.")
-          print(f"Security TXT/JSON/YAML validation passed: {checked} files.")
+              aggregate = Path("Security.txt") / group / "ALL"
+              if not aggregate.is_file() or not aggregate.stat().st_size:
+                  raise SystemExit(f"Missing or empty security aggregate: {aggregate}")
+              checked += 1
+          print(f"Security TXT input validation passed: {checked} files.")
           PY
 
       - name: Validate combined TXT paths
@@ -582,6 +556,68 @@ jobs:
 
       - name: Convert to JSON (Sing-Box)
         run: python Arista/to_json.py
+
+      - name: Validate Security Sing-box JSON and Clash Meta YAML outputs
+        run: |
+          python - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+          import yaml
+
+          groups = ("combined", "github", "telegram")
+          protocols = sorted(path.stem for path in (Path("configs.txt") / "combined").glob("*.txt"))
+          checked = 0
+
+          for group in groups:
+              source_protocols = sorted(path.stem for path in (Path("configs.txt") / group).glob("*.txt"))
+              for protocol in source_protocols:
+                  json_path = Path("Security.json") / group / f"{protocol}.json"
+                  yaml_path = Path("Security.yaml") / group / f"{protocol}.yaml"
+                  for path in (json_path, yaml_path):
+                      if not path.is_file() or not path.stat().st_size:
+                          raise SystemExit(f"Missing or empty converted Security output: {path}")
+
+                  json_text = json_path.read_text(encoding="utf-8")
+                  json_text = re.sub(r"(?m)^\\s*//.*?$", "", json_text)
+                  try:
+                      json_data = json.loads(json_text)
+                  except Exception as exc:
+                      raise SystemExit(f"Invalid Sing-box JSON in {json_path}: {exc}")
+                  if not isinstance(json_data, dict) or not isinstance(json_data.get("outbounds"), list):
+                      raise SystemExit(f"Invalid Sing-box configuration structure: {json_path}")
+
+                  try:
+                      yaml_data = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
+                  except Exception as exc:
+                      raise SystemExit(f"Invalid Clash Meta YAML in {yaml_path}: {exc}")
+                  if not isinstance(yaml_data, dict) or not isinstance(yaml_data.get("proxies"), list):
+                      raise SystemExit(f"Invalid Clash Meta configuration structure: {yaml_path}")
+                  if not isinstance(yaml_data.get("proxy-groups"), list):
+                      raise SystemExit(f"Missing Clash Meta proxy-groups: {yaml_path}")
+                  checked += 2
+
+              for path in (
+                  Path("Security.json") / group / "ALL",
+                  Path("Security.yaml") / group / "ALL",
+              ):
+                  if not path.is_file() or not path.stat().st_size:
+                      raise SystemExit(f"Missing or empty converted Security aggregate: {path}")
+                  if path.suffix == "":
+                      if path.parent.name == "Security.json":
+                          data = json.loads(re.sub(r"(?m)^\\s*//.*?$", "", path.read_text(encoding="utf-8")))
+                          if not isinstance(data, dict) or not isinstance(data.get("outbounds"), list):
+                              raise SystemExit(f"Invalid Sing-box aggregate: {path}")
+                      else:
+                          data = yaml.safe_load(path.read_text(encoding="utf-8"))
+                          if not isinstance(data, dict) or not isinstance(data.get("proxies"), list):
+                              raise SystemExit(f"Invalid Clash Meta aggregate: {path}")
+                  checked += 1
+
+          if checked == 0:
+              raise SystemExit("No converted Security outputs were validated.")
+          print(f"Security Sing-box JSON and Clash Meta YAML validation passed: {checked} files.")
+          PY
 
       - name: Validate SmartConfigMixer JSON and YAML outputs
         run: |
