@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-29 13:15:38
-# Count: 7
+# Updated: 2026-12-29 13:44:04
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -50,33 +50,35 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: 45.135.228.80
+  server: proxy.csctvawtfagent.com
   port: 443
-  password: UX82473651
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: faithful-lemming.otter826.click
-  client-fingerprint: chrome
-- name: 'ARISTA #2'
-  type: trojan
-  server: 188.114.97.6
-  port: 443
-  password: humanity
+  password: SvCfTrojanbcdd0a945ddc
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.calmlunch.com
-  alpn:
-  - http/1.1
+  servername: proxy.csctvawtfagent.com
+  client-fingerprint: chrome
   ws-opts:
-    path: //assignment
+    path: /trojan-cf
     headers:
-      Host: www.calmlunch.com
+      Host: proxy.csctvawtfagent.com
+- name: 'ARISTA #2'
+  type: trojan
+  server: proxy.csctvawtfagent.com
+  port: 443
+  password: SvCfTrojanbcdd0a945ddc
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: proxy.csctvawtfagent.com
+  ws-opts:
+    path: /trojan-cf
+    headers:
+      Host: proxy.csctvawtfagent.com
 - name: 'ARISTA #3'
   type: trojan
   server: 188.114.97.6
@@ -121,35 +123,16 @@ proxies:
   - http/1.1
 - name: 'ARISTA #6'
   type: trojan
-  server: proxy.csctvawtfagent.com
+  server: 45.135.228.80
   port: 443
-  password: SvCfTrojanbcdd0a945ddc
-  network: ws
+  password: UX82473651
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: proxy.csctvawtfagent.com
+  servername: faithful-lemming.otter826.click
   client-fingerprint: chrome
-  ws-opts:
-    path: /trojan-cf
-    headers:
-      Host: proxy.csctvawtfagent.com
-- name: 'ARISTA #7'
-  type: trojan
-  server: proxy.csctvawtfagent.com
-  port: 443
-  password: SvCfTrojanbcdd0a945ddc
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: proxy.csctvawtfagent.com
-  ws-opts:
-    path: /trojan-cf
-    headers:
-      Host: proxy.csctvawtfagent.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -165,7 +148,6 @@ proxy-groups:
   - 'ARISTA #4'
   - 'ARISTA #5'
   - 'ARISTA #6'
-  - 'ARISTA #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
