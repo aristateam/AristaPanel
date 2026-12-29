@@ -1,0 +1,66 @@
+name: Country enrichment tests
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "Arista/country_enrichment.py"
+      - "Arista/geoip_reference/**"
+      - ".github/workflows/country-enrichment-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  country-enrichment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Install GeoIP dependency
+        run: python -m pip install requests
+
+      - name: Compile reference and integration modules
+        run: |
+          python -m py_compile \
+            Arista/geoip_reference/src/enrich_configs.py \
+            Arista/geoip_reference/src/config_parser.py \
+            Arista/geoip_reference/src/country_splitter.py \
+            Arista/geoip_reference/src/rename_configs.py \
+            Arista/geoip_reference/settings/user_settings.py \
+            Arista/country_enrichment.py
+
+      - name: Verify country tagging and source prefixes
+        run: |
+          python - <<'PY'
+          import base64
+          import json
+          from Arista.country_enrichment import apply_country_tag
+
+          locations = {"example.com": ["🇺🇸", "United States"]}
+
+          telegram = "vless://123e4567-e89b-12d3-a456-426614174000@example.com:443#ARISTA"
+          actual = apply_country_tag(telegram, "telegram", locations)
+          expected = "vless://123e4567-e89b-12d3-a456-426614174000@example.com:443#arista🇺🇸us"
+          assert actual == expected, (actual, expected)
+
+          github = "vless://123e4567-e89b-12d3-a456-426614174000@example.com:443#T.ME%3A%20%40aristapanel"
+          actual = apply_country_tag(github, "github", locations)
+          expected = "vless://123e4567-e89b-12d3-a456-426614174000@example.com:443#@aristapanel🇺🇸us"
+          assert actual == expected, (actual, expected)
+
+          payload = {"add": "example.com", "port": "443", "id": "123e4567-e89b-12d3-a456-426614174000", "ps": "ARISTA"}
+          vmess = "vmess://" + base64.b64encode(json.dumps(payload).encode()).decode()
+          actual = apply_country_tag(vmess, "combined", locations)
+          decoded = json.loads(base64.b64decode(actual[8:]).decode())
+          assert decoded["ps"] == "arista🇺🇸us", decoded["ps"]
+
+          print("Country extraction tag tests passed.")
+          PY
