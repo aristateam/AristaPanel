@@ -6,16 +6,11 @@ import re
 from datetime import datetime
 from pathlib import Path
 import shutil
-import yaml
 from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 INPUT_ROOT = ROOT / "configs.txt"
-OUTPUT_ROOTS = {
-    "txt": ROOT / "Security.txt",
-    "json": ROOT / "Security.json",
-    "yaml": ROOT / "Security.yaml",
-}
+OUTPUT_ROOT = ROOT / "Security.txt"
 LEGACY_OUTPUT_ROOT = ROOT / "Security"
 SOURCE_GROUPS = ("combined", "github", "telegram")
 
@@ -158,14 +153,7 @@ def write_output(group, protocol, configs, timestamp):
             seen.add(config)
             secure.append(config)
 
-    metadata = {
-        "name": f"ARISTA - SECURITY - {group.upper()} - {protocol.upper()}",
-        "updated": timestamp,
-        "count": len(secure),
-        "configs": secure,
-    }
-
-    txt_path = OUTPUT_ROOTS["txt"] / group / f"{protocol}.txt"
+    txt_path = OUTPUT_ROOT / group / f"{protocol}.txt"
     txt_path.parent.mkdir(parents=True, exist_ok=True)
     header = [
         f"# ARISTA - SECURITY - {group.upper()} - {protocol.upper()}",
@@ -174,20 +162,6 @@ def write_output(group, protocol, configs, timestamp):
         "",
     ]
     txt_path.write_text("\n".join(header + secure) + "\n", encoding="utf-8")
-
-    json_path = OUTPUT_ROOTS["json"] / group / f"{protocol}.json"
-    json_path.parent.mkdir(parents=True, exist_ok=True)
-    json_path.write_text(
-        json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
-
-    yaml_path = OUTPUT_ROOTS["yaml"] / group / f"{protocol}.yaml"
-    yaml_path.parent.mkdir(parents=True, exist_ok=True)
-    yaml_path.write_text(
-        yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False, default_flow_style=False),
-        encoding="utf-8",
-    )
     return len(configs), len(secure)
 
 
@@ -197,11 +171,11 @@ def generate_security_outputs():
     generated_files = 0
     timestamp = datetime.now().astimezone().strftime("%Y-%m-%d %H:%M:%S %Z")
 
-    # Remove only the previous Security directory layout; all source and
-    # unrelated project outputs remain untouched.
+    # Security.py is the filtering stage only. The dedicated converters
+    # consume Security.txt and generate native Sing-box JSON and Clash Meta YAML.
     shutil.rmtree(LEGACY_OUTPUT_ROOT, ignore_errors=True)
-    for output_root in OUTPUT_ROOTS.values():
-        output_root.mkdir(parents=True, exist_ok=True)
+    shutil.rmtree(OUTPUT_ROOT, ignore_errors=True)
+    OUTPUT_ROOT.mkdir(parents=True, exist_ok=True)
 
     for group in SOURCE_GROUPS:
         source_dir = INPUT_ROOT / group
@@ -211,7 +185,7 @@ def generate_security_outputs():
         group_configs = []
         protocol_files = sorted(source_dir.glob("*.txt"))
         if not protocol_files:
-            raise FileNotFoundError(f"No protocol TXT files found in: {source_dir}")
+            raise FileNotFoundError(f"No protocol TXT files found in {source_dir}")
 
         for source_file in protocol_files:
             configs = read_config_lines(source_file)
@@ -225,11 +199,10 @@ def generate_security_outputs():
             group_configs.extend(configs)
             total_input += input_count
             total_secure += secure_count
-            generated_files += 3
+            generated_files += 1
             print(
                 f"{group}/{protocol}: "
-                f"{secure_count} secure, {input_count - secure_count} filtered "
-                f"(TXT/JSON/YAML)."
+                f"{secure_count} secure, {input_count - secure_count} filtered (TXT)."
             )
 
         filtered = []
@@ -241,47 +214,27 @@ def generate_security_outputs():
         all_input = len(group_configs)
         all_secure = len(filtered)
 
-        metadata = {
-            "name": f"ARISTA - SECURITY - {group.upper()} - ALL",
-            "updated": timestamp,
-            "count": all_secure,
-            "configs": filtered,
-        }
-        for extension, output_root in OUTPUT_ROOTS.items():
-            generated = output_root / group / "ALL"
-            if generated.is_dir():
-                shutil.rmtree(generated)
-            generated.parent.mkdir(parents=True, exist_ok=True)
-            if extension == "txt":
-                header = [
-                    f"# ARISTA - SECURITY - {group.upper()} - ALL",
-                    f"# Updated: {timestamp}",
-                    f"# Count: {all_secure}",
-                    "",
-                ]
-                generated.write_text("\n".join(header + filtered) + "\n", encoding="utf-8")
-            elif extension == "json":
-                generated.write_text(
-                    json.dumps(metadata, ensure_ascii=False, indent=2) + "\n",
-                    encoding="utf-8",
-                )
-            else:
-                generated.write_text(
-                    yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False, default_flow_style=False),
-                    encoding="utf-8",
-                )
+        generated = OUTPUT_ROOT / group / "ALL"
+        generated.parent.mkdir(parents=True, exist_ok=True)
+        header = [
+            f"# ARISTA - SECURITY - {group.upper()} - ALL",
+            f"# Updated: {timestamp}",
+            f"# Count: {all_secure}",
+            "",
+        ]
+        generated.write_text("\n".join(header + filtered) + "\n", encoding="utf-8")
 
-        generated_files += 3
+        generated_files += 1
         print(
             f"{group}/ALL: "
-            f"{all_secure} secure, {all_input - all_secure} filtered "
-            f"(TXT/JSON/YAML)."
+            f"{all_secure} secure, {all_input - all_secure} filtered (TXT)."
         )
 
     print(
-        f"Security filter completed: {total_secure} secure, "
+        f"Security filtering completed: {total_secure} secure, "
         f"{total_input - total_secure} filtered, {total_input} total "
-        f"across {generated_files} output files in three formats."
+        f"across {generated_files} TXT source files. JSON/YAML conversion "
+        f"is delegated to to_json.py and to_yaml.py."
     )
 
 
