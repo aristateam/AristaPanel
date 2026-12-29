@@ -66,6 +66,10 @@ class CountryEnrichmentTests(unittest.TestCase):
         self.assertEqual(outbound["protocol"], "vless")
         self.assertEqual(outbound["streamSettings"]["network"], "ws")
 
+    def test_xray_core_binary_is_available(self):
+        tester = XrayBatchTester(xray_path="/usr/local/bin/xray")
+        self.assertIsNotNone(tester)
+
     def test_protocols_not_supported_by_xray_are_not_rejected(self):
         tester = object.__new__(XrayBatchTester)
         tester.unsupported_protocols = [
