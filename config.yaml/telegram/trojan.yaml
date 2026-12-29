@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-29 09:21:57
-# Count: 3
+# Updated: 2026-12-29 10:01:42
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -50,17 +50,35 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: 45.135.228.80
-  port: 443
-  password: UX82473651
+  server: node-ca.connectsuite.org
+  port: 53581
+  password: fdfb104d626142aa978368804a6d4032
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: faithful-lemming.otter826.click
+  servername: node-ca.connectsuite.org
   client-fingerprint: chrome
+  alpn:
+  - h2
+  - http/1.1
 - name: 'ARISTA #2'
+  type: trojan
+  server: 172.67.180.92
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.multiplydose.com
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.multiplydose.com
+- name: 'ARISTA #3'
   type: trojan
   server: 188.114.97.6
   port: 443
@@ -77,21 +95,18 @@ proxies:
     path: //assignment
     headers:
       Host: www.ignitelimit.com
-- name: 'ARISTA #3'
+- name: 'ARISTA #4'
   type: trojan
-  server: node-ca.connectsuite.org
-  port: 53581
-  password: fdfb104d626142aa978368804a6d4032
+  server: 45.135.228.80
+  port: 443
+  password: UX82473651
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: node-ca.connectsuite.org
+  servername: faithful-lemming.otter826.click
   client-fingerprint: chrome
-  alpn:
-  - h2
-  - http/1.1
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -104,6 +119,7 @@ proxy-groups:
   - 'ARISTA #1'
   - 'ARISTA #2'
   - 'ARISTA #3'
+  - 'ARISTA #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
