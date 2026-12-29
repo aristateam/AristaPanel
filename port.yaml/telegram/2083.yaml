@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2083
-# Updated: 2026-12-29 10:01:42
-# Count: 5
+# Updated: 2026-12-29 10:35:44
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -50,18 +50,18 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: 188.114.97.6
+  server: 185.230.137.214
   port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
+  uuid: 480d23c1-1b3e-4682-a089-795fe54735c5
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2048
-    headers:
-      Host: site.check-looks.space
+  client-fingerprint: chrome
+  servername: ai.android
+  reality-opts:
+    public-key: Kyu80GD8O-ufXwnyOARz9TO2Xv6wIQXTOMUz3pHy4F8
+    short-id: "a11be574aa"
 - name: 'ARISTA #2'
   type: vless
   server: 188.114.99.137
@@ -79,21 +79,6 @@ proxies:
       Host: site.check-looks.space
 - name: 'ARISTA #3'
   type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'ARISTA #4'
-  type: vless
   server: 188.114.99.137
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
@@ -107,7 +92,46 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
+- name: 'ARISTA #4'
+  type: vless
+  server: 188.114.97.6
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'ARISTA #5'
+  type: vless
+  server: 188.114.97.6
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'ARISTA #6'
+  type: vless
+  server: time.is
+  port: 2083
+  uuid: 9c200a71-7ba2-4120-9fd3-d5b08d8de6d4
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: rnus1.466688.xyz
+- name: 'ARISTA #7'
   type: vless
   server: 188.114.99.137
   port: 2083
@@ -136,6 +160,8 @@ proxy-groups:
   - 'ARISTA #3'
   - 'ARISTA #4'
   - 'ARISTA #5'
+  - 'ARISTA #6'
+  - 'ARISTA #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

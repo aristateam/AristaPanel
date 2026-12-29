@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-29 10:01:57
-# Count: 4
+# Updated: 2026-12-29 10:36:12
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -50,21 +50,6 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: node-ca.connectsuite.org
-  port: 53581
-  password: fdfb104d626142aa978368804a6d4032
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: node-ca.connectsuite.org
-  client-fingerprint: chrome
-  alpn:
-  - h2
-  - http/1.1
-- name: 'ARISTA #2'
-  type: trojan
   server: 172.67.180.92
   port: 443
   password: humanity
@@ -78,7 +63,30 @@ proxies:
     path: /assignment
     headers:
       Host: www.multiplydose.com
+- name: 'ARISTA #2'
+  type: trojan
+  server: 43.200.1.210
+  port: 443
+  password: 31591f6d-a620-4d78-80c1-a2c1625f8192
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 43.200.1.210
 - name: 'ARISTA #3'
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  password: UX82473651
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: faithful-lemming.otter826.click
+  client-fingerprint: chrome
+- name: 'ARISTA #4'
   type: trojan
   server: 188.114.97.6
   port: 443
@@ -95,18 +103,21 @@ proxies:
     path: //assignment
     headers:
       Host: www.ignitelimit.com
-- name: 'ARISTA #4'
+- name: 'ARISTA #5'
   type: trojan
-  server: 45.135.228.80
+  server: zhilegelian444.bpca2026.top
   port: 443
-  password: UX82473651
-  network: tcp
+  password: 9efd3f19-c7cb-4fa9-8d66-0598043597dc
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: faithful-lemming.otter826.click
-  client-fingerprint: chrome
+  servername: zhilegelian444.bpca2026.top
+  ws-opts:
+    path: /images
+    headers:
+      Host: zhilegelian444.bpca2026.top
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -120,6 +131,7 @@ proxy-groups:
   - 'ARISTA #2'
   - 'ARISTA #3'
   - 'ARISTA #4'
+  - 'ARISTA #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
