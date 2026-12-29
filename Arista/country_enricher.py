@@ -72,39 +72,32 @@ class ConfigEnricher:
         return api_input.lower()
 
     def _generate_url_patterns(self, domain: str, ip: str) -> List[str]:
+        # Try the documented endpoint for each configured provider first.
+        known_endpoints = {
+            "api.iplocation.net": "https://api.iplocation.net/?ip={ip}",
+            "freeipapi.com": "https://freeipapi.com/api/json/{ip}",
+            "ip-api.com": "https://ip-api.com/json/{ip}?fields=status,message,country,countryCode",
+            "ipapi.co": "https://ipapi.co/{ip}/json/"
+        }
+
         patterns = []
-        
-        protocols = ['https', 'http']
-        
-        path_templates = [
-            '?ip={ip}',
-            '/?ip={ip}',
-            '/{ip}',
-            '/{ip}/json',
-            '/{ip}/json/',
-            '/json/{ip}',
-            '/json?ip={ip}',
-            '/api/{ip}',
-            '/api/json/{ip}',
-            '/api?ip={ip}',
-            '/v1/{ip}',
-            '/v1/json/{ip}',
-            '/v2/{ip}',
-            '/lookup/{ip}',
-            '/geoip/{ip}',
-            '/locate/{ip}',
-            '/ip/{ip}',
-            '/query/{ip}',
-            '/{ip}.json',
-            '/ip-country?ip={ip}',
-            '?cmd=ip-country&ip={ip}'
+        known_endpoint = known_endpoints.get(domain)
+        if known_endpoint:
+            patterns.append(known_endpoint.format(ip=ip))
+
+        # Keep endpoint discovery as a compatibility fallback, but avoid the
+        # previous 42 speculative URLs per provider and IP.
+        fallback_templates = [
+            "/{ip}/json",
+            "/json/{ip}",
+            "/api/{ip}",
+            "/?ip={ip}"
         ]
-        
-        for protocol in protocols:
-            for template in path_templates:
-                path = template.format(ip=ip)
-                patterns.append(f'{protocol}://{domain}{path}')
-        
+        for template in fallback_templates:
+            candidate = f"https://{domain}{template.format(ip=ip)}"
+            if candidate not in patterns:
+                patterns.append(candidate)
+
         return patterns
 
     def _extract_country_data(self, data: dict) -> Tuple[str, str]:
@@ -257,9 +250,9 @@ class ConfigEnricher:
         for url in url_patterns:
             if semaphore:
                 with semaphore:
-                    data, retry_after = self._test_url(url)
+                    data, retry_after = self._test_url(url, retries=1)
             else:
-                data, retry_after = self._test_url(url)
+                data, retry_after = self._test_url(url, retries=1)
 
             if retry_after is not None:
                 with self.cache_lock:
@@ -334,14 +327,26 @@ class ConfigEnricher:
             return result
 
         answers: List[Tuple[int, str, str]] = []
-        for idx, api_config in enumerate(self.location_apis):
-            if api_config['domain'] in self.disabled_domains:
-                continue
+        active_apis = [
+            (idx, api_config)
+            for idx, api_config in enumerate(self.location_apis)
+            if api_config['domain'] not in self.disabled_domains
+        ]
 
-            country_code, country = self.get_location_from_api(ip, api_config)
-
-            if country_code and country and len(country_code) == 2:
-                answers.append((idx, country_code, country))
+        # Query providers concurrently while retaining the existing consensus
+        # selection and per-domain rate/concurrency protections.
+        if active_apis:
+            with ThreadPoolExecutor(max_workers=min(4, len(active_apis))) as executor:
+                results = executor.map(
+                    lambda item: (
+                        item[0],
+                        self.get_location_from_api(ip, item[1])
+                    ),
+                    active_apis
+                )
+                for idx, (country_code, country) in results:
+                    if country_code and country and len(country_code) == 2:
+                        answers.append((idx, country_code, country))
 
         if answers:
             counts = Counter(code for _, code, _ in answers)
@@ -464,8 +469,38 @@ class ConfigEnricher:
             if (address := self._extract_address(config))
         }
         if addresses:
-            with ThreadPoolExecutor(max_workers=self.MAX_WORKERS) as executor:
-                list(executor.map(self.get_location, addresses))
+            total = len(addresses)
+            started = time.monotonic()
+            completed = 0
+            progress_lock = threading.Lock()
+            logger.info(
+                "Resolving country data for %s unique addresses with %s workers",
+                total,
+                min(self.MAX_WORKERS, total)
+            )
+
+            def resolve_with_progress(address):
+                nonlocal completed
+                result = self.get_location(address)
+                with progress_lock:
+                    completed += 1
+                    if completed % 25 == 0 or completed == total:
+                        logger.info(
+                            "GeoIP progress: %s/%s addresses (%.1fs)",
+                            completed,
+                            total,
+                            time.monotonic() - started
+                        )
+                return result
+
+            with ThreadPoolExecutor(max_workers=min(self.MAX_WORKERS, total)) as executor:
+                list(executor.map(resolve_with_progress, addresses))
+
+            logger.info(
+                "GeoIP enrichment completed: %s addresses in %.1fs",
+                total,
+                time.monotonic() - started
+            )
         self._save_location_cache()
         enriched = []
         for config in configs:
