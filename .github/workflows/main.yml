@@ -897,22 +897,30 @@ jobs:
         if: steps.check_changes.outputs.changes == 'true'
         run: |
           set -e
+          TARGET_BRANCH="${GITHUB_REF_NAME}"
+          if [ -z "$TARGET_BRANCH" ]; then
+            echo "::error::Cannot determine the checked-out branch."
+            exit 1
+          fi
+
+          echo "Publishing generated configs to branch: $TARGET_BRANCH"
+
           for attempt in 1 2 3; do
             echo "Push attempt ${attempt}/3"
-            git fetch origin main
+            git fetch origin "$TARGET_BRANCH"
 
-            if ! git rebase origin/main; then
+            if ! git rebase "origin/$TARGET_BRANCH"; then
               git rebase --abort || true
-              echo "::error::Cannot rebase generated outputs onto origin/main because of a content conflict. No conflicted files will be pushed."
+              echo "::error::Cannot rebase generated outputs onto origin/$TARGET_BRANCH because of a content conflict. No conflicted files will be pushed."
               exit 1
             fi
 
-            if git push origin HEAD:main; then
-              echo "Generated outputs pushed successfully."
+            if git push origin "HEAD:$TARGET_BRANCH"; then
+              echo "Generated outputs pushed successfully to $TARGET_BRANCH."
               exit 0
             fi
 
-            echo "Push rejected; refreshing origin/main before retry."
+            echo "Push rejected; refreshing origin/$TARGET_BRANCH before retry."
             sleep 2
           done
 
@@ -1062,6 +1070,7 @@ jobs:
           PY
 
       - name: Send stats to notification worker
+        if: github.ref == 'refs/heads/main'
         run: |
           echo "Sending statistics payload to notification worker..."
 
