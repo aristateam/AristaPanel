@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2053
-// Updated: 2026-12-29 21:14:16
-// Count: 2
+// Updated: 2026-12-29 21:47:46
+// Count: 3
 
 {
   "log": {
@@ -59,8 +59,25 @@
       "packet_encoding": "xudp"
     },
     {
-      "type": "trojan",
+      "type": "vless",
       "tag": "ARISTA #2",
+      "server": "179.253.95.179",
+      "server_port": 2053,
+      "uuid": "d78cfeb8-5286-4d0e-8fa8-96c0bd173a24",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "streamlive.portal-guard.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #3",
       "server": "159.69.25.32",
       "server_port": 2053,
       "password": "790c6741-ea40-4af2-99e5-8eaf193d8acc",
@@ -86,7 +103,8 @@
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
         "ARISTA #1",
-        "ARISTA #2"
+        "ARISTA #2",
+        "ARISTA #3"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

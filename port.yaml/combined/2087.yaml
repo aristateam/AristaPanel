@@ -1,5 +1,5 @@
 # COMBINED - Port 2087
-# Updated: 2026-12-29 21:13:59
+# Updated: 2026-12-29 21:47:16
 # Count: 12
 
 mixed-port: 7890
@@ -48,7 +48,18 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇹🇷tr #1'
+- name: 'arista🇩🇪de #1'
+  type: vless
+  server: 94.103.168.210
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: yutrtgb.localip.ir
+- name: 'arista🇹🇷tr #2'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -61,21 +72,6 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇺🇸us #2'
-  type: vless
-  server: dl.bluemusic.us.ci
-  port: 2087
-  uuid: 1bcbafc6-717b-4e55-a1c4-ebe2458171df
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: dl.bluenetdm.dpdns.org
 - name: '@aristapanel🇩🇪de #3'
   type: vless
   server: 5.231.240.131
@@ -230,8 +226,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇹🇷tr #1'
-  - 'arista🇺🇸us #2'
+  - 'arista🇩🇪de #1'
+  - 'arista🇹🇷tr #2'
   - '@aristapanel🇩🇪de #3'
   - '@aristapanel🇮🇷ir #4'
   - '@aristapanel🇮🇷ir #5'

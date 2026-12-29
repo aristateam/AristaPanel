@@ -1,6 +1,6 @@
 # COMBINED - Port 2086
-# Updated: 2026-12-29 21:13:59
-# Count: 5
+# Updated: 2026-12-29 21:47:16
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -48,21 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇮🇷ir #1'
-  type: vless
-  server: p2tun3.greewebservices.ir
-  port: 2086
-  uuid: ecf027e7-32c3-4f86-8c09-8db9a4380d54
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: www.aparat.com
-  reality-opts:
-    public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
-    short-id: "fac9ca37589c58de"
-- name: '@aristapanel🇺🇸us #2'
+- name: '@aristapanel🇺🇸us #1'
   type: vless
   server: 162.159.43.187
   port: 2086
@@ -75,7 +61,7 @@ proxies:
     path: /?ed=2560security=tls
     headers:
       Host: 8nj2r.2k8t.f88.hh.vavava.kdns.fr
-- name: '@aristapanel🇺🇸us #3'
+- name: '@aristapanel🇺🇸us #2'
   type: vless
   server: 188.114.97.6
   port: 2086
@@ -88,7 +74,7 @@ proxies:
     path: /
     headers:
       Host: zb1zi.s3nx.dyz.hh.vavava.kdns.fr
-- name: '@aristapanel🇺🇸us #4'
+- name: '@aristapanel🇺🇸us #3'
   type: vless
   server: 108.162.198.178
   port: 2086
@@ -101,7 +87,7 @@ proxies:
     path: /
     headers:
       Host: 8nj2r.2k8t.f88.hh.vavava.kdns.fr
-- name: '@aristapanel🇺🇸us #5'
+- name: '@aristapanel🇺🇸us #4'
   type: vless
   server: 188.114.97.6
   port: 2086
@@ -123,11 +109,10 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇮🇷ir #1'
+  - '@aristapanel🇺🇸us #1'
   - '@aristapanel🇺🇸us #2'
   - '@aristapanel🇺🇸us #3'
   - '@aristapanel🇺🇸us #4'
-  - '@aristapanel🇺🇸us #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

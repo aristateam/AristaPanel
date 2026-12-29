@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-29 21:14:01
-# Count: 2
+# Updated: 2026-12-29 21:47:18
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -61,7 +61,18 @@ proxies:
   - h2
   client-fingerprint: chrome
   servername: streamlive.portal-guard.com
-- name: 'arista🇩🇪de #2'
+- name: 'arista🇺🇸us #2'
+  type: vless
+  server: 179.253.95.179
+  port: 2053
+  uuid: d78cfeb8-5286-4d0e-8fa8-96c0bd173a24
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: streamlive.portal-guard.com
+- name: 'arista🇩🇪de #3'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -88,7 +99,8 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇺🇸us #1'
-  - 'arista🇩🇪de #2'
+  - 'arista🇺🇸us #2'
+  - 'arista🇩🇪de #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
