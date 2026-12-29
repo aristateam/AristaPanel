@@ -695,13 +695,77 @@ class TelegramConfigExtractor:
     def validate_vless(self, config_str):
         try:
             parsed = urlparse(config_str)
-            return (
-                parsed.scheme.lower() == "vless"
-                and bool(parsed.hostname)
-                and bool(parsed.query)
+
+            if (
+                parsed.scheme.lower() != "vless"
+                or not parsed.hostname
+                or not parsed.query
+            ):
+                return False
+
+            encryption_values = parse_qs(
+                parsed.query,
+                keep_blank_values=True
+            ).get("encryption")
+
+            if not encryption_values:
+                return True
+
+            if len(encryption_values) != 1:
+                return False
+
+            return self.validate_vless_encryption(
+                encryption_values[0]
             )
+
         except (ValueError, TypeError, AttributeError):
             return False
+
+    def validate_vless_encryption(self, encryption):
+        if encryption == "none":
+            return True
+
+        parts = str(encryption).split(".")
+
+        if parts[0] != "mlkem768x25519plus":
+            return True
+
+        if (
+            len(parts) < 4
+            or parts[1] not in ("native", "xorpub", "random")
+            or parts[2] not in ("0rtt", "1rtt")
+        ):
+            return False
+
+        key_start = None
+
+        for index in range(3, len(parts)):
+            if len(parts[index]) >= 20:
+                key_start = index
+                break
+
+        # Xray treats short segments as padding. Without a following
+        # key segment, malformed input can trigger a slice-bounds panic.
+        if key_start is None:
+            return False
+
+        for key in parts[key_start:]:
+            if not re.fullmatch(r"[A-Za-z0-9_-]+", key):
+                return False
+
+            try:
+                decoded_key = base64.b64decode(
+                    key + "=" * ((-len(key)) % 4),
+                    altchars=b"-_",
+                    validate=True
+                )
+            except (ValueError, TypeError):
+                return False
+
+            if len(decoded_key) not in (32, 1184):
+                return False
+
+        return True
 
     def validate_trojan(self, config_str):
         try:
