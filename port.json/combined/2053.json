@@ -1,6 +1,6 @@
 // COMBINED - Port 2053
-// Updated: 2026-12-29 20:15:33
-// Count: 5
+// Updated: 2026-12-29 20:45:53
+// Count: 6
 
 {
   "log": {
@@ -83,6 +83,32 @@
     {
       "type": "vless",
       "tag": "ARISTA #3",
+      "server": "2.26.52.146",
+      "server_port": 2053,
+      "uuid": "6cc640c4-6c30-47a0-92bb-e9b8251d188e",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.asus.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI",
+          "short_id": "a1b2c3d4e5f6a7b8"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "grpc"
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #4",
       "server": "213.207.240.56",
       "server_port": 2053,
       "uuid": "8916ace0-484e-499d-bbbd-7d68e72e3f23",
@@ -103,34 +129,23 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "ARISTA #4",
-      "server": "2.26.52.146",
+      "type": "trojan",
+      "tag": "ARISTA #5",
+      "server": "159.69.25.32",
       "server_port": 2053,
-      "uuid": "6cc640c4-6c30-47a0-92bb-e9b8251d188e",
+      "password": "790c6741-ea40-4af2-99e5-8eaf193d8acc",
       "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.asus.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI",
-          "short_id": "a1b2c3d4e5f6a7b8"
-        }
-      },
       "transport": {
-        "type": "grpc",
-        "service_name": "grpc"
+        "type": "ws",
+        "path": "/tr/xgIpW572ghv1vWk0aW9?ed=2560",
+        "headers": {
+          "Host": "wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id"
+        }
       }
     },
     {
       "type": "trojan",
-      "tag": "ARISTA #5",
+      "tag": "ARISTA #6",
       "server": "167.68.4.199",
       "server_port": 2053,
       "password": "Aimer",
@@ -159,7 +174,8 @@
         "ARISTA #2",
         "ARISTA #3",
         "ARISTA #4",
-        "ARISTA #5"
+        "ARISTA #5",
+        "ARISTA #6"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
