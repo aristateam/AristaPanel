@@ -10,7 +10,7 @@ from urllib.parse import urlparse, parse_qs, unquote
 import os
 import asyncio
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from collections import OrderedDict
 
 try:
@@ -114,10 +114,15 @@ class GitHubConfigExtractor:
 
     def fetch_content(self, url):
         try:
-            response = self.session.get(url, timeout=15)
+            response = requests.get(
+                url,
+                headers=dict(self.session.headers),
+                timeout=12
+            )
             response.raise_for_status()
             return response.text
-        except Exception:
+        except Exception as exc:
+            print(f"Source fetch failed: {url} ({exc})")
             return ""
 
     def extract_configs(self, content):
@@ -1004,27 +1009,50 @@ class GitHubConfigExtractor:
             f"Processing {len(self.sources)} GitHub sources..."
         )
 
-        for i, url in enumerate(
-            self.sources,
-            1
-        ):
-            print(
-                f"[{i}/{len(self.sources)}] {url}"
-            )
+        source_started = time.monotonic()
+        source_results = [None] * len(self.sources)
+        source_workers = min(20, len(self.sources))
+        print(
+            f"Fetching sources concurrently with {source_workers} workers..."
+        )
 
-            content = self.fetch_content(url)
+        with ThreadPoolExecutor(max_workers=source_workers) as executor:
+            future_to_index = {
+                executor.submit(self.fetch_content, url): index
+                for index, url in enumerate(self.sources)
+            }
 
-            if content:
-                configs = self.extract_configs(
-                    content
+            completed_sources = 0
+            for future in as_completed(future_to_index):
+                index = future_to_index[future]
+                url = self.sources[index]
+                completed_sources += 1
+
+                try:
+                    content = future.result()
+                except Exception as exc:
+                    print(f"Source fetch error: {url} ({exc})")
+                    content = ""
+
+                if content:
+                    source_results[index] = self.extract_configs(content)
+                else:
+                    source_results[index] = []
+                    failed_sources.append(url)
+
+                print(
+                    f"Sources fetched: {completed_sources}/{len(self.sources)}"
                 )
 
-                all_configs.extend(
-                    configs
-                )
+        # Merge in the original source order to keep output ordering deterministic.
+        for source_configs in source_results:
+            if source_configs:
+                all_configs.extend(source_configs)
 
-            else:
-                failed_sources.append(url)
+        print(
+            f"Source fetching completed in {time.monotonic() - source_started:.1f}s; "
+            f"{len(failed_sources)} source(s) failed."
+        )
 
         processed_configs = []
         failed_configs = 0
@@ -1092,8 +1120,13 @@ class GitHubConfigExtractor:
             f"Unique configs before health check: {len(unique_configs)}"
         )
 
+        health_started = time.monotonic()
+        print(f"Starting health checks for {len(unique_configs)} unique configs...")
         health = self.health_check_configs(
             unique_configs
+        )
+        print(
+            f"Health checks completed in {time.monotonic() - health_started:.1f}s."
         )
 
         healthy_configs = health["healthy"]
@@ -1128,7 +1161,15 @@ class GitHubConfigExtractor:
             f"UDP/QUIC configs retained without TCP test: {len(udp_exempt_configs)}"
         )
 
+        enrichment_started = time.monotonic()
+        print(
+            f"Starting GeoIP enrichment and Xray testing for {len(output_configs)} configs..."
+        )
         output_configs = enrich_and_test_configs(output_configs)
+        print(
+            f"GeoIP enrichment and Xray testing completed in "
+            f"{time.monotonic() - enrichment_started:.1f}s."
+        )
 
         categories = self.categorize(
             output_configs
