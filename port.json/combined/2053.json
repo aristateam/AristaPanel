@@ -1,6 +1,6 @@
 // COMBINED - Port 2053
-// Updated: 2026-12-28 23:40:07
-// Count: 12
+// Updated: 2026-12-29 00:06:40
+// Count: 13
 
 {
   "log": {
@@ -86,6 +86,27 @@
     {
       "type": "vless",
       "tag": "ARISTA #3",
+      "server": "179.253.95.154",
+      "server_port": 2053,
+      "uuid": "786a8581-f9a3-4511-826f-8de315de4e52",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "streamlive.portal-guard.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2"
+        ]
+      },
+      "packet_encoding": "xudp"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #4",
       "server": "179.253.95.172",
       "server_port": 2053,
       "uuid": "f1e1ac72-7611-4438-acd3-e33454773620",
@@ -103,7 +124,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #4",
+      "tag": "ARISTA #5",
       "server": "179.253.95.160",
       "server_port": 2053,
       "uuid": "fbbdf872-2537-4cb3-bcf8-0b754789a7c2",
@@ -121,28 +142,8 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #5",
-      "server": "179.253.95.106",
-      "server_port": 2053,
-      "uuid": "786a8581-f9a3-4511-826f-8de315de4e52",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "streamlive.portal-guard.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "alpn": [
-          "h2"
-        ]
-      }
-    },
-    {
-      "type": "vless",
       "tag": "ARISTA #6",
-      "server": "179.253.95.154",
+      "server": "179.253.95.106",
       "server_port": 2053,
       "uuid": "786a8581-f9a3-4511-826f-8de315de4e52",
       "domain_resolver": "google",
@@ -250,8 +251,34 @@
       }
     },
     {
-      "type": "trojan",
+      "type": "vless",
       "tag": "ARISTA #11",
+      "server": "2.27.59.175",
+      "server_port": 2053,
+      "uuid": "a21b5382-af4d-420b-82e3-31d0a4232541",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bielefeld.de",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "FtdsU_DLWDJ1Fk7NESJAy_S0ezFFL_gaslsFDF23KCw",
+          "short_id": "7fe0c1c54e89aaae"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "ApiMapsYandex"
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #12",
       "server": "159.69.25.32",
       "server_port": 2053,
       "password": "790c6741-ea40-4af2-99e5-8eaf193d8acc",
@@ -266,7 +293,7 @@
     },
     {
       "type": "trojan",
-      "tag": "ARISTA #12",
+      "tag": "ARISTA #13",
       "server": "167.68.4.199",
       "server_port": 2053,
       "password": "Aimer",
@@ -302,7 +329,8 @@
         "ARISTA #9",
         "ARISTA #10",
         "ARISTA #11",
-        "ARISTA #12"
+        "ARISTA #12",
+        "ARISTA #13"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
