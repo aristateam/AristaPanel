@@ -1,6 +1,6 @@
 // COMBINED - Port 2053
-// Updated: 2026-12-29 16:41:20
-// Count: 15
+// Updated: 2026-12-29 17:11:16
+// Count: 13
 
 {
   "log": {
@@ -62,9 +62,9 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
-      "server": "179.253.95.154",
+      "server": "179.253.95.172",
       "server_port": 2053,
-      "uuid": "786a8581-f9a3-4511-826f-8de315de4e52",
+      "uuid": "f1e1ac72-7611-4438-acd3-e33454773620",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
@@ -72,17 +72,32 @@
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "alpn": [
-          "h2"
-        ]
+          "fingerprint": "firefox"
+        }
       },
       "packet_encoding": "xudp"
     },
     {
       "type": "vless",
       "tag": "ARISTA #3",
+      "server": "179.253.95.160",
+      "server_port": 2053,
+      "uuid": "fbbdf872-2537-4cb3-bcf8-0b754789a7c2",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "streamlive.portal-guard.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "packet_encoding": "xudp"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #4",
       "server": "213.207.240.56",
       "server_port": 2053,
       "uuid": "8916ace0-484e-499d-bbbd-7d68e72e3f23",
@@ -104,28 +119,10 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #4",
-      "server": "179.253.95.172",
-      "server_port": 2053,
-      "uuid": "f1e1ac72-7611-4438-acd3-e33454773620",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "streamlive.portal-guard.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      },
-      "packet_encoding": "xudp"
-    },
-    {
-      "type": "vless",
       "tag": "ARISTA #5",
-      "server": "179.253.95.160",
+      "server": "179.253.95.154",
       "server_port": 2053,
-      "uuid": "fbbdf872-2537-4cb3-bcf8-0b754789a7c2",
+      "uuid": "786a8581-f9a3-4511-826f-8de315de4e52",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
@@ -133,8 +130,11 @@
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
-        }
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2"
+        ]
       },
       "packet_encoding": "xudp"
     },
@@ -264,52 +264,8 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "ARISTA #12",
-      "server": "p2tun4.greewebservices.ir",
-      "server_port": 2053,
-      "uuid": "ecf027e7-32c3-4f86-8c09-8db9a4380d54",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.aparat.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo",
-          "short_id": "fac9ca37589c58de"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #13",
-      "server": "p2tun2.greewebservices.ir",
-      "server_port": 2053,
-      "uuid": "ecf027e7-32c3-4f86-8c09-8db9a4380d54",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.aparat.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo",
-          "short_id": "fac9ca37589c58de"
-        }
-      }
-    },
-    {
       "type": "trojan",
-      "tag": "ARISTA #14",
+      "tag": "ARISTA #12",
       "server": "167.68.4.199",
       "server_port": 2053,
       "password": "Aimer",
@@ -345,9 +301,7 @@
         "ARISTA #9",
         "ARISTA #10",
         "ARISTA #11",
-        "ARISTA #12",
-        "ARISTA #13",
-        "ARISTA #14"
+        "ARISTA #12"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
