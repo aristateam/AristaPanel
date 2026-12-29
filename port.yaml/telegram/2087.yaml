@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-29 12:41:09
-# Count: 1
+# Updated: 2026-12-29 13:15:18
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -49,6 +49,24 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'ARISTA #1'
+  type: vmess
+  server: elma.ns.cloudflare.com
+  port: 2087
+  uuid: 2a3263e2-891c-4446-b474-a8c63acb6e25
+  alterId: 0
+  cipher: auto
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 1fdSNA119228928OpS2smTaB228aAsDDsd1ea1104238144229.2-senator.info
+  alpn:
+  - h2
+  - http/1.1
+  grpc-opts:
+    grpc-service-name: GunService
+- name: 'ARISTA #2'
   type: vless
   server: 87.120.92.186
   port: 2087
@@ -72,6 +90,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'ARISTA #1'
+  - 'ARISTA #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
