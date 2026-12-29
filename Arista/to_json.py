@@ -729,7 +729,7 @@ class ConfigToJSONConverter:
     def convert_source_configs(self, source_dir, output_dir, source_name, include_auxiliary=True):
         timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
         os.makedirs(output_dir, exist_ok=True)
-        categories = self.categories if include_auxiliary else ['hysteria2', 'ss', 'trojan', 'vless', 'vmess']
+        categories = ['vless', 'vmess', 'trojan', 'ss', 'hysteria2'] if source_dir.startswith('Security.txt/') else (self.categories if include_auxiliary else ['hysteria2', 'ss', 'trojan', 'vless', 'vmess'])
         for category in categories:
             legacy_dir = os.path.join(output_dir, category)
             if os.path.isdir(legacy_dir):
@@ -801,6 +801,8 @@ class ConfigToJSONConverter:
             json.dump(summary_data, f, indent=2, ensure_ascii=False)
 
     def convert_all(self):
+        if os.path.isdir('Security.txt'):
+            shutil.rmtree('Security.json', ignore_errors=True)
         sources = [
             ('configs.txt/combined', 'config.json/combined', 'combined'),
             ('configs.txt/telegram', 'config.json/telegram', 'telegram'),
@@ -810,7 +812,10 @@ class ConfigToJSONConverter:
             ('SmartConfigMixer.txt/github', 'SmartConfigMixer.json/github', 'github'),
             ('optimizeConfigs.txt/combined', 'optimizeConfigs.json/combined', 'combined'),
             ('optimizeConfigs.txt/telegram', 'optimizeConfigs.json/telegram', 'telegram'),
-            ('optimizeConfigs.txt/github', 'optimizeConfigs.json/github', 'github')
+            ('optimizeConfigs.txt/github', 'optimizeConfigs.json/github', 'github'),
+            ('Security.txt/combined', 'Security.json/combined', 'combined'),
+            ('Security.txt/telegram', 'Security.json/telegram', 'telegram'),
+            ('Security.txt/github', 'Security.json/github', 'github')
         ]
         for source_dir, output_dir, source_name in sources:
             if os.path.exists(source_dir):
