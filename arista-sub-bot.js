@@ -17,6 +17,7 @@ const PORTS = ["80", "443", "8080", "8443", "2096", "2087", "2053", "8880", "208
 
 const PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria", "hysteria2", "tuic", "wireguard", "other"];
 const FEATURE_PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria2"];
+const SECURITY_PROTOCOLS = ["ALL", "vless", "vmess", "trojan", "ss", "hysteria2"];
 
 const CLIENT_CONFIG = {
   hiddify: { format: 'txt', displayName: 'Hiddify' },
@@ -55,13 +56,28 @@ function isValidProtocol(protocol) {
   return PROTOCOLS.includes(protocol);
 }
 
+function isValidSecurityProtocol(protocol) {
+  return SECURITY_PROTOCOLS.includes(protocol);
+}
+
 function buildSubscriptionUrl(format, source, protocol = "ALL") {
   if (!isValidFormat(format) || !isValidSource(source) || !isValidProtocol(protocol)) {
     return null;
   }
   const folder = format === "txt" ? "configs.txt" : `config.${format}`;
   if (protocol === "ALL") {
-    return `${CONFIG.GITHUB_RAW}${folder}/${source}/ALL/ALL.${format}`;
+    return `${CONFIG.GITHUB_RAW}${folder}/${source}/ALL`;
+  }
+  return `${CONFIG.GITHUB_RAW}${folder}/${source}/${protocol}.${format}`;
+}
+
+function buildSecuritySubscriptionUrl(format, source, protocol = "ALL") {
+  if (!isValidFormat(format) || !isValidSource(source) || !isValidSecurityProtocol(protocol)) {
+    return null;
+  }
+  const folder = `Security.${format}`;
+  if (protocol === "ALL") {
+    return `${CONFIG.GITHUB_RAW}${folder}/${source}/ALL`;
   }
   return `${CONFIG.GITHUB_RAW}${folder}/${source}/${protocol}.${format}`;
 }
@@ -550,6 +566,7 @@ function mainMenu() {
       { text: "🧠 SmartConfigMixer", data: "feature|smart" },
       { text: "⚙️ optimizeConfigs", data: "feature|optimize" },
     ],
+    [{ text: "🛡️ Security", data: "security_menu" }],
     [{ text: "⚡ لینک سریع", data: "quick_help" }],
     [{ text: "ℹ️ راهنما", data: "help" }],
   ]);
@@ -619,6 +636,30 @@ function protocolFormatMenu() {
     ],
     backBtn(),
   ]);
+}
+
+function securityFormatMenu() {
+  return makeKeyboard([
+    [
+      { text: "📄 Security TXT", data: "securityfmt|txt" },
+      { text: "📦 Security JSON", data: "securityfmt|json" },
+      { text: "🛡 Security YAML", data: "securityfmt|yaml" },
+    ],
+    backBtn(),
+  ]);
+}
+
+function securityProtocolMenu(prefix) {
+  const buttons = SECURITY_PROTOCOLS.map(protocol => ({
+    text: protocol === "ALL" ? "♾ ALL" : protocol.toUpperCase(),
+    data: `${prefix}|${protocol}`,
+  }));
+  const rows = [];
+  for (let i = 0; i < buttons.length; i += 3) {
+    rows.push(buttons.slice(i, i + 3));
+  }
+  rows.push(backBtn("security_menu"));
+  return makeKeyboard(rows);
 }
 
 function featureFormatMenu(feature) {
@@ -736,6 +777,9 @@ function getCommand(text) {
     "کانال": "channel",
     "protocol": "protocol",
     "پروتکل": "protocol",
+    "security": "security",
+    "امنیتی": "security",
+    "سکیوریتی": "security",
     "back": "back",
     "بازگشت": "back"
   };
@@ -1400,6 +1444,11 @@ async function processTextCommand(chatId, userId, text) {
     return true;
   }
 
+  if (cmd === "security" || cmd === "امنیتی" || cmd === "سکیوریتی") {
+    await sendMessage(chatId, "🛡️ <b>اشتراک‌های Security</b>\\n\\nفرمت خروجی را انتخاب کنید:", securityFormatMenu());
+    return true;
+  }
+
   if (cmd === "channel" || cmd === "کانال") {
     const url = `https://t.me/${CONFIG.CHANNEL_USERNAME.replace("@", "")}`;
     await sendMessage(chatId, `📢 <b>کانال رسمی آریستا</b>\n\n${url}`, makeKeyboard([
@@ -1604,6 +1653,30 @@ async function callbackHandler(query) {
       getQuickHelpText(),
       makeKeyboard([backBtn()])
     );
+  }
+
+  if (data === "security_menu") {
+    return editMessage(chatId, msgId, "🛡️ <b>اشتراک‌های Security</b>\\n\\nفرمت خروجی را انتخاب کنید:", securityFormatMenu());
+  }
+
+  if (data.startsWith("securityfmt|")) {
+    const format = data.split("|")[1];
+    if (!isValidFormat(format)) return editMessage(chatId, msgId, "❌ فرمت نامعتبر است.", securityFormatMenu());
+    return editMessage(chatId, msgId, "📡 منبع Security را انتخاب کنید:", sourceMenu(`securitysrc|${format}`));
+  }
+
+  if (data.startsWith("securitysrc|")) {
+    const [, format, source] = data.split("|");
+    if (!isValidFormat(format) || !isValidSource(source)) return editMessage(chatId, msgId, "❌ اطلاعات نامعتبر است.", securityFormatMenu());
+    return editMessage(chatId, msgId, "🧩 پروتکل Security را انتخاب کنید:", securityProtocolMenu(`securityproto|${format}|${source}`));
+  }
+
+  if (data.startsWith("securityproto|")) {
+    const [, format, source, protocol] = data.split("|");
+    const link = buildSecuritySubscriptionUrl(format, source, protocol);
+    if (!link) return editMessage(chatId, msgId, "❌ لینک Security معتبر نیست.", mainMenu());
+    setUserState(userId, "waiting_subscription_confirm", { subscriptionLink: link, backData: "security_menu" });
+    return editMessage(chatId, msgId, "✅ لینک Security آماده است.\\n\\nبرای دریافت روی دکمه زیر بزنید.", subscriptionConfirmKeyboard("security_menu"));
   }
 
   if (data.startsWith("feature|")) {
