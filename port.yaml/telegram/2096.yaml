@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2096
-# Updated: 2026-12-29 03:45:29
-# Count: 4
+# Updated: 2026-12-29 04:13:27
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -50,32 +50,36 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: vless
-  server: dl3.viramiss.ir
+  server: news.zoom.us
   port: 2096
-  uuid: 81d425a5-d456-4e0a-bf77-e6b5904e5a69
-  network: xhttp
+  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: Aparat.com
-  reality-opts:
-    public-key: OldFNzXLyryYy9IR_Eh6lKeKN15Socot16gMWVaA9U0
-    short-id: "a3d8fe580e902db4"
+  client-fingerprint: firefox
+  servername: specialforces.asia
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: specialforces.asia
 - name: 'ARISTA #2'
   type: vless
-  server: dl4.viraku.ir
+  server: 141.193.213.21
   port: 2096
-  uuid: 81d425a5-d456-4e0a-bf77-e6b5904e5a69
-  network: xhttp
+  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - h2
   client-fingerprint: chrome
-  servername: Aparat.com
-  reality-opts:
-    public-key: OldFNzXLyryYy9IR_Eh6lKeKN15Socot16gMWVaA9U0
-    short-id: "a3d8fe580e902db4"
+  servername: specialforces.asia
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: specialforces.asia
 - name: 'ARISTA #3'
   type: vless
   server: 141.193.213.20
@@ -93,21 +97,46 @@ proxies:
       Host: specialforces.asia
 - name: 'ARISTA #4'
   type: vless
-  server: 141.193.213.21
+  server: dl3.viramiss.ir
   port: 2096
-  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+  uuid: 81d425a5-d456-4e0a-bf77-e6b5904e5a69
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: Aparat.com
+  reality-opts:
+    public-key: OldFNzXLyryYy9IR_Eh6lKeKN15Socot16gMWVaA9U0
+    short-id: "a3d8fe580e902db4"
+- name: 'ARISTA #5'
+  type: vless
+  server: dl4.viraku.ir
+  port: 2096
+  uuid: 81d425a5-d456-4e0a-bf77-e6b5904e5a69
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: Aparat.com
+  reality-opts:
+    public-key: OldFNzXLyryYy9IR_Eh6lKeKN15Socot16gMWVaA9U0
+    short-id: "a3d8fe580e902db4"
+- name: 'ARISTA #6'
+  type: vless
+  server: hcaptcha.com
+  port: 2096
+  uuid: 459bde75-738a-4941-a405-160f00000004
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: specialforces.asia
+  servername: shield-sky-648.shrqysyna-b62.workers.dev
   ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    path: /eyJqdW5rIjoiYnFJeDV4NlJ3TDEiLCJwcm90b2NvbCI6InZsIiwibW9kZSI6InByb3h5aXAiLCJwYW5lbElQcyI6W10sInJlbGF5SWR4Ijo0fQ==
     headers:
-      Host: specialforces.asia
+      Host: shield-sky-648.shrqysyna-b62.workers.dev
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -121,6 +150,8 @@ proxy-groups:
   - 'ARISTA #2'
   - 'ARISTA #3'
   - 'ARISTA #4'
+  - 'ARISTA #5'
+  - 'ARISTA #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

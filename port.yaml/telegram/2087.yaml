@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-29 03:45:29
-# Count: 2
+# Updated: 2026-12-29 04:13:27
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -75,6 +75,21 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
+- name: 'ARISTA #3'
+  type: vless
+  server: fu.baiproxy.us.ci
+  port: 2087
+  uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: qq
+  servername: fu.baiproxy.us.ci
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: fu.baiproxy.us.ci
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -86,6 +101,7 @@ proxy-groups:
   proxies: &id001
   - 'ARISTA #1'
   - 'ARISTA #2'
+  - 'ARISTA #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
