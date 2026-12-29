@@ -55,7 +55,7 @@ class CountryEnrichmentTests(unittest.TestCase):
         result_payload = result.split("://", 1)[1]
         result_payload += "=" * (-len(result_payload) % 4)
         decoded = json.loads(base64.urlsafe_b64decode(result_payload))
-        self.assertEqual(decoded["ps"], "arista🇩🇪de")
+        self.assertEqual(decoded["ps"], "#arista🇩🇪de")
 
     def test_unknown_country_leaves_config_unchanged(self):
         source = "vless://123e4567-e89b-12d3-a456-426614174000@example.com:443#KeepMe"
