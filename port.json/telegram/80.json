@@ -1,6 +1,6 @@
 // TELEGRAM - Port 80
-// Updated: 2026-12-29 11:39:42
-// Count: 2
+// Updated: 2026-12-29 12:13:48
+// Count: 3
 
 {
   "log": {
@@ -48,9 +48,7 @@
       "transport": {
         "type": "ws",
         "path": "/vmess/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
-        "headers": {
-          "Host": "google.com"
-        }
+        "headers": {}
       }
     },
     {
@@ -63,11 +61,34 @@
       "domain_resolver": "google",
       "transport": {
         "type": "ws",
-        "path": "/vmess/",
+        "path": "/vmess/?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
         "headers": {
-          "Host": "57.129.132.223"
+          "Host": "google.com"
         }
       }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "85.249.128.33",
+      "server_port": 80,
+      "uuid": "3049b857-6869-401a-9e02-9b2b8e4562ff",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "xd1.nimbus.by",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "ZbbyRodDnimzZxYMPkxNzJaQPQ14pgkZ0Pm1xEk1FAE",
+          "short_id": "94fe8b2415df7342"
+        }
+      },
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "direct",
@@ -82,7 +103,8 @@
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
         "ARISTA #1",
-        "ARISTA #2"
+        "ARISTA #2",
+        "ARISTA #3"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

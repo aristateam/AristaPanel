@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2083
-# Updated: 2026-12-29 11:39:23
-# Count: 8
+# Updated: 2026-12-29 12:13:15
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -80,19 +80,18 @@ proxies:
       Host: site.check-looks.space
 - name: 'ARISTA #3'
   type: vless
-  server: 188.114.99.137
+  server: 185.230.137.214
   port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
+  uuid: 480d23c1-1b3e-4682-a089-795fe54735c5
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG?ed=2560
-    headers:
-      Host: site.check-looks.space
+  servername: ai.android
+  reality-opts:
+    public-key: Kyu80GD8O-ufXwnyOARz9TO2Xv6wIQXTOMUz3pHy4F8
+    short-id: "a11be574aa"
 - name: 'ARISTA #4'
   type: vless
   server: 188.114.99.137
@@ -134,30 +133,17 @@ proxies:
       Host: site.check-looks.space
 - name: 'ARISTA #7'
   type: vless
-  server: 185.230.137.214
-  port: 2083
-  uuid: 480d23c1-1b3e-4682-a089-795fe54735c5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ai.android
-  reality-opts:
-    public-key: Kyu80GD8O-ufXwnyOARz9TO2Xv6wIQXTOMUz3pHy4F8
-    short-id: "a11be574aa"
-- name: 'ARISTA #8'
-  type: vless
-  server: 188.114.97.6
+  server: 188.114.99.137
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: chrome
   servername: site.check-looks.space
   ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2048
+    path: /?TELEGRAM--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG?ed=2560
     headers:
       Host: site.check-looks.space
 proxy-groups:
@@ -176,7 +162,6 @@ proxy-groups:
   - 'ARISTA #5'
   - 'ARISTA #6'
   - 'ARISTA #7'
-  - 'ARISTA #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
