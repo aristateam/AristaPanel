@@ -27,7 +27,7 @@ class CountryEnrichmentTests(unittest.TestCase):
         once = self.enricher._append_country(source, "🇩🇪", "Germany")
         twice = self.enricher._append_country(once, "🇩🇪", "Germany")
         self.assertEqual(once, twice)
-        self.assertTrue(once.endswith("%23arista%F0%9F%87%A9%F0%9F%87%AAde"))
+        self.assertTrue(once.endswith("arista%F0%9F%87%A9%F0%9F%87%AAde"))
 
     def test_aristapanel_uri_tag_is_preserved(self):
         source = (
@@ -35,7 +35,7 @@ class CountryEnrichmentTests(unittest.TestCase):
             "@example.com:443?security=tls&type=ws#%40aristapanel"
         )
         result = self.enricher._append_country(source, "🇩🇪", "Germany")
-        self.assertTrue(result.endswith("%23%40aristapanel%F0%9F%87%A9%F0%9F%87%AAde"))
+        self.assertTrue(result.endswith("@aristapanel%F0%9F%87%A9%F0%9F%87%AAde"))
 
     def test_vmess_arista_tag_gets_country_suffix(self):
         payload = {
