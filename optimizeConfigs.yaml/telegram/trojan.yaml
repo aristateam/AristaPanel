@@ -1,5 +1,5 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-29 02:09:55
+# Updated: 2026-12-29 02:43:41
 # Count: 5
 
 mixed-port: 7890
@@ -50,20 +50,6 @@ rules:
 proxies:
 - name: 'ARISTA #1'
   type: trojan
-  server: eu1.px.enzonic.com
-  port: 21402
-  password: CiK7coMJSTGbfhRFYJGCDJQM
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: eu1.px.enzonic.com
-  alpn:
-  - h2
-  - http/1.1
-- name: 'ARISTA #2'
-  type: trojan
   server: 188.114.97.6
   port: 443
   password: humanity
@@ -79,7 +65,7 @@ proxies:
     path: //assignment
     headers:
       Host: www.ignitelimit.com
-- name: 'ARISTA #3'
+- name: 'ARISTA #2'
   type: trojan
   server: be1.vpnjantit.com
   port: 8443
@@ -90,6 +76,21 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: be1.vpnjantit.com
+- name: 'ARISTA #3'
+  type: trojan
+  server: fi.zhabulik.ru
+  port: 443
+  password: WFer-5gN21nfHbVB2N8s71Z74EPUfzVj
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: fi.zhabulik.ru
+  client-fingerprint: firefox
+  alpn:
+  - h2
+  - http/1.1
 - name: 'ARISTA #4'
   type: trojan
   server: www.wto.org
@@ -107,21 +108,18 @@ proxies:
       Host: jiangjc.pages.dev
 - name: 'ARISTA #5'
   type: trojan
-  server: 159.69.25.32
-  port: 2053
-  password: 790c6741-ea40-4af2-99e5-8eaf193d8acc
-  network: ws
+  server: eu1.px.enzonic.com
+  port: 21402
+  password: CiK7coMJSTGbfhRFYJGCDJQM
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+  servername: eu1.px.enzonic.com
   alpn:
+  - h2
   - http/1.1
-  ws-opts:
-    path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
-    headers:
-      Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
