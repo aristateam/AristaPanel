@@ -1,5 +1,5 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-30 02:14:48
+# Updated: 2026-12-30 02:46:45
 # Count: 2
 
 mixed-port: 7890
@@ -48,19 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇸🇬sg #1'
-  type: trojan
-  server: 45.135.228.80
-  port: 443
-  password: UX82473651
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: faithful-lemming.otter826.click
-  client-fingerprint: chrome
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇺🇸us #1'
   type: trojan
   server: 188.114.98.0
   port: 443
@@ -75,6 +63,18 @@ proxies:
     path: /assignment
     headers:
       Host: www.creationlong.org
+- name: 'arista🇸🇬sg #2'
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  password: UX82473651
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: faithful-lemming.otter826.click
+  client-fingerprint: chrome
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -84,8 +84,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇸🇬sg #1'
-  - 'arista🇺🇸us #2'
+  - 'arista🇺🇸us #1'
+  - 'arista🇸🇬sg #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
