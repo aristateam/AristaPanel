@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-30 22:42:31
-# Count: 2
+# Updated: 2026-12-30 23:16:13
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -74,6 +74,21 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
+- name: '@aristapanel🇷🇺ru #3'
+  type: vless
+  server: 185.86.147.85
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: raw
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: qq
+  servername: smotrim.ru
+  reality-opts:
+    public-key: hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc
+    short-id: "a72e90b4"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -85,6 +100,7 @@ proxy-groups:
   proxies: &id001
   - 'arista🇫🇮fi #1'
   - '@aristapanel🇷🇺ru #2'
+  - '@aristapanel🇷🇺ru #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
