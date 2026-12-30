@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-30 19:16:32
+# Updated: 2026-12-30 19:45:18
 # Count: 6
 
 mixed-port: 7890
@@ -48,21 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇮🇷ir #1'
-  type: vless
-  server: zeromon.site
-  port: 2053
-  uuid: 2a2d47bf-5a18-4341-b264-d544a5ef299f
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: snapp.ir
-  reality-opts:
-    public-key: otdRsR6zQ-lAYjao7Pg1hAM8qxSm_yfX3L6lvhfpNhg
-    short-id: "1b6cec245d"
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇺🇸us #1'
   type: vless
   server: qvz3d5emuuxs.4vzlsie1ur8s.workers.dev
   port: 2053
@@ -77,7 +63,48 @@ proxies:
     path: /stream/PANEL_ZEUS/7901d387cfe5
     headers:
       Host: qvz3d5emuuxs.4vzlsie1ur8s.workers.dev
-- name: 'arista🇩🇪de #3'
+- name: 'arista🇮🇷ir #2'
+  type: vless
+  server: zeromon.site
+  port: 2053
+  uuid: 2a2d47bf-5a18-4341-b264-d544a5ef299f
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: snapp.ir
+  reality-opts:
+    public-key: otdRsR6zQ-lAYjao7Pg1hAM8qxSm_yfX3L6lvhfpNhg
+    short-id: "1b6cec245d"
+- name: 'arista🇺🇸us #3'
+  type: vless
+  server: 141.193.213.21
+  port: 2053
+  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
+  ws-opts:
+    path: /
+- name: 'arista🇺🇸us #4'
+  type: vless
+  server: 172.67.155.65
+  port: 2053
+  uuid: e6df2095-a73c-4043-8693-8d5a03686870
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: lucasjow.us.ci
+  ws-opts:
+    path: /cart/docs/www/proxyip
+    headers:
+      Host: lucasjow.us.ci
+- name: 'arista🇩🇪de #5'
   type: vless
   server: 194.154.24.128
   port: 2053
@@ -91,34 +118,6 @@ proxies:
     path: /pg/li8571-f86256e9bb5299f2
     headers:
       Host: q2d5x.wlzf.pdb.4b.edui.bbroot.com
-- name: 'arista🇺🇸us #4'
-  type: vless
-  server: qnzzdze6ukas.6qz1mgeouqos.workers.dev
-  port: 2053
-  uuid: 50414e45-4c5f-5a45-5553-a1cb90a58d9c
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: unsafe
-  servername: qnzzdze6ukas.6qz1mgeouqos.workers.dev
-  ws-opts:
-    path: /stream/PANEL_ZEUS/a1cb90a58d9c
-    headers:
-      Host: qnzzdze6ukas.6qz1mgeouqos.workers.dev
-- name: 'arista🇺🇸us #5'
-  type: vless
-  server: 141.193.213.21
-  port: 2053
-  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
-  ws-opts:
-    path: /
 - name: 'arista🇩🇪de #6'
   type: trojan
   server: 159.69.25.32
@@ -145,11 +144,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇮🇷ir #1'
-  - 'arista🇺🇸us #2'
-  - 'arista🇩🇪de #3'
+  - 'arista🇺🇸us #1'
+  - 'arista🇮🇷ir #2'
+  - 'arista🇺🇸us #3'
   - 'arista🇺🇸us #4'
-  - 'arista🇺🇸us #5'
+  - 'arista🇩🇪de #5'
   - 'arista🇩🇪de #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
