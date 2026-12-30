@@ -1,5 +1,5 @@
 # COMBINED - Port 2096
-# Updated: 2026-12-30 06:14:06
+# Updated: 2026-12-30 06:50:12
 # Count: 6
 
 mixed-port: 7890
@@ -48,37 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇧🇿bz #1'
-  type: vless
-  server: 45.131.5.94
-  port: 2096
-  uuid: 50414e45-4c5f-5a45-5553-156d9f54d4d5
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: unsafe
-  servername: 4azw0leguu5s.kmzbmoe2u3as.workers.dev
-  ws-opts:
-    path: /stream/PANEL_ZEUS/156d9f54d4d5
-    headers:
-      Host: 4azw0leguu5s.kmzbmoe2u3as.workers.dev
-- name: 'arista🇺🇸us #2'
-  type: vless
-  server: 104.18.40.121
-  port: 2096
-  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: dfdgxdf.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: dfdgxdf.pages.dev
-- name: 'arista🇺🇸us #3'
+- name: 'arista🇺🇸us #1'
   type: vless
   server: 141.193.213.21
   port: 2096
@@ -95,7 +65,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #2'
   type: vless
   server: news.zoom.us
   port: 2096
@@ -110,6 +80,36 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
+- name: 'arista🇧🇿bz #3'
+  type: vless
+  server: 45.131.5.94
+  port: 2096
+  uuid: 50414e45-4c5f-5a45-5553-156d9f54d4d5
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: unsafe
+  servername: 4azw0leguu5s.kmzbmoe2u3as.workers.dev
+  ws-opts:
+    path: /stream/PANEL_ZEUS/156d9f54d4d5
+    headers:
+      Host: 4azw0leguu5s.kmzbmoe2u3as.workers.dev
+- name: 'arista🇺🇸us #4'
+  type: vless
+  server: 104.18.40.121
+  port: 2096
+  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: dfdgxdf.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: dfdgxdf.pages.dev
 - name: '@aristapanel🇺🇸us #5'
   type: vless
   server: 8.39.125.92
@@ -151,9 +151,9 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇧🇿bz #1'
+  - 'arista🇺🇸us #1'
   - 'arista🇺🇸us #2'
-  - 'arista🇺🇸us #3'
+  - 'arista🇧🇿bz #3'
   - 'arista🇺🇸us #4'
   - '@aristapanel🇺🇸us #5'
   - '@aristapanel🇺🇸us #6'

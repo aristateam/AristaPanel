@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-30 06:14:27
-# Count: 17
+# Updated: 2026-12-30 06:50:54
+# Count: 18
 
 mixed-port: 7890
 allow-lan: false
@@ -48,17 +48,17 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇨🇳cn #1'
+- name: 'arista🇺🇦ua #1'
   type: trojan
-  server: tyy129.magiclampcloud.com
-  port: 59443
-  password: 35d0b407d742f02e3aceaa9c28f60e15
+  server: be1.vpnjantit.com
+  port: 8443
+  password: hgjkkjk66-vpnjantit.com
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: tyy129.magiclampcloud.com
+  servername: be1.vpnjantit.com
 - name: 'arista🇺🇸us #2'
   type: trojan
   server: 104.16.63.45
@@ -75,7 +75,40 @@ proxies:
     path: /stream/DEVCOP/159ccd497137/loc-3?ed=2048
     headers:
       Host: vota-hp92.kabe-j644wz.workers.dev
-- name: 'arista🇺🇸us #3'
+- name: 'arista🇨🇳cn #3'
+  type: trojan
+  server: 171.15.37.203
+  port: 59443
+  password: 81f683c3f594588c69c9494526a57f3d
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: ja304.magiclampcloud.cn
+- name: 'arista🇨🇳cn #4'
+  type: trojan
+  server: tyy129.magiclampcloud.com
+  port: 59443
+  password: 35d0b407d742f02e3aceaa9c28f60e15
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: tyy129.magiclampcloud.com
+- name: 'arista🇲🇾my #5'
+  type: trojan
+  server: 47.250.84.25
+  port: 443
+  password: 5931134d1cde66bf83a54acdfebe7ab2
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 47.250.84.25
+- name: 'arista🇺🇸us #6'
   type: trojan
   server: www.wto.org
   port: 8443
@@ -90,18 +123,33 @@ proxies:
     path: /
     headers:
       Host: jiangjc.pages.dev
-- name: 'arista🇲🇾my #4'
+- name: 'arista🇺🇸us #7'
   type: trojan
-  server: 47.250.84.25
+  server: http.dev
   port: 443
-  password: 5931134d1cde66bf83a54acdfebe7ab2
+  password: 01bb2e90-b0a3-8fea-2e5e-111cea1e3e7a
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 47.250.84.25
-- name: 'arista🇩🇪de #5'
+  servername: http.dev
+- name: 'arista🇺🇸us #8'
+  type: trojan
+  server: 172.64.152.23
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.calmlunch.com
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.calmlunch.com
+- name: 'arista🇩🇪de #9'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -118,88 +166,7 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'arista🇸🇬sg #6'
-  type: trojan
-  server: 45.135.228.80
-  port: 443
-  password: UX82473651
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: faithful-lemming.otter826.click
-  client-fingerprint: chrome
-- name: 'arista🇱🇻lv #7'
-  type: trojan
-  server: lv.bloody-vpn.fun
-  port: 443
-  password: YDMXZS3EHN7wJLMC_ZKF6URu9gBpNMbm
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: lv.bloody-vpn.fun
-  client-fingerprint: chrome
-  alpn:
-  - h2
-  grpc-opts:
-    grpc-service-name: reserve
-- name: 'arista🇨🇳cn #8'
-  type: trojan
-  server: 171.15.37.203
-  port: 59443
-  password: 81f683c3f594588c69c9494526a57f3d
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ja304.magiclampcloud.cn
-- name: 'arista🇺🇸us #9'
-  type: trojan
-  server: 172.64.152.23
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.calmlunch.com
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.calmlunch.com
 - name: 'arista🇺🇸us #10'
-  type: trojan
-  server: http.dev
-  port: 443
-  password: 01bb2e90-b0a3-8fea-2e5e-111cea1e3e7a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: d1.charlie4871.workers.dev
-  client-fingerprint: chrome
-  ws-opts:
-    path: /eyJqdW5rIjoiU1lRWEQyblRrSGUiLCJwcm90b2NvbCI6InRyIiwibW9kZSI6InByb3h5aXAiLCJwYW5lbElQcyI6W10sInJlbGF5SWR4Ijo0fQ==
-    headers:
-      Host: d1.charlie4871.workers.dev
-- name: 'arista🇨🇳cn #11'
-  type: trojan
-  server: ja262.magiclampcloud.cn
-  port: 59443
-  password: 43deb843e3f5da502d0b394995fc42d2
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ja262.magiclampcloud.cn
-- name: 'arista🇺🇸us #12'
   type: trojan
   server: 199.232.78.101
   port: 443
@@ -217,7 +184,7 @@ proxies:
     path: /
     headers:
       Host: mitivpn---ss--s---mitivpn-11e.global.ssl.fastly.net
-- name: 'arista🇺🇸us #13'
+- name: 'arista🇺🇸us #11'
   type: trojan
   server: 188.114.97.6
   port: 443
@@ -234,7 +201,7 @@ proxies:
     path: //assignment
     headers:
       Host: www.ignitelimit.com
-- name: 'arista🇺🇸us #14'
+- name: 'arista🇺🇸us #12'
   type: trojan
   server: 188.114.97.6
   port: 443
@@ -252,7 +219,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: 'arista🇺🇸us #15'
+- name: 'arista🇺🇸us #13'
   type: trojan
   server: 188.114.97.6
   port: 443
@@ -269,7 +236,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: 'arista🇳🇱nl #16'
+- name: 'arista🇳🇱nl #14'
   type: trojan
   server: 188.42.145.180
   port: 443
@@ -287,7 +254,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumerOot.coM.
-- name: 'arista🇫🇷fr #17'
+- name: 'arista🇫🇷fr #15'
   type: trojan
   server: ipfast.kingmna.com
   port: 443
@@ -302,6 +269,49 @@ proxies:
     path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
     headers:
       Host: copy_az_channel_NUFiLTER_10i.global.ssl.fastly.net.
+- name: 'arista🇺🇸us #16'
+  type: trojan
+  server: http.dev
+  port: 443
+  password: 01bb2e90-b0a3-8fea-2e5e-111cea1e3e7a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: d1.charlie4871.workers.dev
+  client-fingerprint: chrome
+  ws-opts:
+    path: /eyJqdW5rIjoiU1lRWEQyblRrSGUiLCJwcm90b2NvbCI6InRyIiwibW9kZSI6InByb3h5aXAiLCJwYW5lbElQcyI6W10sInJlbGF5SWR4Ijo0fQ==
+    headers:
+      Host: d1.charlie4871.workers.dev
+- name: 'arista🇱🇻lv #17'
+  type: trojan
+  server: lv.bloody-vpn.fun
+  port: 443
+  password: YDMXZS3EHN7wJLMC_ZKF6URu9gBpNMbm
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: lv.bloody-vpn.fun
+  client-fingerprint: chrome
+  alpn:
+  - h2
+  grpc-opts:
+    grpc-service-name: reserve
+- name: 'arista🇨🇳cn #18'
+  type: trojan
+  server: ja262.magiclampcloud.cn
+  port: 59443
+  password: 43deb843e3f5da502d0b394995fc42d2
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: ja262.magiclampcloud.cn
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -311,23 +321,24 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇨🇳cn #1'
+  - 'arista🇺🇦ua #1'
   - 'arista🇺🇸us #2'
-  - 'arista🇺🇸us #3'
-  - 'arista🇲🇾my #4'
-  - 'arista🇩🇪de #5'
-  - 'arista🇸🇬sg #6'
-  - 'arista🇱🇻lv #7'
-  - 'arista🇨🇳cn #8'
-  - 'arista🇺🇸us #9'
+  - 'arista🇨🇳cn #3'
+  - 'arista🇨🇳cn #4'
+  - 'arista🇲🇾my #5'
+  - 'arista🇺🇸us #6'
+  - 'arista🇺🇸us #7'
+  - 'arista🇺🇸us #8'
+  - 'arista🇩🇪de #9'
   - 'arista🇺🇸us #10'
-  - 'arista🇨🇳cn #11'
+  - 'arista🇺🇸us #11'
   - 'arista🇺🇸us #12'
   - 'arista🇺🇸us #13'
-  - 'arista🇺🇸us #14'
-  - 'arista🇺🇸us #15'
-  - 'arista🇳🇱nl #16'
-  - 'arista🇫🇷fr #17'
+  - 'arista🇳🇱nl #14'
+  - 'arista🇫🇷fr #15'
+  - 'arista🇺🇸us #16'
+  - 'arista🇱🇻lv #17'
+  - 'arista🇨🇳cn #18'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
