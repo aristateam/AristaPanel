@@ -1,6 +1,6 @@
 # GITHUB - Port 2053
-# Updated: 2026-12-30 16:12:15
-# Count: 5
+# Updated: 2026-12-30 16:44:16
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -64,37 +64,7 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: '@aristapanel🇳🇱nl #2'
-  type: vless
-  server: 201.24.205.47
-  port: 2053
-  uuid: 6942d8ff-7b47-4fe9-9425-19de27a97331
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: ca-adapt.static-s3.org
-  reality-opts:
-    public-key: _uKpv8xGKKbFWcW_oX6FZRTmIX2oFg8lXIGNvb_64kQ
-    short-id: "1b0934b03f828bba"
-- name: '@aristapanel🇫🇮fi #3'
-  type: vless
-  server: 2.26.52.146
-  port: 2053
-  uuid: 6cc640c4-6c30-47a0-92bb-e9b8251d188e
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: www.asus.com
-  grpc-opts:
-    grpc-service-name: grpc
-  reality-opts:
-    public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
-    short-id: "a1b2c3d4e5f6a7b8"
-- name: '@aristapanel🇮🇷ir #4'
+- name: '@aristapanel🇮🇷ir #2'
   type: vless
   server: 213.207.240.56
   port: 2053
@@ -108,7 +78,7 @@ proxies:
   reality-opts:
     public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
     short-id: "fac9ca37589c58de"
-- name: '@aristapanel🇺🇸us #5'
+- name: '@aristapanel🇺🇸us #3'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -133,10 +103,8 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇫🇷fr #1'
-  - '@aristapanel🇳🇱nl #2'
-  - '@aristapanel🇫🇮fi #3'
-  - '@aristapanel🇮🇷ir #4'
-  - '@aristapanel🇺🇸us #5'
+  - '@aristapanel🇮🇷ir #2'
+  - '@aristapanel🇺🇸us #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
