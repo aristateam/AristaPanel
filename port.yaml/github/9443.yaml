@@ -1,6 +1,6 @@
 # GITHUB - Port 9443
-# Updated: 2026-12-30 00:44:43
-# Count: 2
+# Updated: 2026-12-30 01:21:41
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -63,7 +63,18 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
-- name: '@aristapanel🇩🇪de #2'
+- name: '@aristapanel🇫🇮fi #2'
+  type: vless
+  server: s.vnexjet.ir
+  port: 9443
+  uuid: VnexVpn
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
+- name: '@aristapanel🇩🇪de #3'
   type: vless
   server: 31.76.111.61
   port: 9443
@@ -88,7 +99,8 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇷🇺ru #1'
-  - '@aristapanel🇩🇪de #2'
+  - '@aristapanel🇫🇮fi #2'
+  - '@aristapanel🇩🇪de #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

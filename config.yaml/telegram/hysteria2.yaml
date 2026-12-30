@@ -1,5 +1,5 @@
 # TELEGRAM - HYSTERIA2 - ALL
-# Updated: 2026-12-30 00:44:37
+# Updated: 2026-12-30 01:21:35
 # Count: 4
 
 mixed-port: 7890
@@ -48,15 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇳🇱nl #1'
-  type: hysteria2
-  server: 171.22.183.158
-  port: 42848
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
-  sni: 171.22.183.158
-  skip-cert-verify: true
-  fast-open: true
-- name: 'arista🇳🇬ng #2'
+- name: 'arista🇳🇬ng #1'
   type: hysteria2
   server: 103.97.91.17
   port: 2443
@@ -64,12 +56,20 @@ proxies:
   sni: la.freeguard.org
   skip-cert-verify: true
   fast-open: true
-- name: 'arista🇵🇱pl #3'
+- name: 'arista🇵🇱pl #2'
   type: hysteria2
   server: 91.211.27.231
   port: 42848
   password: 04920673-035c-410d-94e4-5b1469d3fb6f
   sni: 91.211.27.231
+  skip-cert-verify: true
+  fast-open: true
+- name: 'arista🇳🇱nl #3'
+  type: hysteria2
+  server: 171.22.183.158
+  port: 42848
+  password: 04920673-035c-410d-94e4-5b1469d3fb6f
+  sni: 171.22.183.158
   skip-cert-verify: true
   fast-open: true
 - name: 'arista🇩🇪de #4'
@@ -89,9 +89,9 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇳🇱nl #1'
-  - 'arista🇳🇬ng #2'
-  - 'arista🇵🇱pl #3'
+  - 'arista🇳🇬ng #1'
+  - 'arista🇵🇱pl #2'
+  - 'arista🇳🇱nl #3'
   - 'arista🇩🇪de #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
