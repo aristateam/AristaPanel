@@ -1,5 +1,5 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-30 04:45:41
+# Updated: 2026-12-30 05:19:36
 # Count: 4
 
 mixed-port: 7890
@@ -48,41 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇨🇳cn #1'
-  type: trojan
-  server: tyy129.magiclampcloud.com
-  port: 59443
-  password: 35d0b407d742f02e3aceaa9c28f60e15
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: tyy129.magiclampcloud.com
-- name: 'arista🇸🇬sg #2'
-  type: trojan
-  server: 45.135.228.80
-  port: 443
-  password: UX82473651
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: faithful-lemming.otter826.click
-  client-fingerprint: chrome
-- name: 'arista🇨🇳cn #3'
-  type: trojan
-  server: ja262.magiclampcloud.cn
-  port: 59443
-  password: 43deb843e3f5da502d0b394995fc42d2
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ja262.magiclampcloud.cn
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #1'
   type: trojan
   server: www.wto.org
   port: 8443
@@ -97,6 +63,40 @@ proxies:
     path: /
     headers:
       Host: jiangjc.pages.dev
+- name: 'arista🇨🇳cn #2'
+  type: trojan
+  server: tyy129.magiclampcloud.com
+  port: 59443
+  password: 35d0b407d742f02e3aceaa9c28f60e15
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: tyy129.magiclampcloud.com
+- name: 'arista🇨🇳cn #3'
+  type: trojan
+  server: ja262.magiclampcloud.cn
+  port: 59443
+  password: 43deb843e3f5da502d0b394995fc42d2
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: ja262.magiclampcloud.cn
+- name: 'arista🇸🇬sg #4'
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  password: UX82473651
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: faithful-lemming.otter826.click
+  client-fingerprint: chrome
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -106,10 +106,10 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇨🇳cn #1'
-  - 'arista🇸🇬sg #2'
+  - 'arista🇺🇸us #1'
+  - 'arista🇨🇳cn #2'
   - 'arista🇨🇳cn #3'
-  - 'arista🇺🇸us #4'
+  - 'arista🇸🇬sg #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

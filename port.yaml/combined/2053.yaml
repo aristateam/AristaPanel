@@ -1,6 +1,6 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-30 04:45:15
-# Count: 12
+# Updated: 2026-12-30 05:19:17
+# Count: 10
 
 mixed-port: 7890
 allow-lan: false
@@ -64,17 +64,21 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 'arista🇺🇸us #2'
+- name: '@aristapanel🇺🇸us #2'
   type: vless
-  server: 179.253.95.179
+  server: 172.64.229.116
   port: 2053
-  uuid: d78cfeb8-5286-4d0e-8fa8-96c0bd173a24
-  network: xhttp
+  uuid: 24916ad0-847d-4522-9e17-f4347dee57fd
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: streamlive.portal-guard.com
+  client-fingerprint: firefox
+  servername: kv.074167.xyz
+  ws-opts:
+    path: /
+    headers:
+      Host: kv.074167.xyz
 - name: '@aristapanel🇫🇮fi #3'
   type: vless
   server: 2.26.52.146
@@ -91,22 +95,7 @@ proxies:
   reality-opts:
     public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
     short-id: "a1b2c3d4e5f6a7b8"
-- name: '@aristapanel🇺🇸us #4'
-  type: vless
-  server: 172.64.229.116
-  port: 2053
-  uuid: 24916ad0-847d-4522-9e17-f4347dee57fd
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: kv.074167.xyz
-  ws-opts:
-    path: /
-    headers:
-      Host: kv.074167.xyz
-- name: '@aristapanel🇮🇷ir #5'
+- name: '@aristapanel🇮🇷ir #4'
   type: vless
   server: 213.207.240.56
   port: 2053
@@ -120,7 +109,7 @@ proxies:
   reality-opts:
     public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
     short-id: "fac9ca37589c58de"
-- name: '@aristapanel🇺🇸us #6'
+- name: '@aristapanel🇺🇸us #5'
   type: vless
   server: 103.116.7.10
   port: 2053
@@ -135,7 +124,7 @@ proxies:
     path: /stream/PANEL_ZEUS/9c45f3fee7fb
     headers:
       Host: dzzxiyeku44s.mahdihonarvar5.workers.dev
-- name: '@aristapanel🇺🇸us #7'
+- name: '@aristapanel🇺🇸us #6'
   type: vless
   server: 104.17.148.111
   port: 2053
@@ -150,7 +139,7 @@ proxies:
     path: /
     headers:
       Host: vpn-1fj.pages.dev
-- name: '@aristapanel🇺🇸us #8'
+- name: '@aristapanel🇺🇸us #7'
   type: vless
   server: 104.17.137.59
   port: 2053
@@ -165,7 +154,7 @@ proxies:
     path: /
     headers:
       Host: ahmad99hoseini.pages.dev
-- name: '@aristapanel🇺🇸us #9'
+- name: '@aristapanel🇺🇸us #8'
   type: vless
   server: 162.159.130.234
   port: 2053
@@ -180,7 +169,7 @@ proxies:
     path: /videos/forum
     headers:
       Host: vp11.1145678.xyz
-- name: '@aristapanel🇺🇸us #10'
+- name: '@aristapanel🇺🇸us #9'
   type: vless
   server: 104.17.31.98
   port: 2053
@@ -195,7 +184,7 @@ proxies:
     path: /
     headers:
       Host: j4mr-d9oj1at9i-8kuayba9kocwx7uzn.pages.dev
-- name: '@aristapanel🇺🇸us #11'
+- name: '@aristapanel🇺🇸us #10'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -210,23 +199,6 @@ proxies:
     path: /?proxyip=ts.hpc.tw
     headers:
       Host: epge.muarua.filegear-sg.me
-- name: '@aristapanel🇩🇪de #12'
-  type: trojan
-  server: 159.69.25.32
-  port: 2053
-  password: 790c6741-ea40-4af2-99e5-8eaf193d8acc
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
-    headers:
-      Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -237,17 +209,15 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇫🇷fr #1'
-  - 'arista🇺🇸us #2'
+  - '@aristapanel🇺🇸us #2'
   - '@aristapanel🇫🇮fi #3'
-  - '@aristapanel🇺🇸us #4'
-  - '@aristapanel🇮🇷ir #5'
+  - '@aristapanel🇮🇷ir #4'
+  - '@aristapanel🇺🇸us #5'
   - '@aristapanel🇺🇸us #6'
   - '@aristapanel🇺🇸us #7'
   - '@aristapanel🇺🇸us #8'
   - '@aristapanel🇺🇸us #9'
   - '@aristapanel🇺🇸us #10'
-  - '@aristapanel🇺🇸us #11'
-  - '@aristapanel🇩🇪de #12'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

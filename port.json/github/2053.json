@@ -1,6 +1,6 @@
 // GITHUB - Port 2053
-// Updated: 2026-12-30 04:45:58
-// Count: 11
+// Updated: 2026-12-30 05:19:49
+// Count: 10
 
 {
   "log": {
@@ -62,6 +62,30 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
+      "server": "172.64.229.116",
+      "server_port": 2053,
+      "uuid": "24916ad0-847d-4522-9e17-f4347dee57fd",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "kv.074167.xyz",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "kv.074167.xyz"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
       "server": "2.26.52.146",
       "server_port": 2053,
       "uuid": "6cc640c4-6c30-47a0-92bb-e9b8251d188e",
@@ -83,30 +107,6 @@
       "transport": {
         "type": "grpc",
         "service_name": "grpc"
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #3",
-      "server": "172.64.229.116",
-      "server_port": 2053,
-      "uuid": "24916ad0-847d-4522-9e17-f4347dee57fd",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "kv.074167.xyz",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "kv.074167.xyz"
-        }
       }
     },
     {
@@ -268,21 +268,6 @@
       }
     },
     {
-      "type": "trojan",
-      "tag": "ARISTA #11",
-      "server": "159.69.25.32",
-      "server_port": 2053,
-      "password": "790c6741-ea40-4af2-99e5-8eaf193d8acc",
-      "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/tr/xgIpW572ghv1vWk0aW9?ed=2560",
-        "headers": {
-          "Host": "wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id"
-        }
-      }
-    },
-    {
       "type": "direct",
       "tag": "direct"
     },
@@ -303,8 +288,7 @@
         "ARISTA #7",
         "ARISTA #8",
         "ARISTA #9",
-        "ARISTA #10",
-        "ARISTA #11"
+        "ARISTA #10"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
