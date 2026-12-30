@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-30 12:46:26
-# Count: 8
+# Updated: 2026-12-30 13:16:32
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -48,11 +48,22 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇹🇷tr #1'
+- name: 'arista🇮🇷ir #1'
+  type: vless
+  server: a5.hemvixa.ir
+  port: 2087
+  uuid: 2dcae1d2-e8d3-40e5-1d08-111ea8f87b85
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: a5.hemvixa.ir
+- name: 'arista🇹🇷tr #2'
   type: vless
   server: game.celvixo.ir
   port: 2087
-  uuid: c77314eb-bd23-411a-2496-240f19541099
+  uuid: 8dc267e3-a0e6-4b5e-12aa-b3fc84cc3528
   network: ws
   tls: false
   udp: true
@@ -61,7 +72,7 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇹🇷tr #2'
+- name: 'arista🇹🇷tr #3'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -74,17 +85,6 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇮🇷ir #3'
-  type: vless
-  server: a5.hemvixa.ir
-  port: 2087
-  uuid: 2dcae1d2-e8d3-40e5-1d08-111ea8f87b85
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: a5.hemvixa.ir
 - name: 'arista🇹🇷tr #4'
   type: vless
   server: game.celvixo.ir
@@ -98,19 +98,17 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇹🇷tr #5'
+- name: 'arista🇩🇪de #5'
   type: vless
-  server: game.celvixo.ir
+  server: 94.103.168.210
   port: 2087
-  uuid: 8dc267e3-a0e6-4b5e-12aa-b3fc84cc3528
-  network: ws
-  tls: false
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
+  client-fingerprint: chrome
+  servername: yutrtgb.localip.ir
 - name: 'arista🇺🇸us #6'
   type: vless
   server: fu.baiproxy.us.ci
@@ -126,27 +124,6 @@ proxies:
     path: /?ed=2560
     headers:
       Host: fu.baiproxy.us.ci
-- name: 'arista🇩🇪de #7'
-  type: vless
-  server: 94.103.168.210
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: yutrtgb.localip.ir
-- name: 'arista🇮🇷ir #8'
-  type: vless
-  server: a5.hemvixa.ir
-  port: 2087
-  uuid: 2dcae1d2-e8d3-40e5-1d08-111ea8f87b85
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: a5.hemvixa.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -156,14 +133,12 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇹🇷tr #1'
+  - 'arista🇮🇷ir #1'
   - 'arista🇹🇷tr #2'
-  - 'arista🇮🇷ir #3'
+  - 'arista🇹🇷tr #3'
   - 'arista🇹🇷tr #4'
-  - 'arista🇹🇷tr #5'
+  - 'arista🇩🇪de #5'
   - 'arista🇺🇸us #6'
-  - 'arista🇩🇪de #7'
-  - 'arista🇮🇷ir #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
