@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-30 11:18:57
-# Count: 6
+# Updated: 2026-12-30 11:51:18
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -64,6 +64,43 @@ proxies:
       Host: q2d5x.wlzf.pdb.4b.edui.bbroot.com
 - name: 'arista🇺🇸us #2'
   type: vless
+  server: 179.253.95.179
+  port: 2053
+  uuid: d78cfeb8-5286-4d0e-8fa8-96c0bd173a24
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: streamlive.portal-guard.com
+- name: 'arista🇺🇸us #3'
+  type: vless
+  server: 179.253.95.160
+  port: 2053
+  uuid: fbbdf872-2537-4cb3-bcf8-0b754789a7c2
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: streamlive.portal-guard.com
+- name: 'arista🇯🇵jp #4'
+  type: vless
+  server: 129.225.216.246
+  port: 2053
+  uuid: bbeb1d86-f4a6-46c3-adcb-e67290d95ad7
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM
+    short-id: "4cec9735d61bb53e"
+- name: 'arista🇺🇸us #5'
+  type: vless
   server: 141.193.213.21
   port: 2053
   uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
@@ -75,29 +112,7 @@ proxies:
   servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
   ws-opts:
     path: /
-- name: 'arista🇺🇸us #3'
-  type: vless
-  server: 179.253.95.179
-  port: 2053
-  uuid: d78cfeb8-5286-4d0e-8fa8-96c0bd173a24
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: streamlive.portal-guard.com
-- name: 'arista🇺🇸us #4'
-  type: vless
-  server: 179.253.95.160
-  port: 2053
-  uuid: fbbdf872-2537-4cb3-bcf8-0b754789a7c2
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: streamlive.portal-guard.com
-- name: 'arista🇩🇪de #5'
+- name: 'arista🇩🇪de #6'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -114,7 +129,7 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'arista🇺🇸us #6'
+- name: 'arista🇺🇸us #7'
   type: trojan
   server: 104.16.63.45
   port: 2053
@@ -142,9 +157,10 @@ proxy-groups:
   - 'arista🇩🇪de #1'
   - 'arista🇺🇸us #2'
   - 'arista🇺🇸us #3'
-  - 'arista🇺🇸us #4'
-  - 'arista🇩🇪de #5'
-  - 'arista🇺🇸us #6'
+  - 'arista🇯🇵jp #4'
+  - 'arista🇺🇸us #5'
+  - 'arista🇩🇪de #6'
+  - 'arista🇺🇸us #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
