@@ -100,7 +100,11 @@ class GitHubConfigExtractor:
 
     def fetch_content(self, url):
         try:
-            response = self.session.get(url, timeout=15)
+            response = requests.get(
+                url,
+                headers=dict(self.session.headers),
+                timeout=15
+            )
             response.raise_for_status()
             return response.text
         except Exception:
@@ -990,27 +994,36 @@ class GitHubConfigExtractor:
             f"Processing {len(self.sources)} GitHub sources..."
         )
 
-        for i, url in enumerate(
-            self.sources,
-            1
-        ):
-            print(
-                f"[{i}/{len(self.sources)}] {url}"
+        worker_count = min(len(self.sources), 20)
+        print(
+            f"Fetching GitHub sources concurrently with {worker_count} workers..."
+        )
+
+        with ThreadPoolExecutor(max_workers=worker_count) as executor:
+            fetched_sources = executor.map(
+                self.fetch_content,
+                self.sources
             )
 
-            content = self.fetch_content(url)
-
-            if content:
-                configs = self.extract_configs(
-                    content
+            for i, (url, content) in enumerate(
+                zip(self.sources, fetched_sources),
+                1
+            ):
+                print(
+                    f"[{i}/{len(self.sources)}] {url}"
                 )
 
-                all_configs.extend(
-                    configs
-                )
+                if content:
+                    configs = self.extract_configs(
+                        content
+                    )
 
-            else:
-                failed_sources.append(url)
+                    all_configs.extend(
+                        configs
+                    )
+
+                else:
+                    failed_sources.append(url)
 
         processed_configs = []
         failed_configs = 0
