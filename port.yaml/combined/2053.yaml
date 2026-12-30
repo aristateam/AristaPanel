@@ -1,6 +1,6 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-30 05:46:32
-# Count: 13
+# Updated: 2026-12-30 06:14:06
+# Count: 14
 
 mixed-port: 7890
 allow-lan: false
@@ -90,21 +90,19 @@ proxies:
     path: /
     headers:
       Host: helloapps.cc.cd
-- name: 'arista🇯🇵jp #4'
+- name: 'arista🇺🇸us #4'
   type: vless
-  server: 129.225.216.246
+  server: 141.193.213.21
   port: 2053
-  uuid: bbeb1d86-f4a6-46c3-adcb-e67290d95ad7
-  network: tcp
+  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM
-    short-id: "4cec9735d61bb53e"
+  client-fingerprint: chrome
+  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
+  ws-opts:
+    path: /
 - name: 'arista🇺🇸us #5'
   type: vless
   server: 179.253.95.160
@@ -116,37 +114,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: firefox
   servername: streamlive.portal-guard.com
-- name: '@aristapanel🇷🇺ru #6'
-  type: vless
-  server: 89.223.6.148
-  port: 2053
-  uuid: cbc3645d-6aba-4417-8d92-30be19a35430
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: strm.yandex.net
-  reality-opts:
-    public-key: zainb9IJdm06lF0R_iXm7jJS-d93UI3NSO8xHbhrCiE
-    short-id: "2cba5882b6a81b07"
-- name: '@aristapanel🇺🇸us #7'
-  type: vless
-  server: 172.64.229.116
-  port: 2053
-  uuid: 24916ad0-847d-4522-9e17-f4347dee57fd
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: kv.074167.xyz
-  ws-opts:
-    path: /
-    headers:
-      Host: kv.074167.xyz
-- name: '@aristapanel🇫🇮fi #8'
+- name: '@aristapanel🇫🇮fi #6'
   type: vless
   server: 2.26.52.146
   port: 2053
@@ -162,6 +130,36 @@ proxies:
   reality-opts:
     public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
     short-id: "a1b2c3d4e5f6a7b8"
+- name: '@aristapanel🇺🇸us #7'
+  type: vless
+  server: 172.64.229.116
+  port: 2053
+  uuid: 24916ad0-847d-4522-9e17-f4347dee57fd
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: kv.074167.xyz
+  ws-opts:
+    path: /
+    headers:
+      Host: kv.074167.xyz
+- name: '@aristapanel🇷🇺ru #8'
+  type: vless
+  server: 89.223.6.148
+  port: 2053
+  uuid: cbc3645d-6aba-4417-8d92-30be19a35430
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: strm.yandex.net
+  reality-opts:
+    public-key: zainb9IJdm06lF0R_iXm7jJS-d93UI3NSO8xHbhrCiE
+    short-id: "2cba5882b6a81b07"
 - name: '@aristapanel🇮🇷ir #9'
   type: vless
   server: 213.207.240.56
@@ -222,7 +220,24 @@ proxies:
     path: /stream/DEVCOP/159ccd497137/loc-3?ed=2048
     headers:
       Host: vota-hp92.kabe-j644wz.workers.dev
-- name: '@aristapanel🇺🇸us #13'
+- name: 'arista🇩🇪de #13'
+  type: trojan
+  server: 159.69.25.32
+  port: 2053
+  password: 790c6741-ea40-4af2-99e5-8eaf193d8acc
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
+    headers:
+      Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+- name: '@aristapanel🇺🇸us #14'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -249,16 +264,17 @@ proxy-groups:
   - '@aristapanel🇫🇷fr #1'
   - 'arista🇺🇸us #2'
   - 'arista🇺🇸us #3'
-  - 'arista🇯🇵jp #4'
+  - 'arista🇺🇸us #4'
   - 'arista🇺🇸us #5'
-  - '@aristapanel🇷🇺ru #6'
+  - '@aristapanel🇫🇮fi #6'
   - '@aristapanel🇺🇸us #7'
-  - '@aristapanel🇫🇮fi #8'
+  - '@aristapanel🇷🇺ru #8'
   - '@aristapanel🇮🇷ir #9'
   - '@aristapanel🇷🇺ru #10'
   - '@aristapanel🇺🇸us #11'
   - 'arista🇺🇸us #12'
-  - '@aristapanel🇺🇸us #13'
+  - 'arista🇩🇪de #13'
+  - '@aristapanel🇺🇸us #14'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

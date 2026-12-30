@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2053
-// Updated: 2026-12-30 05:46:58
-// Count: 5
+// Updated: 2026-12-30 06:14:30
+// Count: 6
 
 {
   "log": {
@@ -81,25 +81,26 @@
     {
       "type": "vless",
       "tag": "ARISTA #3",
-      "server": "129.225.216.246",
+      "server": "141.193.213.21",
       "server_port": 2053,
-      "uuid": "bbeb1d86-f4a6-46c3-adcb-e67290d95ad7",
+      "uuid": "8ccfaee8-d991-4218-8062-63c7a13c45e4",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "www.cloudflare.com",
+        "server_name": "F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM",
-          "short_id": "4cec9735d61bb53e"
+          "fingerprint": "chrome"
         }
       },
-      "flow": "xtls-rprx-vision"
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "141.193.213.21"
+        }
+      }
     },
     {
       "type": "vless",
@@ -143,6 +144,21 @@
       }
     },
     {
+      "type": "trojan",
+      "tag": "ARISTA #6",
+      "server": "159.69.25.32",
+      "server_port": 2053,
+      "password": "790c6741-ea40-4af2-99e5-8eaf193d8acc",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/tr/xgIpW572ghv1vWk0aW9?ed=2560",
+        "headers": {
+          "Host": "wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id"
+        }
+      }
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -158,7 +174,8 @@
         "ARISTA #2",
         "ARISTA #3",
         "ARISTA #4",
-        "ARISTA #5"
+        "ARISTA #5",
+        "ARISTA #6"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
