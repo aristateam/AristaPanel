@@ -1878,7 +1878,7 @@ class TelegramConfigExtractor:
         session,
         url,
         semaphore,
-        limit_per_channel=500
+        limit_per_channel=1500
     ):
         html, channel_url, error = (
             await self.fetch_channel_async(
@@ -1979,7 +1979,7 @@ class TelegramConfigExtractor:
 
     def process_channels(
         self,
-        limit_per_channel=500
+        limit_per_channel=1500
     ):
         configs_per_channel = {}
         failed_channels = []
@@ -2355,7 +2355,7 @@ def main():
             skipped_channels,
             dead_cached_skipped
         ) = extractor.process_channels(
-            limit_per_channel=500
+            limit_per_channel=1500
         )
 
         saved_count = extractor.save_results(
