@@ -1,5 +1,5 @@
 # COMBINED - Port 2096
-# Updated: 2026-12-30 17:48:40
+# Updated: 2026-12-30 18:18:02
 # Count: 10
 
 mixed-port: 7890
@@ -48,20 +48,21 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇩🇪de #1'
+- name: 'arista🇺🇸us #1'
   type: vless
-  server: 95.85.232.84
+  server: 104.18.40.121
   port: 2096
-  uuid: 22d17908-8aa4-4d9f-9c06-658cbae52b28
-  network: xhttp
+  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: www.apple.com
-  reality-opts:
-    public-key: 2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo
-    short-id: "3649e084544949f1"
+  client-fingerprint: chrome
+  servername: dfdgxdf.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: dfdgxdf.pages.dev
 - name: 'arista🇺🇸us #2'
   type: vless
   server: trust.honeycdn.org
@@ -72,7 +73,7 @@ proxies:
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: cf-nl.honeyweb.net
+  servername: cf-us.honeyweb.net
   ws-opts:
     path: /
 - name: 'arista🇺🇸us #3'
@@ -117,10 +118,24 @@ proxies:
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: cf-us.honeyweb.net
+  servername: cf-nl.honeyweb.net
   ws-opts:
     path: /
-- name: 'arista🇺🇸us #6'
+- name: 'arista🇩🇪de #6'
+  type: vless
+  server: 95.85.232.84
+  port: 2096
+  uuid: 22d17908-8aa4-4d9f-9c06-658cbae52b28
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: www.apple.com
+  reality-opts:
+    public-key: 2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo
+    short-id: "3649e084544949f1"
+- name: 'arista🇺🇸us #7'
   type: vless
   server: trust.honeycdn.org
   port: 2096
@@ -133,7 +148,7 @@ proxies:
   servername: cf-de.honeyweb.net
   ws-opts:
     path: /
-- name: 'arista🇺🇸us #7'
+- name: 'arista🇺🇸us #8'
   type: vless
   server: trust.honeycdn.org
   port: 2096
@@ -146,21 +161,6 @@ proxies:
   servername: cf-nl.honeyweb.net
   ws-opts:
     path: /
-- name: 'arista🇺🇸us #8'
-  type: vless
-  server: 104.18.40.121
-  port: 2096
-  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: dfdgxdf.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: dfdgxdf.pages.dev
 - name: '@aristapanel🇺🇸us #9'
   type: vless
   server: 8.39.125.92
@@ -202,12 +202,12 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇩🇪de #1'
+  - 'arista🇺🇸us #1'
   - 'arista🇺🇸us #2'
   - 'arista🇺🇸us #3'
   - 'arista🇺🇸us #4'
   - 'arista🇺🇸us #5'
-  - 'arista🇺🇸us #6'
+  - 'arista🇩🇪de #6'
   - 'arista🇺🇸us #7'
   - 'arista🇺🇸us #8'
   - '@aristapanel🇺🇸us #9'

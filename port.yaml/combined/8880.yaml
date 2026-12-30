@@ -1,5 +1,5 @@
 # COMBINED - Port 8880
-# Updated: 2026-12-30 17:48:40
+# Updated: 2026-12-30 18:18:02
 # Count: 16
 
 mixed-port: 7890
@@ -62,24 +62,16 @@ proxies:
   tcp-fast-open: true
   servername: 161.33.20.255
   ws-opts:
-    path: e0856508-d693-450a-a099-455091dc4f25-vm
-    headers:
-      Host: 161.33.20.255
-- name: '@aristapanel🇯🇵jp #2'
-  type: vmess
-  server: 161.33.20.255
+    path: /e0856508-d693-450a-a099-455091dc4f25-vm
+- name: 'arista🇺🇸us #2'
+  type: vless
+  server: lord.ehsanazizi-speed-server.com
   port: 8880
-  uuid: e0856508-d693-450a-a099-455091dc4f25
-  alterId: 0
-  cipher: auto
-  network: ws
+  uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 161.33.20.255
-  ws-opts:
-    path: /e0856508-d693-450a-a099-455091dc4f25-vm
 - name: '@aristapanel🇺🇸us #3'
   type: vless
   server: 172.66.140.62
@@ -276,7 +268,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇯🇵jp #1'
-  - '@aristapanel🇯🇵jp #2'
+  - 'arista🇺🇸us #2'
   - '@aristapanel🇺🇸us #3'
   - '@aristapanel🇺🇸us #4'
   - '@aristapanel🇺🇸us #5'
