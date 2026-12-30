@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-30 00:13:35
-# Count: 4
+# Updated: 2026-12-30 00:44:37
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -48,52 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
-  type: trojan
-  server: www.wto.org
-  port: 8443
-  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: jiangjc.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: jiangjc.pages.dev
-- name: 'arista🇸🇬sg #2'
-  type: trojan
-  server: 45.135.228.80
-  port: 443
-  password: UX82473651
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: faithful-lemming.otter826.click
-  client-fingerprint: chrome
-- name: 'arista🇺🇸us #3'
-  type: trojan
-  server: 188.114.97.6
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'arista🇩🇪de #4'
+- name: 'arista🇩🇪de #1'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -110,6 +65,33 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+- name: 'arista🇺🇸us #2'
+  type: trojan
+  server: www.wto.org
+  port: 8443
+  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: jiangjc.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: jiangjc.pages.dev
+- name: 'arista🇸🇬sg #3'
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  password: UX82473651
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: faithful-lemming.otter826.click
+  client-fingerprint: chrome
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -119,10 +101,9 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇸🇬sg #2'
-  - 'arista🇺🇸us #3'
-  - 'arista🇩🇪de #4'
+  - 'arista🇩🇪de #1'
+  - 'arista🇺🇸us #2'
+  - 'arista🇸🇬sg #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
