@@ -1,5 +1,5 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-30 09:16:58
+# Updated: 2026-12-30 09:50:05
 # Count: 4
 
 mixed-port: 7890
@@ -74,7 +74,18 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s.vnexjet.ir
-- name: 'arista🇨🇦ca #3'
+- name: 'arista🇫🇮fi #3'
+  type: vless
+  server: s.vnexjet.ir
+  port: 9443
+  uuid: VnexVpn
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
+- name: 'arista🇨🇦ca #4'
   type: vless
   server: s-sh.global-media-cache.com
   port: 9443
@@ -86,17 +97,6 @@ proxies:
   servername: s-sh.global-media-cache.com
   reality-opts:
     public-key: Z7n10wGp_waQ9yVB1FdTBTzcgHzSIEWVIjPCNt3y4h…
-- name: 'arista🇫🇮fi #4'
-  type: vless
-  server: s.vnexjet.ir
-  port: 9443
-  uuid: VnexVpn
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -108,8 +108,8 @@ proxy-groups:
   proxies: &id001
   - 'arista🇨🇦ca #1'
   - 'arista🇫🇮fi #2'
-  - 'arista🇨🇦ca #3'
-  - 'arista🇫🇮fi #4'
+  - 'arista🇫🇮fi #3'
+  - 'arista🇨🇦ca #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
