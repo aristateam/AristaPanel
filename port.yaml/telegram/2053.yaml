@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-30 09:50:05
-# Count: 5
+# Updated: 2026-12-30 10:17:06
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -48,17 +48,21 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
+- name: 'arista🇯🇵jp #1'
   type: vless
-  server: 179.253.95.179
+  server: 129.225.216.246
   port: 2053
-  uuid: d78cfeb8-5286-4d0e-8fa8-96c0bd173a24
-  network: xhttp
+  uuid: bbeb1d86-f4a6-46c3-adcb-e67290d95ad7
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: streamlive.portal-guard.com
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM
+    short-id: "4cec9735d61bb53e"
 - name: 'arista🇺🇸us #2'
   type: vless
   server: 141.193.213.21
@@ -84,21 +88,16 @@ proxies:
   client-fingerprint: firefox
   servername: streamlive.portal-guard.com
 - name: 'arista🇺🇸us #4'
-  type: trojan
-  server: 104.16.63.45
+  type: vless
+  server: 179.253.95.179
   port: 2053
-  password: c08498df-c401-4371-b517-159ccd497137
-  network: ws
+  uuid: d78cfeb8-5286-4d0e-8fa8-96c0bd173a24
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: vota-hp92.kabe-j644wz.workers.dev
-  client-fingerprint: random
-  ws-opts:
-    path: /stream/DEVCOP/159ccd497137/loc-3?ed=2048
-    headers:
-      Host: vota-hp92.kabe-j644wz.workers.dev
+  client-fingerprint: chrome
+  servername: streamlive.portal-guard.com
 - name: 'arista🇩🇪de #5'
   type: trojan
   server: 159.69.25.32
@@ -116,6 +115,22 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+- name: 'arista🇺🇸us #6'
+  type: trojan
+  server: 104.16.63.45
+  port: 2053
+  password: c08498df-c401-4371-b517-159ccd497137
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: vota-hp92.kabe-j644wz.workers.dev
+  client-fingerprint: random
+  ws-opts:
+    path: /stream/DEVCOP/159ccd497137/loc-3?ed=2048
+    headers:
+      Host: vota-hp92.kabe-j644wz.workers.dev
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -125,11 +140,12 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
+  - 'arista🇯🇵jp #1'
   - 'arista🇺🇸us #2'
   - 'arista🇺🇸us #3'
   - 'arista🇺🇸us #4'
   - 'arista🇩🇪de #5'
+  - 'arista🇺🇸us #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

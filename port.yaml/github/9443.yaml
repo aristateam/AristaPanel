@@ -1,6 +1,6 @@
 # GITHUB - Port 9443
-# Updated: 2026-12-30 09:50:10
-# Count: 6
+# Updated: 2026-12-30 10:17:10
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -68,7 +68,7 @@ proxies:
   server: 168.113.142.114
   port: 9443
   uuid: ad1b77bf-b9d2-4d2b-9f50-e3a1670d1744
-  network: tcp
+  network: raw
   tls: true
   udp: true
   skip-cert-verify: true
@@ -82,7 +82,7 @@ proxies:
   server: 168.113.142.114
   port: 9443
   uuid: ad1b77bf-b9d2-4d2b-9f50-e3a1670d1744
-  network: raw
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
@@ -106,22 +106,7 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
-- name: '@aristapanel🇨🇦ca #5'
-  type: vless
-  server: s-sh.global-media-cache.com
-  port: 9443
-  uuid: 1a8db8e7-875b-4cc7-aa2b-15a11c80884b
-  network: raw
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: 4c2f5247f9b7.j.cloudfront.hls.ttvnw.net
-  reality-opts:
-    public-key: Z7n10wGp_waQ9yVB1FdTBTzcgHzSIEWVIjPCNt3y4ho
-    short-id: "62269362330c69f9"
-- name: '@aristapanel🇫🇮fi #6'
+- name: '@aristapanel🇫🇮fi #5'
   type: vless
   server: s.vnexjet.ir
   port: 9443
@@ -145,8 +130,7 @@ proxy-groups:
   - '@aristapanel🇬🇧gb #2'
   - '@aristapanel🇬🇧gb #3'
   - '@aristapanel🇷🇺ru #4'
-  - '@aristapanel🇨🇦ca #5'
-  - '@aristapanel🇫🇮fi #6'
+  - '@aristapanel🇫🇮fi #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
