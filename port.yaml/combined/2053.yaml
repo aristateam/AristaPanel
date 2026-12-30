@@ -1,6 +1,6 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-30 18:47:14
-# Count: 10
+# Updated: 2026-12-30 19:16:28
+# Count: 11
 
 mixed-port: 7890
 allow-lan: false
@@ -64,19 +64,20 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇮🇷ir #2'
   type: vless
-  server: 141.193.213.21
+  server: zeromon.site
   port: 2053
-  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
-  network: ws
+  uuid: 2a2d47bf-5a18-4341-b264-d544a5ef299f
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
-  ws-opts:
-    path: /
+  servername: snapp.ir
+  reality-opts:
+    public-key: otdRsR6zQ-lAYjao7Pg1hAM8qxSm_yfX3L6lvhfpNhg
+    short-id: "1b6cec245d"
 - name: 'arista🇺🇸us #3'
   type: vless
   server: qvz3d5emuuxs.4vzlsie1ur8s.workers.dev
@@ -92,20 +93,20 @@ proxies:
     path: /stream/PANEL_ZEUS/7901d387cfe5
     headers:
       Host: qvz3d5emuuxs.4vzlsie1ur8s.workers.dev
-- name: 'arista🇮🇷ir #4'
+- name: 'arista🇩🇪de #4'
   type: vless
-  server: zeromon.site
+  server: 194.154.24.128
   port: 2053
-  uuid: 2a2d47bf-5a18-4341-b264-d544a5ef299f
-  network: tcp
+  uuid: f3dbaf82-6151-ea0c-5fca-9baaff1ffbcb
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: snapp.ir
-  reality-opts:
-    public-key: otdRsR6zQ-lAYjao7Pg1hAM8qxSm_yfX3L6lvhfpNhg
-    short-id: "1b6cec245d"
+  servername: q2d5x.wlzf.pdb.4b.edui.bbroot.com
+  ws-opts:
+    path: /pg/li8571-f86256e9bb5299f2
+    headers:
+      Host: q2d5x.wlzf.pdb.4b.edui.bbroot.com
 - name: 'arista🇺🇸us #5'
   type: vless
   server: qnzzdze6ukas.6qz1mgeouqos.workers.dev
@@ -121,20 +122,19 @@ proxies:
     path: /stream/PANEL_ZEUS/a1cb90a58d9c
     headers:
       Host: qnzzdze6ukas.6qz1mgeouqos.workers.dev
-- name: 'arista🇩🇪de #6'
+- name: 'arista🇺🇸us #6'
   type: vless
-  server: 194.154.24.128
+  server: 141.193.213.21
   port: 2053
-  uuid: f3dbaf82-6151-ea0c-5fca-9baaff1ffbcb
+  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  servername: q2d5x.wlzf.pdb.4b.edui.bbroot.com
+  client-fingerprint: chrome
+  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
   ws-opts:
-    path: /pg/li8571-f86256e9bb5299f2
-    headers:
-      Host: q2d5x.wlzf.pdb.4b.edui.bbroot.com
+    path: /
 - name: '@aristapanel🇫🇮fi #7'
   type: vless
   server: 2.26.52.146
@@ -165,7 +165,23 @@ proxies:
   reality-opts:
     public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
     short-id: "fac9ca37589c58de"
-- name: 'arista🇩🇪de #9'
+- name: '@aristapanel🇹🇷tr #9'
+  type: vless
+  server: 193.223.106.53
+  port: 2053
+  uuid: c316c2e7-dcf3-41f4-82c2-0f45db25fff2
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: 2ip.io
+  grpc-opts:
+    grpc-service-name: ApiMapsYandex
+  reality-opts:
+    public-key: FtdsU_DLWDJ1Fk7NESJAy_S0ezFFL_gaslsFDF23KCw
+    short-id: "7fe0c1c54e89aaae"
+- name: 'arista🇩🇪de #10'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -182,7 +198,7 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: '@aristapanel🇺🇸us #10'
+- name: '@aristapanel🇺🇸us #11'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -207,15 +223,16 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇫🇷fr #1'
-  - 'arista🇺🇸us #2'
+  - 'arista🇮🇷ir #2'
   - 'arista🇺🇸us #3'
-  - 'arista🇮🇷ir #4'
+  - 'arista🇩🇪de #4'
   - 'arista🇺🇸us #5'
-  - 'arista🇩🇪de #6'
+  - 'arista🇺🇸us #6'
   - '@aristapanel🇫🇮fi #7'
   - '@aristapanel🇮🇷ir #8'
-  - 'arista🇩🇪de #9'
-  - '@aristapanel🇺🇸us #10'
+  - '@aristapanel🇹🇷tr #9'
+  - 'arista🇩🇪de #10'
+  - '@aristapanel🇺🇸us #11'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

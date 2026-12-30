@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-30 18:47:17
-# Count: 1
+# Updated: 2026-12-30 19:16:32
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -49,6 +49,19 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'arista🇺🇸us #1'
+  type: vmess
+  server: cotstpoktst.goalir.co.uk
+  port: 8880
+  uuid: a44e4e9b-98e4-470f-867f-362eca034bde
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: cotstpoktst.goalir.co.uk
+- name: 'arista🇺🇸us #2'
   type: vless
   server: lord.ehsanazizi-speed-server.com
   port: 8880
@@ -67,6 +80,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇺🇸us #1'
+  - 'arista🇺🇸us #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
