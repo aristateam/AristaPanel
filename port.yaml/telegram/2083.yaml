@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2083
-# Updated: 2026-12-30 12:22:54
+# Updated: 2026-12-30 12:46:26
 # Count: 27
 
 mixed-port: 7890
@@ -48,9 +48,48 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
+- name: 'arista🇬🇧gb #1'
   type: vless
-  server: 188.114.99.137
+  server: ipviip.kingmna.com
+  port: 2083
+  uuid: 41a66483-d351-4427-a232-5e180a08de10
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h3
+  - h2
+  servername: ipviip.kingmna.com
+- name: 'arista🇨🇾cy #2'
+  type: vless
+  server: cnm.gafegep.ir
+  port: 2083
+  uuid: 41a66483-d351-4427-a232-5e180a08de10
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h3
+  - h2
+  servername: cnm.gafegep.ir
+- name: 'arista🇨🇦ca #3'
+  type: vless
+  server: 23.227.38.74
+  port: 2083
+  uuid: f06b7460-1371-4dfa-a37d-be983ae74827
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: q27h5LVb4y.E6hg6rfynS.WoRkERS.dEv
+  ws-opts:
+    path: /
+- name: 'arista🇺🇸us #4'
+  type: vless
+  server: 188.114.97.6
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
   network: ws
@@ -58,53 +97,6 @@ proxies:
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2048
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #2'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: firefox
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #3'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #4'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
   servername: site.check-looks.space
   ws-opts:
     path: /
@@ -112,212 +104,20 @@ proxies:
       Host: site.check-looks.space
 - name: 'arista🇺🇸us #5'
   type: vless
-  server: 188.114.97.6
+  server: 188.114.99.137
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
+  client-fingerprint: qq
   servername: site.check-looks.space
   ws-opts:
-    path: /
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: site.check-looks.space
 - name: 'arista🇺🇸us #6'
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #7'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #8'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #9'
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #10'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #11'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG?ed=2560
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #12'
-  type: vless
-  server: cnm.gafegep.ir
-  port: 2083
-  uuid: 10b2789d-0241-4a2a-a00e-cd77f87a2cb8
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  client-fingerprint: chrome
-  servername: cdn.altheora.ir
-- name: 'arista🇺🇸us #13'
-  type: vless
-  server: cnm.gafegep.ir
-  port: 2083
-  uuid: 10b2789d-0241-4a2a-a00e-cd77f87a2cb8
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  client-fingerprint: chrome
-  servername: cdn.altheora.ir
-- name: 'arista🇺🇸us #14'
-  type: vless
-  server: cnm.gafegep.ir
-  port: 2083
-  uuid: 357b8e71-d117-47f0-8ce6-c40b0d82fa1f
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  client-fingerprint: chrome
-  servername: cdn.altheora.ir
-- name: 'arista🇮🇷ir #15'
-  type: vless
-  server: tr1.preghost.ir
-  port: 2083
-  uuid: 08989ab2-c244-4a33-853d-90223bed7aee
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: tr.darkvpn.info
-- name: 'arista🇮🇷ir #16'
-  type: vless
-  server: tr1.preghost.ir
-  port: 2083
-  uuid: 08989ab2-c244-4a33-853d-90223bed7aee
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: tr.da…
-- name: 'arista🇺🇸us #17'
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #18'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #19'
   type: vless
   server: 188.114.99.137
   port: 2083
@@ -332,7 +132,80 @@ proxies:
     path: /?Telegram
     headers:
       Host: site.check-looks.space
-- name: 'arista🇺🇸us #20'
+- name: 'arista🇺🇸us #7'
+  type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: qq
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇺🇸us #8'
+  type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇨🇾cy #9'
+  type: vless
+  server: cnm.gafegep.ir
+  port: 2083
+  uuid: 10b2789d-0241-4a2a-a00e-cd77f87a2cb8
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h3
+  - h2
+  client-fingerprint: chrome
+  servername: cdn.altheora.ir
+- name: 'arista🇮🇷ir #10'
+  type: vless
+  server: tr1.preghost.ir
+  port: 2083
+  uuid: 08989ab2-c244-4a33-853d-90223bed7aee
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: tr.darkvpn.info
+- name: 'arista🇨🇾cy #11'
+  type: vless
+  server: cnm.gafegep.ir
+  port: 2083
+  uuid: 10b2789d-0241-4a2a-a00e-cd77f87a2cb8
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h3
+  - h2
+  client-fingerprint: chrome
+  servername: cdn.altheora.ir
+- name: 'arista🇺🇸us #12'
   type: vless
   server: 188.114.99.137
   port: 2083
@@ -347,37 +220,7 @@ proxies:
     path: '%'
     headers:
       Host: site.check-looks.space
-- name: 'arista🇺🇸us #21'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #22'
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇮🇷ir #23'
+- name: 'arista🇮🇷ir #13'
   type: vless
   server: tr1.preghost.ir
   port: 2083
@@ -392,46 +235,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: tr.darkvpn.info
-- name: 'arista🇳🇿nz #24'
-  type: vless
-  server: ipviip.kingmna.com
-  port: 2083
-  uuid: 41a66483-d351-4427-a232-5e180a08de10
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  servername: ipviip.kingmna.com
-- name: 'arista🇺🇸us #25'
-  type: vless
-  server: cnm.gafegep.ir
-  port: 2083
-  uuid: 41a66483-d351-4427-a232-5e180a08de10
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h3
-  - h2
-  servername: cnm.gafegep.ir
-- name: 'arista🇨🇦ca #26'
-  type: vless
-  server: 23.227.38.74
-  port: 2083
-  uuid: f06b7460-1371-4dfa-a37d-be983ae74827
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: q27h5LVb4y.E6hg6rfynS.WoRkERS.dEv
-  ws-opts:
-    path: /
-- name: 'arista🇱🇻lv #27'
+- name: 'arista🇱🇻lv #14'
   type: vless
   server: 31.76.104.19
   port: 2083
@@ -444,6 +248,202 @@ proxies:
   servername: onecloudstream.com
   ws-opts:
     path: /vless-ws
+- name: 'arista🇨🇾cy #15'
+  type: vless
+  server: cnm.gafegep.ir
+  port: 2083
+  uuid: 357b8e71-d117-47f0-8ce6-c40b0d82fa1f
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h3
+  - h2
+  client-fingerprint: chrome
+  servername: cdn.altheora.ir
+- name: 'arista🇺🇸us #16'
+  type: vless
+  server: 188.114.97.6
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇺🇸us #17'
+  type: vless
+  server: 188.114.97.6
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇺🇸us #18'
+  type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2048
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇺🇸us #19'
+  type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: firefox
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇺🇸us #20'
+  type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: qq
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇺🇸us #21'
+  type: vless
+  server: 188.114.97.6
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇺🇸us #22'
+  type: vless
+  server: 188.114.97.6
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇺🇸us #23'
+  type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇺🇸us #24'
+  type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: qq
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇺🇸us #25'
+  type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇺🇸us #26'
+  type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: qq
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG?ed=2560
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇮🇷ir #27'
+  type: vless
+  server: tr1.preghost.ir
+  port: 2083
+  uuid: 08989ab2-c244-4a33-853d-90223bed7aee
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: tr.da…
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -453,33 +453,33 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇺🇸us #2'
-  - 'arista🇺🇸us #3'
+  - 'arista🇬🇧gb #1'
+  - 'arista🇨🇾cy #2'
+  - 'arista🇨🇦ca #3'
   - 'arista🇺🇸us #4'
   - 'arista🇺🇸us #5'
   - 'arista🇺🇸us #6'
   - 'arista🇺🇸us #7'
   - 'arista🇺🇸us #8'
-  - 'arista🇺🇸us #9'
-  - 'arista🇺🇸us #10'
-  - 'arista🇺🇸us #11'
+  - 'arista🇨🇾cy #9'
+  - 'arista🇮🇷ir #10'
+  - 'arista🇨🇾cy #11'
   - 'arista🇺🇸us #12'
-  - 'arista🇺🇸us #13'
-  - 'arista🇺🇸us #14'
-  - 'arista🇮🇷ir #15'
-  - 'arista🇮🇷ir #16'
+  - 'arista🇮🇷ir #13'
+  - 'arista🇱🇻lv #14'
+  - 'arista🇨🇾cy #15'
+  - 'arista🇺🇸us #16'
   - 'arista🇺🇸us #17'
   - 'arista🇺🇸us #18'
   - 'arista🇺🇸us #19'
   - 'arista🇺🇸us #20'
   - 'arista🇺🇸us #21'
   - 'arista🇺🇸us #22'
-  - 'arista🇮🇷ir #23'
-  - 'arista🇳🇿nz #24'
+  - 'arista🇺🇸us #23'
+  - 'arista🇺🇸us #24'
   - 'arista🇺🇸us #25'
-  - 'arista🇨🇦ca #26'
-  - 'arista🇱🇻lv #27'
+  - 'arista🇺🇸us #26'
+  - 'arista🇮🇷ir #27'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

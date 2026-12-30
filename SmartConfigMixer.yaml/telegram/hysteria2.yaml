@@ -1,6 +1,6 @@
 # TELEGRAM - HYSTERIA2 - ALL
-# Updated: 2026-12-30 12:23:07
-# Count: 1
+# Updated: 2026-12-30 12:46:38
+# Count: 0
 
 mixed-port: 7890
 allow-lan: false
@@ -47,45 +47,5 @@ sniffer:
       - 8443
 rules:
 - MATCH,🎯 ARISTA CORE
-proxies:
-- name: 'Arista_Chain #1'
-  type: hysteria2
-  server: 172.235.164.147
-  port: 47751
-  password: kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU
-  sni: api.push.apple.com
-  skip-cert-verify: true
-  fast-open: true
-  obfs: salamander
-  obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
-proxy-groups:
-- name: 🚀 ARISTA LOW LATENCY
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  lazy: true
-  timeout: 3000
-  proxies: &id001
-  - 'Arista_Chain #1'
-- name: 🎬 ARISTA STREAM
-  type: fallback
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  lazy: true
-  proxies: *id001
-- name: ⚖️ ARISTA BALANCE
-  type: load-balance
-  strategy: consistent-hashing
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  lazy: true
-  proxies: *id001
-- name: 🎯 ARISTA CORE
-  type: select
-  proxies:
-  - 🚀 ARISTA LOW LATENCY
-  - 🎬 ARISTA STREAM
-  - ⚖️ ARISTA BALANCE
-  - DIRECT
-  - REJECT
+proxies: []
+proxy-groups: []
