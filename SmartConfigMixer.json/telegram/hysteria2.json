@@ -1,21 +1,161 @@
 // TELEGRAM - HYSTERIA2 - ALL
-// Updated: 2026-12-30 05:19:50
-// Count: 0
+// Updated: 2026-12-30 05:46:59
+// Count: 5
 
 {
   "log": {
     "level": "info",
     "timestamp": true
   },
-  "inbounds": [],
+  "dns": {
+    "servers": [
+      {
+        "type": "udp",
+        "tag": "google",
+        "server": "8.8.8.8"
+      },
+      {
+        "type": "udp",
+        "tag": "cloudflare",
+        "server": "1.1.1.1"
+      }
+    ],
+    "rules": [],
+    "final": "google"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "singbox-tun",
+      "address": [
+        "172.19.0.1/30"
+      ],
+      "auto_route": true,
+      "strict_route": true,
+      "sniff": false
+    }
+  ],
   "outbounds": [
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #1",
+      "server": "172.235.164.147",
+      "server_port": 47751,
+      "password": "kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "172.235.164.147",
+        "insecure": true
+      },
+      "obfs": {
+        "type": "salamander",
+        "password": "wyoOcudctAvHXATWFq6_2dNYgOD3htWY"
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #2",
+      "server": "172.239.237.61",
+      "server_port": 47751,
+      "password": "kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "172.239.237.61",
+        "insecure": true
+      },
+      "obfs": {
+        "type": "salamander",
+        "password": "wyoOcudctAvHXATWFq6_2dNYgOD3htWY"
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #3",
+      "server": "172.233.38.91",
+      "server_port": 47751,
+      "password": "kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "172.233.38.91",
+        "insecure": true
+      },
+      "obfs": {
+        "type": "salamander",
+        "password": "wyoOcudctAvHXATWFq6_2dNYgOD3htWY"
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #4",
+      "server": "172.233.38.94",
+      "server_port": 47751,
+      "password": "kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "172.233.38.94",
+        "insecure": true
+      },
+      "obfs": {
+        "type": "salamander",
+        "password": "wyoOcudctAvHXATWFq6_2dNYgOD3htWY"
+      }
+    },
+    {
+      "type": "hysteria2",
+      "tag": "ARISTA #5",
+      "server": "172.235.182.106",
+      "server_port": 47751,
+      "password": "kZcIGgZ56NMs0lhYOyHoBdhTmTZoibQU",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "172.235.182.106",
+        "insecure": true
+      },
+      "obfs": {
+        "type": "salamander",
+        "password": "wyoOcudctAvHXATWFq6_2dNYgOD3htWY"
+      }
+    },
     {
       "type": "direct",
       "tag": "direct"
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    },
+    {
+      "type": "urltest",
+      "tag": "🚀 ARISTA AUTO BEST",
+      "outbounds": [
+        "ARISTA #1",
+        "ARISTA #2",
+        "ARISTA #3",
+        "ARISTA #4",
+        "ARISTA #5"
+      ],
+      "url": "http://www.gstatic.com/generate_204",
+      "interval": "2m",
+      "tolerance": 30,
+      "idle_timeout": "20m",
+      "interrupt_exist_connections": true
     }
   ],
   "route": {
-    "final": "direct",
-    "rules": []
+    "auto_detect_interface": true,
+    "default_domain_resolver": "google",
+    "final": "🚀 ARISTA AUTO BEST",
+    "rules": [
+      {
+        "protocol": "dns",
+        "outbound": "direct"
+      }
+    ]
   }
 }

@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2096
-# Updated: 2026-12-30 03:43:38
-# Count: 1
+# Updated: 2026-12-30 05:46:34
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -63,6 +63,21 @@ proxies:
     path: /
     headers:
       Host: dfdgxdf.pages.dev
+- name: 'arista🇧🇿bz #2'
+  type: vless
+  server: 45.131.5.94
+  port: 2096
+  uuid: 50414e45-4c5f-5a45-5553-156d9f54d4d5
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: unsafe
+  servername: 4azw0leguu5s.kmzbmoe2u3as.workers.dev
+  ws-opts:
+    path: /stream/PANEL_ZEUS/156d9f54d4d5
+    headers:
+      Host: 4azw0leguu5s.kmzbmoe2u3as.workers.dev
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -73,6 +88,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇺🇸us #1'
+  - 'arista🇧🇿bz #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
