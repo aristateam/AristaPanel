@@ -1,5 +1,5 @@
 # TELEGRAM - HYSTERIA2 - ALL
-# Updated: 2026-12-30 07:18:42
+# Updated: 2026-12-30 08:19:57
 # Count: 12
 
 mixed-port: 7890
@@ -48,23 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇳🇬ng #1'
-  type: hysteria2
-  server: 103.97.91.17
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: la.freeguard.org
-  skip-cert-verify: true
-  fast-open: true
-- name: 'arista🇵🇱pl #2'
-  type: hysteria2
-  server: 91.211.27.231
-  port: 42848
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
-  sni: 91.211.27.231
-  skip-cert-verify: true
-  fast-open: true
-- name: 'arista🇩🇪de #3'
+- name: 'arista🇩🇪de #1'
   type: hysteria2
   server: 31.76.27.151
   port: 48295
@@ -74,7 +58,7 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: 141bykif4148rtll
-- name: 'arista🇫🇷fr #4'
+- name: 'arista🇫🇷fr #2'
   type: hysteria2
   server: 62.210.124.146
   port: 22000
@@ -82,7 +66,7 @@ proxies:
   sni: www.microsoft.com
   skip-cert-verify: true
   fast-open: true
-- name: 'arista🇳🇱nl #5'
+- name: 'arista🇳🇱nl #3'
   type: hysteria2
   server: 172.233.38.91
   port: 47751
@@ -92,15 +76,7 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
-- name: 'arista🇳🇱nl #6'
-  type: hysteria2
-  server: 171.22.183.158
-  port: 42848
-  password: 04920673-035c-410d-94e4-5b1469d3fb6f
-  sni: 171.22.183.158
-  skip-cert-verify: true
-  fast-open: true
-- name: 'arista🇩🇪de #7'
+- name: 'arista🇩🇪de #4'
   type: hysteria2
   server: 179.61.138.145
   port: 36264
@@ -110,7 +86,39 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: Telegram@vpnjey
-- name: 'arista🇳🇱nl #8'
+- name: 'arista🇳🇱nl #5'
+  type: hysteria2
+  server: 171.22.183.158
+  port: 42848
+  password: 04920673-035c-410d-94e4-5b1469d3fb6f
+  sni: 171.22.183.158
+  skip-cert-verify: true
+  fast-open: true
+- name: 'arista🇩🇪de #6'
+  type: hysteria2
+  server: 45.132.245.195
+  port: 57733
+  password: f50c6965-df53-46fb-8015-bb7633af6835
+  sni: qq.edgeo.site
+  skip-cert-verify: true
+  fast-open: true
+- name: 'arista🇳🇬ng #7'
+  type: hysteria2
+  server: 103.97.91.17
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: la.freeguard.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'arista🇵🇱pl #8'
+  type: hysteria2
+  server: 91.211.27.231
+  port: 42848
+  password: 04920673-035c-410d-94e4-5b1469d3fb6f
+  sni: 91.211.27.231
+  skip-cert-verify: true
+  fast-open: true
+- name: 'arista🇳🇱nl #9'
   type: hysteria2
   server: 172.233.38.94
   port: 47751
@@ -120,7 +128,7 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
-- name: 'arista🇳🇱nl #9'
+- name: 'arista🇳🇱nl #10'
   type: hysteria2
   server: 172.235.164.147
   port: 47751
@@ -130,7 +138,7 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
-- name: 'arista🇳🇱nl #10'
+- name: 'arista🇳🇱nl #11'
   type: hysteria2
   server: 172.239.237.61
   port: 47751
@@ -140,7 +148,7 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
-- name: 'arista🇳🇱nl #11'
+- name: 'arista🇳🇱nl #12'
   type: hysteria2
   server: 172.235.182.106
   port: 47751
@@ -150,14 +158,6 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: wyoOcudctAvHXATWFq6_2dNYgOD3htWY
-- name: 'arista🇩🇪de #12'
-  type: hysteria2
-  server: 45.132.245.195
-  port: 57733
-  password: f50c6965-df53-46fb-8015-bb7633af6835
-  sni: qq.edgeo.site
-  skip-cert-verify: true
-  fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -167,18 +167,18 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇳🇬ng #1'
-  - 'arista🇵🇱pl #2'
-  - 'arista🇩🇪de #3'
-  - 'arista🇫🇷fr #4'
+  - 'arista🇩🇪de #1'
+  - 'arista🇫🇷fr #2'
+  - 'arista🇳🇱nl #3'
+  - 'arista🇩🇪de #4'
   - 'arista🇳🇱nl #5'
-  - 'arista🇳🇱nl #6'
-  - 'arista🇩🇪de #7'
-  - 'arista🇳🇱nl #8'
+  - 'arista🇩🇪de #6'
+  - 'arista🇳🇬ng #7'
+  - 'arista🇵🇱pl #8'
   - 'arista🇳🇱nl #9'
   - 'arista🇳🇱nl #10'
   - 'arista🇳🇱nl #11'
-  - 'arista🇩🇪de #12'
+  - 'arista🇳🇱nl #12'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

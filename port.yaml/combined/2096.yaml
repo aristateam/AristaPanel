@@ -1,6 +1,6 @@
 # COMBINED - Port 2096
-# Updated: 2026-12-30 07:18:22
-# Count: 6
+# Updated: 2026-12-30 08:19:37
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -48,22 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
-  type: vless
-  server: 104.18.40.121
-  port: 2096
-  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: dfdgxdf.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: dfdgxdf.pages.dev
-- name: 'arista🇧🇿bz #2'
+- name: 'arista🇧🇿bz #1'
   type: vless
   server: 45.131.5.94
   port: 2096
@@ -78,7 +63,7 @@ proxies:
     path: /stream/PANEL_ZEUS/156d9f54d4d5
     headers:
       Host: 4azw0leguu5s.kmzbmoe2u3as.workers.dev
-- name: 'arista🇺🇸us #3'
+- name: 'arista🇺🇸us #2'
   type: vless
   server: 141.193.213.21
   port: 2096
@@ -95,7 +80,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #3'
   type: vless
   server: news.zoom.us
   port: 2096
@@ -110,7 +95,39 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
-- name: '@aristapanel🇺🇸us #5'
+- name: 'arista🇺🇸us #4'
+  type: vless
+  server: 104.17.72.206
+  port: 2096
+  uuid: 3ddbe5b3-807c-4da2-ad07-8d69e4314c99
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: fc-fa6c26.arvnovin.cv
+  ws-opts:
+    path: /assets/v2/sync?ed=2048
+    headers:
+      Host: fc-fa6c26.arvnovin.cv
+- name: 'arista🇺🇸us #5'
+  type: vless
+  server: 104.18.40.121
+  port: 2096
+  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: dfdgxdf.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: dfdgxdf.pages.dev
+- name: '@aristapanel🇺🇸us #6'
   type: vless
   server: 8.39.125.92
   port: 2096
@@ -125,7 +142,7 @@ proxies:
     path: /7f0776a02fac
     headers:
       Host: frosty-clover-b8ea-df1f0206.pages.dev
-- name: '@aristapanel🇺🇸us #6'
+- name: '@aristapanel🇺🇸us #7'
   type: vless
   server: 172.67.143.56
   port: 2096
@@ -151,12 +168,13 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇧🇿bz #2'
+  - 'arista🇧🇿bz #1'
+  - 'arista🇺🇸us #2'
   - 'arista🇺🇸us #3'
   - 'arista🇺🇸us #4'
-  - '@aristapanel🇺🇸us #5'
+  - 'arista🇺🇸us #5'
   - '@aristapanel🇺🇸us #6'
+  - '@aristapanel🇺🇸us #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2053
-// Updated: 2026-12-30 07:18:54
-// Count: 5
+// Updated: 2026-12-30 08:20:10
+// Count: 6
 
 {
   "log": {
@@ -40,40 +40,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "179.253.95.160",
-      "server_port": 2053,
-      "uuid": "fbbdf872-2537-4cb3-bcf8-0b754789a7c2",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "streamlive.portal-guard.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #2",
-      "server": "179.253.95.179",
-      "server_port": 2053,
-      "uuid": "d78cfeb8-5286-4d0e-8fa8-96c0bd173a24",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "streamlive.portal-guard.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #3",
       "server": "141.193.213.21",
       "server_port": 2053,
       "uuid": "8ccfaee8-d991-4218-8062-63c7a13c45e4",
@@ -96,8 +62,65 @@
       }
     },
     {
-      "type": "trojan",
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "129.225.216.246",
+      "server_port": 2053,
+      "uuid": "bbeb1d86-f4a6-46c3-adcb-e67290d95ad7",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cloudflare.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM",
+          "short_id": "4cec9735d61bb53e"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "179.253.95.160",
+      "server_port": 2053,
+      "uuid": "fbbdf872-2537-4cb3-bcf8-0b754789a7c2",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "streamlive.portal-guard.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      }
+    },
+    {
+      "type": "vless",
       "tag": "ARISTA #4",
+      "server": "179.253.95.179",
+      "server_port": 2053,
+      "uuid": "d78cfeb8-5286-4d0e-8fa8-96c0bd173a24",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "streamlive.portal-guard.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #5",
       "server": "104.16.63.45",
       "server_port": 2053,
       "password": "c08498df-c401-4371-b517-159ccd497137",
@@ -121,7 +144,7 @@
     },
     {
       "type": "trojan",
-      "tag": "ARISTA #5",
+      "tag": "ARISTA #6",
       "server": "159.69.25.32",
       "server_port": 2053,
       "password": "790c6741-ea40-4af2-99e5-8eaf193d8acc",
@@ -150,7 +173,8 @@
         "ARISTA #2",
         "ARISTA #3",
         "ARISTA #4",
-        "ARISTA #5"
+        "ARISTA #5",
+        "ARISTA #6"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
