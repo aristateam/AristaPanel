@@ -7,13 +7,17 @@ from datetime import datetime
 class BestIPProcessor:
     def __init__(self):
         self.output_dir = "best_ip"
-        self.source_url = "https://raw.githubusercontent.com/new493370/NewIp/refs/heads/main/output/best_ips.txt"
+        self.source_url = os.environ.get("BEST_IP_URL", "").strip()
         self.fields = ['ip', 'port', 'cdn', 'sni', 'country', 'type', 'city', 'provider', 'score', 'ttfb', 'proto', 'reliability']
         
     def ensure_output_dir(self):
         os.makedirs(self.output_dir, exist_ok=True)
         
     def fetch_data(self):
+        if not self.source_url:
+            print("BEST_IP_URL secret is not configured in the production Environment.")
+            return ""
+
         try:
             print(f"Fetching data from: {self.source_url}")
             response = requests.get(self.source_url, timeout=30)
