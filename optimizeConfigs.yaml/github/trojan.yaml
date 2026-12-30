@@ -1,5 +1,5 @@
 # GITHUB - TROJAN - ALL
-# Updated: 2026-12-30 22:15:07
+# Updated: 2026-12-30 22:42:46
 # Count: 83
 
 mixed-port: 7890
@@ -48,18 +48,22 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: '@aristapanel🇷🇺ru #1'
+- name: '@aristapanel🇬🇧gb #1'
   type: trojan
-  server: bridge.cxhub.su
-  port: 333
-  password: q098MnuLZRHxpKCvvqaXDHKoj-FtwrF2
-  network: tcp
+  server: 172.237.120.250
+  port: 443
+  password: bb32c9dc-ccfa-44c3-bccb-d90a612fb3ca
+  network: grpc
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: rw.durov.space
+  servername: blue.northsmarty.co.uk
   client-fingerprint: firefox
+  alpn:
+  - h2
+  grpc-opts:
+    grpc-service-name: trojan-grpc
 - name: '@aristapanel🇺🇸us #2'
   type: trojan
   server: proxy.csctvawtfagent.com
@@ -1386,7 +1390,7 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - '@aristapanel🇷🇺ru #1'
+  - '@aristapanel🇬🇧gb #1'
   - '@aristapanel🇺🇸us #2'
   - '@aristapanel🇺🇸us #3'
   - '@aristapanel🇺🇸us #4'

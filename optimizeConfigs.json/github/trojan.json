@@ -1,5 +1,5 @@
 // GITHUB - TROJAN - ALL
-// Updated: 2026-12-30 22:15:18
+// Updated: 2026-12-30 22:42:56
 // Count: 83
 
 {
@@ -40,23 +40,25 @@
     {
       "type": "trojan",
       "tag": "ARISTA #1",
-      "server": "bridge.cxhub.su",
-      "server_port": 333,
-      "password": "q098MnuLZRHxpKCvvqaXDHKoj-FtwrF2",
+      "server": "172.237.120.250",
+      "server_port": 443,
+      "password": "bb32c9dc-ccfa-44c3-bccb-d90a612fb3ca",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "rw.durov.space",
+        "server_name": "blue.northsmarty.co.uk",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "firefox"
         },
-        "reality": {
-          "enabled": true,
-          "public_key": "6cYDkXctEe1jhWL0rT32HvFINZ4Al9tOingnw2nubW8",
-          "short_id": "43dcff53849b81e6"
-        }
+        "alpn": [
+          "h2"
+        ]
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "trojan-grpc"
       }
     },
     {
