@@ -1,6 +1,6 @@
 # COMBINED - Port 2096
-# Updated: 2026-12-30 08:19:37
-# Count: 7
+# Updated: 2026-12-30 08:45:15
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -48,54 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇧🇿bz #1'
-  type: vless
-  server: 45.131.5.94
-  port: 2096
-  uuid: 50414e45-4c5f-5a45-5553-156d9f54d4d5
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: unsafe
-  servername: 4azw0leguu5s.kmzbmoe2u3as.workers.dev
-  ws-opts:
-    path: /stream/PANEL_ZEUS/156d9f54d4d5
-    headers:
-      Host: 4azw0leguu5s.kmzbmoe2u3as.workers.dev
-- name: 'arista🇺🇸us #2'
-  type: vless
-  server: 141.193.213.21
-  port: 2096
-  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: specialforces.asia
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: specialforces.asia
-- name: 'arista🇺🇸us #3'
-  type: vless
-  server: news.zoom.us
-  port: 2096
-  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: specialforces.asia
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: specialforces.asia
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #1'
   type: vless
   server: 104.17.72.206
   port: 2096
@@ -112,7 +65,22 @@ proxies:
     path: /assets/v2/sync?ed=2048
     headers:
       Host: fc-fa6c26.arvnovin.cv
-- name: 'arista🇺🇸us #5'
+- name: 'arista🇧🇿bz #2'
+  type: vless
+  server: 45.131.5.94
+  port: 2096
+  uuid: 50414e45-4c5f-5a45-5553-156d9f54d4d5
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: unsafe
+  servername: 4azw0leguu5s.kmzbmoe2u3as.workers.dev
+  ws-opts:
+    path: /stream/PANEL_ZEUS/156d9f54d4d5
+    headers:
+      Host: 4azw0leguu5s.kmzbmoe2u3as.workers.dev
+- name: 'arista🇺🇸us #3'
   type: vless
   server: 104.18.40.121
   port: 2096
@@ -127,7 +95,52 @@ proxies:
     path: /
     headers:
       Host: dfdgxdf.pages.dev
-- name: '@aristapanel🇺🇸us #6'
+- name: 'arista🇺🇸us #4'
+  type: vless
+  server: 141.193.213.21
+  port: 2096
+  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: specialforces.asia
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: specialforces.asia
+- name: 'arista🇺🇸us #5'
+  type: vless
+  server: news.zoom.us
+  port: 2096
+  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: specialforces.asia
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    headers:
+      Host: specialforces.asia
+- name: 'arista🇺🇸us #6'
+  type: vless
+  server: 104.17.72.206
+  port: 2096
+  uuid: 3ddbe5b3-807c-4da2-ad07-8d69e4314c99
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: fc-fa6c26.arvnovin.cv
+- name: '@aristapanel🇺🇸us #7'
   type: vless
   server: 8.39.125.92
   port: 2096
@@ -142,7 +155,7 @@ proxies:
     path: /7f0776a02fac
     headers:
       Host: frosty-clover-b8ea-df1f0206.pages.dev
-- name: '@aristapanel🇺🇸us #7'
+- name: '@aristapanel🇺🇸us #8'
   type: vless
   server: 172.67.143.56
   port: 2096
@@ -168,13 +181,14 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇧🇿bz #1'
-  - 'arista🇺🇸us #2'
+  - 'arista🇺🇸us #1'
+  - 'arista🇧🇿bz #2'
   - 'arista🇺🇸us #3'
   - 'arista🇺🇸us #4'
   - 'arista🇺🇸us #5'
-  - '@aristapanel🇺🇸us #6'
+  - 'arista🇺🇸us #6'
   - '@aristapanel🇺🇸us #7'
+  - '@aristapanel🇺🇸us #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

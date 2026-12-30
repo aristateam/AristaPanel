@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-30 08:19:40
+# Updated: 2026-12-30 08:45:18
 # Count: 6
 
 mixed-port: 7890
@@ -48,20 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
-  type: vless
-  server: 141.193.213.21
-  port: 2053
-  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
-  ws-opts:
-    path: /
-- name: 'arista🇯🇵jp #2'
+- name: 'arista🇯🇵jp #1'
   type: vless
   server: 129.225.216.246
   port: 2053
@@ -76,7 +63,7 @@ proxies:
   reality-opts:
     public-key: zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM
     short-id: "4cec9735d61bb53e"
-- name: 'arista🇺🇸us #3'
+- name: 'arista🇺🇸us #2'
   type: vless
   server: 179.253.95.160
   port: 2053
@@ -87,6 +74,19 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: firefox
   servername: streamlive.portal-guard.com
+- name: 'arista🇺🇸us #3'
+  type: vless
+  server: 141.193.213.21
+  port: 2053
+  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
+  ws-opts:
+    path: /
 - name: 'arista🇺🇸us #4'
   type: vless
   server: 179.253.95.179
@@ -140,8 +140,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇯🇵jp #2'
+  - 'arista🇯🇵jp #1'
+  - 'arista🇺🇸us #2'
   - 'arista🇺🇸us #3'
   - 'arista🇺🇸us #4'
   - 'arista🇺🇸us #5'

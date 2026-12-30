@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-30 08:19:40
-# Count: 3
+# Updated: 2026-12-30 08:45:18
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,33 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
+- name: 'arista🇹🇷tr #1'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 91d2354f-d2a0-4355-3f2d-191782363f49
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇹🇷tr #2'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 8dc267e3-a0e6-4b5e-12aa-b3fc84cc3528
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇺🇸us #3'
   type: vless
   server: fu.baiproxy.us.ci
   port: 2087
@@ -63,20 +89,7 @@ proxies:
     path: /?ed=2560
     headers:
       Host: fu.baiproxy.us.ci
-- name: 'arista🇹🇷tr #2'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 8dc267e3-a0e6-4b5e-12aa-b3fc84cc3528
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'arista🇹🇷tr #3'
+- name: 'arista🇹🇷tr #4'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -98,9 +111,10 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
+  - 'arista🇹🇷tr #1'
   - 'arista🇹🇷tr #2'
-  - 'arista🇹🇷tr #3'
+  - 'arista🇺🇸us #3'
+  - 'arista🇹🇷tr #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

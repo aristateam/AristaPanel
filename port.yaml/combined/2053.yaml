@@ -1,6 +1,6 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-30 08:19:37
-# Count: 12
+# Updated: 2026-12-30 08:45:15
+# Count: 11
 
 mixed-port: 7890
 allow-lan: false
@@ -64,20 +64,7 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 'arista🇺🇸us #2'
-  type: vless
-  server: 141.193.213.21
-  port: 2053
-  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
-  ws-opts:
-    path: /
-- name: 'arista🇯🇵jp #3'
+- name: 'arista🇯🇵jp #2'
   type: vless
   server: 129.225.216.246
   port: 2053
@@ -92,7 +79,7 @@ proxies:
   reality-opts:
     public-key: zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM
     short-id: "4cec9735d61bb53e"
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #3'
   type: vless
   server: 179.253.95.160
   port: 2053
@@ -103,6 +90,19 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: firefox
   servername: streamlive.portal-guard.com
+- name: 'arista🇺🇸us #4'
+  type: vless
+  server: 141.193.213.21
+  port: 2053
+  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
+  ws-opts:
+    path: /
 - name: 'arista🇺🇸us #5'
   type: vless
   server: 179.253.95.179
@@ -145,22 +145,7 @@ proxies:
     path: /
     headers:
       Host: kv.074167.xyz
-- name: '@aristapanel🇷🇺ru #8'
-  type: vless
-  server: 89.223.6.148
-  port: 2053
-  uuid: cbc3645d-6aba-4417-8d92-30be19a35430
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: strm.yandex.net
-  reality-opts:
-    public-key: zainb9IJdm06lF0R_iXm7jJS-d93UI3NSO8xHbhrCiE
-    short-id: "2cba5882b6a81b07"
-- name: '@aristapanel🇮🇷ir #9'
+- name: '@aristapanel🇮🇷ir #8'
   type: vless
   server: 213.207.240.56
   port: 2053
@@ -174,7 +159,7 @@ proxies:
   reality-opts:
     public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
     short-id: "fac9ca37589c58de"
-- name: 'arista🇺🇸us #10'
+- name: 'arista🇺🇸us #9'
   type: trojan
   server: 104.16.63.45
   port: 2053
@@ -190,7 +175,7 @@ proxies:
     path: /stream/DEVCOP/159ccd497137/loc-3?ed=2048
     headers:
       Host: vota-hp92.kabe-j644wz.workers.dev
-- name: 'arista🇩🇪de #11'
+- name: 'arista🇩🇪de #10'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -207,7 +192,7 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: '@aristapanel🇺🇸us #12'
+- name: '@aristapanel🇺🇸us #11'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -232,17 +217,16 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇫🇷fr #1'
-  - 'arista🇺🇸us #2'
-  - 'arista🇯🇵jp #3'
+  - 'arista🇯🇵jp #2'
+  - 'arista🇺🇸us #3'
   - 'arista🇺🇸us #4'
   - 'arista🇺🇸us #5'
   - '@aristapanel🇫🇮fi #6'
   - '@aristapanel🇺🇸us #7'
-  - '@aristapanel🇷🇺ru #8'
-  - '@aristapanel🇮🇷ir #9'
-  - 'arista🇺🇸us #10'
-  - 'arista🇩🇪de #11'
-  - '@aristapanel🇺🇸us #12'
+  - '@aristapanel🇮🇷ir #8'
+  - 'arista🇺🇸us #9'
+  - 'arista🇩🇪de #10'
+  - '@aristapanel🇺🇸us #11'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
