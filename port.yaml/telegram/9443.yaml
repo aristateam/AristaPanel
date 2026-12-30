@@ -1,5 +1,5 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-30 10:46:34
+# Updated: 2026-12-30 11:18:57
 # Count: 3
 
 mixed-port: 7890
@@ -48,7 +48,29 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇨🇦ca #1'
+- name: 'arista🇫🇮fi #1'
+  type: vless
+  server: s.vnexjet.ir
+  port: 9443
+  uuid: VnexVpn
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
+- name: 'arista🇫🇮fi #2'
+  type: vless
+  server: s.vnexjet.ir
+  port: 9443
+  uuid: VnexVpn
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
+- name: 'arista🇨🇦ca #3'
   type: vless
   server: s-sh.global-media-cache.com
   port: 9443
@@ -63,28 +85,6 @@ proxies:
   reality-opts:
     public-key: Z7n10wGp_waQ9yVB1FdTBTzcgHzSIEWVIjPCNt3y4ho
     short-id: "62269362330c69f9"
-- name: 'arista🇫🇮fi #2'
-  type: vless
-  server: s.vnexjet.ir
-  port: 9443
-  uuid: VnexVpn
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
-- name: 'arista🇫🇮fi #3'
-  type: vless
-  server: s.vnexjet.ir
-  port: 9443
-  uuid: VnexVpn
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -94,9 +94,9 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇨🇦ca #1'
+  - 'arista🇫🇮fi #1'
   - 'arista🇫🇮fi #2'
-  - 'arista🇫🇮fi #3'
+  - 'arista🇨🇦ca #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
