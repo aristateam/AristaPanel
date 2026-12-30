@@ -1,6 +1,6 @@
 # GITHUB - Port 9443
-# Updated: 2026-12-30 13:47:49
-# Count: 2
+# Updated: 2026-12-30 14:15:59
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -74,6 +74,21 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s.vnexjet.ir
+- name: '@aristapanel🇷🇺ru #3'
+  type: vless
+  server: 194.55.239.151
+  port: 9443
+  uuid: a3bb78d0-a924-49a6-86e4-ba2caf783888
+  network: raw
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: hellofirefox_120
+  servername: rfpl4.elbrusdns.com
+  reality-opts:
+    public-key: eEHglJ8IZ7LCn5E1T-JPiq1Xx5Joj9wlzzVjlD0p0U8
+    short-id: "406e0daf315c94f3"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -85,6 +100,7 @@ proxy-groups:
   proxies: &id001
   - '@aristapanel🇷🇺ru #1'
   - '@aristapanel🇫🇮fi #2'
+  - '@aristapanel🇷🇺ru #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
