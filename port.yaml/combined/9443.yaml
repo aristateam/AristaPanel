@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-30 14:47:22
-# Count: 6
+# Updated: 2026-12-30 15:18:20
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -59,18 +59,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s.vnexjet.ir
-- name: 'arista🇫🇮fi #2'
-  type: vless
-  server: s.vnexjet.ir
-  port: 9443
-  uuid: VnexVpn
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
-- name: 'arista🇨🇦ca #3'
+- name: 'arista🇨🇦ca #2'
   type: vless
   server: s-sh.global-media-cache.com
   port: 9443
@@ -85,6 +74,17 @@ proxies:
   reality-opts:
     public-key: Z7n10wGp_waQ9yVB1FdTBTzcgHzSIEWVIjPCNt3y4ho
     short-id: "62269362330c69f9"
+- name: 'arista🇫🇮fi #3'
+  type: vless
+  server: s.vnexjet.ir
+  port: 9443
+  uuid: VnexVpn
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
 - name: '@aristapanel🇷🇺ru #4'
   type: vless
   server: 185.86.147.85
@@ -115,21 +115,6 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
-- name: '@aristapanel🇷🇺ru #6'
-  type: vless
-  server: 194.55.239.151
-  port: 9443
-  uuid: a3bb78d0-a924-49a6-86e4-ba2caf783888
-  network: raw
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: hellofirefox_120
-  servername: rfpl4.elbrusdns.com
-  reality-opts:
-    public-key: eEHglJ8IZ7LCn5E1T-JPiq1Xx5Joj9wlzzVjlD0p0U8
-    short-id: "406e0daf315c94f3"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -140,11 +125,10 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇫🇮fi #1'
-  - 'arista🇫🇮fi #2'
-  - 'arista🇨🇦ca #3'
+  - 'arista🇨🇦ca #2'
+  - 'arista🇫🇮fi #3'
   - '@aristapanel🇷🇺ru #4'
   - '@aristapanel🇷🇺ru #5'
-  - '@aristapanel🇷🇺ru #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
