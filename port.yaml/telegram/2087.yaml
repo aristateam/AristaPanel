@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2026-12-30 01:46:46
-# Count: 2
+# Updated: 2026-12-30 02:14:48
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,35 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
+- name: 'arista🇩🇪de #1'
+  type: vless
+  server: 87.120.92.186
+  port: 2087
+  uuid: 9acefc01-f649-42f8-a09e-9d62414f140b
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: edge
+  servername: maps.blog-forme.ru
+  reality-opts:
+    public-key: mbi4BZAuiq_L6pfhG2xxWmtosq0Z1Pzf18fvNSWKMxY
+    short-id: "3258252d44113e23"
+- name: 'arista🇩🇪de #2'
+  type: vless
+  server: 94.103.168.94
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: wdefrer.iddns.ir
+- name: 'arista🇺🇸us #3'
   type: vless
   server: 66.81.247.6
   port: 2087
@@ -63,20 +91,6 @@ proxies:
     path: /
     headers:
       Host: m082LfbBWbeU.p4o6qdV1HU.WorkErS.dEV
-- name: 'arista🇩🇪de #2'
-  type: vless
-  server: 87.120.92.186
-  port: 2087
-  uuid: 9acefc01-f649-42f8-a09e-9d62414f140b
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: edge
-  servername: maps.blog-forme.ru
-  reality-opts:
-    public-key: mbi4BZAuiq_L6pfhG2xxWmtosq0Z1Pzf18fvNSWKMxY
-    short-id: "3258252d44113e23"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -86,8 +100,9 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
+  - 'arista🇩🇪de #1'
   - 'arista🇩🇪de #2'
+  - 'arista🇺🇸us #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

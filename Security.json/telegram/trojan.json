@@ -1,6 +1,6 @@
 // TELEGRAM - TROJAN - ALL
-// Updated: 2026-12-30 01:47:11
-// Count: 1
+// Updated: 2026-12-30 02:15:26
+// Count: 2
 
 {
   "log": {
@@ -46,6 +46,30 @@
       "domain_resolver": "google"
     },
     {
+      "type": "trojan",
+      "tag": "ARISTA #2",
+      "server": "188.114.98.0",
+      "server_port": 443,
+      "password": "humanity",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.creationlong.org",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/assignment",
+        "headers": {
+          "Host": "www.creationlong.org"
+        }
+      }
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -57,7 +81,8 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
