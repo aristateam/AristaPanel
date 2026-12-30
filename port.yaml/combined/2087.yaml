@@ -1,5 +1,5 @@
 # COMBINED - Port 2087
-# Updated: 2026-12-30 06:50:12
+# Updated: 2026-12-30 07:18:22
 # Count: 19
 
 mixed-port: 7890
@@ -52,6 +52,47 @@ proxies:
   type: vless
   server: game.celvixo.ir
   port: 2087
+  uuid: 8dc267e3-a0e6-4b5e-12aa-b3fc84cc3528
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇩🇪de #2'
+  type: vless
+  server: 94.103.168.94
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: wdefrer.iddns.ir
+- name: 'arista🇩🇪de #3'
+  type: vless
+  server: wdefrer.iddns.ir
+  port: 2087
+  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: wdefrer.iddns.ir
+- name: 'arista🇹🇷tr #4'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
   uuid: c77314eb-bd23-411a-2496-240f19541099
   network: ws
   tls: false
@@ -61,7 +102,7 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇮🇷ir #2'
+- name: 'arista🇮🇷ir #5'
   type: vless
   server: a10.wufdov.ir
   port: 2087
@@ -70,13 +111,9 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
   client-fingerprint: chrome
   servername: a10.wufdov.ir
-- name: 'arista🇮🇷ir #3'
+- name: 'arista🇮🇷ir #6'
   type: vless
   server: a5.hemvixa.ir
   port: 2087
@@ -85,13 +122,9 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
   client-fingerprint: chrome
   servername: a5.hemvixa.ir
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #7'
   type: vless
   server: fu.baiproxy.us.ci
   port: 2087
@@ -106,47 +139,6 @@ proxies:
     path: /?ed=2560
     headers:
       Host: fu.baiproxy.us.ci
-- name: 'arista🇩🇪de #5'
-  type: vless
-  server: 94.103.168.94
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
-- name: 'arista🇩🇪de #6'
-  type: vless
-  server: wdefrer.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
-- name: 'arista🇹🇷tr #7'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 8dc267e3-a0e6-4b5e-12aa-b3fc84cc3528
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
 - name: 'arista🇩🇪de #8'
   type: vless
   server: 87.120.92.186
@@ -327,12 +319,12 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇹🇷tr #1'
-  - 'arista🇮🇷ir #2'
-  - 'arista🇮🇷ir #3'
-  - 'arista🇺🇸us #4'
-  - 'arista🇩🇪de #5'
-  - 'arista🇩🇪de #6'
-  - 'arista🇹🇷tr #7'
+  - 'arista🇩🇪de #2'
+  - 'arista🇩🇪de #3'
+  - 'arista🇹🇷tr #4'
+  - 'arista🇮🇷ir #5'
+  - 'arista🇮🇷ir #6'
+  - 'arista🇺🇸us #7'
   - 'arista🇩🇪de #8'
   - '@aristapanel🇩🇪de #9'
   - '@aristapanel🇮🇷ir #10'

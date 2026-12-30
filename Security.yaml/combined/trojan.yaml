@@ -1,6 +1,6 @@
 # COMBINED - TROJAN - ALL
-# Updated: 2026-12-30 06:50:48
-# Count: 99
+# Updated: 2026-12-30 07:18:46
+# Count: 97
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,18 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇦ua #1'
+- name: 'arista🇨🇳cn #1'
+  type: trojan
+  server: ja262.magiclampcloud.cn
+  port: 59443
+  password: 43deb843e3f5da502d0b394995fc42d2
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: ja262.magiclampcloud.cn
+- name: 'arista🇺🇦ua #2'
   type: trojan
   server: be1.vpnjantit.com
   port: 8443
@@ -59,7 +70,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: be1.vpnjantit.com
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇺🇸us #3'
   type: trojan
   server: 104.16.63.45
   port: 2053
@@ -75,7 +86,7 @@ proxies:
     path: /stream/DEVCOP/159ccd497137/loc-3?ed=2048
     headers:
       Host: vota-hp92.kabe-j644wz.workers.dev
-- name: 'arista🇨🇳cn #3'
+- name: 'arista🇨🇳cn #4'
   type: trojan
   server: 171.15.37.203
   port: 59443
@@ -86,28 +97,21 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: ja304.magiclampcloud.cn
-- name: 'arista🇨🇳cn #4'
+- name: 'arista🇺🇸us #5'
   type: trojan
-  server: tyy129.magiclampcloud.com
-  port: 59443
-  password: 35d0b407d742f02e3aceaa9c28f60e15
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: tyy129.magiclampcloud.com
-- name: 'arista🇲🇾my #5'
-  type: trojan
-  server: 47.250.84.25
+  server: 172.64.152.23
   port: 443
-  password: 5931134d1cde66bf83a54acdfebe7ab2
-  network: tcp
+  password: humanity
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 47.250.84.25
+  servername: www.calmlunch.com
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.calmlunch.com
 - name: 'arista🇺🇸us #6'
   type: trojan
   server: www.wto.org
@@ -123,33 +127,18 @@ proxies:
     path: /
     headers:
       Host: jiangjc.pages.dev
-- name: 'arista🇺🇸us #7'
+- name: 'arista🇲🇾my #7'
   type: trojan
-  server: http.dev
+  server: 47.250.84.25
   port: 443
-  password: 01bb2e90-b0a3-8fea-2e5e-111cea1e3e7a
+  password: 5931134d1cde66bf83a54acdfebe7ab2
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: http.dev
-- name: 'arista🇺🇸us #8'
-  type: trojan
-  server: 172.64.152.23
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.calmlunch.com
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.calmlunch.com
-- name: 'arista🇩🇪de #9'
+  servername: 47.250.84.25
+- name: 'arista🇩🇪de #8'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -166,42 +155,7 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'arista🇺🇸us #10'
-  type: trojan
-  server: 199.232.78.101
-  port: 443
-  password: MItIVPN
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ssl.fastly.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /
-    headers:
-      Host: mitivpn---ss--s---mitivpn-11e.global.ssl.fastly.net
-- name: 'arista🇺🇸us #11'
-  type: trojan
-  server: 188.114.97.6
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.ignitelimit.com
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: //assignment
-    headers:
-      Host: www.ignitelimit.com
-- name: 'arista🇺🇸us #12'
+- name: 'arista🇺🇸us #9'
   type: trojan
   server: 188.114.97.6
   port: 443
@@ -219,7 +173,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: 'arista🇺🇸us #13'
+- name: 'arista🇺🇸us #10'
   type: trojan
   server: 188.114.97.6
   port: 443
@@ -236,7 +190,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: 'arista🇳🇱nl #14'
+- name: 'arista🇳🇱nl #11'
   type: trojan
   server: 188.42.145.180
   port: 443
@@ -254,7 +208,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumerOot.coM.
-- name: 'arista🇫🇷fr #15'
+- name: 'arista🇫🇷fr #12'
   type: trojan
   server: ipfast.kingmna.com
   port: 443
@@ -269,6 +223,39 @@ proxies:
     path: /TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER-TELEGRAM-@NUFiLTER
     headers:
       Host: copy_az_channel_NUFiLTER_10i.global.ssl.fastly.net.
+- name: 'arista🇨🇳cn #13'
+  type: trojan
+  server: tyy129.magiclampcloud.com
+  port: 59443
+  password: 35d0b407d742f02e3aceaa9c28f60e15
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: tyy129.magiclampcloud.com
+- name: 'arista🇺🇸us #14'
+  type: trojan
+  server: http.dev
+  port: 443
+  password: 01bb2e90-b0a3-8fea-2e5e-111cea1e3e7a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: http.dev
+- name: 'arista🇸🇬sg #15'
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  password: UX82473651
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: faithful-lemming.otter826.click
 - name: 'arista🇺🇸us #16'
   type: trojan
   server: http.dev
@@ -301,18 +288,7 @@ proxies:
   - h2
   grpc-opts:
     grpc-service-name: reserve
-- name: 'arista🇨🇳cn #18'
-  type: trojan
-  server: ja262.magiclampcloud.cn
-  port: 59443
-  password: 43deb843e3f5da502d0b394995fc42d2
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ja262.magiclampcloud.cn
-- name: '@aristapanel🇺🇸us #19'
+- name: '@aristapanel🇺🇸us #18'
   type: trojan
   server: proxy.csctvawtfagent.com
   port: 443
@@ -327,7 +303,7 @@ proxies:
     path: /trojan-cf
     headers:
       Host: proxy.csctvawtfagent.com
-- name: '@aristapanel🇺🇸us #20'
+- name: '@aristapanel🇺🇸us #19'
   type: trojan
   server: 188.114.99.0
   port: 443
@@ -345,7 +321,7 @@ proxies:
     path: /trojan-cf
     headers:
       Host: proxy.csctvawtfagent.com
-- name: '@aristapanel🇺🇸us #21'
+- name: '@aristapanel🇺🇸us #20'
   type: trojan
   server: ali-panel-1.terhav.workers.dev
   port: 443
@@ -361,7 +337,7 @@ proxies:
     path: /vertex
     headers:
       Host: ali-panel-1.terhav.workers.dev
-- name: '@aristapanel🇺🇸us #22'
+- name: '@aristapanel🇺🇸us #21'
   type: trojan
   server: 104.16.72.101
   port: 443
@@ -376,7 +352,7 @@ proxies:
     path: /us-gllc@ThePackageCom
     headers:
       Host: space.byu.id.yxls.eu.cc
-- name: '@aristapanel🇺🇸us #23'
+- name: '@aristapanel🇺🇸us #22'
   type: trojan
   server: 199.232.78.160
   port: 443
@@ -393,7 +369,7 @@ proxies:
     path: '@mehrosaboran'
     headers:
       Host: mitivpn---ss--s---mitivpn-44.global.ssl.fastly.net
-- name: '@aristapanel🇺🇸us #24'
+- name: '@aristapanel🇺🇸us #23'
   type: trojan
   server: 66.23.203.21
   port: 59689
@@ -404,7 +380,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 66.23.203.21
-- name: '@aristapanel🇺🇸us #25'
+- name: '@aristapanel🇺🇸us #24'
   type: trojan
   server: 172.66.47.199
   port: 443
@@ -422,7 +398,7 @@ proxies:
     path: /tr/0iOTFlYl1jA9mVIlhO8?ed=2560
     headers:
       Host: ulp3tyormve1zvo8uvtvwecwg.pages.dev
-- name: '@aristapanel🇺🇸us #26'
+- name: '@aristapanel🇺🇸us #25'
   type: trojan
   server: 188.114.98.0
   port: 443
@@ -440,7 +416,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: '@aristapanel🇳🇱nl #27'
+- name: '@aristapanel🇳🇱nl #26'
   type: trojan
   server: 188.42.145.180
   port: 443
@@ -458,7 +434,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumerOot.coM.
-- name: '@aristapanel🇳🇱nl #28'
+- name: '@aristapanel🇳🇱nl #27'
   type: trojan
   server: 188.42.145.180
   port: 443
@@ -475,7 +451,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: '@aristapanel🇫🇮fi #29'
+- name: '@aristapanel🇫🇮fi #28'
   type: trojan
   server: 46.62.230.149
   port: 443
@@ -490,7 +466,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: '@aristapanel🇸🇪se #30'
+- name: '@aristapanel🇸🇪se #29'
   type: trojan
   server: 146.75.57.238
   port: 443
@@ -508,7 +484,7 @@ proxies:
     path: /+mehrosaboran
     headers:
       Host: mitivpn-s1.global.ssl.fastly.net
-- name: '@aristapanel🇳🇱nl #31'
+- name: '@aristapanel🇳🇱nl #30'
   type: trojan
   server: 151.101.38.6
   port: 443
@@ -526,7 +502,7 @@ proxies:
     path: /---@MetiVIP---@MetiVIP/---@MetiVIP---@MetiVIP/---@MetiVIP---@MetiVIP/des---@MetiVIP---@MetiVIP/---@MetiVIP---@@MetiVIP/---@@MetiVIP---@MetiVIP
     headers:
       Host: mitivpn--s3.global.ssl.fastly.net
-- name: '@aristapanel🇺🇸us #32'
+- name: '@aristapanel🇺🇸us #31'
   type: trojan
   server: 167.82.64.46
   port: 443
@@ -544,7 +520,7 @@ proxies:
     path: /+mehrosaboran
     headers:
       Host: mitivpn-s1.global.ssl.fastly.net
-- name: '@aristapanel🇺🇸us #33'
+- name: '@aristapanel🇺🇸us #32'
   type: trojan
   server: 167.82.64.46
   port: 443
@@ -560,6 +536,24 @@ proxies:
   - http/1.1
   ws-opts:
     path: /
+    headers:
+      Host: mitivpn-s1.global.ssl.fastly.net
+- name: '@aristapanel🇺🇸us #33'
+  type: trojan
+  server: 199.232.78.160
+  port: 443
+  password: mitivpn
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.google.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /+mehrosaboran
     headers:
       Host: mitivpn-s1.global.ssl.fastly.net
 - name: '@aristapanel🇺🇸us #34'
@@ -577,28 +571,10 @@ proxies:
   alpn:
   - http/1.1
   ws-opts:
-    path: /+mehrosaboran
-    headers:
-      Host: mitivpn-s1.global.ssl.fastly.net
-- name: '@aristapanel🇺🇸us #35'
-  type: trojan
-  server: 199.232.78.160
-  port: 443
-  password: mitivpn
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.google.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  ws-opts:
     path: /
     headers:
       Host: mitivpn-s1.global.ssl.fastly.net
-- name: '@aristapanel🇺🇸us #36'
+- name: '@aristapanel🇺🇸us #35'
   type: trojan
   server: 188.114.98.0
   port: 443
@@ -616,18 +592,7 @@ proxies:
     path: /trojan-cf
     headers:
       Host: proxy.csctvawtfagent.com
-- name: '@aristapanel🇸🇬sg #37'
-  type: trojan
-  server: 45.135.228.80
-  port: 443
-  password: UX82473651
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: faithful-lemming.otter826.click
-- name: '@aristapanel🇺🇦ua #38'
+- name: '@aristapanel🇺🇦ua #36'
   type: trojan
   server: 13.143.171.36
   port: 8443
@@ -638,7 +603,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: be1.vpnjantit.com
-- name: '@aristapanel🇺🇦ua #39'
+- name: '@aristapanel🇺🇦ua #37'
   type: trojan
   server: be1.vpnjantit.com
   port: 8443
@@ -649,7 +614,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: be1.vpnjantit.com
-- name: '@aristapanel🇺🇸us #40'
+- name: '@aristapanel🇺🇸us #38'
   type: trojan
   server: www.speedtest.net
   port: 443
@@ -664,7 +629,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.calmlunch.com
-- name: '@aristapanel🇺🇸us #41'
+- name: '@aristapanel🇺🇸us #39'
   type: trojan
   server: 8.47.69.0
   port: 443
@@ -679,6 +644,38 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
+- name: '@aristapanel🇫🇮fi #40'
+  type: trojan
+  server: 46.62.204.134
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: unsafe
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: '@aristapanel🇫🇮fi #41'
+  type: trojan
+  server: 46.62.204.134
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: wWw.Volumeroot.cOm.
+  client-fingerprint: unsafe
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumerOot.coM.
 - name: '@aristapanel🇫🇮fi #42'
   type: trojan
   server: 46.62.204.134
@@ -689,12 +686,12 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.volumeroot.com
+  servername: www.pleadcourt.org
   client-fingerprint: unsafe
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumeroot.com
+      Host: www.pleadcourt.org
 - name: '@aristapanel🇫🇮fi #43'
   type: trojan
   server: 46.62.204.134
@@ -705,31 +702,15 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: wWw.Volumeroot.cOm.
+  servername: www.volumeroot.com
   client-fingerprint: unsafe
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumerOot.coM.
-- name: '@aristapanel🇫🇮fi #44'
+      Host: www.volumeroot.com
+- name: '@aristapanel🇭🇰hk #44'
   type: trojan
-  server: 46.62.204.134
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: unsafe
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: '@aristapanel🇫🇮fi #45'
-  type: trojan
-  server: 46.62.204.134
+  server: 219.76.13.177
   port: 443
   password: humanity
   network: ws
@@ -743,6 +724,22 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
+- name: '@aristapanel🇭🇰hk #45'
+  type: trojan
+  server: 219.76.13.177
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: wWw.Volumeroot.cOm.
+  client-fingerprint: unsafe
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumerOot.coM.
 - name: '@aristapanel🇭🇰hk #46'
   type: trojan
   server: 219.76.13.177
@@ -753,12 +750,12 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.volumeroot.com
+  servername: www.pleadcourt.org
   client-fingerprint: unsafe
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumeroot.com
+      Host: www.pleadcourt.org
 - name: '@aristapanel🇭🇰hk #47'
   type: trojan
   server: 219.76.13.177
@@ -769,45 +766,13 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: wWw.Volumeroot.cOm.
-  client-fingerprint: unsafe
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumerOot.coM.
-- name: '@aristapanel🇭🇰hk #48'
-  type: trojan
-  server: 219.76.13.177
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: unsafe
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: '@aristapanel🇭🇰hk #49'
-  type: trojan
-  server: 219.76.13.177
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
   servername: www.volumeroot.com
   client-fingerprint: unsafe
   ws-opts:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: '@aristapanel🇳🇱nl #50'
+- name: '@aristapanel🇳🇱nl #48'
   type: trojan
   server: 188.42.145.180
   port: 443
@@ -823,7 +788,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: '@aristapanel🇳🇱nl #51'
+- name: '@aristapanel🇳🇱nl #49'
   type: trojan
   server: 188.42.145.180
   port: 443
@@ -838,7 +803,7 @@ proxies:
     path: /assignment?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: www.volumeroot.com
-- name: '@aristapanel🇺🇸us #52'
+- name: '@aristapanel🇺🇸us #50'
   type: trojan
   server: 188.114.97.8
   port: 443
@@ -854,7 +819,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: '@aristapanel🇺🇸us #53'
+- name: '@aristapanel🇺🇸us #51'
   type: trojan
   server: 188.114.97.8
   port: 443
@@ -870,7 +835,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumerOot.coM.
-- name: '@aristapanel🇺🇸us #54'
+- name: '@aristapanel🇺🇸us #52'
   type: trojan
   server: 188.114.97.8
   port: 443
@@ -886,9 +851,41 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: '@aristapanel🇺🇸us #55'
+- name: '@aristapanel🇺🇸us #53'
   type: trojan
   server: 188.114.97.8
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: unsafe
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: '@aristapanel🇺🇸us #54'
+  type: trojan
+  server: 188.114.97.7
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: wWw.Volumeroot.cOm.
+  client-fingerprint: unsafe
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumerOot.coM.
+- name: '@aristapanel🇺🇸us #55'
+  type: trojan
+  server: 188.114.97.7
   port: 443
   password: humanity
   network: ws
@@ -912,38 +909,6 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: wWw.Volumeroot.cOm.
-  client-fingerprint: unsafe
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumerOot.coM.
-- name: '@aristapanel🇺🇸us #57'
-  type: trojan
-  server: 188.114.97.7
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: unsafe
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: '@aristapanel🇺🇸us #58'
-  type: trojan
-  server: 188.114.97.7
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
   servername: www.volumeroot.com
   client-fingerprint: unsafe
   alpn:
@@ -952,7 +917,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: '@aristapanel🇺🇸us #59'
+- name: '@aristapanel🇺🇸us #57'
   type: trojan
   server: 188.114.97.7
   port: 443
@@ -970,7 +935,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: '@aristapanel🇺🇸us #60'
+- name: '@aristapanel🇺🇸us #58'
   type: trojan
   server: 188.114.97.6
   port: 443
@@ -985,7 +950,7 @@ proxies:
     path: /assignment?ed#Telegram---MTMVPN---MTMVPN---MTMVPN---MTMVPN
     headers:
       Host: www.calmlunch.com
-- name: '@aristapanel🇺🇸us #61'
+- name: '@aristapanel🇺🇸us #59'
   type: trojan
   server: 188.114.97.5
   port: 443
@@ -1001,7 +966,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: '@aristapanel🇺🇸us #62'
+- name: '@aristapanel🇺🇸us #60'
   type: trojan
   server: 188.114.97.5
   port: 443
@@ -1017,7 +982,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumerOot.coM.
-- name: '@aristapanel🇺🇸us #63'
+- name: '@aristapanel🇺🇸us #61'
   type: trojan
   server: 188.114.97.5
   port: 443
@@ -1033,7 +998,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: '@aristapanel🇺🇸us #64'
+- name: '@aristapanel🇨🇦ca #62'
   type: trojan
   server: 188.114.97.4
   port: 443
@@ -1049,7 +1014,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumerOot.coM.
-- name: '@aristapanel🇺🇸us #65'
+- name: '@aristapanel🇨🇦ca #63'
   type: trojan
   server: 188.114.97.4
   port: 443
@@ -1065,7 +1030,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: '@aristapanel🇺🇸us #66'
+- name: '@aristapanel🇨🇦ca #64'
   type: trojan
   server: 188.114.97.4
   port: 443
@@ -1083,7 +1048,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: '@aristapanel🇺🇸us #67'
+- name: '@aristapanel🇺🇸us #65'
   type: trojan
   server: 188.114.97.3
   port: 443
@@ -1099,7 +1064,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumerOot.coM.
-- name: '@aristapanel🇺🇸us #68'
+- name: '@aristapanel🇺🇸us #66'
   type: trojan
   server: 188.114.97.3
   port: 443
@@ -1115,9 +1080,43 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: '@aristapanel🇺🇸us #69'
+- name: '@aristapanel🇺🇸us #67'
   type: trojan
   server: 188.114.97.3
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: unsafe
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: '@aristapanel🇺🇸us #68'
+  type: trojan
+  server: 188.114.97.3
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: unsafe
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: '@aristapanel🇺🇸us #69'
+  type: trojan
+  server: 188.114.97.2
   port: 443
   password: humanity
   network: ws
@@ -1133,7 +1132,7 @@ proxies:
       Host: www.volumeroot.com
 - name: '@aristapanel🇺🇸us #70'
   type: trojan
-  server: 188.114.97.3
+  server: 188.114.97.2
   port: 443
   password: humanity
   network: ws
@@ -1141,14 +1140,12 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.volumeroot.com
+  servername: wWw.Volumeroot.cOm.
   client-fingerprint: unsafe
-  alpn:
-  - http/1.1
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumeroot.com
+      Host: www.volumerOot.coM.
 - name: '@aristapanel🇺🇸us #71'
   type: trojan
   server: 188.114.97.2
@@ -1159,12 +1156,12 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.volumeroot.com
+  servername: www.pleadcourt.org
   client-fingerprint: unsafe
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumeroot.com
+      Host: www.pleadcourt.org
 - name: '@aristapanel🇺🇸us #72'
   type: trojan
   server: 188.114.97.2
@@ -1175,15 +1172,31 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: unsafe
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: '@aristapanel🇺🇸us #73'
+  type: trojan
+  server: 188.114.97.1
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
   servername: wWw.Volumeroot.cOm.
   client-fingerprint: unsafe
   ws-opts:
     path: /assignment
     headers:
       Host: www.volumerOot.coM.
-- name: '@aristapanel🇺🇸us #73'
+- name: '@aristapanel🇺🇸us #74'
   type: trojan
-  server: 188.114.97.2
+  server: 188.114.97.1
   port: 443
   password: humanity
   network: ws
@@ -1197,22 +1210,6 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: '@aristapanel🇺🇸us #74'
-  type: trojan
-  server: 188.114.97.2
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: unsafe
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
 - name: '@aristapanel🇺🇸us #75'
   type: trojan
   server: 188.114.97.1
@@ -1223,12 +1220,12 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: wWw.Volumeroot.cOm.
+  servername: www.volumeroot.com
   client-fingerprint: unsafe
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumerOot.coM.
+      Host: www.volumeroot.com
 - name: '@aristapanel🇺🇸us #76'
   type: trojan
   server: 188.114.97.1
@@ -1239,38 +1236,6 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: unsafe
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: '@aristapanel🇺🇸us #77'
-  type: trojan
-  server: 188.114.97.1
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: unsafe
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: '@aristapanel🇺🇸us #78'
-  type: trojan
-  server: 188.114.97.1
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
   servername: www.volumeroot.com
   client-fingerprint: unsafe
   alpn:
@@ -1279,6 +1244,38 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
+- name: '@aristapanel🇱🇻lv #77'
+  type: trojan
+  server: 185.22.172.249
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: unsafe
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: '@aristapanel🇱🇻lv #78'
+  type: trojan
+  server: 185.22.172.249
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: wWw.Volumeroot.cOm.
+  client-fingerprint: unsafe
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumerOot.coM.
 - name: '@aristapanel🇱🇻lv #79'
   type: trojan
   server: 185.22.172.249
@@ -1289,12 +1286,12 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.volumeroot.com
+  servername: www.pleadcourt.org
   client-fingerprint: unsafe
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumeroot.com
+      Host: www.pleadcourt.org
 - name: '@aristapanel🇱🇻lv #80'
   type: trojan
   server: 185.22.172.249
@@ -1305,31 +1302,15 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: wWw.Volumeroot.cOm.
+  servername: www.volumeroot.com
   client-fingerprint: unsafe
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumerOot.coM.
-- name: '@aristapanel🇱🇻lv #81'
+      Host: www.volumeroot.com
+- name: '@aristapanel🇩🇪de #81'
   type: trojan
-  server: 185.22.172.249
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: unsafe
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: '@aristapanel🇱🇻lv #82'
-  type: trojan
-  server: 185.22.172.249
+  server: 144.31.205.106
   port: 443
   password: humanity
   network: ws
@@ -1343,6 +1324,22 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
+- name: '@aristapanel🇩🇪de #82'
+  type: trojan
+  server: 144.31.205.106
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: wWw.Volumeroot.cOm.
+  client-fingerprint: unsafe
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumerOot.coM.
 - name: '@aristapanel🇩🇪de #83'
   type: trojan
   server: 144.31.205.106
@@ -1353,12 +1350,12 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.volumeroot.com
+  servername: www.pleadcourt.org
   client-fingerprint: unsafe
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumeroot.com
+      Host: www.pleadcourt.org
 - name: '@aristapanel🇩🇪de #84'
   type: trojan
   server: 144.31.205.106
@@ -1369,31 +1366,15 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: wWw.Volumeroot.cOm.
+  servername: www.volumeroot.com
   client-fingerprint: unsafe
   ws-opts:
     path: /assignment
     headers:
-      Host: www.volumerOot.coM.
-- name: '@aristapanel🇩🇪de #85'
+      Host: www.volumeroot.com
+- name: '@aristapanel🇲🇽mx #85'
   type: trojan
-  server: 144.31.205.106
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: unsafe
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: '@aristapanel🇩🇪de #86'
-  type: trojan
-  server: 144.31.205.106
+  server: 131.196.254.151
   port: 443
   password: humanity
   network: ws
@@ -1407,39 +1388,23 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
+- name: '@aristapanel🇲🇽mx #86'
+  type: trojan
+  server: 131.196.254.151
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: wWw.Volumeroot.cOm.
+  client-fingerprint: unsafe
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumerOot.coM.
 - name: '@aristapanel🇲🇽mx #87'
-  type: trojan
-  server: 131.196.254.151
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: unsafe
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: '@aristapanel🇲🇽mx #88'
-  type: trojan
-  server: 131.196.254.151
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: wWw.Volumeroot.cOm.
-  client-fingerprint: unsafe
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumerOot.coM.
-- name: '@aristapanel🇲🇽mx #89'
   type: trojan
   server: 131.196.254.151
   port: 443
@@ -1457,7 +1422,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: '@aristapanel🇺🇸us #90'
+- name: '@aristapanel🇺🇸us #88'
   type: trojan
   server: 104.21.37.56
   port: 443
@@ -1475,7 +1440,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: '@aristapanel🇺🇸us #91'
+- name: '@aristapanel🇺🇸us #89'
   type: trojan
   server: 104.18.4.5
   port: 443
@@ -1493,7 +1458,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: '@aristapanel🇺🇸us #92'
+- name: '@aristapanel🇺🇸us #90'
   type: trojan
   server: 104.18.32.47
   port: 443
@@ -1509,7 +1474,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.calmlunch.com
-- name: '@aristapanel🇺🇸us #93'
+- name: '@aristapanel🇺🇸us #91'
   type: trojan
   server: 104.17.44.17
   port: 443
@@ -1527,7 +1492,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.pleadcourt.org
-- name: '@aristapanel🇸🇬sg #94'
+- name: '@aristapanel🇸🇬sg #92'
   type: trojan
   server: 86.38.247.109
   port: 2087
@@ -1538,7 +1503,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: ul-singapore1.09vpn.com
-- name: '@aristapanel🇺🇸us #95'
+- name: '@aristapanel🇺🇸us #93'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -1553,7 +1518,7 @@ proxies:
     path: /?proxyip=ts.hpc.tw
     headers:
       Host: epge.muarua.filegear-sg.me
-- name: '@aristapanel🇺🇸us #96'
+- name: '@aristapanel🇺🇸us #94'
   type: trojan
   server: dl2uf-ivdezilz3e86rk18.hhvt37tjm2xbosql5hxogn-y.workers.dev
   port: 443
@@ -1571,7 +1536,7 @@ proxies:
     path: /tr/pg4wM48V9O859nmqsJg22EOFKN4S570y?ed=2560
     headers:
       Host: dl2uf-ivdezilz3e86rk18.hhvt37tjm2xbosql5hxogn-y.workers.dev
-- name: '@aristapanel🇺🇸us #97'
+- name: '@aristapanel🇺🇸us #95'
   type: trojan
   server: waysi.waysi6688.workers.dev
   port: 2087
@@ -1589,7 +1554,7 @@ proxies:
     path: /tr/sMpzOZ0eWEt6jbZ1jjN3BaM7LLoQ
     headers:
       Host: waysi.waysi6688.workers.dev
-- name: '@aristapanel🇺🇸us #98'
+- name: '@aristapanel🇺🇸us #96'
   type: trojan
   server: 199.232.78.160
   port: 443
@@ -1607,7 +1572,7 @@ proxies:
     path: /---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/NLSs---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN/---@MiTiVPN---@MiTiVPN
     headers:
       Host: mitivpn-mitivpn-mitivpn---mitivpn--mitivpn.global.ssl.fastly.net
-- name: '@aristapanel🇺🇸us #99'
+- name: '@aristapanel🇺🇸us #97'
   type: trojan
   server: 104.19.229.21
   port: 443
@@ -1631,24 +1596,24 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇦ua #1'
-  - 'arista🇺🇸us #2'
-  - 'arista🇨🇳cn #3'
+  - 'arista🇨🇳cn #1'
+  - 'arista🇺🇦ua #2'
+  - 'arista🇺🇸us #3'
   - 'arista🇨🇳cn #4'
-  - 'arista🇲🇾my #5'
+  - 'arista🇺🇸us #5'
   - 'arista🇺🇸us #6'
-  - 'arista🇺🇸us #7'
-  - 'arista🇺🇸us #8'
-  - 'arista🇩🇪de #9'
+  - 'arista🇲🇾my #7'
+  - 'arista🇩🇪de #8'
+  - 'arista🇺🇸us #9'
   - 'arista🇺🇸us #10'
-  - 'arista🇺🇸us #11'
-  - 'arista🇺🇸us #12'
-  - 'arista🇺🇸us #13'
-  - 'arista🇳🇱nl #14'
-  - 'arista🇫🇷fr #15'
+  - 'arista🇳🇱nl #11'
+  - 'arista🇫🇷fr #12'
+  - 'arista🇨🇳cn #13'
+  - 'arista🇺🇸us #14'
+  - 'arista🇸🇬sg #15'
   - 'arista🇺🇸us #16'
   - 'arista🇱🇻lv #17'
-  - 'arista🇨🇳cn #18'
+  - '@aristapanel🇺🇸us #18'
   - '@aristapanel🇺🇸us #19'
   - '@aristapanel🇺🇸us #20'
   - '@aristapanel🇺🇸us #21'
@@ -1656,32 +1621,32 @@ proxy-groups:
   - '@aristapanel🇺🇸us #23'
   - '@aristapanel🇺🇸us #24'
   - '@aristapanel🇺🇸us #25'
-  - '@aristapanel🇺🇸us #26'
+  - '@aristapanel🇳🇱nl #26'
   - '@aristapanel🇳🇱nl #27'
-  - '@aristapanel🇳🇱nl #28'
-  - '@aristapanel🇫🇮fi #29'
-  - '@aristapanel🇸🇪se #30'
-  - '@aristapanel🇳🇱nl #31'
+  - '@aristapanel🇫🇮fi #28'
+  - '@aristapanel🇸🇪se #29'
+  - '@aristapanel🇳🇱nl #30'
+  - '@aristapanel🇺🇸us #31'
   - '@aristapanel🇺🇸us #32'
   - '@aristapanel🇺🇸us #33'
   - '@aristapanel🇺🇸us #34'
   - '@aristapanel🇺🇸us #35'
-  - '@aristapanel🇺🇸us #36'
-  - '@aristapanel🇸🇬sg #37'
-  - '@aristapanel🇺🇦ua #38'
-  - '@aristapanel🇺🇦ua #39'
-  - '@aristapanel🇺🇸us #40'
-  - '@aristapanel🇺🇸us #41'
+  - '@aristapanel🇺🇦ua #36'
+  - '@aristapanel🇺🇦ua #37'
+  - '@aristapanel🇺🇸us #38'
+  - '@aristapanel🇺🇸us #39'
+  - '@aristapanel🇫🇮fi #40'
+  - '@aristapanel🇫🇮fi #41'
   - '@aristapanel🇫🇮fi #42'
   - '@aristapanel🇫🇮fi #43'
-  - '@aristapanel🇫🇮fi #44'
-  - '@aristapanel🇫🇮fi #45'
+  - '@aristapanel🇭🇰hk #44'
+  - '@aristapanel🇭🇰hk #45'
   - '@aristapanel🇭🇰hk #46'
   - '@aristapanel🇭🇰hk #47'
-  - '@aristapanel🇭🇰hk #48'
-  - '@aristapanel🇭🇰hk #49'
-  - '@aristapanel🇳🇱nl #50'
-  - '@aristapanel🇳🇱nl #51'
+  - '@aristapanel🇳🇱nl #48'
+  - '@aristapanel🇳🇱nl #49'
+  - '@aristapanel🇺🇸us #50'
+  - '@aristapanel🇺🇸us #51'
   - '@aristapanel🇺🇸us #52'
   - '@aristapanel🇺🇸us #53'
   - '@aristapanel🇺🇸us #54'
@@ -1692,9 +1657,9 @@ proxy-groups:
   - '@aristapanel🇺🇸us #59'
   - '@aristapanel🇺🇸us #60'
   - '@aristapanel🇺🇸us #61'
-  - '@aristapanel🇺🇸us #62'
-  - '@aristapanel🇺🇸us #63'
-  - '@aristapanel🇺🇸us #64'
+  - '@aristapanel🇨🇦ca #62'
+  - '@aristapanel🇨🇦ca #63'
+  - '@aristapanel🇨🇦ca #64'
   - '@aristapanel🇺🇸us #65'
   - '@aristapanel🇺🇸us #66'
   - '@aristapanel🇺🇸us #67'
@@ -1707,29 +1672,27 @@ proxy-groups:
   - '@aristapanel🇺🇸us #74'
   - '@aristapanel🇺🇸us #75'
   - '@aristapanel🇺🇸us #76'
-  - '@aristapanel🇺🇸us #77'
-  - '@aristapanel🇺🇸us #78'
+  - '@aristapanel🇱🇻lv #77'
+  - '@aristapanel🇱🇻lv #78'
   - '@aristapanel🇱🇻lv #79'
   - '@aristapanel🇱🇻lv #80'
-  - '@aristapanel🇱🇻lv #81'
-  - '@aristapanel🇱🇻lv #82'
+  - '@aristapanel🇩🇪de #81'
+  - '@aristapanel🇩🇪de #82'
   - '@aristapanel🇩🇪de #83'
   - '@aristapanel🇩🇪de #84'
-  - '@aristapanel🇩🇪de #85'
-  - '@aristapanel🇩🇪de #86'
+  - '@aristapanel🇲🇽mx #85'
+  - '@aristapanel🇲🇽mx #86'
   - '@aristapanel🇲🇽mx #87'
-  - '@aristapanel🇲🇽mx #88'
-  - '@aristapanel🇲🇽mx #89'
+  - '@aristapanel🇺🇸us #88'
+  - '@aristapanel🇺🇸us #89'
   - '@aristapanel🇺🇸us #90'
   - '@aristapanel🇺🇸us #91'
-  - '@aristapanel🇺🇸us #92'
+  - '@aristapanel🇸🇬sg #92'
   - '@aristapanel🇺🇸us #93'
-  - '@aristapanel🇸🇬sg #94'
+  - '@aristapanel🇺🇸us #94'
   - '@aristapanel🇺🇸us #95'
   - '@aristapanel🇺🇸us #96'
   - '@aristapanel🇺🇸us #97'
-  - '@aristapanel🇺🇸us #98'
-  - '@aristapanel🇺🇸us #99'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
