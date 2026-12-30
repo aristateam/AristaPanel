@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-29 23:16:19
-# Count: 1
+# Updated: 2026-12-30 00:13:33
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -63,6 +63,20 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
+- name: '@aristapanel🇬🇧gb #2'
+  type: vless
+  server: 168.113.142.114
+  port: 9443
+  uuid: ad1b77bf-b9d2-4d2b-9f50-e3a1670d1744
+  network: raw
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: avoro104.maxleshax.icu
+  reality-opts:
+    public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -73,6 +87,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇷🇺ru #1'
+  - '@aristapanel🇬🇧gb #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

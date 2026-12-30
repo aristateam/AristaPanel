@@ -1,5 +1,5 @@
 # TELEGRAM - Port 8443
-# Updated: 2026-12-29 23:16:22
+# Updated: 2026-12-30 00:13:35
 # Count: 26
 
 mixed-port: 7890
@@ -48,100 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
-  type: vless
-  server: 48.102.166.22
-  port: 8443
-  uuid: cc762291-9400-426b-893d-c946555e8686
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: 193-23-194-191.sslip.io
-  reality-opts:
-    public-key: hLQbbeuZdQVBrvZhTI74BibmjwSFH1BArc4Oy6KOyDg
-    short-id: "97ea7a5dbc614b8b"
-- name: 'arista🇬🇧gb #2'
-  type: vless
-  server: 80.47.13.5
-  port: 8443
-  uuid: bf52369e-108b-424a-b8fb-d6fd92bfd50f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: firefox
-  servername: pl01.importmsk.org
-  ws-opts:
-    path: /api/v2/stream#TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: pl01.importmsk.org
-- name: 'arista🇺🇸us #3'
-  type: vless
-  server: 179.253.160.51
-  port: 8443
-  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: nl20.zelviroi.org
-  reality-opts:
-    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
-    short-id: "d81829213f791f06"
-- name: 'arista🇬🇧gb #4'
-  type: vless
-  server: 80.47.13.5
-  port: 8443
-  uuid: bf52369e-108b-424a-b8fb-d6fd92bfd50f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: firefox
-  servername: pl01.importmsk.org
-  ws-opts:
-    path: /api/v2/stream?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-    headers:
-      Host: pl01.importmsk.org
-- name: 'arista🇨🇿cz #5'
-  type: vless
-  server: 81.2.237.88
-  port: 8443
-  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: arubcheck2.footballfantasyforum.com
-- name: 'arista🇺🇸us #6'
-  type: vless
-  server: 179.253.160.51
-  port: 8443
-  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: nl20.zelviroi.org
-  reality-opts:
-    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
-    short-id: "d81829213f791f06"
-- name: 'arista🇬🇧gb #7'
+- name: 'arista🇬🇧gb #1'
   type: vless
   server: 80.47.13.5
   port: 8443
@@ -158,7 +65,22 @@ proxies:
     path: /api/v2/stream
     headers:
       Host: pl01.importmsk.org
-- name: 'arista🇬🇧gb #8'
+- name: 'arista🇺🇸us #2'
+  type: vless
+  server: 48.102.166.22
+  port: 8443
+  uuid: cc762291-9400-426b-893d-c946555e8686
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: 193-23-194-191.sslip.io
+  reality-opts:
+    public-key: hLQbbeuZdQVBrvZhTI74BibmjwSFH1BArc4Oy6KOyDg
+    short-id: "97ea7a5dbc614b8b"
+- name: 'arista🇬🇧gb #3'
   type: vless
   server: 80.47.13.5
   port: 8443
@@ -172,23 +94,25 @@ proxies:
   client-fingerprint: firefox
   servername: pl01.importmsk.org
   ws-opts:
-    path: /api/v2/stream?ed#Telegram—PLANB_NET—PLANB_NET—PLANB_NET—PLANB_NET
+    path: /api/v2/stream#TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: pl01.importmsk.org
-- name: 'arista🇩🇪de #9'
+- name: 'arista🇺🇸us #4'
   type: vless
-  server: leviko-de2476.shopingggg.ir
+  server: 179.253.160.51
   port: 8443
-  uuid: 501dd094-eb7e-4c52-9457-04333cc04744
-  network: xhttp
+  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: host.taghvimtime.ir
-- name: 'arista🇺🇸us #10'
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: nl20.zelviroi.org
+  reality-opts:
+    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
+    short-id: "d81829213f791f06"
+- name: 'arista🇺🇸us #5'
   type: vless
   server: leviko-nl3087.shopingggg.ir
   port: 8443
@@ -203,38 +127,7 @@ proxies:
   reality-opts:
     public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
     short-id: "d81829213f791f06"
-- name: 'arista🇬🇧gb #11'
-  type: vless
-  server: 80.47.13.5
-  port: 8443
-  uuid: bf52369e-108b-424a-b8fb-d6fd92bfd50f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: firefox
-  servername: pl01.importmsk.org
-  ws-opts:
-    path: /api/v2/stream?ed#Telegram---mehrosaboran
-    headers:
-      Host: pl01.importmsk.org
-- name: 'arista🇺🇸us #12'
-  type: vless
-  server: dl.bluemusic.us.ci
-  port: 8443
-  uuid: 1bcbafc6-717b-4e55-a1c4-ebe2458171df
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: tw.sony-asia.com
-  reality-opts:
-    public-key: 57-6IFpmyxJkp6Krn8q1psCxNMXbOonFHEMJ44Ihr20
-    short-id: "912b1243030967"
-- name: 'arista🇬🇧gb #13'
+- name: 'arista🇬🇧gb #6'
   type: vless
   server: 80.47.13.5
   port: 8443
@@ -251,7 +144,7 @@ proxies:
     path: /api/v2/stream?ed#v2ray313
     headers:
       Host: pl01.importmsk.org
-- name: 'arista🇨🇿cz #14'
+- name: 'arista🇨🇿cz #7'
   type: vless
   server: arubcheck2.footballfantasyforum.com
   port: 8443
@@ -265,7 +158,164 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: arubcheck2.footballfantasyforum.com
-- name: 'arista🇬🇧gb #15'
+- name: 'arista🇺🇸us #8'
+  type: vless
+  server: 179.253.160.51
+  port: 8443
+  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'arista🇺🇸us #9'
+  type: vless
+  server: 179.253.160.51
+  port: 8443
+  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: nl20.zelviroi.org
+  reality-opts:
+    public-key: ilbq6Njk7yI7eFVcESkLcZoO3XGoalnQpDXY1AjYekE
+    short-id: "d81829213f791f06"
+- name: 'arista🇬🇧gb #10'
+  type: vless
+  server: 80.47.13.5
+  port: 8443
+  uuid: bf52369e-108b-424a-b8fb-d6fd92bfd50f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: firefox
+  servername: pl01.importmsk.org
+  ws-opts:
+    path: /api/v2/stream?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    headers:
+      Host: pl01.importmsk.org
+- name: 'arista🇨🇿cz #11'
+  type: vless
+  server: arubcheck2.footballfantasyforum.com
+  port: 8443
+  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: arubcheck2.footballfantasyforum.com
+- name: 'arista🇸🇪se #12'
+  type: vless
+  server: sw3.abyssguard.online
+  port: 8443
+  uuid: f4826dca-0f6a-4441-9a04-ec25b016eab5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: qq
+  servername: sw3.abyssguard.online
+- name: 'arista🇫🇮fi #13'
+  type: vless
+  server: 157.22.19.8
+  port: 8443
+  uuid: b9f79ce7-4e4e-9cb2-9e91-b72fbc347f7c
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: res.cdn.office.net
+  grpc-opts:
+    grpc-service-name: TunService
+  reality-opts:
+    public-key: WtLZK1KyhSpI3K-R4M3sLAHWPOgGPMgkL6RneL0OfCY
+- name: 'arista🇩🇪de #14'
+  type: vless
+  server: leviko-de2476.shopingggg.ir
+  port: 8443
+  uuid: 501dd094-eb7e-4c52-9457-04333cc04744
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: host.taghvimtime.ir
+- name: 'arista🇨🇿cz #15'
+  type: vless
+  server: 81.2.237.88
+  port: 8443
+  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: arubcheck2.footballfantasyforum.com
+- name: 'arista🇮🇷ir #16'
+  type: vless
+  server: ud-fra1.honeycdn.org
+  port: 8443
+  uuid: 8b9ba800-3689-4361-80f3-ce1cecdaef04
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.honeyweb.net
+  reality-opts:
+    public-key: GFbtRe-2w7poAseLaPoWHZYRkbNA83TihmAgMhLN-ys
+    short-id: "a13d706012d3a8fd"
+- name: 'arista🇬🇧gb #17'
+  type: vless
+  server: 80.47.13.5
+  port: 8443
+  uuid: bf52369e-108b-424a-b8fb-d6fd92bfd50f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: firefox
+  servername: pl01.importmsk.org
+  ws-opts:
+    path: /api/v2/stream?ed#Telegram—PLANB_NET—PLANB_NET—PLANB_NET—PLANB_NET
+    headers:
+      Host: pl01.importmsk.org
+- name: 'arista🇬🇧gb #18'
+  type: vless
+  server: 80.47.13.5
+  port: 8443
+  uuid: bf52369e-108b-424a-b8fb-d6fd92bfd50f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: firefox
+  servername: pl01.importmsk.org
+  ws-opts:
+    path: /api/v2/stream?ed#Telegram---mehrosaboran
+    headers:
+      Host: pl01.importmsk.org
+- name: 'arista🇬🇧gb #19'
   type: vless
   server: 80.47.13.5
   port: 8443
@@ -282,81 +332,21 @@ proxies:
     path: /api/v2/stream?
     headers:
       Host: pl01.importmsk.org
-- name: 'arista🇨🇿cz #16'
+- name: 'arista🇮🇷ir #20'
   type: vless
-  server: arubcheck2.footballfantasyforum.com
+  server: ud-hel3.honeycdn.org
   port: 8443
-  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: arubcheck2.footballfantasyforum.com
-- name: 'arista🇨🇿cz #17'
-  type: vless
-  server: arubcheck2.footballfantasyforum.com
-  port: 8443
-  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: arubcheck2.footballfantasyforum.com
-- name: 'arista🇺🇸us #18'
-  type: vless
-  server: 179.253.160.51
-  port: 8443
-  uuid: 5cddd303-5908-4838-b90f-edc5044ff969
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇨🇿cz #19'
-  type: vless
-  server: arubcheck2.footballfantasyforum.com
-  port: 8443
-  uuid: 01446051-b2fc-4f3d-a85c-7c211e6d5da9
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: arubcheck2.footballfantasyforum.com
-- name: 'arista🇪🇪ee #20'
-  type: vless
-  server: 132.243.65.76
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  uuid: 8b9ba800-3689-4361-80f3-ce1cecdaef04
   network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  servername: ee2.relaysurf.icu
-- name: 'arista🇩🇪de #21'
-  type: vless
-  server: 103.27.157.221
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  servername: de2.relayhub.icu
-- name: 'arista🇨🇭ch #22'
+  client-fingerprint: chrome
+  servername: www.honeyweb.net
+  reality-opts:
+    public-key: swNOO4K8VNCLcWJwfycP5ArCTpBWKJXw4H7NlC-sIF4
+    short-id: "2d80760b4965793d"
+- name: 'arista🇨🇭ch #21'
   type: vless
   server: 185.103.164.69
   port: 8443
@@ -369,7 +359,7 @@ proxies:
   reality-opts:
     public-key: M3x6rOCRV1qFgISa8a5Y6mozNUqya0Spy83yQGfStkY
     short-id: "81628ceb"
-- name: 'arista🇩🇪de #23'
+- name: 'arista🇩🇪de #22'
   type: vless
   server: host.taghvimtime.ir
   port: 8443
@@ -382,7 +372,32 @@ proxies:
   - h2
   client-fingerprint: chrome
   servername: host.taghvimtime.ir
-- name: 'arista🇨🇿cz #24'
+- name: 'arista🇺🇸us #23'
+  type: vless
+  server: 104.18.53.172
+  port: 8443
+  uuid: 8344360f-0349-4784-a19f-33fd92e89389
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sync.2ml.bid
+  grpc-opts:
+    grpc-service-name: v3-direct
+- name: 'arista🇬🇧gb #24'
+  type: vless
+  server: 80.47.13.5
+  port: 8443
+  uuid: bf52369e-108b-424a-b8fb-d6fd92bfd50f
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  servername: 80.47.13.5
+- name: 'arista🇨🇿cz #25'
   type: vless
   server: arubcheck2.footballfantasyforum.com
   port: 8443
@@ -396,7 +411,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: arubcheck2.footballfantasyforum.com
-- name: 'arista🇺🇸us #25'
+- name: 'arista🇺🇸us #26'
   type: trojan
   server: www.wto.org
   port: 8443
@@ -411,14 +426,6 @@ proxies:
     path: /
     headers:
       Host: jiangjc.pages.dev
-- name: 'arista🇩🇪de #26'
-  type: ss
-  server: 172.238.113.152
-  port: 8443
-  cipher: chacha20-ietf-poly1305
-  password: yb8c8s5gpblyhia7
-  udp: true
-  tcp-fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -428,32 +435,32 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇬🇧gb #2'
-  - 'arista🇺🇸us #3'
-  - 'arista🇬🇧gb #4'
-  - 'arista🇨🇿cz #5'
-  - 'arista🇺🇸us #6'
-  - 'arista🇬🇧gb #7'
-  - 'arista🇬🇧gb #8'
-  - 'arista🇩🇪de #9'
-  - 'arista🇺🇸us #10'
-  - 'arista🇬🇧gb #11'
-  - 'arista🇺🇸us #12'
-  - 'arista🇬🇧gb #13'
-  - 'arista🇨🇿cz #14'
-  - 'arista🇬🇧gb #15'
-  - 'arista🇨🇿cz #16'
-  - 'arista🇨🇿cz #17'
-  - 'arista🇺🇸us #18'
-  - 'arista🇨🇿cz #19'
-  - 'arista🇪🇪ee #20'
-  - 'arista🇩🇪de #21'
-  - 'arista🇨🇭ch #22'
-  - 'arista🇩🇪de #23'
-  - 'arista🇨🇿cz #24'
-  - 'arista🇺🇸us #25'
-  - 'arista🇩🇪de #26'
+  - 'arista🇬🇧gb #1'
+  - 'arista🇺🇸us #2'
+  - 'arista🇬🇧gb #3'
+  - 'arista🇺🇸us #4'
+  - 'arista🇺🇸us #5'
+  - 'arista🇬🇧gb #6'
+  - 'arista🇨🇿cz #7'
+  - 'arista🇺🇸us #8'
+  - 'arista🇺🇸us #9'
+  - 'arista🇬🇧gb #10'
+  - 'arista🇨🇿cz #11'
+  - 'arista🇸🇪se #12'
+  - 'arista🇫🇮fi #13'
+  - 'arista🇩🇪de #14'
+  - 'arista🇨🇿cz #15'
+  - 'arista🇮🇷ir #16'
+  - 'arista🇬🇧gb #17'
+  - 'arista🇬🇧gb #18'
+  - 'arista🇬🇧gb #19'
+  - 'arista🇮🇷ir #20'
+  - 'arista🇨🇭ch #21'
+  - 'arista🇩🇪de #22'
+  - 'arista🇺🇸us #23'
+  - 'arista🇬🇧gb #24'
+  - 'arista🇨🇿cz #25'
+  - 'arista🇺🇸us #26'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
