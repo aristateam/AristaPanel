@@ -670,6 +670,8 @@ jobs:
       - name: Process Best IPs
         run: python Arista/best_ip.py
         timeout-minutes: 10
+        env:
+          BEST_IP_URL: ${{ secrets.BEST_IP_URL }}
 
       - name: Process Port Filters
         run: python Arista/port_filter.py
