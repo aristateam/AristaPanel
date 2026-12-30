@@ -1,6 +1,6 @@
 // COMBINED - Port 9443
-// Updated: 2026-12-30 14:16:22
-// Count: 3
+// Updated: 2026-12-30 14:47:52
+// Count: 4
 
 {
   "log": {
@@ -63,6 +63,29 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
+      "server": "185.86.147.85",
+      "server_port": 9443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "smotrim.ru",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "safari"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc",
+          "short_id": "a72e90b4"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
       "server": "anycast-download.msemse.ru",
       "server_port": 9443,
       "uuid": "06285b43-b428-4512-9e49-715154406d4a",
@@ -85,7 +108,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #3",
+      "tag": "ARISTA #4",
       "server": "194.55.239.151",
       "server_port": 9443,
       "uuid": "a3bb78d0-a924-49a6-86e4-ba2caf783888",
@@ -120,7 +143,8 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3"
+        "ARISTA #3",
+        "ARISTA #4"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

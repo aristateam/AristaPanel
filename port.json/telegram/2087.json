@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2087
-// Updated: 2026-12-30 14:16:22
-// Count: 4
+// Updated: 2026-12-30 14:47:52
+// Count: 3
 
 {
   "log": {
@@ -40,6 +40,23 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
+      "server": "a10.wufdov.ir",
+      "server_port": 2087,
+      "uuid": "b2b99994-98e4-42f0-1127-1265e0478475",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "a10.wufdov.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
       "server": "a5.hemvixa.ir",
       "server_port": 2087,
       "uuid": "2dcae1d2-e8d3-40e5-1d08-111ea8f87b85",
@@ -51,12 +68,17 @@
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
-        }
+        },
+        "alpn": [
+          "h2",
+          "http/1.1",
+          "h3"
+        ]
       }
     },
     {
       "type": "vless",
-      "tag": "ARISTA #2",
+      "tag": "ARISTA #3",
       "server": "fu.baiproxy.us.ci",
       "server_port": 2087,
       "uuid": "55d9ec38-1b8a-454b-981a-6acfe8f56d8c",
@@ -79,40 +101,6 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "ARISTA #3",
-      "server": "a10.wufdov.ir",
-      "server_port": 2087,
-      "uuid": "b2b99994-98e4-42f0-1127-1265e0478475",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "a10.wufdov.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #4",
-      "server": "94.103.168.210",
-      "server_port": 2087,
-      "uuid": "92a188aa-2e86-4557-bd30-b2079a70f824",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "yutrtgb.localip.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
       "type": "direct",
       "tag": "direct"
     },
@@ -126,8 +114,7 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3",
-        "ARISTA #4"
+        "ARISTA #3"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

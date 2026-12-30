@@ -1,6 +1,6 @@
 # GITHUB - Port 9443
-# Updated: 2026-12-30 14:15:59
-# Count: 3
+# Updated: 2026-12-30 14:47:29
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,21 @@ rules:
 proxies:
 - name: '@aristapanel🇷🇺ru #1'
   type: vless
+  server: 185.86.147.85
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: raw
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: safari
+  servername: smotrim.ru
+  reality-opts:
+    public-key: hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc
+    short-id: "a72e90b4"
+- name: '@aristapanel🇷🇺ru #2'
+  type: vless
   server: anycast-download.msemse.ru
   port: 9443
   uuid: 06285b43-b428-4512-9e49-715154406d4a
@@ -63,7 +78,7 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
-- name: '@aristapanel🇫🇮fi #2'
+- name: '@aristapanel🇫🇮fi #3'
   type: vless
   server: s.vnexjet.ir
   port: 9443
@@ -74,7 +89,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s.vnexjet.ir
-- name: '@aristapanel🇷🇺ru #3'
+- name: '@aristapanel🇷🇺ru #4'
   type: vless
   server: 194.55.239.151
   port: 9443
@@ -99,8 +114,9 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇷🇺ru #1'
-  - '@aristapanel🇫🇮fi #2'
-  - '@aristapanel🇷🇺ru #3'
+  - '@aristapanel🇷🇺ru #2'
+  - '@aristapanel🇫🇮fi #3'
+  - '@aristapanel🇷🇺ru #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
