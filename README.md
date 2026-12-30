@@ -437,7 +437,7 @@
 
 <br>
 
-<a href="https://raw.githubusercontent.com/aristapanell-cell/ARISTA-MATRIX-PIPELINE/main/output/best_ips.txt">
+<a href="https://github.com/aristateam/AristaPanel/tree/main/best_ip">
     <img src="https://img.shields.io/badge/⚡_BEST_IPS-LIVE-00C853?style=for-the-badge&logo=github&logoColor=white&labelColor=111827" alt="BEST IPS">
 </a>
 
