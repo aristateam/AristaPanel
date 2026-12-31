@@ -1,5 +1,5 @@
 // GITHUB - Port 8443
-// Updated: 2026-12-31 02:51:13
+// Updated: 2026-12-31 03:19:02
 // Count: 146
 
 {
@@ -1710,6 +1710,56 @@
     {
       "type": "vless",
       "tag": "ARISTA #70",
+      "server": "192.109.10.152",
+      "server_port": 8443,
+      "uuid": "bbc9327b-666a-42c2-b6df-0e41f4ca2322",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "cdn-static.aleque-cdn.net",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/entry/aleque/xzone",
+        "headers": {
+          "Host": "cdn-static.aleque-cdn.net"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #71",
+      "server": "82.40.62.137",
+      "server_port": 8443,
+      "uuid": "d7111544-b755-5ee9-9e1e-97faf99bc6a0",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "pl.illusion-vpn.ru",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "CrczD7yTgleZrusuQSxwWtW9UB6xdwLbz-36XUsIf3A",
+          "short_id": "52c92aac1925af3b"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #72",
       "server": "72.60.35.189",
       "server_port": 8443,
       "uuid": "f3dbaf82-6151-ea0c-5fca-9baaff1ffbcb",
@@ -1736,7 +1786,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #71",
+      "tag": "ARISTA #73",
       "server": "66.81.247.6",
       "server_port": 8443,
       "uuid": "79e9e299-2111-41ee-bb0f-89ca828d702b",
@@ -1758,56 +1808,6 @@
         "path": "/",
         "headers": {
           "Host": "75TfgW6TkQ.wvSmRjYWB5.wOrKERS.DEV"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #72",
-      "server": "82.40.62.137",
-      "server_port": 8443,
-      "uuid": "d7111544-b755-5ee9-9e1e-97faf99bc6a0",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "pl.illusion-vpn.ru",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "CrczD7yTgleZrusuQSxwWtW9UB6xdwLbz-36XUsIf3A",
-          "short_id": "52c92aac1925af3b"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #73",
-      "server": "192.109.10.152",
-      "server_port": 8443,
-      "uuid": "bbc9327b-666a-42c2-b6df-0e41f4ca2322",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "cdn-static.aleque-cdn.net",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/entry/aleque/xzone",
-        "headers": {
-          "Host": "cdn-static.aleque-cdn.net"
         }
       }
     },

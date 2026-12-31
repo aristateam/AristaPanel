@@ -1,6 +1,6 @@
 # COMBINED - Port 2087
-# Updated: 2026-12-31 02:50:25
-# Count: 24
+# Updated: 2026-12-31 03:18:14
+# Count: 23
 
 mixed-port: 7890
 allow-lan: false
@@ -48,29 +48,36 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇹🇷tr #1'
+- name: 'arista🇮🇷ir #1'
   type: vless
-  server: game.celvixo.ir
+  server: a6.lemvuno.ir
   port: 2087
-  uuid: 927015e1-da7d-43dc-4fa4-2944536a3df4
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'arista🇮🇷ir #2'
-  type: vless
-  server: a10.wufdov.ir
-  port: 2087
-  uuid: b2b99994-98e4-42f0-1127-1265e0478475
-  network: tcp
+  uuid: b2d9220d-579f-4564-c564-fd58bec2ec49
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  servername: a10.wufdov.ir
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a6.lemvuno.ir
+- name: 'arista🇺🇸us #2'
+  type: vless
+  server: fu.baiproxy.us.ci
+  port: 2087
+  uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: qq
+  servername: fu.baiproxy.us.ci
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: fu.baiproxy.us.ci
 - name: 'arista🇩🇪de #3'
   type: vless
   server: modi-on-news-yamu-8.lyraforgex.ir
@@ -88,34 +95,6 @@ proxies:
     short-id: "c60debfd495667f2"
 - name: 'arista🇮🇷ir #4'
   type: vless
-  server: a6.lemvuno.ir
-  port: 2087
-  uuid: b2d9220d-579f-4564-c564-fd58bec2ec49
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: a6.lemvuno.ir
-- name: 'arista🇹🇷tr #5'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 857eead5-3381-4739-9c9d-06e9c52f8805
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'arista🇮🇷ir #6'
-  type: vless
   server: a9.tivzok.ir
   port: 2087
   uuid: 3a1c61eb-83a1-4a03-e340-3cf972c5f3a1
@@ -129,47 +108,7 @@ proxies:
   - h3
   client-fingerprint: chrome
   servername: a9.tivzok.ir
-- name: 'arista🇺🇸us #7'
-  type: vless
-  server: fu.baiproxy.us.ci
-  port: 2087
-  uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: fu.baiproxy.us.ci
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: fu.baiproxy.us.ci
-- name: 'arista🇮🇷ir #8'
-  type: vless
-  server: a5.hemvixa.ir
-  port: 2087
-  uuid: 2dcae1d2-e8d3-40e5-1d08-111ea8f87b85
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: a5.hemvixa.ir
-- name: 'arista🇩🇪de #9'
-  type: vless
-  server: wdefrer.iddns.ir
-  port: 2087
-  uuid: 92a188aa-2e86-4557-bd30-b2079a70f824
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: wdefrer.iddns.ir
-- name: 'arista🇩🇪de #10'
+- name: 'arista🇩🇪de #5'
   type: vless
   server: 94.103.168.94
   port: 2087
@@ -183,7 +122,58 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: wdefrer.iddns.ir
-- name: '@aristapanel🇩🇪de #11'
+- name: 'arista🇮🇷ir #6'
+  type: vless
+  server: a5.hemvixa.ir
+  port: 2087
+  uuid: 2dcae1d2-e8d3-40e5-1d08-111ea8f87b85
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a5.hemvixa.ir
+- name: 'arista🇹🇷tr #7'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 927015e1-da7d-43dc-4fa4-2944536a3df4
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇮🇷ir #8'
+  type: vless
+  server: a10.wufdov.ir
+  port: 2087
+  uuid: b2b99994-98e4-42f0-1127-1265e0478475
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: a10.wufdov.ir
+- name: 'arista🇹🇷tr #9'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 857eead5-3381-4739-9c9d-06e9c52f8805
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: '@aristapanel🇩🇪de #10'
   type: vless
   server: 5.231.240.131
   port: 2087
@@ -198,7 +188,7 @@ proxies:
   reality-opts:
     public-key: 3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4
     short-id: "9f3c71a2b8d4e5f6"
-- name: '@aristapanel🇮🇷ir #12'
+- name: '@aristapanel🇮🇷ir #11'
   type: vless
   server: s4.zynetrax.ir
   port: 2087
@@ -209,7 +199,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s4.zynetrax.ir
-- name: '@aristapanel🇮🇷ir #13'
+- name: '@aristapanel🇮🇷ir #12'
   type: vless
   server: s5.zynetrax.ir
   port: 2087
@@ -220,7 +210,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s5.zynetrax.ir
-- name: '@aristapanel🇺🇸us #14'
+- name: '@aristapanel🇺🇸us #13'
   type: vless
   server: 104.17.140.132
   port: 2087
@@ -234,7 +224,7 @@ proxies:
     path: /
     headers:
       Host: tvvtvtv.pages.dev
-- name: '@aristapanel🇺🇸us #15'
+- name: '@aristapanel🇺🇸us #14'
   type: vless
   server: 172.67.163.209
   port: 2087
@@ -249,7 +239,7 @@ proxies:
     path: /
     headers:
       Host: alphefedo7865.pages.dev
-- name: '@aristapanel🇺🇸us #16'
+- name: '@aristapanel🇺🇸us #15'
   type: vless
   server: 104.18.190.52
   port: 2087
@@ -264,7 +254,7 @@ proxies:
     path: /
     headers:
       Host: vp21.cc.cd
-- name: '@aristapanel🇺🇸us #17'
+- name: '@aristapanel🇺🇸us #16'
   type: vless
   server: 104.19.214.98
   port: 2087
@@ -279,7 +269,7 @@ proxies:
     path: /?TELEGRAM-MARAMBASHI_MARAMBASHI?ed=512
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #18'
+- name: '@aristapanel🇺🇸us #17'
   type: vless
   server: 172.64.52.230
   port: 2087
@@ -294,7 +284,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #19'
+- name: '@aristapanel🇺🇸us #18'
   type: vless
   server: 8.6.112.6
   port: 2087
@@ -309,7 +299,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #20'
+- name: '@aristapanel🇺🇸us #19'
   type: vless
   server: cf.9999669.xyz
   port: 2087
@@ -324,7 +314,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #21'
+- name: '@aristapanel🇺🇸us #20'
   type: vless
   server: www.shopify.com
   port: 2087
@@ -339,7 +329,7 @@ proxies:
     path: /
     headers:
       Host: fx3h2kf8xn.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #22'
+- name: '@aristapanel🇺🇸us #21'
   type: vless
   server: mfa.gov.ua
   port: 2087
@@ -354,7 +344,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇸🇬sg #23'
+- name: '@aristapanel🇸🇬sg #22'
   type: trojan
   server: 86.38.247.109
   port: 2087
@@ -365,7 +355,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: ul-singapore1.09vpn.com
-- name: '@aristapanel🇺🇸us #24'
+- name: '@aristapanel🇺🇸us #23'
   type: trojan
   server: waysi.waysi6688.workers.dev
   port: 2087
@@ -392,19 +382,19 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇹🇷tr #1'
-  - 'arista🇮🇷ir #2'
+  - 'arista🇮🇷ir #1'
+  - 'arista🇺🇸us #2'
   - 'arista🇩🇪de #3'
   - 'arista🇮🇷ir #4'
-  - 'arista🇹🇷tr #5'
+  - 'arista🇩🇪de #5'
   - 'arista🇮🇷ir #6'
-  - 'arista🇺🇸us #7'
+  - 'arista🇹🇷tr #7'
   - 'arista🇮🇷ir #8'
-  - 'arista🇩🇪de #9'
-  - 'arista🇩🇪de #10'
-  - '@aristapanel🇩🇪de #11'
+  - 'arista🇹🇷tr #9'
+  - '@aristapanel🇩🇪de #10'
+  - '@aristapanel🇮🇷ir #11'
   - '@aristapanel🇮🇷ir #12'
-  - '@aristapanel🇮🇷ir #13'
+  - '@aristapanel🇺🇸us #13'
   - '@aristapanel🇺🇸us #14'
   - '@aristapanel🇺🇸us #15'
   - '@aristapanel🇺🇸us #16'
@@ -413,9 +403,8 @@ proxy-groups:
   - '@aristapanel🇺🇸us #19'
   - '@aristapanel🇺🇸us #20'
   - '@aristapanel🇺🇸us #21'
-  - '@aristapanel🇺🇸us #22'
-  - '@aristapanel🇸🇬sg #23'
-  - '@aristapanel🇺🇸us #24'
+  - '@aristapanel🇸🇬sg #22'
+  - '@aristapanel🇺🇸us #23'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
