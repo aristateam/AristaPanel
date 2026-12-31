@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-31 14:16:46
-# Count: 4
+# Updated: 2026-12-31 14:42:36
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -99,6 +99,21 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
+- name: '@aristapanel🇷🇺ru #5'
+  type: vless
+  server: anycast-download.msemse.ru
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: raw
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: anycast-download.msemse.ru
+  reality-opts:
+    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
+    short-id: "089727d3"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -112,6 +127,7 @@ proxy-groups:
   - 'arista🇫🇮fi #2'
   - 'arista🇫🇮fi #3'
   - '@aristapanel🇷🇺ru #4'
+  - '@aristapanel🇷🇺ru #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
