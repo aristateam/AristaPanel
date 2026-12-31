@@ -1,5 +1,5 @@
 # COMBINED - Port 2096
-# Updated: 2026-12-31 06:42:23
+# Updated: 2026-12-31 07:15:58
 # Count: 13
 
 mixed-port: 7890
@@ -48,36 +48,11 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇮🇷ir #1'
-  type: vless
-  server: tr4.itsallstillthere.com
-  port: 2096
-  uuid: 2bf4e132-a4d5-4347-b088-3b4b0295d9a6
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: tr.itsallstillthere.com
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇺🇸us #1'
   type: vless
   server: trust.honeycdn.org
   port: 2096
-  uuid: 02f02e8c-8c99-4339-af2e-5cf381cc1a9a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: cf-de.honeyweb.net
-  ws-opts:
-    path: /
-- name: 'arista🇺🇸us #3'
-  type: vless
-  server: trust.honeycdn.org
-  port: 2096
-  uuid: 02f02e8c-8c99-4339-af2e-5cf381cc1a9a
+  uuid: 3e8d5d09-fe9d-4dc9-813f-4bea24ebc4b1
   network: ws
   tls: true
   udp: true
@@ -86,7 +61,21 @@ proxies:
   servername: cf-nl.honeyweb.net
   ws-opts:
     path: /
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇩🇪de #2'
+  type: vless
+  server: 95.85.232.84
+  port: 2096
+  uuid: 22d17908-8aa4-4d9f-9c06-658cbae52b28
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: www.apple.com
+  reality-opts:
+    public-key: 2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo
+    short-id: "3649e084544949f1"
+- name: 'arista🇺🇸us #3'
   type: vless
   server: 141.193.213.21
   port: 2096
@@ -103,6 +92,18 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
+- name: 'arista🇮🇷ir #4'
+  type: vless
+  server: tr4.itsallstillthere.com
+  port: 2096
+  uuid: 2bf4e132-a4d5-4347-b088-3b4b0295d9a6
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: tr.itsallstillthere.com
 - name: 'arista🇮🇷ir #5'
   type: vless
   server: tr4.itsallstillthere.com
@@ -113,7 +114,8 @@ proxies:
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  servername: tr…
+  client-fingerprint: chrome
+  servername: tr.itsallstillthere.com
 - name: 'arista🇺🇸us #6'
   type: vless
   server: 104.19.222.91
@@ -131,22 +133,20 @@ proxies:
     path: /assets/v2/sync
     headers:
       Host: c1.arvnovin.cv
-- name: 'arista🇺🇸us #7'
+- name: 'arista🇮🇷ir #7'
   type: vless
-  server: trust.honeycdn.org
+  server: tr4.itsallstillthere.com
   port: 2096
-  uuid: 3e8d5d09-fe9d-4dc9-813f-4bea24ebc4b1
-  network: ws
+  uuid: 2bf4e132-a4d5-4347-b088-3b4b0295d9a6
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: cf-nl.honeyweb.net
-  ws-opts:
-    path: /
+  flow: xtls-rprx-vision
+  servername: tr…
 - name: 'arista🇩🇪de #8'
   type: vless
-  server: 95.85.232.84
+  server: 178.17.49.207
   port: 2096
   uuid: 22d17908-8aa4-4d9f-9c06-658cbae52b28
   network: xhttp
@@ -158,19 +158,33 @@ proxies:
   reality-opts:
     public-key: 2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo
     short-id: "3649e084544949f1"
-- name: 'arista🇮🇷ir #9'
+- name: 'arista🇺🇸us #9'
   type: vless
-  server: tr4.itsallstillthere.com
+  server: trust.honeycdn.org
   port: 2096
-  uuid: 2bf4e132-a4d5-4347-b088-3b4b0295d9a6
-  network: tcp
+  uuid: 02f02e8c-8c99-4339-af2e-5cf381cc1a9a
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
   client-fingerprint: chrome
-  servername: tr.itsallstillthere.com
-- name: '@aristapanel🇺🇸us #10'
+  servername: cf-de.honeyweb.net
+  ws-opts:
+    path: /
+- name: 'arista🇺🇸us #10'
+  type: vless
+  server: trust.honeycdn.org
+  port: 2096
+  uuid: 02f02e8c-8c99-4339-af2e-5cf381cc1a9a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: cf-nl.honeyweb.net
+  ws-opts:
+    path: /
+- name: '@aristapanel🇺🇸us #11'
   type: vless
   server: 8.39.125.92
   port: 2096
@@ -185,7 +199,7 @@ proxies:
     path: /7f0776a02fac
     headers:
       Host: frosty-clover-b8ea-df1f0206.pages.dev
-- name: '@aristapanel🇺🇸us #11'
+- name: '@aristapanel🇺🇸us #12'
   type: vless
   server: 141.193.213.20
   port: 2096
@@ -200,18 +214,6 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
-- name: '@aristapanel🇮🇷ir #12'
-  type: vless
-  server: tr4.itsallstillthere.com
-  port: 2096
-  uuid: 2bf4e132-a4d5-4347-b088-3b4b0295d9a6
-  network: raw
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: tr.itsallstillthere.com
 - name: '@aristapanel🇺🇸us #13'
   type: vless
   server: 172.67.143.56
@@ -238,18 +240,18 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇮🇷ir #1'
-  - 'arista🇺🇸us #2'
+  - 'arista🇺🇸us #1'
+  - 'arista🇩🇪de #2'
   - 'arista🇺🇸us #3'
-  - 'arista🇺🇸us #4'
+  - 'arista🇮🇷ir #4'
   - 'arista🇮🇷ir #5'
   - 'arista🇺🇸us #6'
-  - 'arista🇺🇸us #7'
+  - 'arista🇮🇷ir #7'
   - 'arista🇩🇪de #8'
-  - 'arista🇮🇷ir #9'
-  - '@aristapanel🇺🇸us #10'
+  - 'arista🇺🇸us #9'
+  - 'arista🇺🇸us #10'
   - '@aristapanel🇺🇸us #11'
-  - '@aristapanel🇮🇷ir #12'
+  - '@aristapanel🇺🇸us #12'
   - '@aristapanel🇺🇸us #13'
 - name: 🎬 ARISTA STREAM
   type: fallback
