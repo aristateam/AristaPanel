@@ -35,6 +35,7 @@ class ConfigEnricher:
         self.successful_patterns: Dict[str, str] = {}
         self.session = requests.Session()
         self.session.headers.update(self.headers)
+        self.thread_local = threading.local()
         self.consecutive_failures: Dict[str, int] = {}
         self.disabled_domains: Set[str] = set()
         self.domain_cooldown_until: Dict[str, float] = {}
@@ -165,11 +166,17 @@ class ConfigEnricher:
         return apis
 
     def _test_url(self, url: str, retries: int = 2) -> Tuple[Optional[dict], Optional[float]]:
+        session = getattr(self.thread_local, 'session', None)
+        if session is None:
+            session = requests.Session()
+            session.headers.update(self.headers)
+            self.thread_local.session = session
+
         for attempt in range(retries):
             try:
-                response = self.session.get(
-                    url, 
-                    timeout=5, 
+                response = session.get(
+                    url,
+                    timeout=(3, 5),
                     allow_redirects=True
                 )
 
@@ -240,7 +247,9 @@ class ConfigEnricher:
         return '', ''
 
     def _discover_and_query(self, domain: str, ip: str, semaphore) -> Tuple[str, str]:
+        started_at = time.monotonic()
         url_patterns = self._generate_url_patterns(domain, ip)
+        logger.info(f"Starting API pattern discovery for {domain}: {len(url_patterns)} candidates")
 
         for url in url_patterns:
             if semaphore:
@@ -263,6 +272,9 @@ class ConfigEnricher:
                     with self.cache_lock:
                         self.successful_patterns[domain] = template
                         self.consecutive_failures[domain] = 0
+                    logger.info(
+                        f"API pattern discovery succeeded for {domain} in {time.monotonic() - started_at:.1f}s"
+                    )
                     logger.debug(f"Success: {domain} -> {template}")
                     return country_code, country_name
 
@@ -274,6 +286,12 @@ class ConfigEnricher:
                     f"Disabling {domain} after {self.consecutive_failures[domain]} consecutive failed lookups"
                 )
                 self.disabled_domains.add(domain)
+        elapsed = time.monotonic() - started_at
+        with self.cache_lock:
+            self.domain_cooldown_until[domain] = time.time() + 60.0
+        logger.warning(
+            f"API pattern discovery failed for {domain} after {elapsed:.1f}s; retrying after 60s"
+        )
         logger.debug(f"Failed: {domain} - no working pattern for this address")
         return '', ''
 
@@ -295,7 +313,11 @@ class ConfigEnricher:
         if discovery_lock is None:
             return self._discover_and_query(domain, ip, semaphore)
 
+        wait_started = time.monotonic()
         with discovery_lock:
+            lock_wait = time.monotonic() - wait_started
+            if lock_wait >= 1.0:
+                logger.info(f"Waited {lock_wait:.1f}s for API discovery lock: {domain}")
             with self.cache_lock:
                 if domain in self.disabled_domains or time.time() < self.domain_cooldown_until.get(domain, 0):
                     return '', ''
@@ -311,10 +333,15 @@ class ConfigEnricher:
             if address in self.resolved_locations:
                 return self.resolved_locations[address]
 
+        dns_started = time.monotonic()
         try:
             ip = socket.gethostbyname(address)
+            dns_elapsed = time.monotonic() - dns_started
+            if dns_elapsed >= 1.0:
+                logger.info(f"DNS resolution took {dns_elapsed:.1f}s for {address}")
         except socket.gaierror as e:
-            logger.warning(f"Cannot resolve: {address} - {e}")
+            dns_elapsed = time.monotonic() - dns_started
+            logger.warning(f"Cannot resolve: {address} after {dns_elapsed:.1f}s - {e}")
             previous = self.previous_locations.get(address)
             result = tuple(previous) if previous else ("🏳️", "Unknown")
             with self.cache_lock:
