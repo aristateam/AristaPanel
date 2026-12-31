@@ -1,6 +1,6 @@
 // COMBINED - Port 2053
-// Updated: 2026-12-31 20:17:53
-// Count: 9
+// Updated: 2026-12-31 20:46:56
+// Count: 10
 
 {
   "log": {
@@ -84,6 +84,27 @@
     {
       "type": "vless",
       "tag": "ARISTA #3",
+      "server": "login.koolacc.ir",
+      "server_port": 2053,
+      "uuid": "997d7fc5-d3b4-2d30-fbdc-ee209dcb1d82",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "api.bexmal.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #4",
       "server": "178.20.209.45",
       "server_port": 2053,
       "uuid": "323d8ccc-66f3-4db0-b577-be0ff05ecbf0",
@@ -103,30 +124,6 @@
         }
       },
       "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #4",
-      "server": "mail.zaroj.ir",
-      "server_port": 2053,
-      "uuid": "50414e45-4c5f-5a45-5553-854969192a34",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "vmz1j5e8uj2s.ruzye6e7upts.workers.dev",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/stream/PANEL_ZEUS/854969192a34",
-        "headers": {
-          "Host": "vmz1j5e8uj2s.ruzye6e7upts.workers.dev"
-        }
-      }
     },
     {
       "type": "vless",
@@ -181,6 +178,29 @@
     {
       "type": "vless",
       "tag": "ARISTA #7",
+      "server": "198.104.121.78",
+      "server_port": 2053,
+      "uuid": "d1bfe74c-e2d6-4197-bb9b-b48df0c82de8",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.microsoft.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "-t6geUQ3OMNJilDG25c49Ir31arm6i62yQOD9YUKhHI",
+          "short_id": "4a9ad51d"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #8",
       "server": "213.207.240.56",
       "server_port": 2053,
       "uuid": "8916ace0-484e-499d-bbbd-7d68e72e3f23",
@@ -202,7 +222,7 @@
     },
     {
       "type": "trojan",
-      "tag": "ARISTA #8",
+      "tag": "ARISTA #9",
       "server": "159.69.25.32",
       "server_port": 2053,
       "password": "790c6741-ea40-4af2-99e5-8eaf193d8acc",
@@ -217,7 +237,7 @@
     },
     {
       "type": "trojan",
-      "tag": "ARISTA #9",
+      "tag": "ARISTA #10",
       "server": "167.68.4.199",
       "server_port": 2053,
       "password": "Aimer",
@@ -250,7 +270,8 @@
         "ARISTA #6",
         "ARISTA #7",
         "ARISTA #8",
-        "ARISTA #9"
+        "ARISTA #9",
+        "ARISTA #10"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

@@ -1,5 +1,5 @@
 # COMBINED - Port 9443
-# Updated: 2026-12-31 20:17:11
+# Updated: 2026-12-31 20:46:29
 # Count: 8
 
 mixed-port: 7890
@@ -48,7 +48,29 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇷🇺ru #1'
+- name: 'arista🇫🇮fi #1'
+  type: vless
+  server: 65.109.209.69
+  port: 9443
+  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
+- name: 'arista🇫🇮fi #2'
+  type: vless
+  server: s.vnexjet.ir
+  port: 9443
+  uuid: VnexVpn
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
+- name: 'arista🇷🇺ru #3'
   type: vless
   server: 141.133.200.109
   port: 9443
@@ -63,7 +85,7 @@ proxies:
   reality-opts:
     public-key: LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4
     short-id: "e927cb88fe53a2a9"
-- name: 'arista🇷🇺ru #2'
+- name: 'arista🇷🇺ru #4'
   type: vless
   server: 141.133.200.109
   port: 9443
@@ -75,28 +97,6 @@ proxies:
   servername: 141.133.200.109
   reality-opts:
     public-key: LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4
-- name: 'arista🇫🇮fi #3'
-  type: vless
-  server: 65.109.209.69
-  port: 9443
-  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
-- name: 'arista🇫🇮fi #4'
-  type: vless
-  server: s.vnexjet.ir
-  port: 9443
-  uuid: VnexVpn
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
 - name: '@aristapanel🇨🇦ca #5'
   type: vless
   server: s-sh.global-media-cache.com
@@ -112,22 +112,7 @@ proxies:
   reality-opts:
     public-key: Z7n10wGp_waQ9yVB1FdTBTzcgHzSIEWVIjPCNt3y4ho
     short-id: "62269362330c69f9"
-- name: '@aristapanel🇷🇺ru #6'
-  type: vless
-  server: anycast-download.msemse.ru
-  port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: anycast-download.msemse.ru
-  reality-opts:
-    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
-    short-id: "089727d3"
-- name: '@aristapanel🇵🇱pl #7'
+- name: '@aristapanel🇵🇱pl #6'
   type: vless
   server: 45.194.66.117
   port: 9443
@@ -142,6 +127,21 @@ proxies:
   reality-opts:
     public-key: t5LMUYAWTDKeQeWdxgmxJ5HxxxsYCLdo5SrnUay-OTo
     short-id: "4de271fe8843f745"
+- name: '@aristapanel🇷🇺ru #7'
+  type: vless
+  server: anycast-download.msemse.ru
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: anycast-download.msemse.ru
+  reality-opts:
+    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
+    short-id: "089727d3"
 - name: '@aristapanel🇬🇧gb #8'
   type: vless
   server: 168.113.142.114
@@ -165,13 +165,13 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇷🇺ru #1'
-  - 'arista🇷🇺ru #2'
-  - 'arista🇫🇮fi #3'
-  - 'arista🇫🇮fi #4'
+  - 'arista🇫🇮fi #1'
+  - 'arista🇫🇮fi #2'
+  - 'arista🇷🇺ru #3'
+  - 'arista🇷🇺ru #4'
   - '@aristapanel🇨🇦ca #5'
-  - '@aristapanel🇷🇺ru #6'
-  - '@aristapanel🇵🇱pl #7'
+  - '@aristapanel🇵🇱pl #6'
+  - '@aristapanel🇷🇺ru #7'
   - '@aristapanel🇬🇧gb #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
