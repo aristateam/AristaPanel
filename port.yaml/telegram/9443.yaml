@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-31 18:44:16
-# Count: 2
+# Updated: 2026-12-31 19:17:55
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -70,6 +70,21 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s.vnexjet.ir
+- name: 'arista🇷🇺ru #3'
+  type: vless
+  server: 141.133.200.109
+  port: 9443
+  uuid: 35b50be6-5a34-4128-88b5-bea0382f9a8e
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: nether.lunavpn.one
+  reality-opts:
+    public-key: LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4
+    short-id: "e927cb88fe53a2a9"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -81,6 +96,7 @@ proxy-groups:
   proxies: &id001
   - 'arista🇫🇮fi #1'
   - 'arista🇫🇮fi #2'
+  - 'arista🇷🇺ru #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
