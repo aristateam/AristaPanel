@@ -1,6 +1,6 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-31 17:52:24
-# Count: 10
+# Updated: 2026-12-31 18:19:39
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -64,36 +64,7 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 'arista🇩🇪de #2'
-  type: vless
-  server: 178.20.209.45
-  port: 2053
-  uuid: 323d8ccc-66f3-4db0-b577-be0ff05ecbf0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: www.microsoft.com
-  reality-opts:
-    public-key: he1UeXaphhTG2POp1Enl1nrtpqmKVB4eNJHTeBIQXTE
-    short-id: "da"
-- name: 'arista🇩🇪de #3'
-  type: vless
-  server: 194.154.24.128
-  port: 2053
-  uuid: f3dbaf82-6151-ea0c-5fca-9baaff1ffbcb
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: q2d5x.wlzf.pdb.4b.edui.bbroot.com
-  ws-opts:
-    path: /pg/li8571-f86256e9bb5299f2
-    headers:
-      Host: q2d5x.wlzf.pdb.4b.edui.bbroot.com
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #2'
   type: vless
   server: mail.zaroj.ir
   port: 2053
@@ -108,6 +79,35 @@ proxies:
     path: /stream/PANEL_ZEUS/854969192a34
     headers:
       Host: vmz1j5e8uj2s.ruzye6e7upts.workers.dev
+- name: 'arista🇩🇪de #3'
+  type: vless
+  server: 178.20.209.45
+  port: 2053
+  uuid: 323d8ccc-66f3-4db0-b577-be0ff05ecbf0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: he1UeXaphhTG2POp1Enl1nrtpqmKVB4eNJHTeBIQXTE
+    short-id: "da"
+- name: 'arista🇩🇪de #4'
+  type: vless
+  server: 194.154.24.128
+  port: 2053
+  uuid: f3dbaf82-6151-ea0c-5fca-9baaff1ffbcb
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: q2d5x.wlzf.pdb.4b.edui.bbroot.com
+  ws-opts:
+    path: /pg/li8571-f86256e9bb5299f2
+    headers:
+      Host: q2d5x.wlzf.pdb.4b.edui.bbroot.com
 - name: '@aristapanel🇫🇮fi #5'
   type: vless
   server: 2.26.52.146
@@ -138,22 +138,7 @@ proxies:
   reality-opts:
     public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
     short-id: "fac9ca37589c58de"
-- name: '@aristapanel🇯🇵jp #7'
-  type: vless
-  server: 129.225.216.246
-  port: 2053
-  uuid: bbeb1d86-f4a6-46c3-adcb-e67290d95ad7
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM
-    short-id: "4cec9735d61bb53e"
-- name: 'arista🇩🇪de #8'
+- name: 'arista🇩🇪de #7'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -170,24 +155,7 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: '@aristapanel🇩🇪de #9'
-  type: trojan
-  server: 78.17.171.140
-  port: 2053
-  password: t5ZTZ0bYgRLNmJKv-Wg2wmsMx21s6RhX
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ra-p1.victorycloud.ru
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /2fc2ec03a65d451dffa4592d68c43a29?
-    headers:
-      Host: ra-p1.victorycloud.ru
-- name: '@aristapanel🇺🇸us #10'
+- name: '@aristapanel🇺🇸us #8'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -212,15 +180,13 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇫🇷fr #1'
-  - 'arista🇩🇪de #2'
+  - 'arista🇺🇸us #2'
   - 'arista🇩🇪de #3'
-  - 'arista🇺🇸us #4'
+  - 'arista🇩🇪de #4'
   - '@aristapanel🇫🇮fi #5'
   - '@aristapanel🇮🇷ir #6'
-  - '@aristapanel🇯🇵jp #7'
-  - 'arista🇩🇪de #8'
-  - '@aristapanel🇩🇪de #9'
-  - '@aristapanel🇺🇸us #10'
+  - 'arista🇩🇪de #7'
+  - '@aristapanel🇺🇸us #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

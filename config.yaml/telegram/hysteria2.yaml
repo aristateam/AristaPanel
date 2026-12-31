@@ -1,6 +1,6 @@
 # TELEGRAM - HYSTERIA2 - ALL
-# Updated: 2026-12-31 17:52:26
-# Count: 7
+# Updated: 2026-12-31 18:19:42
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -48,41 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇸🇪se #1'
-  type: hysteria2
-  server: promo.betust.net
-  port: 443
-  password: d4ca9415f0eac7897472e1e5b86d2e96
-  sni: promo.betust.net
-  skip-cert-verify: true
-  fast-open: true
-- name: 'arista🇩🇪de #2'
-  type: hysteria2
-  server: 31.76.27.151
-  port: 48295
-  password: 5wnfo81jw35128k0
-  sni: 31.76.27.151
-  skip-cert-verify: true
-  fast-open: true
-  obfs: salamander
-  obfs-password: 141bykif4148rtll
-- name: 'arista🇦🇹at #3'
-  type: hysteria2
-  server: 86.106.119.23
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: gr.freeguard.org
-  skip-cert-verify: true
-  fast-open: true
-- name: 'arista🇫🇷fr #4'
-  type: hysteria2
-  server: 62.210.124.146
-  port: 22000
-  password: dongtaiwang.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  fast-open: true
-- name: 'arista🇩🇪de #5'
+- name: 'arista🇩🇪de #1'
   type: hysteria2
   server: 172.104.203.43
   port: 31443
@@ -92,7 +58,7 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: DuyU1j1JaA426Xyo3yowNl1BWmghYQC2
-- name: 'arista🇮🇹it #6'
+- name: 'arista🇮🇹it #2'
   type: hysteria2
   server: 104.105.95.80
   port: 52446
@@ -102,7 +68,17 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: 38db7215428a2328ac66f512b3782c7d
-- name: 'ARISTA #7'
+- name: 'arista🇩🇪de #3'
+  type: hysteria2
+  server: 31.76.27.151
+  port: 48295
+  password: 5wnfo81jw35128k0
+  sni: 31.76.27.151
+  skip-cert-verify: true
+  fast-open: true
+  obfs: salamander
+  obfs-password: 141bykif4148rtll
+- name: 'ARISTA #4'
   type: hysteria2
   server: gavazn.lnmarketplace.net
   port: 45000
@@ -112,6 +88,38 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: Telegram-->@Ln2Ray
+- name: 'arista🇸🇪se #5'
+  type: hysteria2
+  server: promo.betust.net
+  port: 443
+  password: d4ca9415f0eac7897472e1e5b86d2e96
+  sni: promo.betust.net
+  skip-cert-verify: true
+  fast-open: true
+- name: 'arista🇦🇹at #6'
+  type: hysteria2
+  server: 86.106.119.23
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: gr.freeguard.org
+  skip-cert-verify: true
+  fast-open: true
+- name: 'arista🇫🇷fr #7'
+  type: hysteria2
+  server: 62.210.124.146
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  fast-open: true
+- name: 'arista🇩🇪de #8'
+  type: hysteria2
+  server: 195.128.101.253
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: ka2.freeguard.org
+  skip-cert-verify: true
+  fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -121,13 +129,14 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇸🇪se #1'
-  - 'arista🇩🇪de #2'
-  - 'arista🇦🇹at #3'
-  - 'arista🇫🇷fr #4'
-  - 'arista🇩🇪de #5'
-  - 'arista🇮🇹it #6'
-  - 'ARISTA #7'
+  - 'arista🇩🇪de #1'
+  - 'arista🇮🇹it #2'
+  - 'arista🇩🇪de #3'
+  - 'ARISTA #4'
+  - 'arista🇸🇪se #5'
+  - 'arista🇦🇹at #6'
+  - 'arista🇫🇷fr #7'
+  - 'arista🇩🇪de #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
