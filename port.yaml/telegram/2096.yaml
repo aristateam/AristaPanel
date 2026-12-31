@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2096
-# Updated: 2026-12-31 13:44:51
+# Updated: 2026-12-31 14:16:48
 # Count: 5
 
 mixed-port: 7890
@@ -48,18 +48,20 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇮🇷ir #1'
+- name: 'arista🇩🇪de #1'
   type: vless
-  server: tr4.itsallstillthere.com
+  server: 95.85.232.84
   port: 2096
-  uuid: 2bf4e132-a4d5-4347-b088-3b4b0295d9a6
-  network: tcp
+  uuid: 22d17908-8aa4-4d9f-9c06-658cbae52b28
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: tr.itsallstillthere.com
+  client-fingerprint: firefox
+  servername: www.apple.com
+  reality-opts:
+    public-key: 2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo
+    short-id: "3649e084544949f1"
 - name: 'arista🇺🇸us #2'
   type: vless
   server: 172.67.130.159
@@ -75,21 +77,7 @@ proxies:
     path: /0i027asku
     headers:
       Host: cdn-us.skyvora.app
-- name: 'arista🇩🇪de #3'
-  type: vless
-  server: 95.85.232.84
-  port: 2096
-  uuid: 22d17908-8aa4-4d9f-9c06-658cbae52b28
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: www.apple.com
-  reality-opts:
-    public-key: 2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo
-    short-id: "3649e084544949f1"
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #3'
   type: vless
   server: 141.193.213.21
   port: 2096
@@ -106,6 +94,18 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
+- name: 'arista🇮🇷ir #4'
+  type: vless
+  server: tr4.itsallstillthere.com
+  port: 2096
+  uuid: 2bf4e132-a4d5-4347-b088-3b4b0295d9a6
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: tr.itsallstillthere.com
 - name: 'arista🇺🇸us #5'
   type: vless
   server: news.zoom.us
@@ -130,10 +130,10 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇮🇷ir #1'
+  - 'arista🇩🇪de #1'
   - 'arista🇺🇸us #2'
-  - 'arista🇩🇪de #3'
-  - 'arista🇺🇸us #4'
+  - 'arista🇺🇸us #3'
+  - 'arista🇮🇷ir #4'
   - 'arista🇺🇸us #5'
 - name: 🎬 ARISTA STREAM
   type: fallback

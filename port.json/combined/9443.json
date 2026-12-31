@@ -1,6 +1,6 @@
 // COMBINED - Port 9443
-// Updated: 2026-12-31 13:45:16
-// Count: 5
+// Updated: 2026-12-31 14:17:13
+// Count: 3
 
 {
   "log": {
@@ -40,6 +40,23 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
+      "server": "65.109.209.69",
+      "server_port": 9443,
+      "uuid": "88e0912f-a80d-5781-b0a4-62bc8d664258",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "s.vnexjet.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
       "server": "78.17.39.27",
       "server_port": 9443,
       "uuid": "67f34ab2-5c3f-4bd8-a9b2-f7f6633338a6",
@@ -56,23 +73,6 @@
           "enabled": true,
           "public_key": "u_uo3UxJOOjVyAA_438Ao6Y9hnFQUgFxno_SqJWoOXE",
           "short_id": "287769a7df6f6685"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #2",
-      "server": "65.109.209.69",
-      "server_port": 9443,
-      "uuid": "88e0912f-a80d-5781-b0a4-62bc8d664258",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "s.vnexjet.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
         }
       }
     },
@@ -100,29 +100,6 @@
       "flow": "xtls-rprx-vision"
     },
     {
-      "type": "vless",
-      "tag": "ARISTA #4",
-      "server": "185.86.147.85",
-      "server_port": 9443,
-      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "smotrim.ru",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "edge"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc",
-          "short_id": "a72e90b4"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
       "type": "direct",
       "tag": "direct"
     },
@@ -136,8 +113,7 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3",
-        "ARISTA #4"
+        "ARISTA #3"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
