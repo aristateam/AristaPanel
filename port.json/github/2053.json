@@ -1,6 +1,6 @@
 // GITHUB - Port 2053
-// Updated: 2026-12-31 22:45:57
-// Count: 3
+// Updated: 2026-12-31 23:11:12
+// Count: 5
 
 {
   "log": {
@@ -62,35 +62,74 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
-      "server": "star0.kharabetam.de",
+      "server": "23.94.48.228",
       "server_port": 2053,
-      "uuid": "3afeca27-8f56-4573-aa5d-1b6739586e54",
+      "uuid": "c85fdb03-cfe5-465e-9e94-07d65ccbe50d",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "cld.kharabetam.de",
+        "server_name": "gateway.icloud.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "foDh9raJbiGszQPMcuKNzYtn1PQdIvNmttzjbtOYP2s",
+          "short_id": "6904c6dc"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "p2tun4.greewebservices.ir",
+      "server_port": 2053,
+      "uuid": "0211ad5d-22f3-479c-915c-a3df8141a4e4",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.aparat.com",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         },
-        "alpn": [
-          "h3",
-          "h2",
-          "http/1.1"
-        ]
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/NoBodyKnowS",
-        "headers": {
-          "Host": "cld.kharabetam.de"
+        "reality": {
+          "enabled": true,
+          "public_key": "ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo",
+          "short_id": "fac9ca37589c58de"
         }
       }
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #4",
+      "server": "38.246.235.82",
+      "server_port": 2053,
+      "uuid": "8e034402-8c46-486f-97fd-51d90b1e1fdd",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.microsoft.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "W43MrIotT8mjxafOuCParPf_eScQl4yBhHLo7eYhFVE",
+          "short_id": "f8296be629de3832"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
       "type": "trojan",
-      "tag": "ARISTA #3",
+      "tag": "ARISTA #5",
       "server": "167.68.4.199",
       "server_port": 2053,
       "password": "Aimer",
@@ -117,7 +156,9 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3"
+        "ARISTA #3",
+        "ARISTA #4",
+        "ARISTA #5"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2026-12-31 22:45:43
-# Count: 3
+# Updated: 2026-12-31 23:10:56
+# Count: 0
 
 mixed-port: 7890
 allow-lan: false
@@ -47,73 +47,5 @@ sniffer:
       - 8443
 rules:
 - MATCH,🎯 ARISTA CORE
-proxies:
-- name: 'Arista_Chain #1'
-  type: trojan
-  server: 152.175.12.244
-  port: 55619
-  password: 4e9ba37c-f557-4f30-9603-7be27810b617
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.biliimg.com
-  client-fingerprint: chrome
-- name: 'Arista_Chain #2'
-  type: trojan
-  server: 152.175.12.244
-  port: 55619
-  password: 0bb3b49a-7573-4d28-bf0c-d3f7777d8f9b
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.biliimg.com
-  client-fingerprint: chrome
-- name: 'Arista_Chain #3'
-  type: trojan
-  server: 152.175.12.244
-  port: 55619
-  password: 9f179b1c-efeb-4b25-8a60-c8f7d777c8f6
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.biliimg.com
-  client-fingerprint: chrome
-proxy-groups:
-- name: 🚀 ARISTA LOW LATENCY
-  type: url-test
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  tolerance: 50
-  lazy: true
-  timeout: 3000
-  proxies: &id001
-  - 'Arista_Chain #1'
-  - 'Arista_Chain #2'
-  - 'Arista_Chain #3'
-- name: 🎬 ARISTA STREAM
-  type: fallback
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  lazy: true
-  proxies: *id001
-- name: ⚖️ ARISTA BALANCE
-  type: load-balance
-  strategy: consistent-hashing
-  url: http://www.gstatic.com/generate_204
-  interval: 300
-  lazy: true
-  proxies: *id001
-- name: 🎯 ARISTA CORE
-  type: select
-  proxies:
-  - 🚀 ARISTA LOW LATENCY
-  - 🎬 ARISTA STREAM
-  - ⚖️ ARISTA BALANCE
-  - DIRECT
-  - REJECT
+proxies: []
+proxy-groups: []
