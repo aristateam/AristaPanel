@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2096
-# Updated: 2026-12-31 11:43:51
+# Updated: 2026-12-31 12:19:52
 # Count: 7
 
 mixed-port: 7890
@@ -48,7 +48,34 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
+- name: 'arista🇮🇷ir #1'
+  type: vless
+  server: tr4.itsallstillthere.com
+  port: 2096
+  uuid: 2bf4e132-a4d5-4347-b088-3b4b0295d9a6
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: tr.itsallstillthere.com
+- name: 'arista🇺🇸us #2'
+  type: vless
+  server: 172.67.130.159
+  port: 2096
+  uuid: 550d6eb0-1775-44a4-a464-9176e3d74b50
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: cdn-us.skyvora.app
+  ws-opts:
+    path: /0i027asku
+    headers:
+      Host: cdn-us.skyvora.app
+- name: 'arista🇺🇸us #3'
   type: vless
   server: 141.193.213.21
   port: 2096
@@ -65,34 +92,47 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
-- name: 'arista🇮🇷ir #2'
+- name: 'arista🇬🇧gb #4'
   type: vless
-  server: tr4.itsallstillthere.com
+  server: ipviip.kingmna.com
   port: 2096
-  uuid: 2bf4e132-a4d5-4347-b088-3b4b0295d9a6
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: tr.itsallstillthere.com
-- name: 'arista🇺🇸us #3'
-  type: vless
-  server: 172.67.130.159
-  port: 2096
-  uuid: 550d6eb0-1775-44a4-a464-9176e3d74b50
+  uuid: a4b3ebb6-1bc4-452b-a30b-c3815dccf9ec
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: cdn-us.skyvora.app
+  servername: sub-tkhhahae2-rubika.maniyadg7shard.ir
   ws-opts:
-    path: /0i027asku
+    path: /
     headers:
-      Host: cdn-us.skyvora.app
-- name: 'arista🇮🇷ir #4'
+      Host: sub-tkhhahae2-rubika.maniyadg7shard.ir
+- name: 'arista🇬🇧gb #5'
+  type: vless
+  server: ipviip.kingmna.com
+  port: 2096
+  uuid: a4b3ebb6-1bc4-452b-a30b-c3815dccf9ec
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chr…
+  servername: sub-tkhhahae2-rubika.maniyadg7shard.ir
+- name: 'arista🇩🇪de #6'
+  type: vless
+  server: 95.85.232.84
+  port: 2096
+  uuid: 22d17908-8aa4-4d9f-9c06-658cbae52b28
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: www.apple.com
+  reality-opts:
+    public-key: 2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo
+    short-id: "3649e084544949f1"
+- name: 'arista🇮🇷ir #7'
   type: vless
   server: netherland.gameonlinedota.ir
   port: 2096
@@ -108,46 +148,6 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: netherland.gameonlinedota.ir
-- name: 'arista🇩🇪de #5'
-  type: vless
-  server: 95.85.232.84
-  port: 2096
-  uuid: 22d17908-8aa4-4d9f-9c06-658cbae52b28
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: www.apple.com
-  reality-opts:
-    public-key: 2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo
-    short-id: "3649e084544949f1"
-- name: 'arista🇬🇧gb #6'
-  type: vless
-  server: ipviip.kingmna.com
-  port: 2096
-  uuid: a4b3ebb6-1bc4-452b-a30b-c3815dccf9ec
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sub-tkhhahae2-rubika.maniyadg7shard.ir
-  ws-opts:
-    path: /
-    headers:
-      Host: sub-tkhhahae2-rubika.maniyadg7shard.ir
-- name: 'arista🇬🇧gb #7'
-  type: vless
-  server: ipviip.kingmna.com
-  port: 2096
-  uuid: a4b3ebb6-1bc4-452b-a30b-c3815dccf9ec
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chr…
-  servername: sub-tkhhahae2-rubika.maniyadg7shard.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -157,13 +157,13 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇮🇷ir #2'
+  - 'arista🇮🇷ir #1'
+  - 'arista🇺🇸us #2'
   - 'arista🇺🇸us #3'
-  - 'arista🇮🇷ir #4'
-  - 'arista🇩🇪de #5'
-  - 'arista🇬🇧gb #6'
-  - 'arista🇬🇧gb #7'
+  - 'arista🇬🇧gb #4'
+  - 'arista🇬🇧gb #5'
+  - 'arista🇩🇪de #6'
+  - 'arista🇮🇷ir #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
