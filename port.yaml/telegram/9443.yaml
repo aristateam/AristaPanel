@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-31 07:16:01
-# Count: 1
+# Updated: 2026-12-31 07:47:22
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,20 @@ rules:
 proxies:
 - name: 'arista🇫🇮fi #1'
   type: vless
+  server: 78.17.39.27
+  port: 9443
+  uuid: 67f34ab2-5c3f-4bd8-a9b2-f7f6633338a6
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: u_uo3UxJOOjVyAA_438Ao6Y9hnFQUgFxno_SqJWoOXE
+    short-id: "287769a7df6f6685"
+- name: 'arista🇫🇮fi #2'
+  type: vless
   server: s.vnexjet.ir
   port: 9443
   uuid: VnexVpn
@@ -69,6 +83,7 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇫🇮fi #1'
+  - 'arista🇫🇮fi #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
