@@ -1,21 +1,125 @@
 // TELEGRAM - TROJAN - ALL
-// Updated: 2026-12-31 23:11:12
-// Count: 0
+// Updated: 2026-12-31 23:44:53
+// Count: 3
 
 {
   "log": {
     "level": "info",
     "timestamp": true
   },
-  "inbounds": [],
+  "dns": {
+    "servers": [
+      {
+        "type": "udp",
+        "tag": "google",
+        "server": "8.8.8.8"
+      },
+      {
+        "type": "udp",
+        "tag": "cloudflare",
+        "server": "1.1.1.1"
+      }
+    ],
+    "rules": [],
+    "final": "google"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "singbox-tun",
+      "address": [
+        "172.19.0.1/30"
+      ],
+      "auto_route": true,
+      "strict_route": true,
+      "sniff": false
+    }
+  ],
   "outbounds": [
+    {
+      "type": "trojan",
+      "tag": "ARISTA #1",
+      "server": "152.175.12.244",
+      "server_port": 55619,
+      "password": "9f179b1c-efeb-4b25-8a60-c8f7d777c8f6",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.biliimg.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #2",
+      "server": "152.175.12.244",
+      "server_port": 55619,
+      "password": "4e9ba37c-f557-4f30-9603-7be27810b617",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.biliimg.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #3",
+      "server": "152.175.12.244",
+      "server_port": 55619,
+      "password": "ec372a36-5e22-4901-84dc-a1b1f68bcb20",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.biliimg.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
     {
       "type": "direct",
       "tag": "direct"
+    },
+    {
+      "type": "block",
+      "tag": "block"
+    },
+    {
+      "type": "urltest",
+      "tag": "🚀 ARISTA AUTO BEST",
+      "outbounds": [
+        "ARISTA #1",
+        "ARISTA #2",
+        "ARISTA #3"
+      ],
+      "url": "http://www.gstatic.com/generate_204",
+      "interval": "2m",
+      "tolerance": 30,
+      "idle_timeout": "20m",
+      "interrupt_exist_connections": true
     }
   ],
   "route": {
-    "final": "direct",
-    "rules": []
+    "auto_detect_interface": true,
+    "default_domain_resolver": "google",
+    "final": "🚀 ARISTA AUTO BEST",
+    "rules": [
+      {
+        "protocol": "dns",
+        "outbound": "direct"
+      }
+    ]
   }
 }
