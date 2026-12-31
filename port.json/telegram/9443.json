@@ -1,6 +1,6 @@
 // TELEGRAM - Port 9443
-// Updated: 2026-12-31 19:45:09
-// Count: 2
+// Updated: 2026-12-31 20:17:53
+// Count: 3
 
 {
   "log": {
@@ -40,23 +40,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "65.109.209.69",
-      "server_port": 9443,
-      "uuid": "88e0912f-a80d-5781-b0a4-62bc8d664258",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "s.vnexjet.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #2",
       "server": "141.133.200.109",
       "server_port": 9443,
       "uuid": "35b50be6-5a34-4128-88b5-bea0382f9a8e",
@@ -78,6 +61,44 @@
       "flow": "xtls-rprx-vision"
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "141.133.200.109",
+      "server_port": 9443,
+      "uuid": "35b50be6-5a34-4128-88b5-bea0382f9a8e",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "141.133.200.109",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "65.109.209.69",
+      "server_port": 9443,
+      "uuid": "88e0912f-a80d-5781-b0a4-62bc8d664258",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "s.vnexjet.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -90,7 +111,8 @@
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
         "ARISTA #1",
-        "ARISTA #2"
+        "ARISTA #2",
+        "ARISTA #3"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
