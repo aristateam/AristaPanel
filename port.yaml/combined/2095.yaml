@@ -1,6 +1,6 @@
 # COMBINED - Port 2095
-# Updated: 2026-12-31 01:48:56
-# Count: 3
+# Updated: 2026-12-31 02:17:00
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -48,16 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
-  type: vless
-  server: 188.114.98.6
-  port: 2095
-  uuid: c5b9de21-da72-447f-ab72-a216cfb98370
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: '@aristapanel🇺🇸us #2'
+- name: '@aristapanel🇺🇸us #1'
   type: vless
   server: 188.114.98.6
   port: 2095
@@ -66,7 +57,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: '@aristapanel🇺🇸us #3'
+- name: '@aristapanel🇺🇸us #2'
   type: vless
   server: 108.162.198.178
   port: 2095
@@ -88,9 +79,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
+  - '@aristapanel🇺🇸us #1'
   - '@aristapanel🇺🇸us #2'
-  - '@aristapanel🇺🇸us #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
