@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2026-12-31 04:13:26
-# Count: 3
+# Updated: 2026-12-31 04:42:53
+# Count: 1
 
 mixed-port: 7890
 allow-lan: false
@@ -48,37 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇷🇺ru #1'
-  type: vless
-  server: anycast-download.msemse.ru
-  port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: anycast-download.msemse.ru
-  reality-opts:
-    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
-    short-id: "089727d3"
-- name: 'arista🇷🇺ru #2'
-  type: vless
-  server: anycast-download.msemse.ru
-  port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: anycast-download.msemse.ru
-  reality-opts:
-    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
-    short-id: "089727d3"
-- name: 'arista🇫🇮fi #3'
+- name: 'arista🇫🇮fi #1'
   type: vless
   server: s.vnexjet.ir
   port: 9443
@@ -98,9 +68,7 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇷🇺ru #1'
-  - 'arista🇷🇺ru #2'
-  - 'arista🇫🇮fi #3'
+  - 'arista🇫🇮fi #1'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

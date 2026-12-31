@@ -1,6 +1,6 @@
 # COMBINED - Port 2087
-# Updated: 2026-12-31 04:13:23
-# Count: 26
+# Updated: 2026-12-31 04:42:50
+# Count: 20
 
 mixed-port: 7890
 allow-lan: false
@@ -48,82 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
-  type: vless
-  server: 62.144.55.208
-  port: 2087
-  uuid: 0b7a15af-5152-41e6-61e9-71b5860e2ac6
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: www.apple.com
-  reality-opts:
-    public-key: x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0
-    short-id: "906609ffc9e8d9fe"
-- name: 'arista🇺🇸us #2'
-  type: vless
-  server: 153.70.224.51
-  port: 2087
-  uuid: 0b7a15af-5152-41e6-61e9-71b5860e2ac6
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: www.apple.com
-  reality-opts:
-    public-key: x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0
-    short-id: "906609ffc9e8d9fe"
-- name: 'arista🇺🇸us #3'
-  type: vless
-  server: 206.15.53.14
-  port: 2087
-  uuid: 0b7a15af-5152-41e6-61e9-71b5860e2ac6
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: www.apple.com
-  reality-opts:
-    public-key: x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0
-    short-id: "906609ffc9e8d9fe"
-- name: 'arista🇳🇱nl #4'
-  type: vless
-  server: 213.152.171.68
-  port: 2087
-  uuid: 0b7a15af-5152-41e6-61e9-71b5860e2ac6
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: www.apple.com
-  reality-opts:
-    public-key: x3V7PB2__QEKcDuE5SgVoe0IgcbxdqOXXr0ai85s-C0
-    short-id: "906609ffc9e8d9fe"
-- name: 'arista🇮🇷ir #5'
-  type: vless
-  server: ir.tun.t.godnet20.ir
-  port: 2087
-  uuid: 05ed7bd3-7331-4b77-93c3-2d32eb521a8a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: www.microsoft.com
-  reality-opts:
-    public-key: DQjAwV-qhSwT56yqrQD8a3-70usZunl9kyspldDOtW8
-    short-id: "7cc8d87deb82dba6"
-- name: 'arista🇩🇪de #6'
+- name: 'arista🇩🇪de #1'
   type: vless
   server: modi-on-news-yamu-8.lyraforgex.ir
   port: 2087
@@ -138,7 +63,20 @@ proxies:
   reality-opts:
     public-key: beoz4cdA1p6FGkzWR4YglP6q1TWo6qVNYTr0v0Q5TBc
     short-id: "c60debfd495667f2"
-- name: 'arista🇮🇷ir #7'
+- name: 'arista🇹🇷tr #2'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 857eead5-3381-4739-9c9d-06e9c52f8805
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇮🇷ir #3'
   type: vless
   server: a6.lemvuno.ir
   port: 2087
@@ -153,22 +91,7 @@ proxies:
   - h3
   client-fingerprint: chrome
   servername: a6.lemvuno.ir
-- name: 'arista🇮🇷ir #8'
-  type: vless
-  server: a5.hemvixa.ir
-  port: 2087
-  uuid: 2dcae1d2-e8d3-40e5-1d08-111ea8f87b85
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: a5.hemvixa.ir
-- name: 'arista🇺🇸us #9'
+- name: 'arista🇺🇸us #4'
   type: vless
   server: fu.baiproxy.us.ci
   port: 2087
@@ -183,7 +106,37 @@ proxies:
     path: /?ed=2560
     headers:
       Host: fu.baiproxy.us.ci
-- name: 'arista🇹🇷tr #10'
+- name: 'arista🇮🇷ir #5'
+  type: vless
+  server: a5.hemvixa.ir
+  port: 2087
+  uuid: 2dcae1d2-e8d3-40e5-1d08-111ea8f87b85
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a5.hemvixa.ir
+- name: 'arista🇮🇷ir #6'
+  type: vless
+  server: ir.tun.t.godnet20.ir
+  port: 2087
+  uuid: 05ed7bd3-7331-4b77-93c3-2d32eb521a8a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: DQjAwV-qhSwT56yqrQD8a3-70usZunl9kyspldDOtW8
+    short-id: "7cc8d87deb82dba6"
+- name: 'arista🇹🇷tr #7'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -196,7 +149,7 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇮🇷ir #11'
+- name: 'arista🇮🇷ir #8'
   type: vless
   server: a10.wufdov.ir
   port: 2087
@@ -206,20 +159,7 @@ proxies:
   udp: true
   skip-cert-verify: true
   servername: a10.wufdov.ir
-- name: 'arista🇹🇷tr #12'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 857eead5-3381-4739-9c9d-06e9c52f8805
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: '@aristapanel🇩🇪de #13'
+- name: '@aristapanel🇩🇪de #9'
   type: vless
   server: 5.231.240.131
   port: 2087
@@ -234,7 +174,7 @@ proxies:
   reality-opts:
     public-key: 3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4
     short-id: "9f3c71a2b8d4e5f6"
-- name: '@aristapanel🇮🇷ir #14'
+- name: '@aristapanel🇮🇷ir #10'
   type: vless
   server: s4.zynetrax.ir
   port: 2087
@@ -245,7 +185,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s4.zynetrax.ir
-- name: '@aristapanel🇮🇷ir #15'
+- name: '@aristapanel🇮🇷ir #11'
   type: vless
   server: s5.zynetrax.ir
   port: 2087
@@ -256,51 +196,39 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s5.zynetrax.ir
-- name: '@aristapanel🇺🇸us #16'
+- name: '@aristapanel🇺🇸us #12'
   type: vless
-  server: 104.17.140.132
+  server: 172.67.79.160
   port: 2087
-  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: tvvtvtv.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: tvvtvtv.pages.dev
-- name: '@aristapanel🇺🇸us #17'
-  type: vless
-  server: 104.17.137.251
-  port: 2087
-  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+  uuid: a4a951b9-901d-4db8-8a7d-6df82c4b5c23
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: ahmad99hoseini.pages.dev
+  servername: cvhpyn.pages.dev
   ws-opts:
     path: /
     headers:
-      Host: ahmad99hoseini.pages.dev
-- name: '@aristapanel🇺🇸us #18'
+      Host: cvhpyn.pages.dev
+- name: '@aristapanel🇺🇸us #13'
   type: vless
-  server: 172.67.163.209
+  server: 104.16.82.253
   port: 2087
-  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+  uuid: d21d1bf2-206a-41c6-a40c-49bdd1f6f3be
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - http/1.1
   client-fingerprint: chrome
-  servername: alphefedo7865.pages.dev
+  servername: net-bridge-c9d0c4-gw.prod-relay-3c3937.workers.dev
   ws-opts:
-    path: /
+    path: /c216a10ece89acba
     headers:
-      Host: alphefedo7865.pages.dev
-- name: '@aristapanel🇺🇸us #19'
+      Host: net-bridge-c9d0c4-gw.prod-relay-3c3937.workers.dev
+- name: '@aristapanel🇺🇸us #14'
   type: vless
   server: 104.19.214.98
   port: 2087
@@ -315,7 +243,7 @@ proxies:
     path: /?TELEGRAM-MARAMBASHI_MARAMBASHI?ed=512
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #20'
+- name: '@aristapanel🇺🇸us #15'
   type: vless
   server: 172.64.52.230
   port: 2087
@@ -330,7 +258,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #21'
+- name: '@aristapanel🇺🇸us #16'
   type: vless
   server: 8.6.112.6
   port: 2087
@@ -345,7 +273,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #22'
+- name: '@aristapanel🇺🇸us #17'
   type: vless
   server: cf.9999669.xyz
   port: 2087
@@ -360,7 +288,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #23'
+- name: '@aristapanel🇺🇸us #18'
   type: vless
   server: www.shopify.com
   port: 2087
@@ -375,7 +303,7 @@ proxies:
     path: /
     headers:
       Host: fx3h2kf8xn.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #24'
+- name: '@aristapanel🇺🇸us #19'
   type: vless
   server: mfa.gov.ua
   port: 2087
@@ -390,18 +318,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇸🇬sg #25'
-  type: trojan
-  server: 86.38.247.109
-  port: 2087
-  password: sshs8_6481354771
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ul-singapore1.09vpn.com
-- name: '@aristapanel🇺🇸us #26'
+- name: '@aristapanel🇺🇸us #20'
   type: trojan
   server: waysi.waysi6688.workers.dev
   port: 2087
@@ -428,32 +345,26 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇺🇸us #2'
-  - 'arista🇺🇸us #3'
-  - 'arista🇳🇱nl #4'
+  - 'arista🇩🇪de #1'
+  - 'arista🇹🇷tr #2'
+  - 'arista🇮🇷ir #3'
+  - 'arista🇺🇸us #4'
   - 'arista🇮🇷ir #5'
-  - 'arista🇩🇪de #6'
-  - 'arista🇮🇷ir #7'
+  - 'arista🇮🇷ir #6'
+  - 'arista🇹🇷tr #7'
   - 'arista🇮🇷ir #8'
-  - 'arista🇺🇸us #9'
-  - 'arista🇹🇷tr #10'
-  - 'arista🇮🇷ir #11'
-  - 'arista🇹🇷tr #12'
-  - '@aristapanel🇩🇪de #13'
-  - '@aristapanel🇮🇷ir #14'
-  - '@aristapanel🇮🇷ir #15'
+  - '@aristapanel🇩🇪de #9'
+  - '@aristapanel🇮🇷ir #10'
+  - '@aristapanel🇮🇷ir #11'
+  - '@aristapanel🇺🇸us #12'
+  - '@aristapanel🇺🇸us #13'
+  - '@aristapanel🇺🇸us #14'
+  - '@aristapanel🇺🇸us #15'
   - '@aristapanel🇺🇸us #16'
   - '@aristapanel🇺🇸us #17'
   - '@aristapanel🇺🇸us #18'
   - '@aristapanel🇺🇸us #19'
   - '@aristapanel🇺🇸us #20'
-  - '@aristapanel🇺🇸us #21'
-  - '@aristapanel🇺🇸us #22'
-  - '@aristapanel🇺🇸us #23'
-  - '@aristapanel🇺🇸us #24'
-  - '@aristapanel🇸🇬sg #25'
-  - '@aristapanel🇺🇸us #26'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
