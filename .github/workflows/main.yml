@@ -14,7 +14,7 @@ permissions:
 jobs:
   update-all-configs:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     environment: production
 
     steps:
@@ -437,7 +437,7 @@ jobs:
 
       - name: Enrich server countries and preserve Arista tags
         run: python Arista/country_enrichment.py
-        timeout-minutes: 20
+        timeout-minutes: 60
 
       - name: Generate secure configurations
         run: python Arista/Security.py
