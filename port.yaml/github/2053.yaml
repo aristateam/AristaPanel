@@ -1,6 +1,6 @@
 # GITHUB - Port 2053
-# Updated: 2026-12-31 15:56:25
-# Count: 6
+# Updated: 2026-12-31 16:17:24
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -64,7 +64,23 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: '@aristapanel🇮🇷ir #2'
+- name: '@aristapanel🇫🇮fi #2'
+  type: vless
+  server: 2.26.52.146
+  port: 2053
+  uuid: 6cc640c4-6c30-47a0-92bb-e9b8251d188e
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: www.asus.com
+  grpc-opts:
+    grpc-service-name: grpc
+  reality-opts:
+    public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
+    short-id: "a1b2c3d4e5f6a7b8"
+- name: '@aristapanel🇮🇷ir #3'
   type: vless
   server: 213.207.240.56
   port: 2053
@@ -78,7 +94,7 @@ proxies:
   reality-opts:
     public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
     short-id: "fac9ca37589c58de"
-- name: '@aristapanel🇯🇵jp #3'
+- name: '@aristapanel🇯🇵jp #4'
   type: vless
   server: 129.225.216.246
   port: 2053
@@ -93,7 +109,7 @@ proxies:
   reality-opts:
     public-key: zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM
     short-id: "4cec9735d61bb53e"
-- name: '@aristapanel🇬🇧gb #4'
+- name: '@aristapanel🇬🇧gb #5'
   type: vless
   server: 89.116.161.241
   port: 2053
@@ -107,7 +123,7 @@ proxies:
     path: /stream/PANEL_ZEUS/f0842bd7e5e5
     headers:
       Host: qvz3d5emuuxs.4vzlsie1ur8s.workers.dev
-- name: '@aristapanel🇩🇪de #5'
+- name: '@aristapanel🇩🇪de #6'
   type: trojan
   server: 78.17.171.140
   port: 2053
@@ -124,7 +140,7 @@ proxies:
     path: /2fc2ec03a65d451dffa4592d68c43a29?
     headers:
       Host: ra-p1.victorycloud.ru
-- name: '@aristapanel🇺🇸us #6'
+- name: '@aristapanel🇺🇸us #7'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -149,11 +165,12 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇫🇷fr #1'
-  - '@aristapanel🇮🇷ir #2'
-  - '@aristapanel🇯🇵jp #3'
-  - '@aristapanel🇬🇧gb #4'
-  - '@aristapanel🇩🇪de #5'
-  - '@aristapanel🇺🇸us #6'
+  - '@aristapanel🇫🇮fi #2'
+  - '@aristapanel🇮🇷ir #3'
+  - '@aristapanel🇯🇵jp #4'
+  - '@aristapanel🇬🇧gb #5'
+  - '@aristapanel🇩🇪de #6'
+  - '@aristapanel🇺🇸us #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
