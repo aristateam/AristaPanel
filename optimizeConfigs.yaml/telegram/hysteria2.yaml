@@ -1,5 +1,5 @@
 # TELEGRAM - HYSTERIA2 - ALL
-# Updated: 2026-12-31 20:46:45
+# Updated: 2026-12-31 21:12:54
 # Count: 4
 
 mixed-port: 7890
@@ -48,23 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇫🇷fr #1'
-  type: hysteria2
-  server: 62.210.124.146
-  port: 22000
-  password: dongtaiwang.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  fast-open: true
-- name: 'arista🇩🇪de #2'
-  type: hysteria2
-  server: 195.128.101.253
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: ka2.freeguard.org
-  skip-cert-verify: true
-  fast-open: true
-- name: 'ARISTA #3'
+- name: 'ARISTA #1'
   type: hysteria2
   server: gavazn.lnmarketplace.net
   port: 45000
@@ -74,6 +58,22 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: Telegram-->@Ln2Ray
+- name: 'arista🇫🇷fr #2'
+  type: hysteria2
+  server: 62.210.124.146
+  port: 22000
+  password: dongtaiwang.com
+  sni: www.microsoft.com
+  skip-cert-verify: true
+  fast-open: true
+- name: 'arista🇩🇪de #3'
+  type: hysteria2
+  server: 195.128.101.253
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: ka2.freeguard.org
+  skip-cert-verify: true
+  fast-open: true
 - name: 'arista🇩🇪de #4'
   type: hysteria2
   server: 31.76.27.151
@@ -93,9 +93,9 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇫🇷fr #1'
-  - 'arista🇩🇪de #2'
-  - 'ARISTA #3'
+  - 'ARISTA #1'
+  - 'arista🇫🇷fr #2'
+  - 'arista🇩🇪de #3'
   - 'arista🇩🇪de #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
