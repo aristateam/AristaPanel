@@ -1,6 +1,6 @@
 # COMBINED - Port 2096
-# Updated: 2026-12-31 00:47:52
-# Count: 11
+# Updated: 2026-12-31 01:18:18
+# Count: 19
 
 mixed-port: 7890
 allow-lan: false
@@ -48,21 +48,65 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇩🇪de #1'
+- name: 'arista🇺🇸us #1'
   type: vless
-  server: 95.85.232.84
+  server: trust.honeycdn.org
   port: 2096
-  uuid: 22d17908-8aa4-4d9f-9c06-658cbae52b28
-  network: xhttp
+  uuid: 02f02e8c-8c99-4339-af2e-5cf381cc1a9a
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: www.apple.com
-  reality-opts:
-    public-key: 2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo
-    short-id: "3649e084544949f1"
+  servername: cf-de.honeyweb.net
+  ws-opts:
+    path: /
 - name: 'arista🇺🇸us #2'
+  type: vless
+  server: trust.honeycdn.org
+  port: 2096
+  uuid: 02f02e8c-8c99-4339-af2e-5cf381cc1a9a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: cf-nl.honeyweb.net
+  ws-opts:
+    path: /
+- name: 'arista🇺🇸us #3'
+  type: vless
+  server: 104.18.40.121
+  port: 2096
+  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: dfdgxdf.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: dfdgxdf.pages.dev
+- name: 'arista🇺🇸us #4'
+  type: vless
+  server: 104.19.222.91
+  port: 2096
+  uuid: 5a87dc2f-3673-4a0f-a2f4-5e3bb90cda56
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: c1.arvnovin.cv
+  ws-opts:
+    path: /assets/v2/sync
+    headers:
+      Host: c1.arvnovin.cv
+- name: 'arista🇺🇸us #5'
   type: vless
   server: 141.193.213.21
   port: 2096
@@ -79,7 +123,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
-- name: 'arista🇺🇸us #3'
+- name: 'arista🇺🇸us #6'
   type: vless
   server: news.zoom.us
   port: 2096
@@ -94,7 +138,21 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇩🇪de #7'
+  type: vless
+  server: 95.85.232.84
+  port: 2096
+  uuid: 22d17908-8aa4-4d9f-9c06-658cbae52b28
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.apple.com
+  reality-opts:
+    public-key: 2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo
+    short-id: "3649e084544949f1"
+- name: 'arista🇺🇸us #8'
   type: vless
   server: trust.honeycdn.org
   port: 2096
@@ -107,7 +165,7 @@ proxies:
   servername: cf-nl.honeyweb.net
   ws-opts:
     path: /
-- name: 'arista🇩🇪de #5'
+- name: 'arista🇩🇪de #9'
   type: vless
   server: 95.85.232.84
   port: 2096
@@ -121,48 +179,7 @@ proxies:
   reality-opts:
     public-key: 2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo
     short-id: "3649e084544949f1"
-- name: 'arista🇺🇸us #6'
-  type: vless
-  server: 104.18.40.121
-  port: 2096
-  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: dfdgxdf.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: dfdgxdf.pages.dev
-- name: 'arista🇺🇸us #7'
-  type: vless
-  server: trust.honeycdn.org
-  port: 2096
-  uuid: 02f02e8c-8c99-4339-af2e-5cf381cc1a9a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: cf-de.honeyweb.net
-  ws-opts:
-    path: /
-- name: 'arista🇺🇸us #8'
-  type: vless
-  server: trust.honeycdn.org
-  port: 2096
-  uuid: 02f02e8c-8c99-4339-af2e-5cf381cc1a9a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: cf-nl.honeyweb.net
-  ws-opts:
-    path: /
-- name: '@aristapanel🇺🇸us #9'
+- name: '@aristapanel🇺🇸us #10'
   type: vless
   server: 8.39.125.92
   port: 2096
@@ -177,7 +194,7 @@ proxies:
     path: /7f0776a02fac
     headers:
       Host: frosty-clover-b8ea-df1f0206.pages.dev
-- name: '@aristapanel🇺🇸us #10'
+- name: '@aristapanel🇺🇸us #11'
   type: vless
   server: 141.193.213.20
   port: 2096
@@ -192,7 +209,110 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
-- name: '@aristapanel🇺🇸us #11'
+- name: '@aristapanel🇺🇸us #12'
+  type: vless
+  server: 104.18.40.114
+  port: 2096
+  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: iok990.pages.dev
+  ws-opts:
+    path: /fp=chrome
+    headers:
+      Host: iok990.pages.dev
+- name: '@aristapanel🇺🇸us #13'
+  type: vless
+  server: 172.64.153.41
+  port: 2096
+  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: iok990.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: iok990.pages.dev
+- name: '@aristapanel🇺🇸us #14'
+  type: vless
+  server: 172.67.251.210
+  port: 2096
+  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: f2vgbo9r0alvijz562r7q7squz57xutf.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: f2vgbo9r0alvijz562r7q7squz57xutf.pages.dev
+- name: '@aristapanel🇺🇸us #15'
+  type: vless
+  server: 104.17.129.74
+  port: 2096
+  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: mohammad38526.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: mohammad38526.pages.dev
+- name: '@aristapanel🇺🇸us #16'
+  type: vless
+  server: 104.16.240.229
+  port: 2096
+  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: dfdgxdf.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: dfdgxdf.pages.dev
+- name: '@aristapanel🇺🇸us #17'
+  type: vless
+  server: 179.236.129.29
+  port: 2096
+  uuid: 33bcb03d-43fb-4c43-bf7a-de7a04abe5a3
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: tisbgmm6.qrtagger.com
+  reality-opts:
+    public-key: Qf6ZltSLCPLz8MzvkRro24-M7i_Vpd7GmBnamWivBnc
+    short-id: "fbc5b3539bdc5469"
+- name: '@aristapanel🇺🇸us #18'
+  type: vless
+  server: 172.67.74.177
+  port: 2096
+  uuid: 87f11bac-7d5a-408b-877b-5436bf9a1485
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: sayna-marazazian-try3324xyzcvbsfdg.pages.dev
+  ws-opts:
+    path: /novels/torrent/teacher/pasargadco
+    headers:
+      Host: sayna-marazazian-try3324xyzcvbsfdg.pages.dev
+- name: '@aristapanel🇺🇸us #19'
   type: vless
   server: 172.67.143.56
   port: 2096
@@ -218,17 +338,25 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇩🇪de #1'
+  - 'arista🇺🇸us #1'
   - 'arista🇺🇸us #2'
   - 'arista🇺🇸us #3'
   - 'arista🇺🇸us #4'
-  - 'arista🇩🇪de #5'
+  - 'arista🇺🇸us #5'
   - 'arista🇺🇸us #6'
-  - 'arista🇺🇸us #7'
+  - 'arista🇩🇪de #7'
   - 'arista🇺🇸us #8'
-  - '@aristapanel🇺🇸us #9'
+  - 'arista🇩🇪de #9'
   - '@aristapanel🇺🇸us #10'
   - '@aristapanel🇺🇸us #11'
+  - '@aristapanel🇺🇸us #12'
+  - '@aristapanel🇺🇸us #13'
+  - '@aristapanel🇺🇸us #14'
+  - '@aristapanel🇺🇸us #15'
+  - '@aristapanel🇺🇸us #16'
+  - '@aristapanel🇺🇸us #17'
+  - '@aristapanel🇺🇸us #18'
+  - '@aristapanel🇺🇸us #19'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

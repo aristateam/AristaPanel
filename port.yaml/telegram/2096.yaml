@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2096
-# Updated: 2026-12-31 00:47:56
-# Count: 8
+# Updated: 2026-12-31 01:18:22
+# Count: 9
 
 mixed-port: 7890
 allow-lan: false
@@ -48,21 +48,65 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇩🇪de #1'
+- name: 'arista🇺🇸us #1'
   type: vless
-  server: 95.85.232.84
+  server: trust.honeycdn.org
   port: 2096
-  uuid: 22d17908-8aa4-4d9f-9c06-658cbae52b28
-  network: xhttp
+  uuid: 02f02e8c-8c99-4339-af2e-5cf381cc1a9a
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: www.apple.com
-  reality-opts:
-    public-key: 2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo
-    short-id: "3649e084544949f1"
+  servername: cf-de.honeyweb.net
+  ws-opts:
+    path: /
 - name: 'arista🇺🇸us #2'
+  type: vless
+  server: trust.honeycdn.org
+  port: 2096
+  uuid: 02f02e8c-8c99-4339-af2e-5cf381cc1a9a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: cf-nl.honeyweb.net
+  ws-opts:
+    path: /
+- name: 'arista🇺🇸us #3'
+  type: vless
+  server: 104.18.40.121
+  port: 2096
+  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: dfdgxdf.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: dfdgxdf.pages.dev
+- name: 'arista🇺🇸us #4'
+  type: vless
+  server: 104.19.222.91
+  port: 2096
+  uuid: 5a87dc2f-3673-4a0f-a2f4-5e3bb90cda56
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: c1.arvnovin.cv
+  ws-opts:
+    path: /assets/v2/sync
+    headers:
+      Host: c1.arvnovin.cv
+- name: 'arista🇺🇸us #5'
   type: vless
   server: 141.193.213.21
   port: 2096
@@ -79,7 +123,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
-- name: 'arista🇺🇸us #3'
+- name: 'arista🇺🇸us #6'
   type: vless
   server: news.zoom.us
   port: 2096
@@ -94,7 +138,21 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇩🇪de #7'
+  type: vless
+  server: 95.85.232.84
+  port: 2096
+  uuid: 22d17908-8aa4-4d9f-9c06-658cbae52b28
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.apple.com
+  reality-opts:
+    public-key: 2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo
+    short-id: "3649e084544949f1"
+- name: 'arista🇺🇸us #8'
   type: vless
   server: trust.honeycdn.org
   port: 2096
@@ -107,7 +165,7 @@ proxies:
   servername: cf-nl.honeyweb.net
   ws-opts:
     path: /
-- name: 'arista🇩🇪de #5'
+- name: 'arista🇩🇪de #9'
   type: vless
   server: 95.85.232.84
   port: 2096
@@ -121,47 +179,6 @@ proxies:
   reality-opts:
     public-key: 2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo
     short-id: "3649e084544949f1"
-- name: 'arista🇺🇸us #6'
-  type: vless
-  server: 104.18.40.121
-  port: 2096
-  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: dfdgxdf.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: dfdgxdf.pages.dev
-- name: 'arista🇺🇸us #7'
-  type: vless
-  server: trust.honeycdn.org
-  port: 2096
-  uuid: 02f02e8c-8c99-4339-af2e-5cf381cc1a9a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: cf-de.honeyweb.net
-  ws-opts:
-    path: /
-- name: 'arista🇺🇸us #8'
-  type: vless
-  server: trust.honeycdn.org
-  port: 2096
-  uuid: 02f02e8c-8c99-4339-af2e-5cf381cc1a9a
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: cf-nl.honeyweb.net
-  ws-opts:
-    path: /
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -171,14 +188,15 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇩🇪de #1'
+  - 'arista🇺🇸us #1'
   - 'arista🇺🇸us #2'
   - 'arista🇺🇸us #3'
   - 'arista🇺🇸us #4'
-  - 'arista🇩🇪de #5'
+  - 'arista🇺🇸us #5'
   - 'arista🇺🇸us #6'
-  - 'arista🇺🇸us #7'
+  - 'arista🇩🇪de #7'
   - 'arista🇺🇸us #8'
+  - 'arista🇩🇪de #9'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
