@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2026-12-31 16:17:21
-# Count: 2
+# Updated: 2026-12-31 16:51:01
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -52,7 +52,7 @@ proxies:
   type: vmess
   server: cotstpoktst.goalir.co.uk
   port: 8880
-  uuid: e13e4fe1-56d8-4d67-8e52-0e57090e43c4
+  uuid: a44e4e9b-98e4-470f-867f-362eca034bde
   alterId: 0
   cipher: auto
   network: tcp
@@ -65,7 +65,7 @@ proxies:
   type: vmess
   server: cotstpoktst.goalir.co.uk
   port: 8880
-  uuid: a44e4e9b-98e4-470f-867f-362eca034bde
+  uuid: e13e4fe1-56d8-4d67-8e52-0e57090e43c4
   alterId: 0
   cipher: auto
   network: tcp
@@ -74,6 +74,15 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: cotstpoktst.goalir.co.uk
+- name: 'arista🇺🇸us #3'
+  type: vless
+  server: 104.21.7.147
+  port: 8880
+  uuid: b54fbd00-dc57-46d0-8bc0-d5546b977012
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -85,6 +94,7 @@ proxy-groups:
   proxies: &id001
   - 'arista🇮🇪ie #1'
   - 'arista🇮🇪ie #2'
+  - 'arista🇺🇸us #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

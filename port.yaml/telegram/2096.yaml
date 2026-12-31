@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2096
-# Updated: 2026-12-31 16:17:21
-# Count: 3
+# Updated: 2026-12-31 16:51:01
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,21 @@ rules:
 proxies:
 - name: 'arista🇺🇸us #1'
   type: vless
+  server: news.zoom.us
+  port: 2096
+  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: specialforces.asia
+  ws-opts:
+    path: /
+    headers:
+      Host: specialforces.asia
+- name: 'arista🇺🇸us #2'
+  type: vless
   server: 141.193.213.21
   port: 2096
   uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
@@ -65,36 +80,6 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: specialforces.asia
-- name: 'arista🇺🇸us #2'
-  type: vless
-  server: news.zoom.us
-  port: 2096
-  uuid: 76fbf097-5e11-4d39-9cb5-838960308c98
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: specialforces.asia
-  ws-opts:
-    path: /
-    headers:
-      Host: specialforces.asia
-- name: 'arista🇺🇸us #3'
-  type: vless
-  server: 172.67.130.159
-  port: 2096
-  uuid: 550d6eb0-1775-44a4-a464-9176e3d74b50
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: cdn-us.skyvora.app
-  ws-opts:
-    path: /0i027asku
-    headers:
-      Host: cdn-us.skyvora.app
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -106,7 +91,6 @@ proxy-groups:
   proxies: &id001
   - 'arista🇺🇸us #1'
   - 'arista🇺🇸us #2'
-  - 'arista🇺🇸us #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
