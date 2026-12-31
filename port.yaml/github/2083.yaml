@@ -1,5 +1,5 @@
 # GITHUB - Port 2083
-# Updated: 2026-12-31 06:17:48
+# Updated: 2026-12-31 06:42:27
 # Count: 64
 
 mixed-port: 7890
@@ -48,20 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: '@aristapanel🇩🇪de #1'
-  type: vless
-  server: 91.107.247.173
-  port: 2083
-  uuid: c05d3961-78e2-4f9a-c80b-700b2d297d7d
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: sino.bestsellers1.site
-  ws-opts:
-    path: /
-- name: '@aristapanel🇱🇻lv #2'
+- name: '@aristapanel🇱🇻lv #1'
   type: vless
   server: 31.76.104.19
   port: 2083
@@ -74,6 +61,19 @@ proxies:
   servername: onecloudstream.com
   ws-opts:
     path: /vless-ws
+- name: '@aristapanel🇩🇪de #2'
+  type: vless
+  server: 91.107.247.173
+  port: 2083
+  uuid: c05d3961-78e2-4f9a-c80b-700b2d297d7d
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: sino.bestsellers1.site
+  ws-opts:
+    path: /
 - name: '@aristapanel🇺🇸us #3'
   type: vless
   server: 162.159.152.118
@@ -1000,8 +1000,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - '@aristapanel🇩🇪de #1'
-  - '@aristapanel🇱🇻lv #2'
+  - '@aristapanel🇱🇻lv #1'
+  - '@aristapanel🇩🇪de #2'
   - '@aristapanel🇺🇸us #3'
   - '@aristapanel🇺🇸us #4'
   - '@aristapanel🇺🇸us #5'

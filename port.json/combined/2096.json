@@ -1,6 +1,6 @@
 // COMBINED - Port 2096
-// Updated: 2026-12-31 06:18:22
-// Count: 11
+// Updated: 2026-12-31 06:42:44
+// Count: 13
 
 {
   "log": {
@@ -40,28 +40,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "95.85.232.84",
-      "server_port": 2096,
-      "uuid": "22d17908-8aa4-4d9f-9c06-658cbae52b28",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.apple.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo",
-          "short_id": "3649e084544949f1"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #2",
       "server": "tr4.itsallstillthere.com",
       "server_port": 2096,
       "uuid": "2bf4e132-a4d5-4347-b088-3b4b0295d9a6",
@@ -79,28 +57,34 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #3",
-      "server": "tr4.itsallstillthere.com",
+      "tag": "ARISTA #2",
+      "server": "trust.honeycdn.org",
       "server_port": 2096,
-      "uuid": "2bf4e132-a4d5-4347-b088-3b4b0295d9a6",
+      "uuid": "02f02e8c-8c99-4339-af2e-5cf381cc1a9a",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "tr…",
+        "server_name": "cf-de.honeyweb.net",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         }
       },
-      "flow": "xtls-rprx-vision"
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "trust.honeycdn.org"
+        }
+      }
     },
     {
       "type": "vless",
-      "tag": "ARISTA #4",
+      "tag": "ARISTA #3",
       "server": "trust.honeycdn.org",
       "server_port": 2096,
-      "uuid": "3e8d5d09-fe9d-4dc9-813f-4bea24ebc4b1",
+      "uuid": "02f02e8c-8c99-4339-af2e-5cf381cc1a9a",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
@@ -121,7 +105,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #5",
+      "tag": "ARISTA #4",
       "server": "141.193.213.21",
       "server_port": 2096,
       "uuid": "76fbf097-5e11-4d39-9cb5-838960308c98",
@@ -148,25 +132,46 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #6",
-      "server": "trust.honeycdn.org",
+      "tag": "ARISTA #5",
+      "server": "tr4.itsallstillthere.com",
       "server_port": 2096,
-      "uuid": "02f02e8c-8c99-4339-af2e-5cf381cc1a9a",
+      "uuid": "2bf4e132-a4d5-4347-b088-3b4b0295d9a6",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "cf-de.honeyweb.net",
+        "server_name": "tr…",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         }
       },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #6",
+      "server": "104.19.222.91",
+      "server_port": 2096,
+      "uuid": "5a87dc2f-3673-4a0f-a2f4-5e3bb90cda56",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "c1.arvnovin.cv",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
       "transport": {
         "type": "ws",
-        "path": "/",
+        "path": "/assets/v2/sync",
         "headers": {
-          "Host": "trust.honeycdn.org"
+          "Host": "c1.arvnovin.cv"
         }
       }
     },
@@ -175,7 +180,7 @@
       "tag": "ARISTA #7",
       "server": "trust.honeycdn.org",
       "server_port": 2096,
-      "uuid": "02f02e8c-8c99-4339-af2e-5cf381cc1a9a",
+      "uuid": "3e8d5d09-fe9d-4dc9-813f-4bea24ebc4b1",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
@@ -197,6 +202,28 @@
     {
       "type": "vless",
       "tag": "ARISTA #8",
+      "server": "95.85.232.84",
+      "server_port": 2096,
+      "uuid": "22d17908-8aa4-4d9f-9c06-658cbae52b28",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.apple.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "2riaCWjnC6m96hid0WcL9BG4vwzh8NoW_ps8CrVo1mo",
+          "short_id": "3649e084544949f1"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #9",
       "server": "8.39.125.92",
       "server_port": 2096,
       "uuid": "a6ba51de-d50a-407f-a8bb-5dc8b3073ec1",
@@ -220,7 +247,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #9",
+      "tag": "ARISTA #10",
       "server": "141.193.213.20",
       "server_port": 2096,
       "uuid": "76fbf097-5e11-4d39-9cb5-838960308c98",
@@ -244,7 +271,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #10",
+      "tag": "ARISTA #11",
       "server": "172.67.143.56",
       "server_port": 2096,
       "uuid": "3804296d-167f-4c1b-8734-147f80473590",
@@ -290,7 +317,8 @@
         "ARISTA #7",
         "ARISTA #8",
         "ARISTA #9",
-        "ARISTA #10"
+        "ARISTA #10",
+        "ARISTA #11"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
