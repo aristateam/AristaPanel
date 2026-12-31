@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-31 21:43:30
+# Updated: 2026-12-31 22:14:37
 # Count: 7
 
 mixed-port: 7890
@@ -48,21 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇮🇷ir #1'
-  type: vless
-  server: es.romapanel.ir
-  port: 2053
-  uuid: 1af5954b-a2b9-4348-b9e3-0cd33b1c97f9
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: google.com
-  reality-opts:
-    public-key: ZKtrno4XcPtoedJBqp_4X-AT3xxNdJmJs0XSXY40tHM
-    short-id: "015bca59b3e7d527"
-- name: 'arista🇬🇧gb #2'
+- name: 'arista🇺🇸us #1'
   type: vless
   server: login.koolacc.ir
   port: 2053
@@ -76,7 +62,7 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: api.bexmal.ir
-- name: 'arista🇩🇪de #3'
+- name: 'arista🇩🇪de #2'
   type: vless
   server: sop.fars-remen.ir
   port: 2053
@@ -85,7 +71,50 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇮🇷ir #3'
+  type: vless
+  server: es.romapanel.ir
+  port: 2053
+  uuid: 1af5954b-a2b9-4348-b9e3-0cd33b1c97f9
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: google.com
+  reality-opts:
+    public-key: ZKtrno4XcPtoedJBqp_4X-AT3xxNdJmJs0XSXY40tHM
+    short-id: "015bca59b3e7d527"
+- name: 'arista🇩🇪de #4'
+  type: vless
+  server: 194.154.24.128
+  port: 2053
+  uuid: f3dbaf82-6151-ea0c-5fca-9baaff1ffbcb
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: q2d5x.wlzf.pdb.4b.edui.bbroot.com
+  ws-opts:
+    path: /pg/li8571-f86256e9bb5299f2
+    headers:
+      Host: q2d5x.wlzf.pdb.4b.edui.bbroot.com
+- name: 'arista🇩🇪de #5'
+  type: vless
+  server: 178.20.209.45
+  port: 2053
+  uuid: 323d8ccc-66f3-4db0-b577-be0ff05ecbf0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: he1UeXaphhTG2POp1Enl1nrtpqmKVB4eNJHTeBIQXTE
+    short-id: "da"
+- name: 'arista🇺🇸us #6'
   type: vless
   server: star0.kharabetam.de
   port: 2053
@@ -104,35 +133,6 @@ proxies:
     path: /NoBodyKnowS
     headers:
       Host: cld.kharabetam.de
-- name: 'arista🇩🇪de #5'
-  type: vless
-  server: 178.20.209.45
-  port: 2053
-  uuid: 323d8ccc-66f3-4db0-b577-be0ff05ecbf0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: www.microsoft.com
-  reality-opts:
-    public-key: he1UeXaphhTG2POp1Enl1nrtpqmKVB4eNJHTeBIQXTE
-    short-id: "da"
-- name: 'arista🇩🇪de #6'
-  type: vless
-  server: 194.154.24.128
-  port: 2053
-  uuid: f3dbaf82-6151-ea0c-5fca-9baaff1ffbcb
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: q2d5x.wlzf.pdb.4b.edui.bbroot.com
-  ws-opts:
-    path: /pg/li8571-f86256e9bb5299f2
-    headers:
-      Host: q2d5x.wlzf.pdb.4b.edui.bbroot.com
 - name: 'arista🇩🇪de #7'
   type: trojan
   server: 159.69.25.32
@@ -159,12 +159,12 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇮🇷ir #1'
-  - 'arista🇬🇧gb #2'
-  - 'arista🇩🇪de #3'
-  - 'arista🇺🇸us #4'
+  - 'arista🇺🇸us #1'
+  - 'arista🇩🇪de #2'
+  - 'arista🇮🇷ir #3'
+  - 'arista🇩🇪de #4'
   - 'arista🇩🇪de #5'
-  - 'arista🇩🇪de #6'
+  - 'arista🇺🇸us #6'
   - 'arista🇩🇪de #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
