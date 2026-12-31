@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2095
-# Updated: 2026-12-30 23:16:16
+# Updated: 2026-12-31 00:16:26
 # Count: 1
 
 mixed-port: 7890
@@ -48,14 +48,15 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇮🇷ir #1'
-  type: ss
-  server: octpus.qavmuk.ir
+- name: 'arista🇺🇸us #1'
+  type: vless
+  server: 188.114.98.6
   port: 2095
-  cipher: chacha20-ietf-poly1305
-  password: Qmcqmnz5GnEFKOnya7531HVpOfUS85ut
+  uuid: c5b9de21-da72-447f-ab72-a216cfb98370
+  network: httpupgrade
+  tls: false
   udp: true
-  tcp-fast-open: true
+  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -65,7 +66,7 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇮🇷ir #1'
+  - 'arista🇺🇸us #1'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
