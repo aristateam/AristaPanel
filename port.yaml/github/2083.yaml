@@ -1,6 +1,6 @@
 # GITHUB - Port 2083
-# Updated: 2026-12-31 12:19:57
-# Count: 62
+# Updated: 2026-12-31 12:47:25
+# Count: 63
 
 mixed-port: 7890
 allow-lan: false
@@ -48,19 +48,19 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: '@aristapanel🇱🇻lv #1'
+- name: '@aristapanel🇩🇪de #1'
   type: vless
-  server: 31.76.104.19
+  server: 91.107.247.173
   port: 2083
-  uuid: c41d4411-a8d7-4ac4-83ed-4f0398f171ed
+  uuid: c05d3961-78e2-4f9a-c80b-700b2d297d7d
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: firefox
-  servername: onecloudstream.com
+  servername: sino.bestsellers1.site
   ws-opts:
-    path: /vless-ws
+    path: /
 - name: '@aristapanel🇺🇸us #2'
   type: vless
   server: 162.159.152.118
@@ -961,6 +961,19 @@ proxies:
     path: /my-panel
     headers:
       Host: download.yasinyones.ir
+- name: '@aristapanel🇱🇻lv #63'
+  type: vless
+  server: 31.76.104.19
+  port: 2083
+  uuid: c41d4411-a8d7-4ac4-83ed-4f0398f171ed
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: onecloudstream.com
+  ws-opts:
+    path: /vless-ws
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -970,7 +983,7 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - '@aristapanel🇱🇻lv #1'
+  - '@aristapanel🇩🇪de #1'
   - '@aristapanel🇺🇸us #2'
   - '@aristapanel🇺🇸us #3'
   - '@aristapanel🇺🇸us #4'
@@ -1032,6 +1045,7 @@ proxy-groups:
   - '@aristapanel🇺🇸us #60'
   - '@aristapanel🇺🇸us #61'
   - '@aristapanel🇺🇸us #62'
+  - '@aristapanel🇱🇻lv #63'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

@@ -1,6 +1,6 @@
 # COMBINED - Port 2053
-# Updated: 2026-12-31 12:19:48
-# Count: 9
+# Updated: 2026-12-31 12:47:17
+# Count: 10
 
 mixed-port: 7890
 allow-lan: false
@@ -64,7 +64,21 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 'arista🇩🇪de #2'
+- name: 'arista🇺🇸us #2'
+  type: vless
+  server: 172.67.155.65
+  port: 2053
+  uuid: e6df2095-a73c-4043-8693-8d5a03686870
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: lucasjow.us.ci
+  ws-opts:
+    path: /cart/docs/www/proxyip
+    headers:
+      Host: lucasjow.us.ci
+- name: 'arista🇩🇪de #3'
   type: vless
   server: 194.154.24.128
   port: 2053
@@ -78,22 +92,6 @@ proxies:
     path: /pg/li8571-f86256e9bb5299f2
     headers:
       Host: q2d5x.wlzf.pdb.4b.edui.bbroot.com
-- name: 'arista🇮🇷ir #3'
-  type: vless
-  server: france.gameonlinedota.ir
-  port: 2053
-  uuid: 497e76a3-ce31-451e-a9e1-a7f9eda71e72
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h3
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: france.gameonlinedota.ir
 - name: 'arista🇮🇷ir #4'
   type: vless
   server: france.gameonlinedota.ir
@@ -110,7 +108,23 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: france.gameonlinedota.ir
-- name: '@aristapanel🇮🇷ir #5'
+- name: 'arista🇮🇷ir #5'
+  type: vless
+  server: france.gameonlinedota.ir
+  port: 2053
+  uuid: 497e76a3-ce31-451e-a9e1-a7f9eda71e72
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: france.gameonlinedota.ir
+- name: '@aristapanel🇮🇷ir #6'
   type: vless
   server: 213.207.240.56
   port: 2053
@@ -124,7 +138,7 @@ proxies:
   reality-opts:
     public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
     short-id: "fac9ca37589c58de"
-- name: '@aristapanel🇯🇵jp #6'
+- name: '@aristapanel🇯🇵jp #7'
   type: vless
   server: 129.225.216.246
   port: 2053
@@ -139,7 +153,7 @@ proxies:
   reality-opts:
     public-key: zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM
     short-id: "4cec9735d61bb53e"
-- name: 'arista🇩🇪de #7'
+- name: 'arista🇩🇪de #8'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -156,7 +170,7 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: '@aristapanel🇩🇪de #8'
+- name: '@aristapanel🇩🇪de #9'
   type: trojan
   server: 78.17.171.140
   port: 2053
@@ -173,7 +187,7 @@ proxies:
     path: /2fc2ec03a65d451dffa4592d68c43a29?
     headers:
       Host: ra-p1.victorycloud.ru
-- name: '@aristapanel🇺🇸us #9'
+- name: '@aristapanel🇺🇸us #10'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -198,14 +212,15 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇫🇷fr #1'
-  - 'arista🇩🇪de #2'
-  - 'arista🇮🇷ir #3'
+  - 'arista🇺🇸us #2'
+  - 'arista🇩🇪de #3'
   - 'arista🇮🇷ir #4'
-  - '@aristapanel🇮🇷ir #5'
-  - '@aristapanel🇯🇵jp #6'
-  - 'arista🇩🇪de #7'
-  - '@aristapanel🇩🇪de #8'
-  - '@aristapanel🇺🇸us #9'
+  - 'arista🇮🇷ir #5'
+  - '@aristapanel🇮🇷ir #6'
+  - '@aristapanel🇯🇵jp #7'
+  - 'arista🇩🇪de #8'
+  - '@aristapanel🇩🇪de #9'
+  - '@aristapanel🇺🇸us #10'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
