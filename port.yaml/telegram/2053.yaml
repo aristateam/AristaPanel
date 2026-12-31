@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2026-12-31 10:18:35
-# Count: 4
+# Updated: 2026-12-31 10:44:03
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -48,21 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇩🇪de #1'
-  type: vless
-  server: 194.154.24.128
-  port: 2053
-  uuid: f3dbaf82-6151-ea0c-5fca-9baaff1ffbcb
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: q2d5x.wlzf.pdb.4b.edui.bbroot.com
-  ws-opts:
-    path: /pg/li8571-f86256e9bb5299f2
-    headers:
-      Host: q2d5x.wlzf.pdb.4b.edui.bbroot.com
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇺🇸us #1'
   type: vless
   server: qnzzdze6ukas.6qz1mgeouqos.workers.dev
   port: 2053
@@ -76,7 +62,7 @@ proxies:
     path: /stream/PANEL_ZEUS/a1cb90a58d9c
     headers:
       Host: qnzzdze6ukas.6qz1mgeouqos.workers.dev
-- name: 'arista🇯🇵jp #3'
+- name: 'arista🇯🇵jp #2'
   type: vless
   server: 129.225.216.246
   port: 2053
@@ -91,7 +77,37 @@ proxies:
   reality-opts:
     public-key: zRYILDpfkddIbXYu10kE3d-NouoDNvQR_Rq9UPx-lyM
     short-id: "4cec9735d61bb53e"
-- name: 'arista🇩🇪de #4'
+- name: 'arista🇩🇪de #3'
+  type: vless
+  server: 194.154.24.128
+  port: 2053
+  uuid: f3dbaf82-6151-ea0c-5fca-9baaff1ffbcb
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: q2d5x.wlzf.pdb.4b.edui.bbroot.com
+  ws-opts:
+    path: /pg/li8571-f86256e9bb5299f2
+    headers:
+      Host: q2d5x.wlzf.pdb.4b.edui.bbroot.com
+- name: 'arista🇮🇷ir #4'
+  type: vless
+  server: france.gameonlinedota.ir
+  port: 2053
+  uuid: 497e76a3-ce31-451e-a9e1-a7f9eda71e72
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: france.gameonlinedota.ir
+- name: 'arista🇩🇪de #5'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -117,10 +133,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇩🇪de #1'
-  - 'arista🇺🇸us #2'
-  - 'arista🇯🇵jp #3'
-  - 'arista🇩🇪de #4'
+  - 'arista🇺🇸us #1'
+  - 'arista🇯🇵jp #2'
+  - 'arista🇩🇪de #3'
+  - 'arista🇮🇷ir #4'
+  - 'arista🇩🇪de #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
