@@ -1,6 +1,6 @@
 // TELEGRAM - Port 8443
-// Updated: 2026-12-31 21:13:02
-// Count: 24
+// Updated: 2026-12-31 21:43:52
+// Count: 25
 
 {
   "log": {
@@ -65,6 +65,44 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
+      "server": "132.243.65.76",
+      "server_port": 8443,
+      "uuid": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "ee2.relaysurf.icu",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "103.27.157.221",
+      "server_port": 8443,
+      "uuid": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "de2.relayhub.icu",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #4",
       "server": "144.31.235.60",
       "server_port": 8443,
       "uuid": "f4826dca-0f6a-4441-9a04-ec25b016eab5",
@@ -82,37 +120,55 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #3",
-      "server": "143.246.207.12",
+      "tag": "ARISTA #5",
+      "server": "104.18.13.149",
       "server_port": 8443,
-      "uuid": "afb9a21c-f774-4a20-a594-34b846194854",
+      "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "tg.aerthion.ru",
+        "server_name": "sni.111000.dynv6.net",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JGhXGwr3nDHTevDIpkTWWUknvyayA-pPmyv8_BLPIk0",
-          "short_id": "6164056fb5b6be"
+          "fingerprint": "chrome"
         }
       },
-      "flow": "xtls-rprx-vision"
+      "transport": {
+        "type": "ws",
+        "path": "/?Telegram🇨🇳 @WangCai2",
+        "headers": {
+          "Host": "sni.111000.dynv6.net"
+        }
+      }
     },
     {
       "type": "vless",
-      "tag": "ARISTA #4",
-      "server": "132.243.65.76",
+      "tag": "ARISTA #6",
+      "server": "84.21.189.167",
       "server_port": 8443,
       "uuid": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "ee2.relaysurf.icu",
+        "server_name": "de3.relaysurf.icu",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #7",
+      "server": "srvr3.sitezo.ir",
+      "server_port": 8443,
+      "uuid": "c1f35c8b-d86c-44b6-9b8b-4d2a9f9cbbf1",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "srvr3.sitevo.ir",
         "insecure": true,
         "utls": {
           "enabled": true,
@@ -122,7 +178,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #5",
+      "tag": "ARISTA #8",
       "server": "de.nimeshab.cv",
       "server_port": 8443,
       "uuid": "0505bd77-b743-4386-91f5-d07a501033b8",
@@ -144,7 +200,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #6",
+      "tag": "ARISTA #9",
       "server": "179.253.160.51",
       "server_port": 8443,
       "uuid": "5cddd303-5908-4838-b90f-edc5044ff969",
@@ -164,73 +220,6 @@
         }
       },
       "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #7",
-      "server": "80.47.13.5",
-      "server_port": 8443,
-      "uuid": "bf52369e-108b-424a-b8fb-d6fd92bfd50f",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "pl01.importmsk.org",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/api/v2/stream?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
-        "headers": {
-          "Host": "pl01.importmsk.org"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #8",
-      "server": "8.217.1.203",
-      "server_port": 8443,
-      "uuid": "8b17beac-b143-447d-aa68-14cbb121a602",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.apple.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38",
-          "short_id": "0bf55f64"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #9",
-      "server": "srvr3.sitezo.ir",
-      "server_port": 8443,
-      "uuid": "c1f35c8b-d86c-44b6-9b8b-4d2a9f9cbbf1",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "srvr3.sitevo.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
     },
     {
       "type": "vless",
@@ -303,51 +292,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #13",
-      "server": "103.27.157.221",
-      "server_port": 8443,
-      "uuid": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "de2.relayhub.icu",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #14",
-      "server": "104.18.13.149",
-      "server_port": 8443,
-      "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "sni.111000.dynv6.net",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/?Telegram🇨🇳 @WangCai2",
-        "headers": {
-          "Host": "sni.111000.dynv6.net"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #15",
       "server": "144.31.235.60",
       "server_port": 8443,
       "uuid": "f4826dca-0f6a-4441-9a04-ec25b016eab5",
@@ -364,7 +308,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #16",
+      "tag": "ARISTA #14",
       "server": "132.243.65.36",
       "server_port": 8443,
       "uuid": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7",
@@ -385,24 +329,28 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #17",
-      "server": "84.21.189.167",
+      "tag": "ARISTA #15",
+      "server": "89.125.48.146",
       "server_port": 8443,
       "uuid": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "de3.relaysurf.icu",
+        "server_name": "nl3.relayhub.icu",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
-        }
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
       }
     },
     {
       "type": "vless",
-      "tag": "ARISTA #18",
+      "tag": "ARISTA #16",
       "server": "104.17.148.22",
       "server_port": 8443,
       "uuid": "06f8e342-d637-490e-9cb4-f47e2a53563e",
@@ -429,28 +377,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #19",
-      "server": "89.125.48.146",
-      "server_port": 8443,
-      "uuid": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "nl3.relayhub.icu",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #20",
+      "tag": "ARISTA #17",
       "server": "sw3.abyssguard.online",
       "server_port": 8443,
       "uuid": "f4826dca-0f6a-4441-9a04-ec25b016eab5",
@@ -467,31 +394,96 @@
       "flow": "xtls-rprx-vision"
     },
     {
-      "type": "trojan",
-      "tag": "ARISTA #21",
-      "server": "178.105.105.182",
+      "type": "vless",
+      "tag": "ARISTA #18",
+      "server": "80.47.13.5",
       "server_port": 8443,
-      "password": "0c075281-23c1-4e73-b52f-86e6991a537c",
+      "uuid": "bf52369e-108b-424a-b8fb-d6fd92bfd50f",
       "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "pl01.importmsk.org",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
       "transport": {
         "type": "ws",
-        "path": "/pg/li8571-f86256e9bb5299f2",
+        "path": "/api/v2/stream?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
         "headers": {
-          "Host": "k5acb.jtpy.bwj.8g.edush.ccwu.cc"
+          "Host": "pl01.importmsk.org"
         }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #19",
+      "server": "196.198.111.198",
+      "server_port": 8443,
+      "uuid": "adef9c8a-7d40-45c6-86a5-83aa26990e25",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "6b128932-v4.cervantes.org.uk",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "edge"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #20",
+      "server": "143.246.207.12",
+      "server_port": 8443,
+      "uuid": "afb9a21c-f774-4a20-a594-34b846194854",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "tg.aerthion.ru",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JGhXGwr3nDHTevDIpkTWWUknvyayA-pPmyv8_BLPIk0",
+          "short_id": "6164056fb5b6be"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #21",
+      "server": "gcgliii.figlimigli.ink",
+      "server_port": 8443,
+      "uuid": "65844f14-b9b4-4c2f-9565-66bda6266ff7",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "gcgliii.figlimigli.ink",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2"
+        ]
       }
     },
     {
       "type": "trojan",
       "tag": "ARISTA #22",
-      "server": "13.143.171.36",
-      "server_port": 8443,
-      "password": "hgjkkjk66-vpnjantit.com",
-      "domain_resolver": "google"
-    },
-    {
-      "type": "trojan",
-      "tag": "ARISTA #23",
       "server": "www.wto.org",
       "server_port": 8443,
       "password": "ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f",
@@ -501,6 +493,29 @@
         "path": "/",
         "headers": {
           "Host": "jiangjc.pages.dev"
+        }
+      }
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #23",
+      "server": "13.143.171.36",
+      "server_port": 8443,
+      "password": "hgjkkjk66-vpnjantit.com",
+      "domain_resolver": "google"
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #24",
+      "server": "178.105.105.182",
+      "server_port": 8443,
+      "password": "0c075281-23c1-4e73-b52f-86e6991a537c",
+      "domain_resolver": "google",
+      "transport": {
+        "type": "ws",
+        "path": "/pg/li8571-f86256e9bb5299f2",
+        "headers": {
+          "Host": "k5acb.jtpy.bwj.8g.edush.ccwu.cc"
         }
       }
     },
@@ -538,7 +553,8 @@
         "ARISTA #20",
         "ARISTA #21",
         "ARISTA #22",
-        "ARISTA #23"
+        "ARISTA #23",
+        "ARISTA #24"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

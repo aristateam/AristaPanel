@@ -1,6 +1,6 @@
 # GITHUB - Port 2053
-# Updated: 2026-12-31 21:12:46
-# Count: 4
+# Updated: 2026-12-31 21:43:33
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -96,6 +96,25 @@ proxies:
     public-key: -t6geUQ3OMNJilDG25c49Ir31arm6i62yQOD9YUKhHI
     short-id: "4a9ad51d"
 - name: '@aristapanel🇺🇸us #4'
+  type: vless
+  server: star0.kharabetam.de
+  port: 2053
+  uuid: 3afeca27-8f56-4573-aa5d-1b6739586e54
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: cld.kharabetam.de
+  ws-opts:
+    path: /NoBodyKnowS
+    headers:
+      Host: cld.kharabetam.de
+- name: '@aristapanel🇺🇸us #5'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -123,6 +142,7 @@ proxy-groups:
   - '@aristapanel🇫🇮fi #2'
   - '@aristapanel🇺🇸us #3'
   - '@aristapanel🇺🇸us #4'
+  - '@aristapanel🇺🇸us #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

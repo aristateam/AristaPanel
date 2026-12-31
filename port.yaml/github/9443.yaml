@@ -1,6 +1,6 @@
 # GITHUB - Port 9443
-# Updated: 2026-12-31 21:12:46
-# Count: 6
+# Updated: 2026-12-31 21:43:33
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -48,37 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: '@aristapanel🇷🇺ru #1'
-  type: vless
-  server: anycast-download.msemse.ru
-  port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: anycast-download.msemse.ru
-  reality-opts:
-    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
-    short-id: "089727d3"
-- name: '@aristapanel🇷🇺ru #2'
-  type: vless
-  server: 141.133.200.109
-  port: 9443
-  uuid: 35b50be6-5a34-4128-88b5-bea0382f9a8e
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: nether.lunavpn.one
-  reality-opts:
-    public-key: LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4
-    short-id: "e927cb88fe53a2a9"
-- name: '@aristapanel🇵🇱pl #3'
+- name: '@aristapanel🇵🇱pl #1'
   type: vless
   server: 45.194.66.117
   port: 9443
@@ -93,6 +63,35 @@ proxies:
   reality-opts:
     public-key: t5LMUYAWTDKeQeWdxgmxJ5HxxxsYCLdo5SrnUay-OTo
     short-id: "4de271fe8843f745"
+- name: '@aristapanel🇬🇧gb #2'
+  type: vless
+  server: 168.113.142.114
+  port: 9443
+  uuid: 1c0cb392-9cd1-4532-8b11-4e51ea1a11b1
+  network: raw
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: avoro104.maxleshax.icu
+  reality-opts:
+    public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
+- name: '@aristapanel🇷🇺ru #3'
+  type: vless
+  server: anycast-download.msemse.ru
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: anycast-download.msemse.ru
+  reality-opts:
+    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
+    short-id: "089727d3"
 - name: '@aristapanel🇨🇦ca #4'
   type: vless
   server: s-sh.global-media-cache.com
@@ -108,7 +107,21 @@ proxies:
   reality-opts:
     public-key: Z7n10wGp_waQ9yVB1FdTBTzcgHzSIEWVIjPCNt3y4ho
     short-id: "62269362330c69f9"
-- name: '@aristapanel🇫🇮fi #5'
+- name: '@aristapanel🇬🇧gb #5'
+  type: vless
+  server: 168.113.142.114
+  port: 9443
+  uuid: 1c0cb392-9cd1-4532-8b11-4e51ea1a11b1
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: avoro104.maxleshax.icu
+  reality-opts:
+    public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
+- name: '@aristapanel🇫🇮fi #6'
   type: vless
   server: s.vnexjet.ir
   port: 9443
@@ -119,20 +132,21 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s.vnexjet.ir
-- name: '@aristapanel🇬🇧gb #6'
+- name: '@aristapanel🇯🇵jp #7'
   type: vless
-  server: 168.113.142.114
+  server: 34.97.192.182
   port: 9443
-  uuid: 1c0cb392-9cd1-4532-8b11-4e51ea1a11b1
-  network: raw
+  uuid: a3fd9d65-b722-46e6-9146-86403da6a7f8
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: avoro104.maxleshax.icu
+  client-fingerprint: chrome
+  servername: www.microsoft.com
   reality-opts:
-    public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
+    public-key: uGtkgyv02HtXiaSs3DQAbppV7Q_aBD_CyDewvp91eVU
+    short-id: "eea305656a0567d4"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -142,12 +156,13 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - '@aristapanel🇷🇺ru #1'
-  - '@aristapanel🇷🇺ru #2'
-  - '@aristapanel🇵🇱pl #3'
+  - '@aristapanel🇵🇱pl #1'
+  - '@aristapanel🇬🇧gb #2'
+  - '@aristapanel🇷🇺ru #3'
   - '@aristapanel🇨🇦ca #4'
-  - '@aristapanel🇫🇮fi #5'
-  - '@aristapanel🇬🇧gb #6'
+  - '@aristapanel🇬🇧gb #5'
+  - '@aristapanel🇫🇮fi #6'
+  - '@aristapanel🇯🇵jp #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
