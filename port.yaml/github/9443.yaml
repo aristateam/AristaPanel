@@ -1,6 +1,6 @@
 # GITHUB - Port 9443
-# Updated: 2027-01-01 14:45:19
-# Count: 2
+# Updated: 2027-01-01 15:17:48
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,21 @@ rules:
 proxies:
 - name: '@aristapanel🇷🇺ru #1'
   type: vless
+  server: 141.133.200.109
+  port: 9443
+  uuid: 35b50be6-5a34-4128-88b5-bea0382f9a8e
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: nether.lunavpn.one
+  reality-opts:
+    public-key: LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4
+    short-id: "e927cb88fe53a2a9"
+- name: '@aristapanel🇷🇺ru #2'
+  type: vless
   server: anycast-download.msemse.ru
   port: 9443
   uuid: 06285b43-b428-4512-9e49-715154406d4a
@@ -63,7 +78,7 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
-- name: '@aristapanel🇷🇺ru #2'
+- name: '@aristapanel🇷🇺ru #3'
   type: vless
   server: 141.133.200.109
   port: 9443
@@ -73,7 +88,7 @@ proxies:
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   servername: nether.lunavpn.one
   reality-opts:
     public-key: LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4
@@ -89,6 +104,7 @@ proxy-groups:
   proxies: &id001
   - '@aristapanel🇷🇺ru #1'
   - '@aristapanel🇷🇺ru #2'
+  - '@aristapanel🇷🇺ru #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

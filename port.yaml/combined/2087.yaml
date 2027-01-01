@@ -1,5 +1,5 @@
 # COMBINED - Port 2087
-# Updated: 2027-01-01 14:45:13
+# Updated: 2027-01-01 15:17:38
 # Count: 17
 
 mixed-port: 7890
@@ -52,7 +52,7 @@ proxies:
   type: vmess
   server: tt.soralis.ir
   port: 2087
-  uuid: 2b310b84-64c5-4a59-ba5a-41e2855f4fd7
+  uuid: fe126718-7a00-4297-bbc2-019f0448e5b3
   alterId: 0
   cipher: auto
   network: tcp
@@ -65,7 +65,7 @@ proxies:
   type: vmess
   server: tt.soralis.ir
   port: 2087
-  uuid: fe126718-7a00-4297-bbc2-019f0448e5b3
+  uuid: 2b310b84-64c5-4a59-ba5a-41e2855f4fd7
   alterId: 0
   cipher: auto
   network: tcp
@@ -74,19 +74,15 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: tt.soralis.ir
-- name: 'arista🇹🇷tr #3'
+- name: 'arista🇺🇸us #3'
   type: vless
-  server: game.celvixo.ir
+  server: xnforo.ir
   port: 2087
-  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
-  network: ws
+  uuid: 8c561eb2-f643-49ce-b5b6-81690ec268c0
+  network: xhttp
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
 - name: 'arista🇹🇷tr #4'
   type: vless
   server: game.celvixo.ir
@@ -100,21 +96,19 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇺🇸us #5'
+- name: 'arista🇹🇷tr #5'
   type: vless
-  server: fu.baiproxy.us.ci
+  server: game.celvixo.ir
   port: 2087
-  uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
+  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
   network: ws
-  tls: true
+  tls: false
   udp: true
   skip-cert-verify: true
-  client-fingerprint: qq
-  servername: fu.baiproxy.us.ci
   ws-opts:
-    path: /?ed=2560
+    path: /
     headers:
-      Host: fu.baiproxy.us.ci
+      Host: cp.xelzano.ir
 - name: 'arista🇮🇷ir #6'
   type: vless
   server: ir.tun.t.godnet20.ir
@@ -132,13 +126,19 @@ proxies:
     short-id: "7cc8d87deb82dba6"
 - name: 'arista🇺🇸us #7'
   type: vless
-  server: xnforo.ir
+  server: fu.baiproxy.us.ci
   port: 2087
-  uuid: 8c561eb2-f643-49ce-b5b6-81690ec268c0
-  network: xhttp
-  tls: false
+  uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: qq
+  servername: fu.baiproxy.us.ci
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: fu.baiproxy.us.ci
 - name: '@aristapanel🇩🇪de #8'
   type: vless
   server: 5.231.240.131
@@ -295,9 +295,9 @@ proxy-groups:
   proxies: &id001
   - 'arista🇮🇷ir #1'
   - 'arista🇮🇷ir #2'
-  - 'arista🇹🇷tr #3'
+  - 'arista🇺🇸us #3'
   - 'arista🇹🇷tr #4'
-  - 'arista🇺🇸us #5'
+  - 'arista🇹🇷tr #5'
   - 'arista🇮🇷ir #6'
   - 'arista🇺🇸us #7'
   - '@aristapanel🇩🇪de #8'

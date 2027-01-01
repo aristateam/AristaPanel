@@ -1,6 +1,6 @@
 # TELEGRAM - HYSTERIA2 - ALL
-# Updated: 2027-01-01 14:45:33
-# Count: 5
+# Updated: 2027-01-01 15:18:16
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -48,17 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇳🇱nl #1'
-  type: hysteria2
-  server: 147.45.149.88
-  port: 8443
-  password: NL2026hy
-  sni: nl.nobelchat.ru
-  skip-cert-verify: true
-  fast-open: true
-  obfs: salamander
-  obfs-password: SalamanderNL2026
-- name: 'arista🇩🇪de #2'
+- name: 'arista🇩🇪de #1'
   type: hysteria2
   server: 5.175.249.174
   port: 35000
@@ -68,25 +58,17 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: '@JavidnamanIran-Javid-SHAH-KingRezaPahlavi'
-- name: 'arista🇩🇪de #3'
+- name: 'arista🇳🇱nl #2'
   type: hysteria2
-  server: 195.128.101.253
-  port: 2443
-  password: b652305a-0c63-4527-8cb3-0ea582076124
-  sni: ka2.freeguard.org
-  skip-cert-verify: true
-  fast-open: true
-- name: 'ARISTA #4'
-  type: hysteria2
-  server: gavazn.lnmarketplace.net
-  port: 45000
-  password: Telegram--%3E%40Ln2Ray
-  sni: gavazn.55994421.xyz
+  server: 147.45.149.88
+  port: 8443
+  password: NL2026hy
+  sni: nl.nobelchat.ru
   skip-cert-verify: true
   fast-open: true
   obfs: salamander
-  obfs-password: Telegram-->@Ln2Ray
-- name: 'arista🇳🇱nl #5'
+  obfs-password: SalamanderNL2026
+- name: 'arista🇳🇱nl #3'
   type: hysteria2
   server: jdvyeet.figlimigli.ink
   port: 43862
@@ -96,6 +78,14 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: 2G_dbhIQSi7Od8_dQT3t9Ev-d9VSo8Uw
+- name: 'arista🇩🇪de #4'
+  type: hysteria2
+  server: 195.128.101.253
+  port: 2443
+  password: b652305a-0c63-4527-8cb3-0ea582076124
+  sni: ka2.freeguard.org
+  skip-cert-verify: true
+  fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -105,11 +95,10 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇳🇱nl #1'
-  - 'arista🇩🇪de #2'
-  - 'arista🇩🇪de #3'
-  - 'ARISTA #4'
-  - 'arista🇳🇱nl #5'
+  - 'arista🇩🇪de #1'
+  - 'arista🇳🇱nl #2'
+  - 'arista🇳🇱nl #3'
+  - 'arista🇩🇪de #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
