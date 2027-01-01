@@ -1,5 +1,5 @@
 # TELEGRAM - Port 9443
-# Updated: 2027-01-01 03:44:45
+# Updated: 2027-01-01 04:15:07
 # Count: 4
 
 mixed-port: 7890
@@ -59,32 +59,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s.vnexjet.ir
-- name: 'arista🇬🇧gb #2'
-  type: vless
-  server: 168.113.142.114
-  port: 9443
-  uuid: 1c0cb392-9cd1-4532-8b11-4e51ea1a11b1
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: avoro104.maxleshax.icu
-  reality-opts:
-    public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
-- name: 'arista🇫🇮fi #3'
-  type: vless
-  server: 65.109.209.69
-  port: 9443
-  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
-- name: 'arista🇷🇺ru #4'
+- name: 'arista🇷🇺ru #2'
   type: vless
   server: 141.133.200.109
   port: 9443
@@ -99,6 +74,31 @@ proxies:
   reality-opts:
     public-key: LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4
     short-id: "e927cb88fe53a2a9"
+- name: 'arista🇫🇮fi #3'
+  type: vless
+  server: 65.109.209.69
+  port: 9443
+  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
+- name: 'arista🇬🇧gb #4'
+  type: vless
+  server: 168.113.142.114
+  port: 9443
+  uuid: 1c0cb392-9cd1-4532-8b11-4e51ea1a11b1
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: avoro104.maxleshax.icu
+  reality-opts:
+    public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -109,9 +109,9 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇫🇮fi #1'
-  - 'arista🇬🇧gb #2'
+  - 'arista🇷🇺ru #2'
   - 'arista🇫🇮fi #3'
-  - 'arista🇷🇺ru #4'
+  - 'arista🇬🇧gb #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

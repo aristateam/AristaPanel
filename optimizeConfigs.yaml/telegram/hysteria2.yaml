@@ -1,5 +1,5 @@
 # TELEGRAM - HYSTERIA2 - ALL
-# Updated: 2027-01-01 03:45:02
+# Updated: 2027-01-01 04:15:21
 # Count: 5
 
 mixed-port: 7890
@@ -48,17 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇳🇱nl #1'
-  type: hysteria2
-  server: jdvyeet.figlimigli.ink
-  port: 43862
-  password: 2G_dbhIQSi7Od8_dQT3t9Ev-d9VSo8Uw
-  sni: jdvyeet.figlimigli.ink
-  skip-cert-verify: true
-  fast-open: true
-  obfs: salamander
-  obfs-password: 2G_dbhIQSi7Od8_dQT3t9Ev-d9VSo8Uw
-- name: 'arista🇫🇷fr #2'
+- name: 'arista🇫🇷fr #1'
   type: hysteria2
   server: 62.210.124.146
   port: 22000
@@ -66,7 +56,7 @@ proxies:
   sni: www.microsoft.com
   skip-cert-verify: true
   fast-open: true
-- name: 'arista🇩🇪de #3'
+- name: 'arista🇩🇪de #2'
   type: hysteria2
   server: 195.128.101.253
   port: 2443
@@ -74,7 +64,7 @@ proxies:
   sni: ka2.freeguard.org
   skip-cert-verify: true
   fast-open: true
-- name: 'ARISTA #4'
+- name: 'ARISTA #3'
   type: hysteria2
   server: gavazn.lnmarketplace.net
   port: 45000
@@ -84,6 +74,16 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: Telegram-->@Ln2Ray
+- name: 'arista🇳🇱nl #4'
+  type: hysteria2
+  server: jdvyeet.figlimigli.ink
+  port: 43862
+  password: 2G_dbhIQSi7Od8_dQT3t9Ev-d9VSo8Uw
+  sni: jdvyeet.figlimigli.ink
+  skip-cert-verify: true
+  fast-open: true
+  obfs: salamander
+  obfs-password: 2G_dbhIQSi7Od8_dQT3t9Ev-d9VSo8Uw
 - name: 'arista🇩🇪de #5'
   type: hysteria2
   server: 31.76.27.151
@@ -103,10 +103,10 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇳🇱nl #1'
-  - 'arista🇫🇷fr #2'
-  - 'arista🇩🇪de #3'
-  - 'ARISTA #4'
+  - 'arista🇫🇷fr #1'
+  - 'arista🇩🇪de #2'
+  - 'ARISTA #3'
+  - 'arista🇳🇱nl #4'
   - 'arista🇩🇪de #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
