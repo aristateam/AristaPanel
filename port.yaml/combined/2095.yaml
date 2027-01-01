@@ -1,6 +1,6 @@
 # COMBINED - Port 2095
-# Updated: 2027-01-01 12:17:23
-# Count: 6
+# Updated: 2027-01-01 12:48:38
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -61,29 +61,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: tt.soralis.ir
-- name: 'arista🇸🇪se #2'
-  type: vless
-  server: 185.146.173.206
-  port: 2095
-  uuid: fa2406f0-e820-4954-b24e-df52012ef4a6
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇺🇸us #3'
-  type: vless
-  server: 172.67.222.117
-  port: 2095
-  uuid: f2dbb505-c695-4543-9b2f-ceb426b63b48
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /eyJqdW5rIjoiZVE5MVBWYlpVZ2siLCJwcm90b2NvbCI6InZsIiwibW9kZSI6InByb3h5aXAiLCJwYW5lbElQcyI6WyI4OS41OC40MC4xNzciXX0
-    headers:
-      Host: blue-fog-bc9c.seyed-arash.workers.dev
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #2'
   type: vless
   server: 108.162.198.178
   port: 2095
@@ -96,7 +74,7 @@ proxies:
     path: /
     headers:
       Host: 8nj2r.2k8t.f88.hh.vavava.kdns.fr
-- name: '@aristapanel🇺🇸us #5'
+- name: '@aristapanel🇺🇸us #3'
   type: vless
   server: 188.114.98.6
   port: 2095
@@ -105,7 +83,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: '@aristapanel🇺🇸us #6'
+- name: '@aristapanel🇺🇸us #4'
   type: vless
   server: 108.162.198.178
   port: 2095
@@ -128,11 +106,9 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇮🇷ir #1'
-  - 'arista🇸🇪se #2'
-  - 'arista🇺🇸us #3'
-  - 'arista🇺🇸us #4'
-  - '@aristapanel🇺🇸us #5'
-  - '@aristapanel🇺🇸us #6'
+  - 'arista🇺🇸us #2'
+  - '@aristapanel🇺🇸us #3'
+  - '@aristapanel🇺🇸us #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

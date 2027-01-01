@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2027-01-01 12:17:27
-# Count: 17
+# Updated: 2027-01-01 12:48:40
+# Count: 13
 
 mixed-port: 7890
 allow-lan: false
@@ -48,45 +48,37 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
+- name: 'arista🇩🇪de #1'
   type: vless
-  server: 172.66.140.62
+  server: swe4.mlbaz.ir
   port: 8880
-  uuid: 160ca353-676d-4b7f-a041-0289e388b865
-  network: ws
+  uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: proud-cloud-7bdd.208-a52.workers.dev
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇬🇧gb #2'
   type: vless
-  server: 172.67.209.127
+  server: e99e3f90fc60986c.ultradns.space
   port: 8880
-  uuid: 1b3ad465-d37e-48a2-bb53-d7fddfc97b11
-  network: ws
+  uuid: f8213ff2-758b-48db-8480-01f354d48727
+  network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: calm-silence-d4a1.217.workers.dev
 - name: 'arista🇺🇸us #3'
   type: vless
-  server: 104.16.107.139
+  server: 172.66.214.247
   port: 8880
-  uuid: 24c2a873-4584-4c53-8679-61029682d0bb
+  uuid: e7f6f783-6754-4228-a5d0-aeed84b9949a
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
-    path: /pyip
+    path: /pyip=ProxyIP.SG.CMLiussss.net
     headers:
-      Host: soft-thunder-bc22.111-f59.workers.dev
+      Host: sweet-sun-c70f.317-ba5.workers.dev
 - name: 'arista🇺🇸us #4'
   type: vless
   server: 172.65.90.52
@@ -197,19 +189,6 @@ proxies:
       Host: soft-band-8da6.426.workers.dev
 - name: 'arista🇺🇸us #12'
   type: vless
-  server: 172.66.214.247
-  port: 8880
-  uuid: e7f6f783-6754-4228-a5d0-aeed84b9949a
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /pyip=ProxyIP.SG.CMLiussss.net
-    headers:
-      Host: sweet-sun-c70f.317-ba5.workers.dev
-- name: 'arista🇺🇸us #13'
-  type: vless
   server: log.bpminecraft.com
   port: 8880
   uuid: ed189537-41de-4abe-9f8b-bb75d457722d
@@ -221,34 +200,7 @@ proxies:
     path: /pyip=ProxyIP.US.CMLiussss.net
     headers:
       Host: lucky-cake-4f58.318-5ee.workers.dev
-- name: 'arista🇩🇪de #14'
-  type: vless
-  server: swe4.mlbaz.ir
-  port: 8880
-  uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇬🇧gb #15'
-  type: vless
-  server: e99e3f90fc60986c.ultradns.space
-  port: 8880
-  uuid: f8213ff2-758b-48db-8480-01f354d48727
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇬🇧gb #16'
-  type: vless
-  server: e99e3f90fc60986c.ultradns.space
-  port: 8880
-  uuid: f8213ff2-758b-48db-8480-01f354d48727
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇺🇸us #17'
+- name: 'arista🇺🇸us #13'
   type: vless
   server: 104.21.7.147
   port: 8880
@@ -266,8 +218,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇺🇸us #2'
+  - 'arista🇩🇪de #1'
+  - 'arista🇬🇧gb #2'
   - 'arista🇺🇸us #3'
   - 'arista🇺🇸us #4'
   - 'arista🇺🇸us #5'
@@ -279,10 +231,6 @@ proxy-groups:
   - 'arista🇺🇸us #11'
   - 'arista🇺🇸us #12'
   - 'arista🇺🇸us #13'
-  - 'arista🇩🇪de #14'
-  - 'arista🇬🇧gb #15'
-  - 'arista🇬🇧gb #16'
-  - 'arista🇺🇸us #17'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
