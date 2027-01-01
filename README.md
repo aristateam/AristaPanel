@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://github.com/aristateam/AristaPanel/blob/main/Arista/assets/images/logo.png" alt="AriataPanel Logo" width="260"/>
+<img src="https://avatars.githubusercontent.com/u/371219382?v=4" alt="AriataPanel Logo" width="260"/>
 
 <h1>AriataPanel</h1>
 
