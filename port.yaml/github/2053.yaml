@@ -1,5 +1,5 @@
 # GITHUB - Port 2053
-# Updated: 2026-12-31 23:44:36
+# Updated: 2027-01-01 00:16:09
 # Count: 5
 
 mixed-port: 7890
@@ -64,7 +64,23 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: '@aristapanel🇺🇸us #2'
+- name: '@aristapanel🇫🇮fi #2'
+  type: vless
+  server: 2.26.52.146
+  port: 2053
+  uuid: 6cc640c4-6c30-47a0-92bb-e9b8251d188e
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: www.asus.com
+  grpc-opts:
+    grpc-service-name: grpc
+  reality-opts:
+    public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
+    short-id: "a1b2c3d4e5f6a7b8"
+- name: '@aristapanel🇺🇸us #3'
   type: vless
   server: 23.94.48.228
   port: 2053
@@ -79,35 +95,21 @@ proxies:
   reality-opts:
     public-key: foDh9raJbiGszQPMcuKNzYtn1PQdIvNmttzjbtOYP2s
     short-id: "6904c6dc"
-- name: '@aristapanel🇮🇷ir #3'
-  type: vless
-  server: p2tun4.greewebservices.ir
-  port: 2053
-  uuid: 0211ad5d-22f3-479c-915c-a3df8141a4e4
-  network: raw
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: www.aparat.com
-  reality-opts:
-    public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
-    short-id: "fac9ca37589c58de"
 - name: '@aristapanel🇺🇸us #4'
   type: vless
-  server: 38.246.235.82
+  server: 95.169.5.53
   port: 2053
-  uuid: 8e034402-8c46-486f-97fd-51d90b1e1fdd
-  network: raw
+  uuid: 3ec93249-1f46-4213-ba5f-411e6be6dd1f
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
   client-fingerprint: firefox
-  servername: www.microsoft.com
+  servername: images.apple.com
   reality-opts:
-    public-key: W43MrIotT8mjxafOuCParPf_eScQl4yBhHLo7eYhFVE
-    short-id: "f8296be629de3832"
+    public-key: t5X2fAT2lvHCuBXZLlWIWlgIRXgAbZnjL0Av75flVXg
+    short-id: "2e484dbe1fda1923"
 - name: '@aristapanel🇺🇸us #5'
   type: trojan
   server: 167.68.4.199
@@ -133,8 +135,8 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇫🇷fr #1'
-  - '@aristapanel🇺🇸us #2'
-  - '@aristapanel🇮🇷ir #3'
+  - '@aristapanel🇫🇮fi #2'
+  - '@aristapanel🇺🇸us #3'
   - '@aristapanel🇺🇸us #4'
   - '@aristapanel🇺🇸us #5'
 - name: 🎬 ARISTA STREAM

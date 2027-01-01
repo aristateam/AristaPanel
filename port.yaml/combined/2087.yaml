@@ -1,6 +1,6 @@
 # COMBINED - Port 2087
-# Updated: 2026-12-31 23:44:31
-# Count: 17
+# Updated: 2027-01-01 00:16:03
+# Count: 18
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,20 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
+- name: 'arista🇹🇷tr #1'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 834c5acf-3e9d-470b-87bd-b1f128a73476
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇺🇸us #2'
   type: vless
   server: fu.baiproxy.us.ci
   port: 2087
@@ -63,11 +76,11 @@ proxies:
     path: /?ed=2560
     headers:
       Host: fu.baiproxy.us.ci
-- name: 'arista🇹🇷tr #2'
+- name: 'arista🇹🇷tr #3'
   type: vless
   server: game.celvixo.ir
   port: 2087
-  uuid: c7885f43-ba1b-4059-0f7d-4ed829d6607a
+  uuid: be23bcea-3949-4ce7-2711-718d6a5b2ece
   network: ws
   tls: false
   udp: true
@@ -76,7 +89,7 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇹🇷tr #3'
+- name: 'arista🇹🇷tr #4'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -89,20 +102,6 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇳🇱nl #4'
-  type: vless
-  server: 91.84.112.199
-  port: 2087
-  uuid: 22d17908-8aa4-4d9f-9c06-658cbae52b28
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: maps.blog-forme.ru
-  reality-opts:
-    public-key: mbi4BZAuiq_L6pfhG2xxWmtosq0Z1Pzf18fvNSWKMxY
-    short-id: "3258252d44113e23"
 - name: 'arista🇫🇷fr #5'
   type: vless
   server: 213.199.57.127
@@ -117,24 +116,25 @@ proxies:
   reality-opts:
     public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
     short-id: "42"
-- name: 'arista🇹🇷tr #6'
+- name: 'arista🇳🇱nl #6'
   type: vless
-  server: game.celvixo.ir
+  server: 91.84.112.199
   port: 2087
-  uuid: 834c5acf-3e9d-470b-87bd-b1f128a73476
-  network: ws
-  tls: false
+  uuid: 22d17908-8aa4-4d9f-9c06-658cbae52b28
+  network: xhttp
+  tls: true
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
+  client-fingerprint: chrome
+  servername: maps.blog-forme.ru
+  reality-opts:
+    public-key: mbi4BZAuiq_L6pfhG2xxWmtosq0Z1Pzf18fvNSWKMxY
+    short-id: "3258252d44113e23"
 - name: 'arista🇹🇷tr #7'
   type: vless
   server: game.celvixo.ir
   port: 2087
-  uuid: be23bcea-3949-4ce7-2711-718d6a5b2ece
+  uuid: c7885f43-ba1b-4059-0f7d-4ed829d6607a
   network: ws
   tls: false
   udp: true
@@ -270,7 +270,18 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #17'
+- name: '@aristapanel🇸🇬sg #17'
+  type: trojan
+  server: 86.38.247.109
+  port: 2087
+  password: sshs8_6481354771
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: ul-singapore1.09vpn.com
+- name: '@aristapanel🇺🇸us #18'
   type: trojan
   server: waysi.waysi6688.workers.dev
   port: 2087
@@ -297,12 +308,12 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇹🇷tr #2'
+  - 'arista🇹🇷tr #1'
+  - 'arista🇺🇸us #2'
   - 'arista🇹🇷tr #3'
-  - 'arista🇳🇱nl #4'
+  - 'arista🇹🇷tr #4'
   - 'arista🇫🇷fr #5'
-  - 'arista🇹🇷tr #6'
+  - 'arista🇳🇱nl #6'
   - 'arista🇹🇷tr #7'
   - '@aristapanel🇩🇪de #8'
   - '@aristapanel🇮🇷ir #9'
@@ -313,7 +324,8 @@ proxy-groups:
   - '@aristapanel🇺🇸us #14'
   - '@aristapanel🇺🇸us #15'
   - '@aristapanel🇺🇸us #16'
-  - '@aristapanel🇺🇸us #17'
+  - '@aristapanel🇸🇬sg #17'
+  - '@aristapanel🇺🇸us #18'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
