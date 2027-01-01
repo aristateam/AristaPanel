@@ -435,6 +435,9 @@ jobs:
       - name: Combine Configs
         run: python Arista/combine.py
 
+      - name: Generate V2Ray Custom JSON configurations
+        run: python Arista/tom.py
+
       - name: Enrich server countries and preserve Arista tags
         run: python Arista/country_enrichment.py
         timeout-minutes: 60
