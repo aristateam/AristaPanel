@@ -1,6 +1,6 @@
 // GITHUB - Port 2083
-// Updated: 2027-01-01 18:43:30
-// Count: 69
+// Updated: 2027-01-01 19:18:01
+// Count: 70
 
 {
   "log": {
@@ -74,6 +74,28 @@
     {
       "type": "vless",
       "tag": "ARISTA #3",
+      "server": "62.238.72.25",
+      "server_port": 2083,
+      "uuid": "7acfbdc8-7065-475a-8320-955f39e0a3c4",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "static.164.192.31.2.clients.your-server.de",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #4",
       "server": "31.76.104.19",
       "server_port": 2083,
       "uuid": "c41d4411-a8d7-4ac4-83ed-4f0398f171ed",
@@ -92,30 +114,6 @@
         "path": "/vless-ws",
         "headers": {
           "Host": "31.76.104.19"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #4",
-      "server": "91.107.247.173",
-      "server_port": 2083,
-      "uuid": "c05d3961-78e2-4f9a-c80b-700b2d297d7d",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "sino.bestsellers1.site",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "91.107.247.173"
         }
       }
     },
@@ -1640,8 +1638,32 @@
       }
     },
     {
-      "type": "shadowsocks",
+      "type": "vless",
       "tag": "ARISTA #68",
+      "server": "91.107.247.173",
+      "server_port": 2083,
+      "uuid": "c05d3961-78e2-4f9a-c80b-700b2d297d7d",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "sino.bestsellers1.site",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "91.107.247.173"
+        }
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "ARISTA #69",
       "server": "189.24.64.89",
       "server_port": 2083,
       "method": "chacha20-ietf-poly1305",
@@ -1727,7 +1749,8 @@
         "ARISTA #65",
         "ARISTA #66",
         "ARISTA #67",
-        "ARISTA #68"
+        "ARISTA #68",
+        "ARISTA #69"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
