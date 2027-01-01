@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2027-01-01 09:11:15
-# Count: 3
+# Updated: 2027-01-01 09:43:30
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,29 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇷🇺ru #1'
+- name: 'arista🇫🇮fi #1'
+  type: vless
+  server: s.vnexjet.ir
+  port: 9443
+  uuid: VnexVpn
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
+- name: 'arista🇫🇮fi #2'
+  type: vless
+  server: 65.109.209.69
+  port: 9443
+  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
+- name: 'arista🇷🇺ru #3'
   type: vless
   server: 141.133.200.109
   port: 9443
@@ -63,28 +85,21 @@ proxies:
   reality-opts:
     public-key: LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4
     short-id: "e927cb88fe53a2a9"
-- name: 'arista🇫🇮fi #2'
+- name: 'arista🇬🇧gb #4'
   type: vless
-  server: 65.109.209.69
+  server: 194.150.166.228
   port: 9443
-  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
+  uuid: ff6d2dda-7b90-404e-9951-34b3124bfdfa
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
+  flow: xtls-rprx-vision
   client-fingerprint: chrome
-  servername: s.vnexjet.ir
-- name: 'arista🇫🇮fi #3'
-  type: vless
-  server: s.vnexjet.ir
-  port: 9443
-  uuid: VnexVpn
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
+  servername: storage.yandexcloud.net
+  reality-opts:
+    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
+    short-id: "ad20d2ba"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -94,9 +109,10 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇷🇺ru #1'
+  - 'arista🇫🇮fi #1'
   - 'arista🇫🇮fi #2'
-  - 'arista🇫🇮fi #3'
+  - 'arista🇷🇺ru #3'
+  - 'arista🇬🇧gb #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

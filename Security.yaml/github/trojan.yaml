@@ -1,6 +1,6 @@
 # GITHUB - TROJAN - ALL
-# Updated: 2027-01-01 09:11:36
-# Count: 86
+# Updated: 2027-01-01 09:44:03
+# Count: 87
 
 mixed-port: 7890
 allow-lan: false
@@ -48,22 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: '@aristapanel🇷🇺ru #1'
-  type: trojan
-  server: 138.16.240.74
-  port: 15443
-  password: ATz41fjxcH3PdCXLEfYtwLo7QcFK4jrm
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: new.yarhost.org
-  client-fingerprint: firefox
-  alpn:
-  - h2
-  - http/1.1
-- name: '@aristapanel🇺🇸us #2'
+- name: '@aristapanel🇺🇸us #1'
   type: trojan
   server: 216.167.38.175
   port: 443
@@ -76,7 +61,7 @@ proxies:
   servername: 216-167-38-175.sslip.io
   alpn:
   - http/1.1
-- name: '@aristapanel🇮🇹it #3'
+- name: '@aristapanel🇮🇹it #2'
   type: trojan
   server: 1d9764t.es14.kettlemoor.icu
   port: 443
@@ -88,6 +73,22 @@ proxies:
   tcp-fast-open: true
   servername: 1d9764t.es14.kettlemoor.icu
   client-fingerprint: firefox
+- name: '@aristapanel🇪🇸es #3'
+  type: trojan
+  server: 80.224.218.8
+  port: 9433
+  password: gAw2RYwZ4PN4B8LzYzqW80e2ubL8k-0R
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: nl3.182.axolab.org
+  client-fingerprint: firefox
+  ws-opts:
+    path: /chatbot
+    headers:
+      Host: nl3.182.axolab.org
 - name: '@aristapanel🇺🇸us #4'
   type: trojan
   server: proxy.csctvawtfagent.com
@@ -1410,7 +1411,18 @@ proxies:
     path: //assignment
     headers:
       Host: www.calmlunch.com
-- name: '@aristapanel🇺🇸us #86'
+- name: '@aristapanel🇲🇾my #86'
+  type: trojan
+  server: 47.250.84.25
+  port: 443
+  password: 5931134d1cde66bf83a54acdfebe7ab2
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 47.250.84.25
+- name: '@aristapanel🇺🇸us #87'
   type: trojan
   server: www.wto.org
   port: 8443
@@ -1434,9 +1446,9 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - '@aristapanel🇷🇺ru #1'
-  - '@aristapanel🇺🇸us #2'
-  - '@aristapanel🇮🇹it #3'
+  - '@aristapanel🇺🇸us #1'
+  - '@aristapanel🇮🇹it #2'
+  - '@aristapanel🇪🇸es #3'
   - '@aristapanel🇺🇸us #4'
   - '@aristapanel🇺🇸us #5'
   - '@aristapanel🇺🇸us #6'
@@ -1519,7 +1531,8 @@ proxy-groups:
   - '@aristapanel🇺🇸us #83'
   - '@aristapanel🇺🇸us #84'
   - '@aristapanel🇺🇸us #85'
-  - '@aristapanel🇺🇸us #86'
+  - '@aristapanel🇲🇾my #86'
+  - '@aristapanel🇺🇸us #87'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

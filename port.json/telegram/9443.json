@@ -1,6 +1,6 @@
 // TELEGRAM - Port 9443
-// Updated: 2027-01-01 09:11:40
-// Count: 2
+// Updated: 2027-01-01 09:44:08
+// Count: 3
 
 {
   "log": {
@@ -40,6 +40,23 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
+      "server": "65.109.209.69",
+      "server_port": 9443,
+      "uuid": "88e0912f-a80d-5781-b0a4-62bc8d664258",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "s.vnexjet.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
       "server": "141.133.200.109",
       "server_port": 9443,
       "uuid": "35b50be6-5a34-4128-88b5-bea0382f9a8e",
@@ -62,20 +79,26 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #2",
-      "server": "65.109.209.69",
+      "tag": "ARISTA #3",
+      "server": "194.150.166.228",
       "server_port": 9443,
-      "uuid": "88e0912f-a80d-5781-b0a4-62bc8d664258",
+      "uuid": "ff6d2dda-7b90-404e-9951-34b3124bfdfa",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "s.vnexjet.ir",
+        "server_name": "storage.yandexcloud.net",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
+          "short_id": "ad20d2ba"
         }
-      }
+      },
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "direct",
@@ -90,7 +113,8 @@
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
         "ARISTA #1",
-        "ARISTA #2"
+        "ARISTA #2",
+        "ARISTA #3"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

@@ -1,5 +1,5 @@
 // COMBINED - Port 2087
-// Updated: 2027-01-01 09:11:39
+// Updated: 2027-01-01 09:44:08
 // Count: 14
 
 {
@@ -38,8 +38,57 @@
   ],
   "outbounds": [
     {
-      "type": "vless",
+      "type": "vmess",
       "tag": "ARISTA #1",
+      "server": "tt.soralis.ir",
+      "server_port": 2087,
+      "uuid": "fe126718-7a00-4297-bbc2-019f0448e5b3",
+      "security": "auto",
+      "domain_resolver": "google"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "213.199.57.127",
+      "server_port": 2087,
+      "uuid": "0f82d566-1273-43c5-a73c-229997b3b4b0",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog.api.www.cloudflare.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc",
+          "short_id": "42"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "mo.xorfuno.ir",
+      "server_port": 2087,
+      "uuid": "0a9cb458-5085-41fe-83ce-ee4b44a9deaa",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "irsil6.wannexo.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #4",
       "server": "fu.baiproxy.us.ci",
       "server_port": 2087,
       "uuid": "55d9ec38-1b8a-454b-981a-6acfe8f56d8c",
@@ -63,125 +112,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #2",
-      "server": "mo.xorfuno.ir",
-      "server_port": 2087,
-      "uuid": "0a9cb458-5085-41fe-83ce-ee4b44a9deaa",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "irsil6.wannexo.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #3",
-      "server": "94.103.168.94",
-      "server_port": 2087,
-      "uuid": "92a188aa-2e86-4557-bd30-b2079a70f824",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "wdefrer.iddns.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #4",
-      "server": "213.199.57.127",
-      "server_port": 2087,
-      "uuid": "0f82d566-1273-43c5-a73c-229997b3b4b0",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "blog.api.www.cloudflare.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc",
-          "short_id": "42"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
       "tag": "ARISTA #5",
-      "server": "5.231.240.131",
-      "server_port": 2087,
-      "uuid": "11b8205b-0c7a-4d53-afcb-f2f06b8b9fdf",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "storage.yandex.ru",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4",
-          "short_id": "9f3c71a2b8d4e5f6"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #6",
-      "server": "s4.zynetrax.ir",
-      "server_port": 2087,
-      "uuid": "1d4f65c7-d37a-4299-4558-ffb4d9a40e84",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "s4.zynetrax.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #7",
-      "server": "s5.zynetrax.ir",
-      "server_port": 2087,
-      "uuid": "4f2351af-b628-4f99-6c4b-71000fd32388",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "s5.zynetrax.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #8",
       "server": "104.19.214.98",
       "server_port": 2087,
       "uuid": "77777777-8a3e-6666-b6d1-a9c5f0e8b3a2",
@@ -205,7 +136,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #9",
+      "tag": "ARISTA #6",
       "server": "172.64.52.230",
       "server_port": 2087,
       "uuid": "77777777-8a3e-6666-b6d1-a9c5f0e8b3a2",
@@ -219,7 +150,6 @@
           "fingerprint": "chrome"
         }
       },
-      "packet_encoding": "xudp",
       "transport": {
         "type": "ws",
         "path": "/",
@@ -230,7 +160,92 @@
     },
     {
       "type": "vless",
+      "tag": "ARISTA #7",
+      "server": "mfa.gov.ua",
+      "server_port": 2087,
+      "uuid": "77777777-8a3e-6666-b6d1-a9c5f0e8b3a2",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "fx3l5i2wdfxln0.fx6hsv0.ccwu.cc",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "fx3l5i2wdfxln0.fx6hsv0.ccwu.cc"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #8",
+      "server": "94.103.168.94",
+      "server_port": 2087,
+      "uuid": "92a188aa-2e86-4557-bd30-b2079a70f824",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "wdefrer.iddns.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #9",
+      "server": "5.231.240.131",
+      "server_port": 2087,
+      "uuid": "11b8205b-0c7a-4d53-afcb-f2f06b8b9fdf",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "storage.yandex.ru",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4",
+          "short_id": "9f3c71a2b8d4e5f6"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
       "tag": "ARISTA #10",
+      "server": "s5.zynetrax.ir",
+      "server_port": 2087,
+      "uuid": "4f2351af-b628-4f99-6c4b-71000fd32388",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "s5.zynetrax.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #11",
       "server": "8.6.112.6",
       "server_port": 2087,
       "uuid": "77777777-8a3e-6666-b6d1-a9c5f0e8b3a2",
@@ -254,7 +269,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #11",
+      "tag": "ARISTA #12",
       "server": "cf.9999669.xyz",
       "server_port": 2087,
       "uuid": "77777777-8a3e-6666-b6d1-a9c5f0e8b3a2",
@@ -278,7 +293,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #12",
+      "tag": "ARISTA #13",
       "server": "www.shopify.com",
       "server_port": 2087,
       "uuid": "77777777-8a3e-6666-b6d1-a9c5f0e8b3a2",
@@ -297,30 +312,6 @@
         "path": "/",
         "headers": {
           "Host": "fx3h2kf8xn.fx6hsv0.ccwu.cc"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #13",
-      "server": "mfa.gov.ua",
-      "server_port": 2087,
-      "uuid": "77777777-8a3e-6666-b6d1-a9c5f0e8b3a2",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "fx3l5i2wdfxln0.fx6hsv0.ccwu.cc",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "fx3l5i2wdfxln0.fx6hsv0.ccwu.cc"
         }
       }
     },
