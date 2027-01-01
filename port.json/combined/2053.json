@@ -1,6 +1,6 @@
 // COMBINED - Port 2053
-// Updated: 2027-01-01 10:45:29
-// Count: 9
+// Updated: 2027-01-01 11:14:56
+// Count: 10
 
 {
   "log": {
@@ -62,26 +62,25 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
-      "server": "104.26.12.37",
+      "server": "178.20.209.45",
       "server_port": 2053,
-      "uuid": "9f534ac4-3c58-4a16-8b74-13dff09a0cf1",
+      "uuid": "323d8ccc-66f3-4db0-b577-be0ff05ecbf0",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "d39333476.pages.dev",
+        "server_name": "www.microsoft.com",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "he1UeXaphhTG2POp1Enl1nrtpqmKVB4eNJHTeBIQXTE",
+          "short_id": "da"
         }
       },
-      "transport": {
-        "type": "ws",
-        "path": "/settings/blog",
-        "headers": {
-          "Host": "d39333476.pages.dev"
-        }
-      }
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "vless",
@@ -110,25 +109,26 @@
     {
       "type": "vless",
       "tag": "ARISTA #4",
-      "server": "178.20.209.45",
+      "server": "104.26.12.37",
       "server_port": 2053,
-      "uuid": "323d8ccc-66f3-4db0-b577-be0ff05ecbf0",
+      "uuid": "9f534ac4-3c58-4a16-8b74-13dff09a0cf1",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "www.microsoft.com",
+        "server_name": "d39333476.pages.dev",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "he1UeXaphhTG2POp1Enl1nrtpqmKVB4eNJHTeBIQXTE",
-          "short_id": "da"
         }
       },
-      "flow": "xtls-rprx-vision"
+      "transport": {
+        "type": "ws",
+        "path": "/settings/blog",
+        "headers": {
+          "Host": "d39333476.pages.dev"
+        }
+      }
     },
     {
       "type": "vless",
@@ -155,13 +155,13 @@
     {
       "type": "vless",
       "tag": "ARISTA #6",
-      "server": "80.244.7.53",
+      "server": "144.31.179.112",
       "server_port": 2053,
-      "uuid": "6a647720-e08c-4f7e-9b43-94517c4dff39",
+      "uuid": "3be8be9d-5afc-481b-966f-ab683914ce59",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "aparat.com",
+        "server_name": "www.samsung.com",
         "insecure": true,
         "utls": {
           "enabled": true,
@@ -169,14 +169,38 @@
         },
         "reality": {
           "enabled": true,
-          "public_key": "dyk2zK1Ic5EkuFhXUr7L0dgz7lsJ5H7vCzcBRH9tD04",
-          "short_id": "2455c70d3c407197"
+          "public_key": "f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y",
+          "short_id": "cc981b746a300649"
         }
-      }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #7",
+      "server": "16.106.48.199",
+      "server_port": 2053,
+      "uuid": "8ab86707-6dc1-43bc-8a90-39000f8ee7c0",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "aws.amazon.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "IUwuvwwZB62A-Due0C3vUEWXNmZD1oizU4LjWBA_rkI",
+          "short_id": "855e3367"
+        }
+      },
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "trojan",
-      "tag": "ARISTA #7",
+      "tag": "ARISTA #8",
       "server": "159.69.25.32",
       "server_port": 2053,
       "password": "790c6741-ea40-4af2-99e5-8eaf193d8acc",
@@ -191,7 +215,7 @@
     },
     {
       "type": "trojan",
-      "tag": "ARISTA #8",
+      "tag": "ARISTA #9",
       "server": "167.68.4.199",
       "server_port": 2053,
       "password": "Aimer",
@@ -206,7 +230,7 @@
     },
     {
       "type": "shadowsocks",
-      "tag": "ARISTA #9",
+      "tag": "ARISTA #10",
       "server": "216.167.19.72",
       "server_port": 2053,
       "method": "2022-blake3-aes-128-gcm",
@@ -233,7 +257,8 @@
         "ARISTA #6",
         "ARISTA #7",
         "ARISTA #8",
-        "ARISTA #9"
+        "ARISTA #9",
+        "ARISTA #10"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

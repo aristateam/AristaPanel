@@ -1,6 +1,6 @@
 // GITHUB - Port 2053
-// Updated: 2027-01-01 10:45:29
-// Count: 2
+// Updated: 2027-01-01 11:14:56
+// Count: 4
 
 {
   "log": {
@@ -60,8 +60,54 @@
       }
     },
     {
-      "type": "trojan",
+      "type": "vless",
       "tag": "ARISTA #2",
+      "server": "144.31.179.112",
+      "server_port": 2053,
+      "uuid": "3be8be9d-5afc-481b-966f-ab683914ce59",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.samsung.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y",
+          "short_id": "cc981b746a300649"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "16.106.48.199",
+      "server_port": 2053,
+      "uuid": "8ab86707-6dc1-43bc-8a90-39000f8ee7c0",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "aws.amazon.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "IUwuvwwZB62A-Due0C3vUEWXNmZD1oizU4LjWBA_rkI",
+          "short_id": "855e3367"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "trojan",
+      "tag": "ARISTA #4",
       "server": "167.68.4.199",
       "server_port": 2053,
       "password": "Aimer",
@@ -87,7 +133,9 @@
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
         "ARISTA #1",
-        "ARISTA #2"
+        "ARISTA #2",
+        "ARISTA #3",
+        "ARISTA #4"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
