@@ -51,7 +51,7 @@ jobs:
               "Arista/to_yaml.py",
               "Arista/combine.py",
               "Arista/Security.py",
-              "Arista/tom.py"
+              "Arista/custom.py"
           ]
 
           for filename in modules:
@@ -437,7 +437,7 @@ jobs:
         run: python Arista/combine.py
 
       - name: Generate V2Ray Custom JSON configurations
-        run: python Arista/tom.py
+        run: python Arista/custom.py
 
       - name: Validate V2Ray Custom JSON outputs
         run: |
