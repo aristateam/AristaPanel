@@ -67,7 +67,9 @@ def _valid_host(value):
         pass
     if value in ("localhost", "localhost.localdomain"):
         return True
-    labels = value.rstrip(".").split(".")
+    if value.endswith("."):
+        return False
+    labels = value.split(".")
     return len(labels) >= 2 and all(
         label and len(label) <= 63 and not label.startswith("-")
         and not label.endswith("-") and re.fullmatch(r"[A-Za-z0-9-]+", label)
@@ -244,6 +246,11 @@ def _base_config(outbounds):
             "network": "tcp,udp",
             "type": "field"
         })
+    else:
+        config["routing"]["rules"].append({
+            "outboundTag": "direct",
+            "type": "field"
+        })
     return config
 
 def _tls_settings(sni, fingerprint, alpn):
@@ -266,11 +273,12 @@ def _convert_vless(parsed, index, settings):
     server = cleanips[0] if cleanips else parsed["server"]
     if not _valid_host(server):
         return None
-    host_value = _priority(settings, params, "domain", "host", "domain") or ""
+    domain_value = _priority(settings, params, "domain", "domain") or params.get("host") or ""
+    host_value = _priority(settings, params, "domain", "host") or domain_value
     normalized_host = _host(host_value)
     if normalized_host and not _valid_host(normalized_host):
         return None
-    sni = _host(_priority(settings, params, "sni", "sni") or params.get("sni") or host_value or server)
+    sni = _host(_priority(settings, params, "sni", "sni") or host_value or server)
     if not sni or _valid_ip(sni) or not _valid_host(sni):
         sni = "cloudflare.com"
     fp = str(_priority(settings, params, "fingerprint", "fp", "fingerprint") or "chrome").lower()
@@ -426,8 +434,6 @@ def _convert_vmess(parsed, index, settings):
     if not port:
         return None
     user = data.get("id") or ""
-    if not UUID_RE.fullmatch(str(user)):
-        return None
     host_value = _priority(settings, data, "domain", "host") or data.get("host") or ""
     sni = _host(_priority(settings, data, "sni", "sni") or host_value or data.get("sni") or server)
     fp = _priority(settings, data, "fingerprint", "fp") or data.get("fp") or "chrome"
@@ -453,7 +459,11 @@ def _convert_vmess(parsed, index, settings):
             return None
         stream["wsSettings"] = {"path": path, "headers": {"Host": _host(host_value or sni or server)}}
     elif network == "h2":
-        stream["httpSettings"] = {"host": [_host(host_value or sni or server)], "path": _path(data.get("path") or "/")}
+        http_path = _path(data.get("path") or "/")
+        http_host = _host(host_value or sni or server)
+        if http_path is None or not http_host:
+            return None
+        stream["httpSettings"] = {"host": [http_host], "path": http_path}
     elif network == "grpc":
         stream["grpcSettings"] = {"serviceName": str(data.get("path") or "GunService").strip() or "GunService"}
     fragment = _fragment(settings)
