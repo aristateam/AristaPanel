@@ -1,6 +1,6 @@
 # TELEGRAM - TROJAN - ALL
-# Updated: 2027-01-01 11:14:48
-# Count: 12
+# Updated: 2027-01-01 11:46:11
+# Count: 13
 
 mixed-port: 7890
 allow-lan: false
@@ -48,19 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇸🇬sg #1'
-  type: trojan
-  server: 45.135.228.80
-  port: 443
-  password: UX82473651
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: faithful-lemming.otter826.click
-  client-fingerprint: chrome
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇺🇸us #1'
   type: trojan
   server: 188.114.96.3
   port: 443
@@ -80,7 +68,7 @@ proxies:
     path: /31641/mitivpn
     headers:
       Host: www.clouds.lifestyle
-- name: 'arista🇩🇪de #3'
+- name: 'arista🇩🇪de #2'
   type: trojan
   server: www.multiplydose.com
   port: 443
@@ -96,9 +84,9 @@ proxies:
     path: /assignment
     headers:
       Host: www.multiplydose.com
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #3'
   type: trojan
-  server: 104.18.32.47
+  server: 108.162.194.134
   port: 443
   password: humanity
   network: ws
@@ -106,11 +94,22 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.multiplydose.com
+  servername: www.pleadcourt.org
   ws-opts:
     path: /assignment
     headers:
-      Host: www.multiplydose.com
+      Host: www.pleadcourt.org
+- name: 'arista🇺🇸us #4'
+  type: trojan
+  server: 216.167.38.175
+  port: 443
+  password: dc59711e-f5c9-4c4f-a5e7-502a0c785561
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 216-167-38-175.sslip.io
 - name: 'arista🇭🇰hk #5'
   type: trojan
   server: 152.175.12.244
@@ -165,29 +164,7 @@ proxies:
     path: /
     headers:
       Host: jiangjc.pages.dev
-- name: 'arista🇭🇰hk #9'
-  type: trojan
-  server: 152.175.12.244
-  port: 55619
-  password: ec372a36-5e22-4901-84dc-a1b1f68bcb20
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.biliimg.com
-- name: 'arista🇭🇰hk #10'
-  type: trojan
-  server: 152.175.12.244
-  port: 55619
-  password: 4e9ba37c-f557-4f30-9603-7be27810b617
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.biliimg.com
-- name: 'arista🇺🇸us #11'
+- name: 'arista🇺🇸us #9'
   type: trojan
   server: 172.64.152.23
   port: 443
@@ -202,7 +179,22 @@ proxies:
     path: /assignment
     headers:
       Host: www.calmlunch.com
-- name: 'arista🇺🇦ua #12'
+- name: 'arista🇺🇸us #10'
+  type: trojan
+  server: 104.18.32.47
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.multiplydose.com
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.multiplydose.com
+- name: 'arista🇺🇦ua #11'
   type: trojan
   server: 13.143.171.36
   port: 8443
@@ -213,6 +205,29 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: be1.vpnjantit.com
+- name: 'arista🇸🇬sg #12'
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  password: UX82473651
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: faithful-lemming.otter826.click
+  client-fingerprint: chrome
+- name: 'arista🇭🇰hk #13'
+  type: trojan
+  server: 152.175.12.244
+  port: 55619
+  password: 4e9ba37c-f557-4f30-9603-7be27810b617
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.biliimg.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -222,18 +237,19 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇸🇬sg #1'
-  - 'arista🇺🇸us #2'
-  - 'arista🇩🇪de #3'
+  - 'arista🇺🇸us #1'
+  - 'arista🇩🇪de #2'
+  - 'arista🇺🇸us #3'
   - 'arista🇺🇸us #4'
   - 'arista🇭🇰hk #5'
   - 'arista🇭🇰hk #6'
   - 'arista🇩🇪de #7'
   - 'arista🇺🇸us #8'
-  - 'arista🇭🇰hk #9'
-  - 'arista🇭🇰hk #10'
-  - 'arista🇺🇸us #11'
-  - 'arista🇺🇦ua #12'
+  - 'arista🇺🇸us #9'
+  - 'arista🇺🇸us #10'
+  - 'arista🇺🇦ua #11'
+  - 'arista🇸🇬sg #12'
+  - 'arista🇭🇰hk #13'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
