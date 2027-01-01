@@ -50,7 +50,8 @@ jobs:
               "Arista/to_json.py",
               "Arista/to_yaml.py",
               "Arista/combine.py",
-              "Arista/Security.py"
+              "Arista/Security.py",
+              "Arista/tom.py"
           ]
 
           for filename in modules:
@@ -437,6 +438,27 @@ jobs:
 
       - name: Generate V2Ray Custom JSON configurations
         run: python Arista/tom.py
+
+      - name: Validate V2Ray Custom JSON outputs
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          sources = ("combined", "github", "telegram")
+          outputs = ("All", "vmess", "vless", "ss", "SsTrojan", "hysteria2")
+          checked = 0
+          for source in sources:
+              for name in outputs:
+                  path = Path("Custom.json") / source / f"{name}.json"
+                  if not path.is_file() or not path.stat().st_size:
+                      raise SystemExit(f"Missing or empty Custom JSON: {path}")
+                  data = json.loads(path.read_text(encoding="utf-8"))
+                  if not isinstance(data, dict) or not isinstance(data.get("outbounds"), list):
+                      raise SystemExit(f"Invalid V2Ray Custom structure: {path}")
+                  checked += 1
+          print(f"V2Ray Custom JSON validation passed: {checked} files.")
+          PY
 
       - name: Enrich server countries and preserve Arista tags
         run: python Arista/country_enrichment.py
