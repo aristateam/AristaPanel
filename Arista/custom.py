@@ -137,11 +137,21 @@ def _parse(link):
         data = _vmess_data(link)
         if not data:
             return None
+        network = str(data.get("net") or "tcp").strip().lower()
         return {
             "protocol": "vmess", "data": data,
             "server": str(data.get("add") or data.get("host") or ""),
             "port": str(data.get("port") or "443"), "user": str(data.get("id") or ""),
-            "fragment": str(data.get("ps") or "")
+            "fragment": str(data.get("ps") or ""),
+            "security": {"type": "tls" if str(data.get("tls") or "").lower() == "tls" else "none",
+                         "tls": str(data.get("tls") or "").lower() == "tls",
+                         "sni": str(data.get("sni") or ""),
+                         "fingerprint": str(data.get("fp") or ""),
+                         "alpn": str(data.get("alpn") or "")},
+            "transport": {"type": network, "host": str(data.get("host") or ""),
+                          "path": str(data.get("path") or ""),
+                          "serviceName": str(data.get("path") or "") if network == "grpc" else "",
+                          "mode": str(data.get("mode") or "")}
         }
     try:
         url = urlsplit(link)
@@ -150,47 +160,82 @@ def _parse(link):
         port = str(url.port or 443)
         user = unquote(url.username or "")
         fragment = unquote(url.fragment or "")
+        transport_type = str(params.get("type") or "tcp").lower()
+        transport = {
+            "type": transport_type,
+            "host": params.get("host") or "",
+            "path": unquote(params.get("path") or url.path or ""),
+            "serviceName": params.get("serviceName") or params.get("service-name") or "",
+            "headerType": params.get("headerType") or params.get("header-type") or "",
+            "mode": params.get("mode") or params.get("xhttp-mode") or ""
+        }
+        security_type = str(params.get("security") or "").lower()
+        tls_enabled = security_type == "tls"
+        reality_enabled = security_type == "reality"
+        security = {
+            "type": security_type or "none", "tls": tls_enabled or reality_enabled,
+            "reality": reality_enabled, "sni": params.get("sni") or "",
+            "fingerprint": params.get("fp") or params.get("fingerprint") or "",
+            "alpn": params.get("alpn") or "", "flow": params.get("flow") or "",
+            "publicKey": params.get("pbk") or params.get("public-key") or params.get("publicKey") or "",
+            "shortId": params.get("sid") or params.get("short-id") or params.get("shortId") or ""
+        }
         if scheme == "ss":
-            raw = link[5:].split("#", 1)[0].split("?", 1)[0]
+            raw = link[link.find("://") + 3:].split("#", 1)[0].split("?", 1)[0]
             method = password = ""
             target = ""
-            if "@" in raw:
-                encoded, target = raw.rsplit("@", 1)
-                decoded = _b64decode(unquote(encoded))
-                if decoded and ":" in decoded:
-                    method, password = decoded.split(":", 1)
-                elif ":" in unquote(encoded):
-                    method, password = unquote(encoded).split(":", 1)
-            else:
-                decoded = _b64decode(raw)
-                if "@" in decoded:
-                    credentials, target = decoded.rsplit("@", 1)
-                    if ":" in credentials:
-                        method, password = credentials.split(":", 1)
+            decoded_user = _b64decode(unquote(url.username or ""))
+            if decoded_user and "@" in decoded_user:
+                credentials, target = decoded_user.rsplit("@", 1)
+                if ":" in credentials:
+                    method, password = credentials.split(":", 1)
+            elif decoded_user and ":" in decoded_user:
+                method, password = decoded_user.split(":", 1)
+            if not method or not password:
+                if "@" in raw:
+                    encoded, target = raw.rsplit("@", 1)
+                    decoded = _b64decode(unquote(encoded))
+                    if decoded and ":" in decoded:
+                        method, password = decoded.split(":", 1)
+                    elif ":" in unquote(encoded):
+                        method, password = unquote(encoded).split(":", 1)
+                else:
+                    decoded = _b64decode(raw)
+                    if "@" in decoded:
+                        credentials, target = decoded.rsplit("@", 1)
+                        if ":" in credentials:
+                            method, password = credentials.split(":", 1)
             if target:
                 target_url = urlsplit("//" + target)
                 server = target_url.hostname or server
                 port = str(target_url.port or 443)
             if not method or not password:
-                username = unquote(url.username or "")
-                decoded = _b64decode(username)
+                decoded = _b64decode(unquote(url.username or ""))
                 if ":" in decoded:
                     method, password = decoded.split(":", 1)
             return {
                 "protocol": "ss", "server": server, "port": port,
                 "method": method, "password": password, "fragment": fragment,
-                "params": params
+                "params": params, "options": {"plugin": params.get("plugin", "")}
             }
         if scheme not in ("vless", "trojan", "hysteria2"):
             return None
+        if scheme == "hysteria2":
+            transport_type = "quic"
         return {
             "protocol": scheme, "server": server, "port": port,
             "user": user, "fragment": fragment, "params": params,
-            "path": unquote(url.path or "")
+            "path": unquote(url.path or ""), "security": security,
+            "transport": transport,
+            "options": {
+                "obfs": params.get("obfs") or "",
+                "obfsPassword": params.get("obfs-password") or "",
+                "pinSHA256": params.get("pinSHA256") or "",
+                "quic": params.get("quic") or ""
+            }
         }
     except Exception:
         return None
-
 
 def _base_config(outbounds):
     config = {
@@ -274,21 +319,24 @@ def _convert_vless(parsed, index, settings):
     if not _valid_host(server):
         return None
     domain_value = _priority(settings, params, "domain", "domain") or params.get("host") or ""
-    host_value = _priority(settings, params, "domain", "host") or domain_value
+    host_value = _priority(settings, params, "domain", "host") or domain_value or parsed.get("transport", {}).get("host") or ""
     normalized_host = _host(host_value)
     if normalized_host and not _valid_host(normalized_host):
         return None
-    sni = _host(_priority(settings, params, "sni", "sni") or host_value or server)
+    sni_value = _priority(settings, params, "sni", "sni") or parsed.get("security", {}).get("sni") or host_value or parsed["server"]
+    sni = _host(sni_value)
+    if not sni or _valid_ip(sni):
+        sni = _host(domain_value or host_value or parsed["server"] or "cloudflare.com")
     if not sni or _valid_ip(sni) or not _valid_host(sni):
         sni = "cloudflare.com"
-    fp = str(_priority(settings, params, "fingerprint", "fp", "fingerprint") or "chrome").lower()
+    fp = str(_priority(settings, params, "fingerprint", "fp", "fingerprint") or parsed.get("security", {}).get("fingerprint") or "chrome").lower()
     if fp not in {"chrome", "firefox", "edge", "safari", "360", "qq", "ios", "android"}:
         fp = "chrome"
-    network_raw = str(_priority(settings, params, "network", "type") or params.get("type") or "tcp").lower()
+    network_raw = str(_priority(settings, params, "network", "type") or parsed.get("transport", {}).get("type") or "tcp").lower()
     network = network_raw if network_raw in NETWORKS else "tcp"
-    tls_raw = str(_priority(settings, params, "tls", "security", "tls") or "").lower()
-    reality = params.get("security") == "reality" or tls_raw == "reality"
-    tls = reality or (tls_raw not in {"disabled", "false", "none", "off"} and (tls_raw in {"tls", "true", "on"} or params.get("security") == "tls"))
+    tls_raw = str(_priority(settings, params, "tls", "security", "tls") or params.get("security") or "").lower()
+    reality = bool(parsed.get("security", {}).get("reality")) or tls_raw == "reality"
+    tls = reality or (tls_raw not in {"disabled", "false", "none", "off"} and (tls_raw in {"tls", "true", "on"} or bool(parsed.get("security", {}).get("tls"))))
     if not tls:
         return None
     reality_network = {"tcp": "raw", "splithttp": "xhttp"}.get(network, network)
@@ -298,15 +346,16 @@ def _convert_vless(parsed, index, settings):
     if not port:
         return None
     name = parsed["fragment"] or "VLESS"
+    flow = parsed.get("security", {}).get("flow") or params.get("flow", "")
     outbound = {
         "protocol": "vless", "tag": f"{name} #{index + 1}",
-        "settings": {"vnext": [{"address": _host(server), "port": port, "users": [{"id": user.lower(), "encryption": "none", "flow": params.get("flow", ""), "level": 8}]}]}
+        "settings": {"vnext": [{"address": _host(server), "port": port, "users": [{"id": user.lower(), "encryption": "none", "flow": flow, "level": 8}]}]}
     }
     stream = {"network": reality_network if reality else network, "security": "reality" if reality else "tls"}
-    alpn = _priority(settings, params, "alpn", "alpn")
+    alpn = _priority(settings, params, "alpn", "alpn") or parsed.get("security", {}).get("alpn")
     if reality:
-        public_key = params.get("pbk") or params.get("public-key") or params.get("publicKey") or ""
-        short_id = params.get("sid") or params.get("short-id") or params.get("shortId") or ""
+        public_key = parsed.get("security", {}).get("publicKey") or params.get("pbk") or params.get("public-key") or params.get("publicKey") or ""
+        short_id = parsed.get("security", {}).get("shortId") or params.get("sid") or params.get("short-id") or params.get("shortId") or ""
         if not re.fullmatch(r"[A-Za-z0-9_-]{43}", public_key):
             return None
         try:
@@ -320,12 +369,13 @@ def _convert_vless(parsed, index, settings):
             "show": False, "publicKey": public_key, "shortId": short_id.lower(),
             "spiderX": "/", "serverName": sni, "fingerprint": fp
         }
-        if alpn:
+        if alpn and str(alpn).lower() != "none":
             stream["realitySettings"]["alpn"] = [x.strip() for x in str(alpn).split(",") if x.strip()]
     else:
         stream["tlsSettings"] = _tls_settings(sni, fp, alpn)
+    path_value = parsed.get("transport", {}).get("path") or params.get("path") or "/"
     if network == "ws":
-        path = _path(parsed.get("path") or params.get("path") or "/")
+        path = _path(path_value)
         if path is None:
             return None
         stream["wsSettings"] = {"path": path, "headers": {"Host": normalized_host or sni}}
@@ -340,18 +390,18 @@ def _convert_vless(parsed, index, settings):
             except ValueError:
                 return None
     elif network == "grpc":
-        service = params.get("serviceName") or params.get("service-name") or "GunService"
+        service = parsed.get("transport", {}).get("serviceName") or params.get("serviceName") or params.get("service-name") or "GunService"
         if not service.strip() or len(service) > 256:
             return None
         stream["grpcSettings"] = {"serviceName": service.strip()}
     elif reality and reality_network == "xhttp":
-        path = _path(parsed.get("path") or params.get("path") or "/")
+        path = _path(path_value)
         if path is None:
             return None
-        stream["xhttpSettings"] = {"path": path, "host": normalized_host or sni, "mode": params.get("mode") or params.get("xhttp-mode") or "auto"}
+        stream["xhttpSettings"] = {"path": path, "host": normalized_host or sni, "mode": parsed.get("transport", {}).get("mode") or params.get("mode") or params.get("xhttp-mode") or "auto"}
     elif network in {"http", "h2"}:
         http_host = _host(host_value or sni)
-        path = _path(parsed.get("path") or params.get("path") or "/")
+        path = _path(path_value)
         if not _valid_host(http_host) or path is None:
             return None
         stream["httpSettings"] = {"host": [http_host], "path": path}
@@ -360,7 +410,6 @@ def _convert_vless(parsed, index, settings):
         stream["fragment"] = fragment
     outbound["streamSettings"] = stream
     return outbound
-
 
 def _convert_ss(parsed, index, settings):
     method = str(parsed.get("method") or "").strip().lower()
@@ -395,22 +444,24 @@ def _convert_hysteria2(parsed, index, settings):
     port = _port(parsed["port"])
     if not port:
         return None
-    host_value = _priority(settings, params, "domain", "host", "domain") or ""
-    sni = _host(_priority(settings, params, "sni", "sni") or host_value or server)
-    fp = _priority(settings, params, "fingerprint", "fingerprint") or "chrome"
+    domain_value = _priority(settings, params, "domain", "domain") or ""
+    host_value = _priority(settings, params, "domain", "host") or domain_value
+    sni = _host(_priority(settings, params, "sni", "sni") or parsed.get("security", {}).get("sni") or host_value or domain_value or parsed["server"])
+    fp = _priority(settings, params, "fingerprint", "fingerprint") or parsed.get("security", {}).get("fingerprint") or "chrome"
     stream = {
         "network": "hysteria", "security": "tls",
         "tlsSettings": {"allowInsecure": False, "serverName": sni}
     }
-    if fp and fp != "none":
+    if fp and str(fp).lower() != "none":
         stream["tlsSettings"]["fingerprint"] = fp
-    alpn = _priority(settings, params, "alpn", "alpn")
-    if alpn and alpn != "none":
+    alpn = _priority(settings, params, "alpn", "alpn") or parsed.get("security", {}).get("alpn")
+    if alpn and str(alpn).lower() != "none":
         stream["tlsSettings"]["alpn"] = [x.strip() for x in str(alpn).split(",") if x.strip()]
+    options = parsed.get("options", {})
     hy = {"version": 2, "auth": parsed["user"]}
-    if params.get("obfs") and params.get("obfs-password"):
-        hy["obfs"] = params["obfs"]
-        hy["obfsPassword"] = params["obfs-password"]
+    if options.get("obfs") and options.get("obfsPassword"):
+        hy["obfs"] = options["obfs"]
+        hy["obfsPassword"] = options["obfsPassword"]
     if params.get("up") or params.get("down"):
         hy["up"] = params.get("up") or "100 Mbps"
         hy["down"] = params.get("down") or "100 Mbps"
@@ -419,7 +470,6 @@ def _convert_hysteria2(parsed, index, settings):
     stream["hysteriaSettings"] = hy
     name = parsed["fragment"] or "Hysteria2"
     return {"protocol": "hysteria", "tag": f"{name} #{index + 1}", "settings": {"version": 2, "address": server, "port": port}, "streamSettings": stream}
-
 
 def _convert_vmess(parsed, index, settings):
     data = parsed["data"]
@@ -433,21 +483,25 @@ def _convert_vmess(parsed, index, settings):
     port = _port(data.get("port"))
     if not port:
         return None
-    user = data.get("id") or ""
     host_value = _priority(settings, data, "domain", "host") or data.get("host") or ""
-    sni = _host(_priority(settings, data, "sni", "sni") or host_value or data.get("sni") or server)
+    sni_value = _priority(settings, data, "sni", "sni") or host_value or data.get("sni") or data.get("add") or ""
+    sni = _host(sni_value)
     fp = _priority(settings, data, "fingerprint", "fp") or data.get("fp") or "chrome"
     network_raw = str(_priority(settings, data, "network", "net") or data.get("net") or "tcp").lower()
     network = network_raw if network_raw in NETWORKS else "tcp"
     tls_raw = str(_priority(settings, data, "tls", "tls") or data.get("tls") or "").lower()
-    tls = tls_raw in {"tls", "true", "on"}
+    tls = tls_raw in {"tls", "true", "on"} or (tls_raw not in {"disabled", "false", "none", "off"} and str(data.get("tls") or "").lower() == "tls")
     scy = str(data.get("scy") or "auto").lower()
     if scy not in {"auto", "aes-128-gcm", "chacha20-poly1305", "none", "zero"}:
         scy = "auto"
     name = data.get("ps") or "VMess"
+    try:
+        alter_id = int(data.get("aid") or 0)
+    except (TypeError, ValueError):
+        alter_id = 0
     outbound = {
         "protocol": "vmess", "tag": f"{name} #{index + 1}",
-        "settings": {"vnext": [{"address": server, "port": port, "users": [{"id": user, "alterId": int(data.get("aid") or 0), "security": scy, "level": 8}]}]}
+        "settings": {"vnext": [{"address": server, "port": port, "users": [{"id": str(data.get("id") or ""), "alterId": alter_id, "security": scy, "level": 8}]}]}
     }
     stream = {"network": network}
     if tls:
@@ -459,11 +513,10 @@ def _convert_vmess(parsed, index, settings):
             return None
         stream["wsSettings"] = {"path": path, "headers": {"Host": _host(host_value or sni or server)}}
     elif network == "h2":
-        http_path = _path(data.get("path") or "/")
-        http_host = _host(host_value or sni or server)
-        if http_path is None or not http_host:
+        path = _path(data.get("path") or "/")
+        if path is None:
             return None
-        stream["httpSettings"] = {"host": [http_host], "path": http_path}
+        stream["httpSettings"] = {"host": [_host(host_value or sni or server)], "path": path}
     elif network == "grpc":
         stream["grpcSettings"] = {"serviceName": str(data.get("path") or "GunService").strip() or "GunService"}
     fragment = _fragment(settings)
@@ -471,7 +524,6 @@ def _convert_vmess(parsed, index, settings):
         stream["fragment"] = fragment
     outbound["streamSettings"] = stream
     return outbound
-
 
 def _convert_trojan(parsed, index, settings):
     params = parsed["params"]
@@ -484,10 +536,10 @@ def _convert_trojan(parsed, index, settings):
         return None
     domain = _priority(settings, params, "domain", "domain") or ""
     host_value = _priority(settings, params, "domain", "host") or domain
-    sni = _host(_priority(settings, params, "sni", "sni") or params.get("sni") or host_value or server)
-    fp = _priority(settings, params, "fingerprint", "fp") or "chrome"
-    alpn = _priority(settings, params, "alpn", "alpn")
-    network_raw = str(_priority(settings, params, "network", "type") or params.get("type") or "tcp").lower()
+    sni = _host(_priority(settings, params, "sni", "sni") or parsed.get("security", {}).get("sni") or host_value or domain or parsed["server"])
+    fp = _priority(settings, params, "fingerprint", "fp") or parsed.get("security", {}).get("fingerprint") or "chrome"
+    alpn = _priority(settings, params, "alpn", "alpn") or parsed.get("security", {}).get("alpn")
+    network_raw = str(_priority(settings, params, "network", "type") or parsed.get("transport", {}).get("type") or "tcp").lower()
     network = network_raw if network_raw in NETWORKS else "tcp"
     name = parsed["fragment"] or "Trojan"
     outbound = {
@@ -495,18 +547,19 @@ def _convert_trojan(parsed, index, settings):
         "settings": {"servers": [{"address": server, "port": port, "password": parsed["user"], "level": 8}]}
     }
     stream = {"network": network, "security": "tls", "tlsSettings": _tls_settings(sni, fp, alpn)}
+    path_value = parsed.get("transport", {}).get("path") or parsed.get("path") or "/"
     if network == "ws":
-        path = _path(parsed.get("path") or "/")
+        path = _path(path_value)
         if path is None:
             return None
         stream["wsSettings"] = {"path": path, "headers": {"Host": _host(host_value or sni or server)}}
     elif network == "grpc":
-        service = params.get("serviceName") or params.get("service-name") or "GunService"
+        service = parsed.get("transport", {}).get("serviceName") or params.get("serviceName") or params.get("service-name") or "GunService"
         if not service.strip() or len(service) > 256:
             return None
         stream["grpcSettings"] = {"serviceName": service.strip()}
     elif network in {"http", "h2"}:
-        path = _path(parsed.get("path") or "/")
+        path = _path(path_value)
         http_host = _host(host_value or sni or server)
         if path is None or not http_host:
             return None
@@ -516,7 +569,6 @@ def _convert_trojan(parsed, index, settings):
         stream["fragment"] = fragment
     outbound["streamSettings"] = stream
     return outbound
-
 
 def generateV2RayCustomConfig(configs, settings=None, lineage=None):
     settings = settings or {}
@@ -565,8 +617,10 @@ def generateV2RayCustomConfig(configs, settings=None, lineage=None):
         {"protocol": "freedom", "tag": "direct", "settings": {}},
         {"protocol": "freedom", "tag": "dns-out", "settings": {}}
     ])
-    return _base_config(outbounds)
-
+    config = _base_config(outbounds)
+    if not any(str(item.get("tag", "")).startswith("proxy-") for item in outbounds):
+        config["routing"]["rules"].append({"outboundTag": "direct", "type": "field"})
+    return config
 
 def read_source_configs(source, root="."):
     base = Path(root) / "configs.txt" / source
