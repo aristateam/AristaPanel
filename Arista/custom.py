@@ -219,7 +219,6 @@ def _base_config(outbounds):
             {"domain": ["domain:ir", "geosite:category-ir"], "outboundTag": "direct", "type": "field"},
             {"ip": ["geoip:ir"], "outboundTag": "direct", "type": "field"},
             {"inboundTag": ["domestic-dns"], "outboundTag": "direct", "type": "field"},
-            {"outboundTag": "direct", "type": "field"}
         ]}
     }
 
