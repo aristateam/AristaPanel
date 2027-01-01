@@ -484,9 +484,10 @@ def _convert_vmess(parsed, index, settings):
     if not port:
         return None
     host_value = _priority(settings, data, "domain", "host") or data.get("host") or ""
-    sni_value = _priority(settings, data, "sni", "sni") or host_value or data.get("sni") or data.get("add") or ""
+    sni_value = _priority(settings, {}, "sni") or host_value or data.get("sni") or data.get("add") or ""
     sni = _host(sni_value)
     fp = _priority(settings, data, "fingerprint", "fp") or data.get("fp") or "chrome"
+    alpn = _priority(settings, data, "alpn", "alpn") or data.get("alpn")
     network_raw = str(_priority(settings, data, "network", "net") or data.get("net") or "tcp").lower()
     network = network_raw if network_raw in NETWORKS else "tcp"
     tls_raw = str(_priority(settings, data, "tls", "tls") or data.get("tls") or "").lower()
@@ -506,7 +507,7 @@ def _convert_vmess(parsed, index, settings):
     stream = {"network": network}
     if tls:
         stream["security"] = "tls"
-        stream["tlsSettings"] = _tls_settings(sni, fp, data.get("alpn"))
+        stream["tlsSettings"] = _tls_settings(sni, fp, alpn)
     if network == "ws":
         path = _path(data.get("path") or "/")
         if path is None:
@@ -537,7 +538,7 @@ def _convert_trojan(parsed, index, settings):
     domain = _priority(settings, params, "domain", "domain") or ""
     host_value = _priority(settings, params, "domain", "host") or domain
     sni = _host(_priority(settings, params, "sni", "sni") or parsed.get("security", {}).get("sni") or host_value or domain or parsed["server"])
-    fp = _priority(settings, params, "fingerprint", "fp") or parsed.get("security", {}).get("fingerprint") or "chrome"
+    fp = _priority(settings, params, "fingerprint", "fp", "fingerprint") or parsed.get("security", {}).get("fingerprint") or "chrome"
     alpn = _priority(settings, params, "alpn", "alpn") or parsed.get("security", {}).get("alpn")
     network_raw = str(_priority(settings, params, "network", "type") or parsed.get("transport", {}).get("type") or "tcp").lower()
     network = network_raw if network_raw in NETWORKS else "tcp"
@@ -617,10 +618,7 @@ def generateV2RayCustomConfig(configs, settings=None, lineage=None):
         {"protocol": "freedom", "tag": "direct", "settings": {}},
         {"protocol": "freedom", "tag": "dns-out", "settings": {}}
     ])
-    config = _base_config(outbounds)
-    if not any(str(item.get("tag", "")).startswith("proxy-") for item in outbounds):
-        config["routing"]["rules"].append({"outboundTag": "direct", "type": "field"})
-    return config
+    return _base_config(outbounds)
 
 def read_source_configs(source, root="."):
     base = Path(root) / "configs.txt" / source
