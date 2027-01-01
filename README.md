@@ -245,6 +245,40 @@
 
 ---
 
+### ⚙️ **خروجی‌های V2Ray Custom (JSON)**
+
+خروجی‌های اختصاصی **V2Ray Custom** برای استفاده در کلاینت‌های سازگار با فرمت Xray ارائه می‌شوند. لینک‌ها بر اساس منبع و پروتکل تفکیک شده‌اند؛ گزینه **ALL** شامل تمام پروتکل‌های پشتیبانی‌شده در این خروجی است.
+
+<details>
+<summary>📡 <b>Telegram</b></summary>
+
+| پروتکل | لینک اشتراک |
+|:---|:---:|
+| **ALL** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/main/Custom.json/telegram/All.json) |
+| **VLESS** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/main/Custom.json/telegram/vless.json) |
+| **VMess** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/main/Custom.json/telegram/vmess.json) |
+| **Trojan** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/main/Custom.json/telegram/trojan.json) |
+| **Shadowsocks** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/main/Custom.json/telegram/ss.json) |
+| **Hysteria2** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/main/Custom.json/telegram/hysteria2.json) |
+
+</details>
+
+<details>
+<summary>🐙 <b>GitHub</b></summary>
+
+| پروتکل | لینک اشتراک |
+|:---|:---:|
+| **ALL** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/main/Custom.json/github/All.json) |
+| **VLESS** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/main/Custom.json/github/vless.json) |
+| **VMess** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/main/Custom.json/github/vmess.json) |
+| **Trojan** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/main/Custom.json/github/trojan.json) |
+| **Shadowsocks** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/main/Custom.json/github/ss.json) |
+| **Hysteria2** | [📥 دریافت](https://raw.githubusercontent.com/aristateam/AristaPanel/main/Custom.json/github/hysteria2.json) |
+
+</details>
+
+---
+
 ### 🧩 **SmartConfigMixer**
 
 <details>
