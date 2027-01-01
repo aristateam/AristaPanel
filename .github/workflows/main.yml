@@ -456,6 +456,33 @@ jobs:
                   data = json.loads(path.read_text(encoding="utf-8"))
                   if not isinstance(data, dict) or not isinstance(data.get("outbounds"), list):
                       raise SystemExit(f"Invalid V2Ray Custom structure: {path}")
+                  proxy_outbounds = [
+                      item for item in data["outbounds"]
+                      if isinstance(item, dict) and str(item.get("tag", "")).startswith("proxy-")
+                  ]
+                  if proxy_outbounds:
+                      observatory = data.get("observatory", {})
+                      if observatory.get("probeUrl") != "https://www.gstatic.com/generate_204":
+                          raise SystemExit(f"Missing V2Ray Custom node-test URL: {path}")
+                      if observatory.get("probeInterval") != "3m":
+                          raise SystemExit(f"Invalid V2Ray Custom node-test interval: {path}")
+                      if observatory.get("subjectSelector") != ["proxy-"]:
+                          raise SystemExit(f"Invalid V2Ray Custom observatory selector: {path}")
+                      balancers = data.get("routing", {}).get("balancers", [])
+                      if not any(
+                          isinstance(item, dict)
+                          and item.get("tag") == "proxy-round"
+                          and item.get("strategy", {}).get("type") == "leastPing"
+                          for item in balancers
+                      ):
+                          raise SystemExit(f"Missing V2Ray Custom leastPing balancer: {path}")
+                      if not any(
+                          isinstance(item, dict)
+                          and item.get("balancerTag") == "proxy-round"
+                          and item.get("network") == "tcp,udp"
+                          for item in data.get("routing", {}).get("rules", [])
+                      ):
+                          raise SystemExit(f"Missing V2Ray Custom balancer routing rule: {path}")
                   checked += 1
           print(f"V2Ray Custom JSON validation passed: {checked} files.")
           PY
