@@ -1,6 +1,6 @@
 # COMBINED - Port 2095
-# Updated: 2027-01-01 20:46:46
-# Count: 2
+# Updated: 2027-01-01 21:17:43
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,24 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: '@aristapanel🇺🇸us #1'
+- name: 'arista🇯🇵jp #1'
+  type: vmess
+  server: 129.225.213.140
+  port: 2095
+  uuid: e6812c30-39d1-486c-9f43-93a18141c120
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 129.225.213.140
+  ws-opts:
+    path: /e6812c30-39d1-486c-9f43-93a18141c120-vm
+    headers:
+      Host: www.bing.com
+- name: '@aristapanel🇺🇸us #2'
   type: vless
   server: 188.114.98.6
   port: 2095
@@ -57,7 +74,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: '@aristapanel🇺🇸us #2'
+- name: '@aristapanel🇺🇸us #3'
   type: vless
   server: 108.162.198.178
   port: 2095
@@ -79,8 +96,9 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - '@aristapanel🇺🇸us #1'
+  - 'arista🇯🇵jp #1'
   - '@aristapanel🇺🇸us #2'
+  - '@aristapanel🇺🇸us #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

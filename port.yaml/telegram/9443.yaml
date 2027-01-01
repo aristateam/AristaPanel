@@ -1,5 +1,5 @@
 # TELEGRAM - Port 9443
-# Updated: 2027-01-01 20:46:49
+# Updated: 2027-01-01 21:17:47
 # Count: 5
 
 mixed-port: 7890
@@ -48,37 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇷🇺ru #1'
-  type: vless
-  server: fsdfgdfgr3.whitenw.net
-  port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: edge
-  servername: smotrim.ru
-  reality-opts:
-    public-key: hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc
-    short-id: "a72e90b4"
-- name: 'arista🇷🇺ru #2'
-  type: vless
-  server: anycast-download.msemse.ru
-  port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: anycast-download.msemse.ru
-  reality-opts:
-    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
-    short-id: "089727d3"
-- name: 'arista🇫🇮fi #3'
+- name: 'arista🇫🇮fi #1'
   type: vless
   server: 65.109.209.69
   port: 9443
@@ -89,7 +59,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s.vnexjet.ir
-- name: 'arista🇬🇧gb #4'
+- name: 'arista🇬🇧gb #2'
   type: vless
   server: 194.150.166.228
   port: 9443
@@ -104,7 +74,22 @@ proxies:
   reality-opts:
     public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
     short-id: "ad20d2ba"
-- name: 'arista🇫🇮fi #5'
+- name: 'arista🇷🇺ru #3'
+  type: vless
+  server: anycast-download.msemse.ru
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: anycast-download.msemse.ru
+  reality-opts:
+    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
+    short-id: "089727d3"
+- name: 'arista🇫🇮fi #4'
   type: vless
   server: s.vnexjet.ir
   port: 9443
@@ -115,6 +100,21 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s.vnexjet.ir
+- name: 'arista🇷🇺ru #5'
+  type: vless
+  server: fsdfgdfgr3.whitenw.net
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: smotrim.ru
+  reality-opts:
+    public-key: hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc
+    short-id: "a72e90b4"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -124,11 +124,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇷🇺ru #1'
-  - 'arista🇷🇺ru #2'
-  - 'arista🇫🇮fi #3'
-  - 'arista🇬🇧gb #4'
-  - 'arista🇫🇮fi #5'
+  - 'arista🇫🇮fi #1'
+  - 'arista🇬🇧gb #2'
+  - 'arista🇷🇺ru #3'
+  - 'arista🇫🇮fi #4'
+  - 'arista🇷🇺ru #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
