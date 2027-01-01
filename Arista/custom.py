@@ -191,7 +191,7 @@ def _parse(link):
 
 
 def _base_config(outbounds):
-    return {
+    config = {
         "log": {"loglevel": "warning"},
         "version": {"min": "1.8.0"},
         "remarks": "Arista_Panel",
@@ -222,6 +222,29 @@ def _base_config(outbounds):
         ]}
     }
 
+
+    proxy_tags = [
+        outbound["tag"] for outbound in outbounds
+        if str(outbound.get("tag", "")).startswith("proxy-")
+    ]
+    if proxy_tags:
+        config["routing"]["balancers"] = [{
+            "selector": ["proxy-"],
+            "strategy": {"type": "leastPing"},
+            "tag": "proxy-round"
+        }]
+        config["observatory"] = {
+            "enableConcurrency": True,
+            "probeInterval": "3m",
+            "probeUrl": "https://www.gstatic.com/generate_204",
+            "subjectSelector": ["proxy-"]
+        }
+        config["routing"]["rules"].append({
+            "balancerTag": "proxy-round",
+            "network": "tcp,udp",
+            "type": "field"
+        })
+    return config
 
 def _tls_settings(sni, fingerprint, alpn):
     result = {"allowInsecure": False, "serverName": sni, "fingerprint": fingerprint}
