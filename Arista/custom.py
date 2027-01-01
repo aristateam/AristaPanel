@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 PROTOCOLS = ("vless", "vmess", "ss", "trojan", "hysteria2")
 SOURCES = ("combined", "github", "telegram")
-OUTPUTS = ("All", "vmess", "vless", "ss", "SsTrojan", "hysteria2")
+OUTPUTS = ("All", "vless", "vmess", "trojan", "ss", "hysteria2")
 UUID_RE = re.compile(r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
 NETWORKS = {"tcp", "ws", "grpc", "http", "h2", "httpupgrade", "splithttp", "xhttp"}
 SS_METHODS = {
@@ -578,8 +578,8 @@ def generate_custom_outputs(root="."):
             "All": all_configs,
             "vmess": [c for c in all_configs if _parse(c) and _parse(c)["protocol"] == "vmess"],
             "vless": [c for c in all_configs if _parse(c) and _parse(c)["protocol"] == "vless"],
+            "trojan": [c for c in all_configs if _parse(c) and _parse(c)["protocol"] == "trojan"],
             "ss": [c for c in all_configs if _parse(c) and _parse(c)["protocol"] == "ss"],
-            "SsTrojan": [c for c in all_configs if _parse(c) and _parse(c)["protocol"] in {"ss", "trojan"}],
             "hysteria2": [c for c in all_configs if _parse(c) and _parse(c)["protocol"] == "hysteria2"]
         }
         for name, configs in groups.items():
