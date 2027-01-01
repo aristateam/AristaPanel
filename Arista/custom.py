@@ -417,8 +417,6 @@ def _convert_ss(parsed, index, settings):
     if method not in SS_METHODS or not password:
         return None
     cleanips = [item.strip() for item in str(settings.get("cleanip") or "").split(",") if item.strip()]
-    if any(not _valid_ip(item) for item in cleanips):
-        return None
     server = cleanips[0] if cleanips else parsed["server"]
     port = _port(parsed["port"])
     if not server or not port:
