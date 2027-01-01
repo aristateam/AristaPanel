@@ -17,9 +17,6 @@
 <a href="https://t.me/aristapanel">
 <img src="https://img.shields.io/badge/Telegram-229ED9?style=for-the-badge&logo=telegram&logoColor=white">
 </a>
-<a href="https://arista-panel.arista-panel.workers.dev/">
-<img src="https://img.shields.io/badge/Web%20Panel-F38020?style=for-the-badge&logo=cloudflare&logoColor=white">
-</a>
 <a href="https://youtube.com/@aristaproject-m3o?si">
 <img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white">
 </a>
