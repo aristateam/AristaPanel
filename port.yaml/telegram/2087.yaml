@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2027-01-01 16:14:59
-# Count: 7
+# Updated: 2027-01-01 16:46:43
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -52,19 +52,6 @@ proxies:
   type: vmess
   server: tt.soralis.ir
   port: 2087
-  uuid: 2b310b84-64c5-4a59-ba5a-41e2855f4fd7
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: tt.soralis.ir
-- name: 'arista🇮🇷ir #2'
-  type: vmess
-  server: tt.soralis.ir
-  port: 2087
   uuid: fe126718-7a00-4297-bbc2-019f0448e5b3
   alterId: 0
   cipher: auto
@@ -74,20 +61,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: tt.soralis.ir
-- name: 'arista🇹🇷tr #3'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: be23bcea-3949-4ce7-2711-718d6a5b2ece
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #2'
   type: vless
   server: fu.baiproxy.us.ci
   port: 2087
@@ -102,11 +76,11 @@ proxies:
     path: /?ed=2560
     headers:
       Host: fu.baiproxy.us.ci
-- name: 'arista🇹🇷tr #5'
+- name: 'arista🇹🇷tr #3'
   type: vless
   server: game.celvixo.ir
   port: 2087
-  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
+  uuid: be23bcea-3949-4ce7-2711-718d6a5b2ece
   network: ws
   tls: false
   udp: true
@@ -115,24 +89,35 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇹🇷tr #6'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 63270594-b98a-4e48-2f86-a68d869aaefd
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'arista🇹🇷tr #7'
+- name: 'arista🇹🇷tr #4'
   type: vless
   server: game.celvixo.ir
   port: 2087
   uuid: d4a59601-fc78-4690-df2d-3243a23607b4
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇮🇷ir #5'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: f5616c20-1239-44f2-548d-11c2626f73e5
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'arista🇹🇷tr #6'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
   network: ws
   tls: false
   udp: true
@@ -151,12 +136,11 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇮🇷ir #1'
-  - 'arista🇮🇷ir #2'
+  - 'arista🇺🇸us #2'
   - 'arista🇹🇷tr #3'
-  - 'arista🇺🇸us #4'
-  - 'arista🇹🇷tr #5'
+  - 'arista🇹🇷tr #4'
+  - 'arista🇮🇷ir #5'
   - 'arista🇹🇷tr #6'
-  - 'arista🇹🇷tr #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

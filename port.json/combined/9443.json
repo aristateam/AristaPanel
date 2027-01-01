@@ -1,6 +1,6 @@
 // COMBINED - Port 9443
-// Updated: 2027-01-01 16:15:19
-// Count: 5
+// Updated: 2027-01-01 16:47:09
+// Count: 6
 
 {
   "log": {
@@ -40,23 +40,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "65.109.209.69",
-      "server_port": 9443,
-      "uuid": "88e0912f-a80d-5781-b0a4-62bc8d664258",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "s.vnexjet.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #2",
       "server": "194.150.166.228",
       "server_port": 9443,
       "uuid": "ff6d2dda-7b90-404e-9951-34b3124bfdfa",
@@ -76,6 +59,23 @@
         }
       },
       "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "65.109.209.69",
+      "server_port": 9443,
+      "uuid": "88e0912f-a80d-5781-b0a4-62bc8d664258",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "s.vnexjet.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
     },
     {
       "type": "vless",
@@ -124,6 +124,15 @@
       "flow": "xtls-rprx-vision"
     },
     {
+      "type": "shadowsocks",
+      "tag": "ARISTA #5",
+      "server": "45.77.170.234",
+      "server_port": 9443,
+      "method": "2022-blake3-aes-128-gcm",
+      "password": "OzBviDR7xPkOMv24xwouYQ==:vnkLoKGWxu6RHEPSCrAaxw==",
+      "domain_resolver": "google"
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -138,7 +147,8 @@
         "ARISTA #1",
         "ARISTA #2",
         "ARISTA #3",
-        "ARISTA #4"
+        "ARISTA #4",
+        "ARISTA #5"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

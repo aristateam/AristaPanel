@@ -1,6 +1,6 @@
 # TELEGRAM - HYSTERIA2 - ALL
-# Updated: 2027-01-01 16:14:58
-# Count: 4
+# Updated: 2027-01-01 16:46:42
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -48,17 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇩🇪de #1'
-  type: hysteria2
-  server: 5.175.249.174
-  port: 35000
-  password: b4bd0613-ff7c-4f2f-954d-185915e6ddad
-  sni: api.kermanshahi.org
-  skip-cert-verify: true
-  fast-open: true
-  obfs: salamander
-  obfs-password: '@JavidnamanIran-Javid-SHAH-KingRezaPahlavi'
-- name: 'arista🇳🇱nl #2'
+- name: 'arista🇳🇱nl #1'
   type: hysteria2
   server: 147.45.149.88
   port: 8443
@@ -68,7 +58,7 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: SalamanderNL2026
-- name: 'arista🇩🇪de #3'
+- name: 'arista🇩🇪de #2'
   type: hysteria2
   server: 195.128.101.253
   port: 2443
@@ -76,7 +66,7 @@ proxies:
   sni: ka2.freeguard.org
   skip-cert-verify: true
   fast-open: true
-- name: 'arista🇳🇱nl #4'
+- name: 'arista🇳🇱nl #3'
   type: hysteria2
   server: jdvyeet.figlimigli.ink
   port: 43862
@@ -86,6 +76,26 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: 2G_dbhIQSi7Od8_dQT3t9Ev-d9VSo8Uw
+- name: 'arista🇩🇪de #4'
+  type: hysteria2
+  server: 31.76.27.151
+  port: 48295
+  password: 5wnfo81jw35128k0
+  sni: 31.76.27.151
+  skip-cert-verify: true
+  fast-open: true
+  obfs: salamander
+  obfs-password: 141bykif4148rtll
+- name: 'arista🇩🇪de #5'
+  type: hysteria2
+  server: 5.175.249.174
+  port: 35000
+  password: b4bd0613-ff7c-4f2f-954d-185915e6ddad
+  sni: api.kermanshahi.org
+  skip-cert-verify: true
+  fast-open: true
+  obfs: salamander
+  obfs-password: '@JavidnamanIran-Javid-SHAH-KingRezaPahlavi'
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -95,10 +105,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇩🇪de #1'
-  - 'arista🇳🇱nl #2'
-  - 'arista🇩🇪de #3'
-  - 'arista🇳🇱nl #4'
+  - 'arista🇳🇱nl #1'
+  - 'arista🇩🇪de #2'
+  - 'arista🇳🇱nl #3'
+  - 'arista🇩🇪de #4'
+  - 'arista🇩🇪de #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
