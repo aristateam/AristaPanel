@@ -1,6 +1,6 @@
 // COMBINED - Port 9443
-// Updated: 2027-01-01 17:39:25
-// Count: 3
+// Updated: 2027-01-01 18:16:21
+// Count: 5
 
 {
   "log": {
@@ -40,23 +40,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "65.109.209.69",
-      "server_port": 9443,
-      "uuid": "88e0912f-a80d-5781-b0a4-62bc8d664258",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "s.vnexjet.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #2",
       "server": "194.150.166.228",
       "server_port": 9443,
       "uuid": "ff6d2dda-7b90-404e-9951-34b3124bfdfa",
@@ -79,7 +62,7 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #3",
+      "tag": "ARISTA #2",
       "server": "anycast-download.msemse.ru",
       "server_port": 9443,
       "uuid": "06285b43-b428-4512-9e49-715154406d4a",
@@ -101,6 +84,32 @@
       "flow": "xtls-rprx-vision"
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "65.109.209.69",
+      "server_port": 9443,
+      "uuid": "88e0912f-a80d-5781-b0a4-62bc8d664258",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "s.vnexjet.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "ARISTA #4",
+      "server": "45.77.170.234",
+      "server_port": 9443,
+      "method": "2022-blake3-aes-128-gcm",
+      "password": "OzBviDR7xPkOMv24xwouYQ==:vnkLoKGWxu6RHEPSCrAaxw==",
+      "domain_resolver": "google"
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -114,7 +123,8 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3"
+        "ARISTA #3",
+        "ARISTA #4"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
