@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2027-01-01 19:17:27
-# Count: 10
+# Updated: 2027-01-01 19:48:40
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -50,31 +50,16 @@ rules:
 proxies:
 - name: 'arista🇫🇮fi #1'
   type: vless
-  server: 65.109.209.69
+  server: s.vnexjet.ir
   port: 9443
-  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
+  uuid: VnexVpn
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s.vnexjet.ir
-- name: 'arista🇬🇧gb #2'
-  type: vless
-  server: 194.150.166.228
-  port: 9443
-  uuid: ff6d2dda-7b90-404e-9951-34b3124bfdfa
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: storage.yandexcloud.net
-  reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: "ad20d2ba"
-- name: 'arista🇷🇺ru #3'
+- name: 'arista🇷🇺ru #2'
   type: vless
   server: fsdfgdfgr3.whitenw.net
   port: 9443
@@ -89,6 +74,17 @@ proxies:
   reality-opts:
     public-key: hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc
     short-id: "a72e90b4"
+- name: 'arista🇫🇮fi #3'
+  type: vless
+  server: 65.109.209.69
+  port: 9443
+  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
 - name: 'arista🇷🇺ru #4'
   type: vless
   server: anycast-download.msemse.ru
@@ -104,28 +100,32 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
-- name: 'arista🇫🇮fi #5'
+- name: 'arista🇬🇧gb #5'
   type: vless
-  server: s.vnexjet.ir
+  server: 194.150.166.228
   port: 9443
-  uuid: VnexVpn
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
-- name: '@aristapanel🇷🇺ru #6'
-  type: vless
-  server: 185.86.145.52
-  port: 9443
-  uuid: c9fc8236-ab91-43c6-b110-5b356c4b8873
+  uuid: ff6d2dda-7b90-404e-9951-34b3124bfdfa
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
   client-fingerprint: chrome
+  servername: storage.yandexcloud.net
+  reality-opts:
+    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
+    short-id: "ad20d2ba"
+- name: '@aristapanel🇷🇺ru #6'
+  type: vless
+  server: 185.86.145.52
+  port: 9443
+  uuid: 196aa94e-7aed-4487-990d-7763e45956b2
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
   servername: passport.yandex.ru
   reality-opts:
     public-key: FF-mo43uZArQd7CodD1as9_KmFz64duQasfvwA2MxDo
@@ -145,37 +145,7 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
-- name: '@aristapanel🇷🇺ru #8'
-  type: vless
-  server: 185.86.145.52
-  port: 9443
-  uuid: 196aa94e-7aed-4487-990d-7763e45956b2
-  network: raw
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: passport.yandex.ru
-  reality-opts:
-    public-key: FF-mo43uZArQd7CodD1as9_KmFz64duQasfvwA2MxDo
-    short-id: "a5a6ea28124062b5"
-- name: '@aristapanel🇷🇺ru #9'
-  type: vless
-  server: cdn5865.whitenw.net
-  port: 9443
-  uuid: 196aa94e-7aed-4487-990d-7763e45956b2
-  network: raw
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: passport.yandex.ru
-  reality-opts:
-    public-key: FF-mo43uZArQd7CodD1as9_KmFz64duQasfvwA2MxDo
-    short-id: "a5a6ea28124062b5"
-- name: '@aristapanel🇸🇬sg #16'
+- name: '@aristapanel🇸🇬sg #14'
   type: ss
   server: 45.77.170.234
   port: 9443
@@ -193,15 +163,13 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇫🇮fi #1'
-  - 'arista🇬🇧gb #2'
-  - 'arista🇷🇺ru #3'
+  - 'arista🇷🇺ru #2'
+  - 'arista🇫🇮fi #3'
   - 'arista🇷🇺ru #4'
-  - 'arista🇫🇮fi #5'
+  - 'arista🇬🇧gb #5'
   - '@aristapanel🇷🇺ru #6'
   - '@aristapanel🇷🇺ru #7'
-  - '@aristapanel🇷🇺ru #8'
-  - '@aristapanel🇷🇺ru #9'
-  - '@aristapanel🇸🇬sg #16'
+  - '@aristapanel🇸🇬sg #14'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
