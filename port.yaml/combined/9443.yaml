@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2027-01-01 05:19:51
-# Count: 8
+# Updated: 2027-01-01 05:46:19
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -50,9 +50,9 @@ rules:
 proxies:
 - name: 'arista🇫🇮fi #1'
   type: vless
-  server: s.vnexjet.ir
+  server: 65.109.209.69
   port: 9443
-  uuid: VnexVpn
+  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
   network: tcp
   tls: true
   udp: true
@@ -76,21 +76,21 @@ proxies:
     short-id: "e927cb88fe53a2a9"
 - name: 'arista🇫🇮fi #3'
   type: vless
-  server: 65.109.209.69
+  server: s.vnexjet.ir
   port: 9443
-  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
+  uuid: VnexVpn
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s.vnexjet.ir
-- name: 'arista🇬🇧gb #4'
+- name: '@aristapanel🇬🇧gb #4'
   type: vless
   server: 168.113.142.114
   port: 9443
   uuid: 1c0cb392-9cd1-4532-8b11-4e51ea1a11b1
-  network: tcp
+  network: raw
   tls: true
   udp: true
   skip-cert-verify: true
@@ -114,21 +114,7 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
-- name: '@aristapanel🇬🇧gb #6'
-  type: vless
-  server: 168.113.142.114
-  port: 9443
-  uuid: 1c0cb392-9cd1-4532-8b11-4e51ea1a11b1
-  network: raw
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: avoro104.maxleshax.icu
-  reality-opts:
-    public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
-- name: '@aristapanel🇷🇺ru #7'
+- name: '@aristapanel🇷🇺ru #6'
   type: vless
   server: 141.133.200.109
   port: 9443
@@ -143,7 +129,7 @@ proxies:
   reality-opts:
     public-key: LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4
     short-id: "e927cb88fe53a2a9"
-- name: '@aristapanel🇷🇺ru #8'
+- name: '@aristapanel🇷🇺ru #7'
   type: vless
   server: 185.86.147.85
   port: 9443
@@ -170,11 +156,10 @@ proxy-groups:
   - 'arista🇫🇮fi #1'
   - 'arista🇷🇺ru #2'
   - 'arista🇫🇮fi #3'
-  - 'arista🇬🇧gb #4'
+  - '@aristapanel🇬🇧gb #4'
   - '@aristapanel🇷🇺ru #5'
-  - '@aristapanel🇬🇧gb #6'
+  - '@aristapanel🇷🇺ru #6'
   - '@aristapanel🇷🇺ru #7'
-  - '@aristapanel🇷🇺ru #8'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

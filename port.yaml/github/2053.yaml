@@ -1,6 +1,6 @@
 # GITHUB - Port 2053
-# Updated: 2027-01-01 05:20:00
-# Count: 6
+# Updated: 2027-01-01 05:46:29
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -64,51 +64,7 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: '@aristapanel🇮🇷ir #2'
-  type: vless
-  server: p2tun4.greewebservices.ir
-  port: 2053
-  uuid: 0211ad5d-22f3-479c-915c-a3df8141a4e4
-  network: raw
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: www.aparat.com
-  reality-opts:
-    public-key: ZlyoIAVvDFN8KARLfQv1-OHD2ivwIwNcZbcqY5Qz2Fo
-    short-id: "fac9ca37589c58de"
-- name: '@aristapanel🇷🇺ru #3'
-  type: vless
-  server: 159.194.222.7
-  port: 2053
-  uuid: 5133cbdf-a79a-43f9-a5dd-d9524aac0a54
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: qq
-  servername: eesti.langio.online
-  reality-opts:
-    public-key: vVwMig69G1V__VsAAy_l8bG92SVA7YpvkQXOSBfWAhA
-    short-id: "9766c77e011a49ab"
-- name: '@aristapanel🇺🇸us #4'
-  type: vless
-  server: sg-edge-01.pages.dev
-  port: 2053
-  uuid: 0d816ecc-f404-4717-84ff-2fc551012c09
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sg-edge-01.pages.dev
-  ws-opts:
-    path: /?ed=2048
-    headers:
-      Host: sg-edge-01.pages.dev
-- name: '@aristapanel🇭🇰hk #5'
+- name: '@aristapanel🇭🇰hk #2'
   type: vless
   server: 16.106.48.199
   port: 2053
@@ -123,7 +79,22 @@ proxies:
   reality-opts:
     public-key: IUwuvwwZB62A-Due0C3vUEWXNmZD1oizU4LjWBA_rkI
     short-id: "855e3367"
-- name: '@aristapanel🇺🇸us #6'
+- name: '@aristapanel🇺🇸us #3'
+  type: vless
+  server: sg-edge-01.pages.dev
+  port: 2053
+  uuid: 0d816ecc-f404-4717-84ff-2fc551012c09
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sg-edge-01.pages.dev
+  ws-opts:
+    path: /?ed=2048
+    headers:
+      Host: sg-edge-01.pages.dev
+- name: '@aristapanel🇺🇸us #4'
   type: trojan
   server: 167.68.4.199
   port: 2053
@@ -148,11 +119,9 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇫🇷fr #1'
-  - '@aristapanel🇮🇷ir #2'
-  - '@aristapanel🇷🇺ru #3'
+  - '@aristapanel🇭🇰hk #2'
+  - '@aristapanel🇺🇸us #3'
   - '@aristapanel🇺🇸us #4'
-  - '@aristapanel🇭🇰hk #5'
-  - '@aristapanel🇺🇸us #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
