@@ -1,5 +1,5 @@
 # TELEGRAM - Port 8880
-# Updated: 2027-01-01 02:12:02
+# Updated: 2027-01-01 02:59:28
 # Count: 2
 
 mixed-port: 7890
@@ -48,21 +48,21 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
-  type: vless
-  server: 104.21.7.147
-  port: 8880
-  uuid: b54fbd00-dc57-46d0-8bc0-d5546b977012
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇩🇪de #2'
+- name: 'arista🇩🇪de #1'
   type: vless
   server: swe4.mlbaz.ir
   port: 8880
   uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
   network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'arista🇺🇸us #2'
+  type: vless
+  server: 104.21.7.147
+  port: 8880
+  uuid: b54fbd00-dc57-46d0-8bc0-d5546b977012
+  network: httpupgrade
   tls: false
   udp: true
   skip-cert-verify: true
@@ -75,8 +75,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇩🇪de #2'
+  - 'arista🇩🇪de #1'
+  - 'arista🇺🇸us #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

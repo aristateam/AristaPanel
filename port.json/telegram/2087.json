@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2087
-// Updated: 2027-01-01 02:12:27
-// Count: 3
+// Updated: 2027-01-01 02:59:51
+// Count: 4
 
 {
   "log": {
@@ -40,6 +40,29 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
+      "server": "213.199.57.127",
+      "server_port": 2087,
+      "uuid": "0f82d566-1273-43c5-a73c-229997b3b4b0",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "blog.api.www.cloudflare.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc",
+          "short_id": "42"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
       "server": "fu.baiproxy.us.ci",
       "server_port": 2087,
       "uuid": "55d9ec38-1b8a-454b-981a-6acfe8f56d8c",
@@ -63,30 +86,24 @@
     },
     {
       "type": "vless",
-      "tag": "ARISTA #2",
-      "server": "213.199.57.127",
+      "tag": "ARISTA #3",
+      "server": "a5.hemvixa.ir",
       "server_port": 2087,
-      "uuid": "0f82d566-1273-43c5-a73c-229997b3b4b0",
+      "uuid": "2dcae1d2-e8d3-40e5-1d08-111ea8f87b85",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "blog.api.www.cloudflare.com",
+        "server_name": "a5.hemvixa.ir",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc",
-          "short_id": "42"
         }
-      },
-      "flow": "xtls-rprx-vision"
+      }
     },
     {
       "type": "vless",
-      "tag": "ARISTA #3",
+      "tag": "ARISTA #4",
       "server": "91.84.112.199",
       "server_port": 2087,
       "uuid": "22d17908-8aa4-4d9f-9c06-658cbae52b28",
@@ -120,7 +137,8 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3"
+        "ARISTA #3",
+        "ARISTA #4"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

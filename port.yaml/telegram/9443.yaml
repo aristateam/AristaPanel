@@ -1,5 +1,5 @@
 # TELEGRAM - Port 9443
-# Updated: 2027-01-01 02:12:02
+# Updated: 2027-01-01 02:59:28
 # Count: 4
 
 mixed-port: 7890
@@ -65,6 +65,17 @@ proxies:
     short-id: "e927cb88fe53a2a9"
 - name: 'arista🇫🇮fi #2'
   type: vless
+  server: s.vnexjet.ir
+  port: 9443
+  uuid: VnexVpn
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
+- name: 'arista🇫🇮fi #3'
+  type: vless
   server: 65.109.209.69
   port: 9443
   uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
@@ -74,7 +85,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s.vnexjet.ir
-- name: 'arista🇬🇧gb #3'
+- name: 'arista🇬🇧gb #4'
   type: vless
   server: 168.113.142.114
   port: 9443
@@ -88,17 +99,6 @@ proxies:
   servername: avoro104.maxleshax.icu
   reality-opts:
     public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
-- name: 'arista🇫🇮fi #4'
-  type: vless
-  server: s.vnexjet.ir
-  port: 9443
-  uuid: VnexVpn
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -110,8 +110,8 @@ proxy-groups:
   proxies: &id001
   - 'arista🇷🇺ru #1'
   - 'arista🇫🇮fi #2'
-  - 'arista🇬🇧gb #3'
-  - 'arista🇫🇮fi #4'
+  - 'arista🇫🇮fi #3'
+  - 'arista🇬🇧gb #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
