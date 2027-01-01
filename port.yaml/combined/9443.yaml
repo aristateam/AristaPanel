@@ -1,5 +1,5 @@
 # COMBINED - Port 9443
-# Updated: 2027-01-01 21:17:43
+# Updated: 2027-01-01 21:50:14
 # Count: 8
 
 mixed-port: 7890
@@ -48,33 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇫🇮fi #1'
-  type: vless
-  server: 65.109.209.69
-  port: 9443
-  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
-- name: 'arista🇬🇧gb #2'
-  type: vless
-  server: 194.150.166.228
-  port: 9443
-  uuid: ff6d2dda-7b90-404e-9951-34b3124bfdfa
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: storage.yandexcloud.net
-  reality-opts:
-    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
-    short-id: "ad20d2ba"
-- name: 'arista🇷🇺ru #3'
+- name: 'arista🇷🇺ru #1'
   type: vless
   server: anycast-download.msemse.ru
   port: 9443
@@ -89,6 +63,26 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
+- name: 'arista🇮🇷ir #2'
+  type: vless
+  server: conf.awextr.ir
+  port: 9443
+  uuid: 66e95136-138e-91cc-9f78-166f0155625f
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'arista🇫🇮fi #3'
+  type: vless
+  server: 65.109.209.69
+  port: 9443
+  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
 - name: 'arista🇫🇮fi #4'
   type: vless
   server: s.vnexjet.ir
@@ -115,21 +109,21 @@ proxies:
   reality-opts:
     public-key: hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc
     short-id: "a72e90b4"
-- name: '@aristapanel🇷🇺ru #6'
+- name: 'arista🇬🇧gb #6'
   type: vless
-  server: 185.86.145.52
+  server: 194.150.166.228
   port: 9443
-  uuid: 196aa94e-7aed-4487-990d-7763e45956b2
+  uuid: ff6d2dda-7b90-404e-9951-34b3124bfdfa
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: passport.yandex.ru
+  client-fingerprint: chrome
+  servername: storage.yandexcloud.net
   reality-opts:
-    public-key: FF-mo43uZArQd7CodD1as9_KmFz64duQasfvwA2MxDo
-    short-id: "a5a6ea28124062b5"
+    public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
+    short-id: "ad20d2ba"
 - name: '@aristapanel🇷🇺ru #7'
   type: vless
   server: anycast-download.msemse.ru
@@ -162,12 +156,12 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇫🇮fi #1'
-  - 'arista🇬🇧gb #2'
-  - 'arista🇷🇺ru #3'
+  - 'arista🇷🇺ru #1'
+  - 'arista🇮🇷ir #2'
+  - 'arista🇫🇮fi #3'
   - 'arista🇫🇮fi #4'
   - 'arista🇷🇺ru #5'
-  - '@aristapanel🇷🇺ru #6'
+  - 'arista🇬🇧gb #6'
   - '@aristapanel🇷🇺ru #7'
   - '@aristapanel🇸🇬sg #14'
 - name: 🎬 ARISTA STREAM
