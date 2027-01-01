@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2083
-# Updated: 2027-01-01 19:48:43
-# Count: 26
+# Updated: 2027-01-01 20:13:37
+# Count: 27
 
 mixed-port: 7890
 allow-lan: false
@@ -48,16 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇩🇪de #1'
-  type: vless
-  server: sop.fars-remen.ir
-  port: 2083
-  uuid: dc8dcc6a-f3ff-4dca-9909-581eff8c1b16
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇺🇸us #1'
   type: vless
   server: 172.67.247.113
   port: 2083
@@ -72,24 +63,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
     headers:
       Host: site.check-looks.space
-- name: 'arista🇺🇸us #3'
-  type: vless
-  server: 172.67.187.188
-  port: 2083
-  uuid: 73e61d86-b9ae-4691-8769-3e7676bc42ba
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: edge
-  servername: de.mhrnet.com
-  ws-opts:
-    path: /speedtest
-    headers:
-      Host: de.mhrnet.com
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #2'
   type: vless
   server: openai.com
   port: 2083
@@ -104,7 +78,50 @@ proxies:
     path: /ghortangooleh
     headers:
       Host: mizan.testupload.ir
-- name: 'arista🇺🇸us #5'
+- name: 'arista🇮🇷ir #3'
+  type: vless
+  server: fi.ultimatesvc.net
+  port: 2083
+  uuid: d94fec81-4f2c-409f-99a2-e06f5f54a10a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: fi.ultimatesvc.net
+  ws-opts:
+    path: /
+- name: 'arista🇺🇸us #4'
+  type: vless
+  server: 188.114.97.6
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇮🇷ir #5'
+  type: vless
+  server: usa.gameonlinedota.ir
+  port: 2083
+  uuid: 39984718-7b43-45bf-a976-cac6a9a1b05a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: play.google.com
+  reality-opts:
+    public-key: WwcL7jIjoJpS2KwWZT8ZOnlpBI1_86shdDv_g1h5WXw
+    short-id: "872115a5c32d928d"
+- name: 'arista🇺🇸us #6'
   type: vless
   server: 188.114.97.6
   port: 2083
@@ -117,21 +134,6 @@ proxies:
   servername: site.check-looks.space
   ws-opts:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #6'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG?ed=2560
     headers:
       Host: site.check-looks.space
 - name: 'arista🇺🇸us #7'
@@ -146,10 +148,25 @@ proxies:
   client-fingerprint: qq
   servername: site.check-looks.space
   ws-opts:
-    path: /
+    path: /?TELEGRAM--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG--canfingV2rayNG?ed=2560
     headers:
       Host: site.check-looks.space
 - name: 'arista🇺🇸us #8'
+  type: vless
+  server: 188.114.99.137
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: qq
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇺🇸us #9'
   type: vless
   server: 188.114.97.6
   port: 2083
@@ -162,21 +179,6 @@ proxies:
   servername: site.check-looks.space
   ws-opts:
     path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #9'
-  type: vless
-  server: 188.114.99.137
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
 - name: 'arista🇺🇸us #10'
@@ -191,7 +193,7 @@ proxies:
   client-fingerprint: qq
   servername: site.check-looks.space
   ws-opts:
-    path: /
+    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
 - name: 'arista🇺🇸us #11'
@@ -206,7 +208,7 @@ proxies:
   client-fingerprint: qq
   servername: site.check-looks.space
   ws-opts:
-    path: /?TELEGRAM---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR
+    path: /
     headers:
       Host: site.check-looks.space
 - name: 'arista🇺🇸us #12'
@@ -221,22 +223,22 @@ proxies:
   client-fingerprint: qq
   servername: site.check-looks.space
   ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
+    path: /?TELEGRAM---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR---Npv_iR
     headers:
       Host: site.check-looks.space
 - name: 'arista🇺🇸us #13'
   type: vless
-  server: 188.114.97.6
+  server: 188.114.99.137
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
+  client-fingerprint: qq
   servername: site.check-looks.space
   ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: site.check-looks.space
 - name: 'arista🇺🇸us #14'
@@ -251,7 +253,7 @@ proxies:
   client-fingerprint: chrome
   servername: site.check-looks.space
   ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
+    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
 - name: 'arista🇺🇸us #15'
@@ -287,6 +289,47 @@ proxies:
     path: /
 - name: 'arista🇩🇪de #17'
   type: vless
+  server: sop.fars-remen.ir
+  port: 2083
+  uuid: dc8dcc6a-f3ff-4dca-9909-581eff8c1b16
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'arista🇺🇸us #18'
+  type: vless
+  server: 172.67.187.188
+  port: 2083
+  uuid: 73e61d86-b9ae-4691-8769-3e7676bc42ba
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: edge
+  servername: de.mhrnet.com
+  ws-opts:
+    path: /speedtest
+    headers:
+      Host: de.mhrnet.com
+- name: 'arista🇮🇷ir #19'
+  type: vless
+  server: usa.gameonlinedota.ir
+  port: 2083
+  uuid: c9caf9b8-46f6-4fb6-8b1b-97258a9f0c25
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: play.google.com
+  reality-opts:
+    public-key: WwcL7jIjoJpS2KwWZT8ZOnlpBI1_86shdDv_g1h5WXw
+    short-id: "872115a5c32d928d"
+- name: 'arista🇩🇪de #20'
+  type: vless
   server: 194.156.26.13
   port: 2083
   uuid: telegram-chaNNEL-probabblynot
@@ -302,7 +345,7 @@ proxies:
     path: /@probabblynot
     headers:
       Host: ovhgermany.fazelextremeisreal.com
-- name: 'arista🇩🇪de #18'
+- name: 'arista🇩🇪de #21'
   type: vless
   server: 155.212.240.131
   port: 2083
@@ -319,7 +362,7 @@ proxies:
     path: /@probabblynot
     headers:
       Host: ovhgermany.fazelextremeisreal.com
-- name: 'arista🇬🇧gb #19'
+- name: 'arista🇬🇧gb #22'
   type: vless
   server: 192.144.19.35
   port: 2083
@@ -336,7 +379,7 @@ proxies:
     path: /@probabblynot
     headers:
       Host: ovhgermany.fazelextremeisreal.com
-- name: 'arista🇩🇪de #20'
+- name: 'arista🇩🇪de #23'
   type: vless
   server: 155.212.240.34
   port: 2083
@@ -353,7 +396,7 @@ proxies:
     path: /@probabblynot
     headers:
       Host: ovhgermany.fazelextremeisreal.com
-- name: 'arista🇱🇻lv #21'
+- name: 'arista🇱🇻lv #24'
   type: vless
   server: 31.76.104.19
   port: 2083
@@ -366,7 +409,7 @@ proxies:
   servername: onecloudstream.com
   ws-opts:
     path: /vless-ws
-- name: 'arista🇬🇧gb #22'
+- name: 'arista🇬🇧gb #25'
   type: vless
   server: 141.0.187.228
   port: 2083
@@ -379,7 +422,7 @@ proxies:
   servername: speedtestmark.com
   ws-opts:
     path: /vless-ws
-- name: 'arista🇩🇪de #23'
+- name: 'arista🇩🇪de #26'
   type: vless
   server: 140.225.208.50
   port: 2083
@@ -394,37 +437,7 @@ proxies:
   servername: speedtestmark.com
   ws-opts:
     path: /vless-ws
-- name: 'arista🇺🇸us #24'
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇮🇷ir #25'
-  type: vless
-  server: usa.gameonlinedota.ir
-  port: 2083
-  uuid: c9caf9b8-46f6-4fb6-8b1b-97258a9f0c25
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: play.google.com
-  reality-opts:
-    public-key: WwcL7jIjoJpS2KwWZT8ZOnlpBI1_86shdDv_g1h5WXw
-    short-id: "872115a5c32d928d"
-- name: 'arista🇬🇧gb #26'
+- name: 'arista🇬🇧gb #27'
   type: vless
   server: 192.144.19.51
   port: 2083
@@ -450,11 +463,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇩🇪de #1'
+  - 'arista🇺🇸us #1'
   - 'arista🇺🇸us #2'
-  - 'arista🇺🇸us #3'
+  - 'arista🇮🇷ir #3'
   - 'arista🇺🇸us #4'
-  - 'arista🇺🇸us #5'
+  - 'arista🇮🇷ir #5'
   - 'arista🇺🇸us #6'
   - 'arista🇺🇸us #7'
   - 'arista🇺🇸us #8'
@@ -467,15 +480,16 @@ proxy-groups:
   - 'arista🇺🇸us #15'
   - 'arista🇮🇷ir #16'
   - 'arista🇩🇪de #17'
-  - 'arista🇩🇪de #18'
-  - 'arista🇬🇧gb #19'
+  - 'arista🇺🇸us #18'
+  - 'arista🇮🇷ir #19'
   - 'arista🇩🇪de #20'
-  - 'arista🇱🇻lv #21'
+  - 'arista🇩🇪de #21'
   - 'arista🇬🇧gb #22'
   - 'arista🇩🇪de #23'
-  - 'arista🇺🇸us #24'
-  - 'arista🇮🇷ir #25'
-  - 'arista🇬🇧gb #26'
+  - 'arista🇱🇻lv #24'
+  - 'arista🇬🇧gb #25'
+  - 'arista🇩🇪de #26'
+  - 'arista🇬🇧gb #27'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
