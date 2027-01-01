@@ -1,5 +1,5 @@
 // GITHUB - Port 2083
-// Updated: 2027-01-01 23:18:53
+// Updated: 2027-01-01 23:46:06
 // Count: 67
 
 {
@@ -98,24 +98,26 @@
     {
       "type": "vless",
       "tag": "ARISTA #4",
-      "server": "62.238.72.25",
+      "server": "31.76.104.19",
       "server_port": 2083,
-      "uuid": "7acfbdc8-7065-475a-8320-955f39e0a3c4",
+      "uuid": "c41d4411-a8d7-4ac4-83ed-4f0398f171ed",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "static.164.192.31.2.clients.your-server.de",
+        "server_name": "onecloudstream.com",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "firefox"
-        },
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
+        }
       },
-      "flow": "xtls-rprx-vision"
+      "transport": {
+        "type": "ws",
+        "path": "/vless-ws",
+        "headers": {
+          "Host": "31.76.104.19"
+        }
+      }
     },
     {
       "type": "vless",

@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2087
-// Updated: 2027-01-01 23:18:52
-// Count: 6
+// Updated: 2027-01-01 23:46:06
+// Count: 2
 
 {
   "log": {
@@ -38,60 +38,35 @@
   ],
   "outbounds": [
     {
-      "type": "vmess",
+      "type": "vless",
       "tag": "ARISTA #1",
-      "server": "tt.soralis.ir",
+      "server": "snapp.ir",
       "server_port": 2087,
-      "uuid": "fe126718-7a00-4297-bbc2-019f0448e5b3",
-      "security": "auto",
-      "domain_resolver": "google"
+      "uuid": "4c66df42-6c41-4c20-ad3e-d793d2ca80c2",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "ir.velianers.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/assets",
+        "headers": {
+          "Host": "ir.velianers.ir"
+        }
+      }
     },
     {
       "type": "vless",
       "tag": "ARISTA #2",
-      "server": "wdefrer.iddns.ir",
-      "server_port": 2087,
-      "uuid": "92a188aa-2e86-4557-bd30-b2079a70f824",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "wdefrer.iddns.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #3",
-      "server": "a1.beqvian.ir",
-      "server_port": 2087,
-      "uuid": "c4e9faaa-08c5-4c23-ad96-973c94cd3da9",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "a1.beqvian.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "alpn": [
-          "h2",
-          "http/1.1",
-          "h3"
-        ]
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #4",
       "server": "fu.baiproxy.us.ci",
       "server_port": 2087,
       "uuid": "55d9ec38-1b8a-454b-981a-6acfe8f56d8c",
@@ -114,45 +89,6 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "ARISTA #5",
-      "server": "a6.lemvuno.ir",
-      "server_port": 2087,
-      "uuid": "8d3677d7-610d-4da9-8270-ac73b68980de",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "a6.lemvuno.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "alpn": [
-          "h2",
-          "http/1.1",
-          "h3"
-        ]
-      }
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #6",
-      "server": "a7.memqexa.ir",
-      "server_port": 2087,
-      "uuid": "2a2c5e6c-6e17-44c0-7263-5504e6919cf6",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "a7.memqexa.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
       "type": "direct",
       "tag": "direct"
     },
@@ -165,11 +101,7 @@
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
         "ARISTA #1",
-        "ARISTA #2",
-        "ARISTA #3",
-        "ARISTA #4",
-        "ARISTA #5",
-        "ARISTA #6"
+        "ARISTA #2"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

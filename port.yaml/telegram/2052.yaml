@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2052
-# Updated: 2027-01-01 23:18:12
-# Count: 5
+# Updated: 2027-01-01 23:45:40
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -48,20 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇮🇷ir #1'
-  type: vmess
-  server: tt.soralis.ir
-  port: 2052
-  uuid: fe126718-7a00-4297-bbc2-019f0448e5b3
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: tt.soralis.ir
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇺🇸us #1'
   type: vless
   server: cdn-ams.edgeptr.org
   port: 2052
@@ -72,7 +59,7 @@ proxies:
   skip-cert-verify: true
   ws-opts:
     path: /
-- name: 'arista🇺🇸us #3'
+- name: 'arista🇺🇸us #2'
   type: vless
   server: cdn-waw.edgeptr.org
   port: 2052
@@ -83,7 +70,7 @@ proxies:
   skip-cert-verify: true
   ws-opts:
     path: /
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #3'
   type: vless
   server: cdn-waw.edgeptr.org
   port: 2052
@@ -94,7 +81,7 @@ proxies:
   skip-cert-verify: true
   ws-opts:
     path: /
-- name: 'arista🇺🇸us #5'
+- name: 'arista🇺🇸us #4'
   type: vless
   server: 172.64.150.43
   port: 2052
@@ -116,11 +103,10 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇮🇷ir #1'
+  - 'arista🇺🇸us #1'
   - 'arista🇺🇸us #2'
   - 'arista🇺🇸us #3'
   - 'arista🇺🇸us #4'
-  - 'arista🇺🇸us #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

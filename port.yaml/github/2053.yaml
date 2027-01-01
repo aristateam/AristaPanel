@@ -1,5 +1,5 @@
 # GITHUB - Port 2053
-# Updated: 2027-01-01 23:18:18
+# Updated: 2027-01-01 23:45:44
 # Count: 5
 
 mixed-port: 7890
@@ -64,20 +64,39 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: '@aristapanel🇫🇮fi #2'
+- name: '@aristapanel🇩🇪de #2'
   type: vless
-  server: 65.108.110.208
+  server: 5.75.197.4
   port: 2053
-  uuid: adb7d51a-d23f-4ba4-8cd0-a080fc18ae47
-  network: xhttp
+  uuid: a57d28f4-108a-4aa3-9051-12486986aae8
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   alpn:
-  - h2
+  - http/1.1
   client-fingerprint: firefox
-  servername: 65.108.110.208
-- name: '@aristapanel🇭🇰hk #3'
+  servername: arvancloud.ir.xn--djro27apvcpub0z0c72ao8tz0ap1qyn2b.com
+  ws-opts:
+    path: /live/2d6897b870
+    headers:
+      Host: arvancloud.ir.xn--djro27apvcpub0z0c72ao8tz0ap1qyn2b.com
+- name: '@aristapanel🇳🇱nl #3'
+  type: vless
+  server: 144.31.172.189
+  port: 2053
+  uuid: 7f63117a-68e3-4b99-b027-b22d8dc06324
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: max.ru
+  reality-opts:
+    public-key: hT_ZPTzdPkeJtPJydFDiU8eJzoZR1whDs58lfm5o2Ak
+    short-id: "ee4da0fb730a7652"
+- name: '@aristapanel🇭🇰hk #4'
   type: vless
   server: 16.106.48.199
   port: 2053
@@ -92,22 +111,6 @@ proxies:
   reality-opts:
     public-key: IUwuvwwZB62A-Due0C3vUEWXNmZD1oizU4LjWBA_rkI
     short-id: "855e3367"
-- name: '@aristapanel🇫🇮fi #4'
-  type: vless
-  server: 2.26.52.146
-  port: 2053
-  uuid: 6cc640c4-6c30-47a0-92bb-e9b8251d188e
-  network: grpc
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: www.asus.com
-  grpc-opts:
-    grpc-service-name: grpc
-  reality-opts:
-    public-key: tPQRefXOJunsTsqgywAqflGivA-7fjxLEXHCY37UgSI
-    short-id: "a1b2c3d4e5f6a7b8"
 - name: '@aristapanel🇺🇸us #5'
   type: trojan
   server: 167.68.4.199
@@ -133,9 +136,9 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇫🇷fr #1'
-  - '@aristapanel🇫🇮fi #2'
-  - '@aristapanel🇭🇰hk #3'
-  - '@aristapanel🇫🇮fi #4'
+  - '@aristapanel🇩🇪de #2'
+  - '@aristapanel🇳🇱nl #3'
+  - '@aristapanel🇭🇰hk #4'
   - '@aristapanel🇺🇸us #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
