@@ -1,6 +1,6 @@
 # COMBINED - Port 9443
-# Updated: 2027-01-01 10:20:40
-# Count: 6
+# Updated: 2027-01-01 10:45:08
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,18 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇬🇧gb #1'
+- name: 'arista🇫🇮fi #1'
+  type: vless
+  server: 65.109.209.69
+  port: 9443
+  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
+- name: 'arista🇬🇧gb #2'
   type: vless
   server: 194.150.166.228
   port: 9443
@@ -63,29 +74,7 @@ proxies:
   reality-opts:
     public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
     short-id: "ad20d2ba"
-- name: 'arista🇫🇮fi #2'
-  type: vless
-  server: 65.109.209.69
-  port: 9443
-  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
-- name: 'arista🇫🇮fi #3'
-  type: vless
-  server: s.vnexjet.ir
-  port: 9443
-  uuid: VnexVpn
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
-- name: '@aristapanel🇷🇺ru #4'
+- name: '@aristapanel🇷🇺ru #3'
   type: vless
   server: anycast-download.msemse.ru
   port: 9443
@@ -100,7 +89,7 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
-- name: '@aristapanel🇷🇺ru #5'
+- name: '@aristapanel🇷🇺ru #4'
   type: vless
   server: 141.133.200.109
   port: 9443
@@ -115,7 +104,7 @@ proxies:
   reality-opts:
     public-key: LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4
     short-id: "e927cb88fe53a2a9"
-- name: '@aristapanel🇬🇧gb #6'
+- name: '@aristapanel🇬🇧gb #5'
   type: vless
   server: 168.113.142.114
   port: 9443
@@ -138,12 +127,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇬🇧gb #1'
-  - 'arista🇫🇮fi #2'
-  - 'arista🇫🇮fi #3'
+  - 'arista🇫🇮fi #1'
+  - 'arista🇬🇧gb #2'
+  - '@aristapanel🇷🇺ru #3'
   - '@aristapanel🇷🇺ru #4'
-  - '@aristapanel🇷🇺ru #5'
-  - '@aristapanel🇬🇧gb #6'
+  - '@aristapanel🇬🇧gb #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
