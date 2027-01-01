@@ -1,5 +1,5 @@
 # TELEGRAM - Port 9443
-# Updated: 2027-01-01 16:46:43
+# Updated: 2027-01-01 17:39:02
 # Count: 5
 
 mixed-port: 7890
@@ -48,7 +48,27 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇬🇧gb #1'
+- name: 'arista🇫🇮fi #1'
+  type: vless
+  server: 65.109.209.69
+  port: 9443
+  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
+- name: 'arista🇮🇷ir #2'
+  type: vless
+  server: conf.awextr.ir
+  port: 9443
+  uuid: 66e95136-138e-91cc-9f78-166f0155625f
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'arista🇬🇧gb #3'
   type: vless
   server: 194.150.166.228
   port: 9443
@@ -63,18 +83,7 @@ proxies:
   reality-opts:
     public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
     short-id: "ad20d2ba"
-- name: 'arista🇫🇮fi #2'
-  type: vless
-  server: 65.109.209.69
-  port: 9443
-  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
-- name: 'arista🇷🇺ru #3'
+- name: 'arista🇷🇺ru #4'
   type: vless
   server: anycast-download.msemse.ru
   port: 9443
@@ -89,15 +98,6 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
-- name: 'arista🇮🇷ir #4'
-  type: vless
-  server: conf.awextr.ir
-  port: 9443
-  uuid: 66e95136-138e-91cc-9f78-166f0155625f
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
 - name: 'arista🇫🇮fi #5'
   type: vless
   server: s.vnexjet.ir
@@ -118,10 +118,10 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇬🇧gb #1'
-  - 'arista🇫🇮fi #2'
-  - 'arista🇷🇺ru #3'
-  - 'arista🇮🇷ir #4'
+  - 'arista🇫🇮fi #1'
+  - 'arista🇮🇷ir #2'
+  - 'arista🇬🇧gb #3'
+  - 'arista🇷🇺ru #4'
   - 'arista🇫🇮fi #5'
 - name: 🎬 ARISTA STREAM
   type: fallback

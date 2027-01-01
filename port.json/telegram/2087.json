@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2087
-// Updated: 2027-01-01 16:47:09
-// Count: 3
+// Updated: 2027-01-01 17:39:25
+// Count: 4
 
 {
   "log": {
@@ -49,6 +49,45 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
+      "server": "a7.memqexa.ir",
+      "server_port": 2087,
+      "uuid": "f5616c20-1239-44f2-548d-11c2626f73e5",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "a7.memqexa.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
+      "server": "a10.wufdov.ir",
+      "server_port": 2087,
+      "uuid": "92e876ad-c31b-4ba3-2c1b-2a09c8b1e25e",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "a10.wufdov.ir",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1",
+          "h3"
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #4",
       "server": "fu.baiproxy.us.ci",
       "server_port": 2087,
       "uuid": "55d9ec38-1b8a-454b-981a-6acfe8f56d8c",
@@ -71,23 +110,6 @@
       }
     },
     {
-      "type": "vless",
-      "tag": "ARISTA #3",
-      "server": "a7.memqexa.ir",
-      "server_port": 2087,
-      "uuid": "f5616c20-1239-44f2-548d-11c2626f73e5",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "a7.memqexa.ir",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      }
-    },
-    {
       "type": "direct",
       "tag": "direct"
     },
@@ -101,7 +123,8 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3"
+        "ARISTA #3",
+        "ARISTA #4"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
