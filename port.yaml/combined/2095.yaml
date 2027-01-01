@@ -1,5 +1,5 @@
 # COMBINED - Port 2095
-# Updated: 2027-01-01 15:46:40
+# Updated: 2027-01-01 16:14:56
 # Count: 3
 
 mixed-port: 7890
@@ -48,15 +48,23 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
-  type: vless
-  server: 188.114.98.6
+- name: 'arista🇯🇵jp #1'
+  type: vmess
+  server: 129.225.213.140
   port: 2095
-  uuid: c5b9de21-da72-447f-ab72-a216cfb98370
-  network: httpupgrade
+  uuid: e6812c30-39d1-486c-9f43-93a18141c120
+  alterId: 0
+  cipher: auto
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 129.225.213.140
+  ws-opts:
+    path: /e6812c30-39d1-486c-9f43-93a18141c120-vm
+    headers:
+      Host: www.bing.com
 - name: '@aristapanel🇺🇸us #2'
   type: vless
   server: 188.114.98.6
@@ -88,7 +96,7 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
+  - 'arista🇯🇵jp #1'
   - '@aristapanel🇺🇸us #2'
   - '@aristapanel🇺🇸us #3'
 - name: 🎬 ARISTA STREAM
