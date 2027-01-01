@@ -1,6 +1,6 @@
 # GITHUB - Port 9443
-# Updated: 2027-01-01 05:46:29
-# Count: 4
+# Updated: 2027-01-01 06:14:54
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -64,21 +64,6 @@ proxies:
     public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
 - name: '@aristapanel🇷🇺ru #2'
   type: vless
-  server: anycast-download.msemse.ru
-  port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: anycast-download.msemse.ru
-  reality-opts:
-    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
-    short-id: "089727d3"
-- name: '@aristapanel🇷🇺ru #3'
-  type: vless
   server: 141.133.200.109
   port: 9443
   uuid: 35b50be6-5a34-4128-88b5-bea0382f9a8e
@@ -92,21 +77,21 @@ proxies:
   reality-opts:
     public-key: LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4
     short-id: "e927cb88fe53a2a9"
-- name: '@aristapanel🇷🇺ru #4'
+- name: '@aristapanel🇷🇺ru #3'
   type: vless
-  server: 185.86.147.85
+  server: anycast-download.msemse.ru
   port: 9443
   uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: raw
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: smotrim.ru
+  client-fingerprint: firefox
+  servername: anycast-download.msemse.ru
   reality-opts:
-    public-key: hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc
-    short-id: "a72e90b4"
+    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
+    short-id: "089727d3"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -119,7 +104,6 @@ proxy-groups:
   - '@aristapanel🇬🇧gb #1'
   - '@aristapanel🇷🇺ru #2'
   - '@aristapanel🇷🇺ru #3'
-  - '@aristapanel🇷🇺ru #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
