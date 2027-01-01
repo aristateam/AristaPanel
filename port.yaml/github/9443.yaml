@@ -1,5 +1,5 @@
 # GITHUB - Port 9443
-# Updated: 2027-01-01 06:41:38
+# Updated: 2027-01-01 07:17:25
 # Count: 3
 
 mixed-port: 7890
@@ -48,22 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: '@aristapanel🇷🇺ru #1'
-  type: vless
-  server: anycast-download.msemse.ru
-  port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: anycast-download.msemse.ru
-  reality-opts:
-    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
-    short-id: "089727d3"
-- name: '@aristapanel🇬🇧gb #2'
+- name: '@aristapanel🇬🇧gb #1'
   type: vless
   server: 168.113.142.114
   port: 9443
@@ -77,7 +62,7 @@ proxies:
   servername: avoro104.maxleshax.icu
   reality-opts:
     public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
-- name: '@aristapanel🇷🇺ru #3'
+- name: '@aristapanel🇷🇺ru #2'
   type: vless
   server: 141.133.200.109
   port: 9443
@@ -92,6 +77,21 @@ proxies:
   reality-opts:
     public-key: LBe5_y9W6CbViM2AiTa1IxjrlQmrmaaIDGzIk8zyxX4
     short-id: "e927cb88fe53a2a9"
+- name: '@aristapanel🇷🇺ru #3'
+  type: vless
+  server: anycast-download.msemse.ru
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: anycast-download.msemse.ru
+  reality-opts:
+    public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
+    short-id: "089727d3"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -101,8 +101,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - '@aristapanel🇷🇺ru #1'
-  - '@aristapanel🇬🇧gb #2'
+  - '@aristapanel🇬🇧gb #1'
+  - '@aristapanel🇷🇺ru #2'
   - '@aristapanel🇷🇺ru #3'
 - name: 🎬 ARISTA STREAM
   type: fallback

@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2087
-// Updated: 2027-01-01 06:41:55
-// Count: 5
+// Updated: 2027-01-01 07:17:51
+// Count: 6
 
 {
   "log": {
@@ -40,50 +40,47 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "104.21.93.170",
+      "server": "a12.yorqino.ir",
       "server_port": 2087,
-      "uuid": "9f3d27a0-df9a-468d-9889-5dcdcccea6f3",
+      "uuid": "5717dcac-a6d6-474a-86b9-fbb88bc5ffd9",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "104.21.93.170",
+        "server_name": "a12.yorqino.ir",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/",
-        "headers": {
-          "Host": "worker3.daticah6555.workers.dev"
-        }
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1",
+          "h3"
+        ]
       }
     },
     {
       "type": "vless",
       "tag": "ARISTA #2",
-      "server": "fu.baiproxy.us.ci",
+      "server": "213.199.57.127",
       "server_port": 2087,
-      "uuid": "55d9ec38-1b8a-454b-981a-6acfe8f56d8c",
+      "uuid": "0f82d566-1273-43c5-a73c-229997b3b4b0",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "fu.baiproxy.us.ci",
+        "server_name": "blog.api.www.cloudflare.com",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "qq"
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc",
+          "short_id": "42"
         }
       },
-      "transport": {
-        "type": "ws",
-        "path": "/?ed=2560",
-        "headers": {
-          "Host": "fu.baiproxy.us.ci"
-        }
-      }
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "vless",
@@ -109,29 +106,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #4",
-      "server": "213.199.57.127",
-      "server_port": 2087,
-      "uuid": "0f82d566-1273-43c5-a73c-229997b3b4b0",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "blog.api.www.cloudflare.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc",
-          "short_id": "42"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #5",
       "server": "91.84.112.199",
       "server_port": 2087,
       "uuid": "22d17908-8aa4-4d9f-9c06-658cbae52b28",
@@ -152,6 +126,54 @@
       }
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #5",
+      "server": "104.21.93.170",
+      "server_port": 2087,
+      "uuid": "9f3d27a0-df9a-468d-9889-5dcdcccea6f3",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "104.21.93.170",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "worker3.daticah6555.workers.dev"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #6",
+      "server": "fu.baiproxy.us.ci",
+      "server_port": 2087,
+      "uuid": "55d9ec38-1b8a-454b-981a-6acfe8f56d8c",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "fu.baiproxy.us.ci",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "qq"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?ed=2560",
+        "headers": {
+          "Host": "fu.baiproxy.us.ci"
+        }
+      }
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -167,7 +189,8 @@
         "ARISTA #2",
         "ARISTA #3",
         "ARISTA #4",
-        "ARISTA #5"
+        "ARISTA #5",
+        "ARISTA #6"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
