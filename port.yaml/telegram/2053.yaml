@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2027-01-01 11:45:48
-# Count: 9
+# Updated: 2027-01-01 12:17:27
+# Count: 11
 
 mixed-port: 7890
 allow-lan: false
@@ -48,22 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
-  type: vless
-  server: 104.26.12.37
-  port: 2053
-  uuid: 9f534ac4-3c58-4a16-8b74-13dff09a0cf1
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: d39333476.pages.dev
-  ws-opts:
-    path: /settings/blog
-    headers:
-      Host: d39333476.pages.dev
-- name: 'arista🇩🇪de #2'
+- name: 'arista🇩🇪de #1'
   type: vless
   server: sop.fars-remen.ir
   port: 2053
@@ -72,22 +57,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'arista🇩🇪de #3'
-  type: vless
-  server: 178.20.209.45
-  port: 2053
-  uuid: 323d8ccc-66f3-4db0-b577-be0ff05ecbf0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: www.microsoft.com
-  reality-opts:
-    public-key: he1UeXaphhTG2POp1Enl1nrtpqmKVB4eNJHTeBIQXTE
-    short-id: "da"
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #2'
   type: vless
   server: 141.193.213.21
   port: 2053
@@ -102,7 +72,75 @@ proxies:
     path: /
     headers:
       Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
+- name: 'arista🇺🇸us #3'
+  type: vless
+  server: star0.kharabetam.de
+  port: 2053
+  uuid: 3afeca27-8f56-4573-aa5d-1b6739586e54
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: cld.kharabetam.de
+  ws-opts:
+    path: /NoBodyKnowS
+    headers:
+      Host: cld.kharabetam.de
+- name: 'arista🇩🇪de #4'
+  type: vless
+  server: sop.fars-remen.ir
+  port: 2053
+  uuid: dc8dcc6a-f3ff-4dca-9909-581eff8c1b16
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'arista🇮🇷ir #5'
+  type: vless
+  server: 80.244.7.53
+  port: 2053
+  uuid: ef0214cd-47e7-432c-ac82-3051648e1170
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: 80.244.7.53
+- name: 'arista🇭🇰hk #6'
+  type: vless
+  server: 16.106.48.199
+  port: 2053
+  uuid: 8ab86707-6dc1-43bc-8a90-39000f8ee7c0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: aws.amazon.com
+  reality-opts:
+    public-key: IUwuvwwZB62A-Due0C3vUEWXNmZD1oizU4LjWBA_rkI
+    short-id: "855e3367"
+- name: 'arista🇺🇸us #7'
+  type: vless
+  server: 104.26.12.37
+  port: 2053
+  uuid: 9f534ac4-3c58-4a16-8b74-13dff09a0cf1
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: d39333476.pages.dev
+  ws-opts:
+    path: /settings/blog
+    headers:
+      Host: d39333476.pages.dev
+- name: 'arista🇮🇷ir #8'
   type: vless
   server: 80.244.7.53
   port: 2053
@@ -116,26 +154,22 @@ proxies:
   reality-opts:
     public-key: dyk2zK1Ic5EkuFhXUr7L0dgz7lsJ5H7vCzcBRH9tD04
     short-id: "2455c70d3c407197"
-- name: 'arista🇩🇪de #6'
+- name: 'arista🇩🇪de #9'
   type: vless
-  server: sop.fars-remen.ir
+  server: 178.20.209.45
   port: 2053
-  uuid: dc8dcc6a-f3ff-4dca-9909-581eff8c1b16
+  uuid: 323d8ccc-66f3-4db0-b577-be0ff05ecbf0
   network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇮🇷ir #7'
-  type: vless
-  server: 80.244.7.53
-  port: 2053
-  uuid: ef0214cd-47e7-432c-ac82-3051648e1170
-  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  servername: 80.244.7.53
-- name: 'arista🇩🇪de #8'
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: he1UeXaphhTG2POp1Enl1nrtpqmKVB4eNJHTeBIQXTE
+    short-id: "da"
+- name: 'arista🇩🇪de #10'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -152,7 +186,7 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'arista🇺🇸us #14'
+- name: 'arista🇺🇸us #19'
   type: ss
   server: 216.167.19.72
   port: 2053
@@ -169,15 +203,17 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇩🇪de #2'
-  - 'arista🇩🇪de #3'
-  - 'arista🇺🇸us #4'
+  - 'arista🇩🇪de #1'
+  - 'arista🇺🇸us #2'
+  - 'arista🇺🇸us #3'
+  - 'arista🇩🇪de #4'
   - 'arista🇮🇷ir #5'
-  - 'arista🇩🇪de #6'
-  - 'arista🇮🇷ir #7'
-  - 'arista🇩🇪de #8'
-  - 'arista🇺🇸us #14'
+  - 'arista🇭🇰hk #6'
+  - 'arista🇺🇸us #7'
+  - 'arista🇮🇷ir #8'
+  - 'arista🇩🇪de #9'
+  - 'arista🇩🇪de #10'
+  - 'arista🇺🇸us #19'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

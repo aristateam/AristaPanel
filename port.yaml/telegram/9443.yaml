@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2027-01-01 11:45:48
-# Count: 3
+# Updated: 2027-01-01 12:17:27
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -89,6 +89,20 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s.vnexjet.ir
+- name: 'arista🇬🇧gb #4'
+  type: vless
+  server: 168.113.142.114
+  port: 9443
+  uuid: 1c0cb392-9cd1-4532-8b11-4e51ea1a11b1
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: avoro104.maxleshax.icu
+  reality-opts:
+    public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -101,6 +115,7 @@ proxy-groups:
   - 'arista🇷🇺ru #1'
   - 'arista🇬🇧gb #2'
   - 'arista🇫🇮fi #3'
+  - 'arista🇬🇧gb #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

@@ -1,6 +1,6 @@
 // TELEGRAM - Port 9443
-// Updated: 2027-01-01 11:46:28
-// Count: 3
+// Updated: 2027-01-01 12:18:06
+// Count: 4
 
 {
   "log": {
@@ -101,6 +101,28 @@
       }
     },
     {
+      "type": "vless",
+      "tag": "ARISTA #4",
+      "server": "168.113.142.114",
+      "server_port": 9443,
+      "uuid": "1c0cb392-9cd1-4532-8b11-4e51ea1a11b1",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "avoro104.maxleshax.icu",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0"
+        }
+      },
+      "flow": "xtls-rprx-vision"
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -114,7 +136,8 @@
       "outbounds": [
         "ARISTA #1",
         "ARISTA #2",
-        "ARISTA #3"
+        "ARISTA #3",
+        "ARISTA #4"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
