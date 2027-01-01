@@ -1,6 +1,6 @@
 // COMBINED - Port 2095
-// Updated: 2027-01-01 21:18:26
-// Count: 1
+// Updated: 2027-01-01 22:45:46
+// Count: 2
 
 {
   "log": {
@@ -38,18 +38,46 @@
   ],
   "outbounds": [
     {
-      "type": "vmess",
+      "type": "vless",
       "tag": "ARISTA #1",
-      "server": "129.225.213.140",
+      "server": "meli1.lucypro.ir",
       "server_port": 2095,
-      "uuid": "e6812c30-39d1-486c-9f43-93a18141c120",
-      "security": "auto",
+      "uuid": "c63c87e8-c8b6-4bd3-b37b-12ede5e1d7e0",
       "domain_resolver": "google",
-      "transport": {
-        "type": "ws",
-        "path": "/e6812c30-39d1-486c-9f43-93a18141c120-vm",
-        "headers": {
-          "Host": "www.bing.com"
+      "tls": {
+        "enabled": true,
+        "server_name": "play.google.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "eGg_7SC2NC0GR37wg9fpuZWCrQ127c3T2RkrpuBgbwc",
+          "short_id": "2211466c12000ee4"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "ir2.netbazshop.ir",
+      "server_port": 2095,
+      "uuid": "c63c87e8-c8b6-4bd3-b37b-12ede5e1d7e0",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "play.google.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "eGg_7SC2NC0GR37wg9fpuZWCrQ127c3T2RkrpuBgbwc",
+          "short_id": "2211466c12000ee4"
         }
       }
     },
@@ -65,7 +93,8 @@
       "type": "urltest",
       "tag": "🚀 ARISTA AUTO BEST",
       "outbounds": [
-        "ARISTA #1"
+        "ARISTA #1",
+        "ARISTA #2"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

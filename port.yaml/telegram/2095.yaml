@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2095
-# Updated: 2027-01-01 21:17:47
-# Count: 1
+# Updated: 2027-01-01 22:45:16
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -48,23 +48,34 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇯🇵jp #1'
-  type: vmess
-  server: 129.225.213.140
+- name: 'arista🇮🇷ir #1'
+  type: vless
+  server: meli1.lucypro.ir
   port: 2095
-  uuid: e6812c30-39d1-486c-9f43-93a18141c120
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
+  uuid: c63c87e8-c8b6-4bd3-b37b-12ede5e1d7e0
+  network: tcp
+  tls: true
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 129.225.213.140
-  ws-opts:
-    path: /e6812c30-39d1-486c-9f43-93a18141c120-vm
-    headers:
-      Host: www.bing.com
+  client-fingerprint: chrome
+  servername: play.google.com
+  reality-opts:
+    public-key: eGg_7SC2NC0GR37wg9fpuZWCrQ127c3T2RkrpuBgbwc
+    short-id: "2211466c12000ee4"
+- name: 'arista🇮🇷ir #2'
+  type: vless
+  server: ir2.netbazshop.ir
+  port: 2095
+  uuid: c63c87e8-c8b6-4bd3-b37b-12ede5e1d7e0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: play.google.com
+  reality-opts:
+    public-key: eGg_7SC2NC0GR37wg9fpuZWCrQ127c3T2RkrpuBgbwc
+    short-id: "2211466c12000ee4"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -74,7 +85,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇯🇵jp #1'
+  - 'arista🇮🇷ir #1'
+  - 'arista🇮🇷ir #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
