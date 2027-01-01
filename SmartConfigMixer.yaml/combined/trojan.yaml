@@ -1,6 +1,6 @@
 # COMBINED - TROJAN - ALL
-# Updated: 2027-01-01 04:15:12
-# Count: 41
+# Updated: 2027-01-01 04:44:20
+# Count: 38
 
 mixed-port: 7890
 allow-lan: false
@@ -50,43 +50,55 @@ rules:
 proxies:
 - name: 'Arista_Chain #1'
   type: trojan
-  server: 152.175.12.244
-  port: 55619
-  password: 9f179b1c-efeb-4b25-8a60-c8f7d777c8f6
-  network: tcp
+  server: 188.114.97.6
+  port: 443
+  password: humanity
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.biliimg.com
+  servername: www.pleadcourt.org
   client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
 - name: 'Arista_Chain #2'
   type: trojan
-  server: 152.175.12.244
-  port: 55619
-  password: 4e9ba37c-f557-4f30-9603-7be27810b617
-  network: tcp
+  server: 188.114.97.4
+  port: 443
+  password: humanity
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.biliimg.com
+  servername: www.pleadcourt.org
   client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
 - name: 'Arista_Chain #3'
   type: trojan
-  server: 152.175.12.244
-  port: 55619
-  password: ec372a36-5e22-4901-84dc-a1b1f68bcb20
-  network: tcp
+  server: 188.114.97.5
+  port: 443
+  password: humanity
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.biliimg.com
+  servername: www.pleadcourt.org
   client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.pleadcourt.org
 - name: 'Arista_Chain #4'
   type: trojan
-  server: 188.114.97.3
+  server: 46.62.204.134
   port: 443
   password: humanity
   network: ws
@@ -102,7 +114,7 @@ proxies:
       Host: www.pleadcourt.org
 - name: 'Arista_Chain #5'
   type: trojan
-  server: 188.114.97.4
+  server: 188.114.97.2
   port: 443
   password: humanity
   network: ws
@@ -134,7 +146,7 @@ proxies:
       Host: www.pleadcourt.org
 - name: 'Arista_Chain #7'
   type: trojan
-  server: 188.114.97.2
+  server: 144.31.205.106
   port: 443
   password: humanity
   network: ws
@@ -150,7 +162,7 @@ proxies:
       Host: www.pleadcourt.org
 - name: 'Arista_Chain #8'
   type: trojan
-  server: 46.62.204.134
+  server: 185.22.172.249
   port: 443
   password: humanity
   network: ws
@@ -166,7 +178,7 @@ proxies:
       Host: www.pleadcourt.org
 - name: 'Arista_Chain #9'
   type: trojan
-  server: 188.114.97.6
+  server: 8.47.69.0
   port: 443
   password: humanity
   network: ws
@@ -182,7 +194,7 @@ proxies:
       Host: www.pleadcourt.org
 - name: 'Arista_Chain #10'
   type: trojan
-  server: 185.22.172.249
+  server: 188.114.97.8
   port: 443
   password: humanity
   network: ws
@@ -198,7 +210,7 @@ proxies:
       Host: www.pleadcourt.org
 - name: 'Arista_Chain #11'
   type: trojan
-  server: 219.76.13.177
+  server: 188.114.97.3
   port: 443
   password: humanity
   network: ws
@@ -214,7 +226,7 @@ proxies:
       Host: www.pleadcourt.org
 - name: 'Arista_Chain #12'
   type: trojan
-  server: 188.114.97.8
+  server: 219.76.13.177
   port: 443
   password: humanity
   network: ws
@@ -229,54 +241,6 @@ proxies:
     headers:
       Host: www.pleadcourt.org
 - name: 'Arista_Chain #13'
-  type: trojan
-  server: 8.47.69.0
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: 'Arista_Chain #14'
-  type: trojan
-  server: 144.31.205.106
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: 'Arista_Chain #15'
-  type: trojan
-  server: 188.114.97.5
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.pleadcourt.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.pleadcourt.org
-- name: 'Arista_Chain #16'
   type: trojan
   server: 188.114.97.4
   port: 443
@@ -294,9 +258,63 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
+- name: 'Arista_Chain #14'
+  type: trojan
+  server: 104.21.37.56
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'Arista_Chain #15'
+  type: trojan
+  server: 188.114.97.1
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'Arista_Chain #16'
+  type: trojan
+  server: 188.42.145.180
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
 - name: 'Arista_Chain #17'
   type: trojan
-  server: 104.18.4.5
+  server: 188.114.97.7
   port: 443
   password: humanity
   network: ws
@@ -332,7 +350,7 @@ proxies:
       Host: www.volumeroot.com
 - name: 'Arista_Chain #19'
   type: trojan
-  server: 188.114.97.7
+  server: 104.18.4.5
   port: 443
   password: humanity
   network: ws
@@ -350,7 +368,7 @@ proxies:
       Host: www.volumeroot.com
 - name: 'Arista_Chain #20'
   type: trojan
-  server: 188.42.145.180
+  server: 188.114.97.3
   port: 443
   password: humanity
   network: ws
@@ -368,124 +386,6 @@ proxies:
       Host: www.volumeroot.com
 - name: 'Arista_Chain #21'
   type: trojan
-  server: 188.114.97.3
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #22'
-  type: trojan
-  server: 104.21.37.56
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #23'
-  type: trojan
-  server: 188.114.97.1
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #24'
-  type: trojan
-  server: 144.31.205.106
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #25'
-  type: trojan
-  server: 46.62.204.134
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #26'
-  type: trojan
-  server: 219.76.13.177
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #27'
-  type: trojan
-  server: 188.114.97.2
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #28'
-  type: trojan
   server: 185.22.172.249
   port: 443
   password: humanity
@@ -500,7 +400,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: 'Arista_Chain #29'
+- name: 'Arista_Chain #22'
   type: trojan
   server: 188.114.97.5
   port: 443
@@ -516,9 +416,9 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: 'Arista_Chain #30'
+- name: 'Arista_Chain #23'
   type: trojan
-  server: 188.42.145.180
+  server: 188.114.97.2
   port: 443
   password: humanity
   network: ws
@@ -532,7 +432,39 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: 'Arista_Chain #31'
+- name: 'Arista_Chain #24'
+  type: trojan
+  server: 46.62.204.134
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'Arista_Chain #25'
+  type: trojan
+  server: 131.196.254.151
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'Arista_Chain #26'
   type: trojan
   server: 188.114.97.8
   port: 443
@@ -548,9 +480,89 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
+- name: 'Arista_Chain #27'
+  type: trojan
+  server: 144.31.205.106
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'Arista_Chain #28'
+  type: trojan
+  server: 219.76.13.177
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'Arista_Chain #29'
+  type: trojan
+  server: 188.42.145.180
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'Arista_Chain #30'
+  type: trojan
+  server: 144.31.205.106
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
+- name: 'Arista_Chain #31'
+  type: trojan
+  server: 46.62.204.134
+  port: 443
+  password: humanity
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.volumeroot.com
+  client-fingerprint: chrome
+  ws-opts:
+    path: /assignment
+    headers:
+      Host: www.volumeroot.com
 - name: 'Arista_Chain #32'
   type: trojan
-  server: 131.196.254.151
+  server: 188.114.97.2
   port: 443
   password: humanity
   network: ws
@@ -582,7 +594,7 @@ proxies:
       Host: www.volumeroot.com
 - name: 'Arista_Chain #34'
   type: trojan
-  server: 185.22.172.249
+  server: 219.76.13.177
   port: 443
   password: humanity
   network: ws
@@ -598,7 +610,7 @@ proxies:
       Host: www.volumeroot.com
 - name: 'Arista_Chain #35'
   type: trojan
-  server: 46.62.204.134
+  server: 188.114.97.7
   port: 443
   password: humanity
   network: ws
@@ -614,7 +626,7 @@ proxies:
       Host: www.volumeroot.com
 - name: 'Arista_Chain #36'
   type: trojan
-  server: 219.76.13.177
+  server: 185.22.172.249
   port: 443
   password: humanity
   network: ws
@@ -646,55 +658,7 @@ proxies:
       Host: www.volumeroot.com
 - name: 'Arista_Chain #38'
   type: trojan
-  server: 144.31.205.106
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #39'
-  type: trojan
   server: 188.114.97.3
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #40'
-  type: trojan
-  server: 188.114.97.2
-  port: 443
-  password: humanity
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.volumeroot.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /assignment
-    headers:
-      Host: www.volumeroot.com
-- name: 'Arista_Chain #41'
-  type: trojan
-  server: 188.114.97.7
   port: 443
   password: humanity
   network: ws
@@ -755,9 +719,6 @@ proxy-groups:
   - 'Arista_Chain #36'
   - 'Arista_Chain #37'
   - 'Arista_Chain #38'
-  - 'Arista_Chain #39'
-  - 'Arista_Chain #40'
-  - 'Arista_Chain #41'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
