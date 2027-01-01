@@ -86,8 +86,11 @@ def _valid_ip(value):
 
 
 def _port(value):
+    match = re.match(r"^\s*([+-]?\d+)", str(value or ""))
+    if not match:
+        return None
     try:
-        result = int(value)
+        result = int(match.group(1), 10)
         return result if 1 <= result <= 65535 else None
     except (TypeError, ValueError):
         return None
