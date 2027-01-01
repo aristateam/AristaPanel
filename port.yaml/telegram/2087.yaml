@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2087
-# Updated: 2027-01-01 00:16:06
+# Updated: 2027-01-01 00:45:43
 # Count: 7
 
 mixed-port: 7890
@@ -61,7 +61,20 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇹🇷tr #2'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 63270594-b98a-4e48-2f86-a68d869aaefd
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇺🇸us #3'
   type: vless
   server: fu.baiproxy.us.ci
   port: 2087
@@ -76,24 +89,11 @@ proxies:
     path: /?ed=2560
     headers:
       Host: fu.baiproxy.us.ci
-- name: 'arista🇹🇷tr #3'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: be23bcea-3949-4ce7-2711-718d6a5b2ece
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
 - name: 'arista🇹🇷tr #4'
   type: vless
   server: game.celvixo.ir
   port: 2087
-  uuid: 63270594-b98a-4e48-2f86-a68d869aaefd
+  uuid: c7885f43-ba1b-4059-0f7d-4ed829d6607a
   network: ws
   tls: false
   udp: true
@@ -116,7 +116,20 @@ proxies:
   reality-opts:
     public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
     short-id: "42"
-- name: 'arista🇳🇱nl #6'
+- name: 'arista🇹🇷tr #6'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: be23bcea-3949-4ce7-2711-718d6a5b2ece
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇳🇱nl #7'
   type: vless
   server: 91.84.112.199
   port: 2087
@@ -130,19 +143,6 @@ proxies:
   reality-opts:
     public-key: mbi4BZAuiq_L6pfhG2xxWmtosq0Z1Pzf18fvNSWKMxY
     short-id: "3258252d44113e23"
-- name: 'arista🇹🇷tr #7'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: c7885f43-ba1b-4059-0f7d-4ed829d6607a
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -153,12 +153,12 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇹🇷tr #1'
-  - 'arista🇺🇸us #2'
-  - 'arista🇹🇷tr #3'
+  - 'arista🇹🇷tr #2'
+  - 'arista🇺🇸us #3'
   - 'arista🇹🇷tr #4'
   - 'arista🇫🇷fr #5'
-  - 'arista🇳🇱nl #6'
-  - 'arista🇹🇷tr #7'
+  - 'arista🇹🇷tr #6'
+  - 'arista🇳🇱nl #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

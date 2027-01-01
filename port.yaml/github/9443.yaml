@@ -1,5 +1,5 @@
 # GITHUB - Port 9443
-# Updated: 2027-01-01 00:16:09
+# Updated: 2027-01-01 00:45:48
 # Count: 6
 
 mixed-port: 7890
@@ -48,65 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: '@aristapanel🇬🇧gb #1'
-  type: vless
-  server: 168.113.142.114
-  port: 9443
-  uuid: 1c0cb392-9cd1-4532-8b11-4e51ea1a11b1
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: avoro104.maxleshax.icu
-  reality-opts:
-    public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
-- name: '@aristapanel🇷🇺ru #2'
-  type: vless
-  server: 185.86.147.85
-  port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: raw
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: smotrim.ru
-  reality-opts:
-    public-key: hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc
-    short-id: "a72e90b4"
-- name: '@aristapanel🇷🇺ru #3'
-  type: vless
-  server: 185.86.147.85
-  port: 9443
-  uuid: 06285b43-b428-4512-9e49-715154406d4a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: smotrim.ru
-  reality-opts:
-    public-key: hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc
-    short-id: "a72e90b4"
-- name: '@aristapanel🇬🇧gb #4'
-  type: vless
-  server: 168.113.142.114
-  port: 9443
-  uuid: 1c0cb392-9cd1-4532-8b11-4e51ea1a11b1
-  network: raw
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: avoro104.maxleshax.icu
-  reality-opts:
-    public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
-- name: '@aristapanel🇷🇺ru #5'
+- name: '@aristapanel🇷🇺ru #1'
   type: vless
   server: anycast-download.msemse.ru
   port: 9443
@@ -121,6 +63,64 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
+- name: '@aristapanel🇷🇺ru #2'
+  type: vless
+  server: 185.86.147.85
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: smotrim.ru
+  reality-opts:
+    public-key: hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc
+    short-id: "a72e90b4"
+- name: '@aristapanel🇬🇧gb #3'
+  type: vless
+  server: 168.113.142.114
+  port: 9443
+  uuid: 1c0cb392-9cd1-4532-8b11-4e51ea1a11b1
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: avoro104.maxleshax.icu
+  reality-opts:
+    public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
+- name: '@aristapanel🇷🇺ru #4'
+  type: vless
+  server: 185.86.147.85
+  port: 9443
+  uuid: 06285b43-b428-4512-9e49-715154406d4a
+  network: raw
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: smotrim.ru
+  reality-opts:
+    public-key: hdMsL2G2p77AnAgkLhyrsHK64EUgbc4ZoxzjM6QaSTc
+    short-id: "a72e90b4"
+- name: '@aristapanel🇬🇧gb #5'
+  type: vless
+  server: 168.113.142.114
+  port: 9443
+  uuid: 1c0cb392-9cd1-4532-8b11-4e51ea1a11b1
+  network: raw
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: avoro104.maxleshax.icu
+  reality-opts:
+    public-key: vZ22ThhkpXUd5-tY-v5TTrouLHjgYYmeQgqeLt7HRz0
 - name: '@aristapanel🇷🇺ru #6'
   type: vless
   server: 141.133.200.109
@@ -145,11 +145,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - '@aristapanel🇬🇧gb #1'
+  - '@aristapanel🇷🇺ru #1'
   - '@aristapanel🇷🇺ru #2'
-  - '@aristapanel🇷🇺ru #3'
-  - '@aristapanel🇬🇧gb #4'
-  - '@aristapanel🇷🇺ru #5'
+  - '@aristapanel🇬🇧gb #3'
+  - '@aristapanel🇷🇺ru #4'
+  - '@aristapanel🇬🇧gb #5'
   - '@aristapanel🇷🇺ru #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
