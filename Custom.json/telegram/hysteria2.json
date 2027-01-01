@@ -78,48 +78,28 @@
       "tag": "proxy-ARISTA #2",
       "settings": {
         "version": 2,
-        "address": "62.210.124.146",
-        "port": 22000
+        "address": "31.76.27.151",
+        "port": 48295
       },
       "streamSettings": {
         "network": "hysteria",
         "security": "tls",
         "tlsSettings": {
           "allowInsecure": false,
-          "serverName": "www.microsoft.com",
+          "serverName": "31.76.27.151",
           "fingerprint": "chrome"
         },
         "hysteriaSettings": {
           "version": 2,
-          "auth": "dongtaiwang.com"
+          "auth": "5wnfo81jw35128k0",
+          "obfs": "salamander",
+          "obfsPassword": "141bykif4148rtll"
         }
       }
     },
     {
       "protocol": "hysteria",
       "tag": "proxy-ARISTA #3",
-      "settings": {
-        "version": 2,
-        "address": "195.128.101.253",
-        "port": 2443
-      },
-      "streamSettings": {
-        "network": "hysteria",
-        "security": "tls",
-        "tlsSettings": {
-          "allowInsecure": false,
-          "serverName": "ka2.freeguard.org",
-          "fingerprint": "chrome"
-        },
-        "hysteriaSettings": {
-          "version": 2,
-          "auth": "b652305a-0c63-4527-8cb3-0ea582076124"
-        }
-      }
-    },
-    {
-      "protocol": "hysteria",
-      "tag": "proxy-ARISTA #4",
       "settings": {
         "version": 2,
         "address": "jdvyeet.figlimigli.ink",
@@ -146,7 +126,51 @@
     },
     {
       "protocol": "hysteria",
+      "tag": "proxy-ARISTA #4",
+      "settings": {
+        "version": 2,
+        "address": "62.210.124.146",
+        "port": 22000
+      },
+      "streamSettings": {
+        "network": "hysteria",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.microsoft.com",
+          "fingerprint": "chrome"
+        },
+        "hysteriaSettings": {
+          "version": 2,
+          "auth": "dongtaiwang.com"
+        }
+      }
+    },
+    {
+      "protocol": "hysteria",
       "tag": "proxy-ARISTA #5",
+      "settings": {
+        "version": 2,
+        "address": "195.128.101.253",
+        "port": 2443
+      },
+      "streamSettings": {
+        "network": "hysteria",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "ka2.freeguard.org",
+          "fingerprint": "chrome"
+        },
+        "hysteriaSettings": {
+          "version": 2,
+          "auth": "b652305a-0c63-4527-8cb3-0ea582076124"
+        }
+      }
+    },
+    {
+      "protocol": "hysteria",
+      "tag": "proxy-ARISTA #6",
       "settings": {
         "version": 2,
         "address": "88.210.10.197",
@@ -168,30 +192,6 @@
           "auth": "e99789c6898d4203bcd49ffa4f1aa6c4",
           "obfs": "salamander",
           "obfsPassword": "pv89kly46rg8hhfu"
-        }
-      }
-    },
-    {
-      "protocol": "hysteria",
-      "tag": "proxy-ARISTA #6",
-      "settings": {
-        "version": 2,
-        "address": "31.76.27.151",
-        "port": 48295
-      },
-      "streamSettings": {
-        "network": "hysteria",
-        "security": "tls",
-        "tlsSettings": {
-          "allowInsecure": false,
-          "serverName": "31.76.27.151",
-          "fingerprint": "chrome"
-        },
-        "hysteriaSettings": {
-          "version": 2,
-          "auth": "5wnfo81jw35128k0",
-          "obfs": "salamander",
-          "obfsPassword": "141bykif4148rtll"
         }
       }
     },
@@ -266,7 +266,31 @@
         ],
         "outboundTag": "direct",
         "type": "field"
+      },
+      {
+        "balancerTag": "proxy-round",
+        "network": "tcp,udp",
+        "type": "field"
       }
+    ],
+    "balancers": [
+      {
+        "selector": [
+          "proxy-"
+        ],
+        "strategy": {
+          "type": "leastPing"
+        },
+        "tag": "proxy-round"
+      }
+    ]
+  },
+  "observatory": {
+    "enableConcurrency": true,
+    "probeInterval": "3m",
+    "probeUrl": "https://www.gstatic.com/generate_204",
+    "subjectSelector": [
+      "proxy-"
     ]
   }
 }

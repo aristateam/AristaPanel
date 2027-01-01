@@ -1,6 +1,6 @@
 # GITHUB - TROJAN - ALL
-# Updated: 2027-01-01 08:48:40
-# Count: 85
+# Updated: 2027-01-01 09:11:30
+# Count: 86
 
 mixed-port: 7890
 allow-lan: false
@@ -1317,19 +1317,15 @@ proxies:
   servername: be1.vpnjantit.com
 - name: '@aristapanel🇺🇸us #80'
   type: trojan
-  server: www.wto.org
-  port: 8443
-  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
-  network: ws
+  server: 216.167.38.175
+  port: 443
+  password: dc59711e-f5c9-4c4f-a5e7-502a0c785561
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: jiangjc.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: jiangjc.pages.dev
+  servername: 216-167-38-175.sslip.io
 - name: '@aristapanel🇺🇸us #81'
   type: trojan
   server: 167.68.4.199
@@ -1414,6 +1410,21 @@ proxies:
     path: //assignment
     headers:
       Host: www.calmlunch.com
+- name: '@aristapanel🇺🇸us #86'
+  type: trojan
+  server: www.wto.org
+  port: 8443
+  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: jiangjc.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: jiangjc.pages.dev
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -1508,6 +1519,7 @@ proxy-groups:
   - '@aristapanel🇺🇸us #83'
   - '@aristapanel🇺🇸us #84'
   - '@aristapanel🇺🇸us #85'
+  - '@aristapanel🇺🇸us #86'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
