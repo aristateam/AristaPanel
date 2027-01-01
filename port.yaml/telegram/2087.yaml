@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2027-01-01 20:13:37
-# Count: 8
+# Updated: 2027-01-01 20:46:49
+# Count: 9
 
 mixed-port: 7890
 allow-lan: false
@@ -63,20 +63,42 @@ proxies:
   servername: tt.soralis.ir
 - name: 'arista🇮🇷ir #2'
   type: vless
-  server: ir.tun.t.godnet20.ir
+  server: a7.memqexa.ir
   port: 2087
-  uuid: 05ed7bd3-7331-4b77-93c3-2d32eb521a8a
-  network: tcp
+  uuid: 2a2c5e6c-6e17-44c0-7263-5504e6919cf6
+  network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
   client-fingerprint: chrome
-  servername: www.microsoft.com
-  reality-opts:
-    public-key: DQjAwV-qhSwT56yqrQD8a3-70usZunl9kyspldDOtW8
-    short-id: "7cc8d87deb82dba6"
-- name: 'arista🇺🇸us #3'
+  servername: a7.memqexa.ir
+- name: 'arista🇮🇷ir #3'
+  type: vless
+  server: a7.memqexa.ir
+  port: 2087
+  uuid: f5616c20-1239-44f2-548d-11c2626f73e5
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: a7.memqexa.ir
+- name: 'arista🇮🇷ir #4'
+  type: vless
+  server: a10.wufdov.ir
+  port: 2087
+  uuid: 92e876ad-c31b-4ba3-2c1b-2a09c8b1e25e
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: a10.wufdov.ir
+- name: 'arista🇺🇸us #5'
   type: vless
   server: fu.baiproxy.us.ci
   port: 2087
@@ -91,31 +113,6 @@ proxies:
     path: /?ed=2560
     headers:
       Host: fu.baiproxy.us.ci
-- name: 'arista🇮🇷ir #4'
-  type: vless
-  server: a7.memqexa.ir
-  port: 2087
-  uuid: f5616c20-1239-44f2-548d-11c2626f73e5
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: a7.memqexa.ir
-- name: 'arista🇮🇷ir #5'
-  type: vless
-  server: a8.tivqen.ir
-  port: 2087
-  uuid: 82a086c2-a977-4e74-5aed-d024effd93b3
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome…
 - name: 'arista🇹🇷tr #6'
   type: vless
   server: game.celvixo.ir
@@ -131,20 +128,9 @@ proxies:
       Host: cp.xelzano.ir
 - name: 'arista🇮🇷ir #7'
   type: vless
-  server: a7.memqexa.ir
+  server: a11.wufzax.ir
   port: 2087
-  uuid: 2a2c5e6c-6e17-44c0-7263-5504e6919cf6
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: a7.memqexa.ir
-- name: 'arista🇮🇷ir #8'
-  type: vless
-  server: a10.wufdov.ir
-  port: 2087
-  uuid: 92e876ad-c31b-4ba3-2c1b-2a09c8b1e25e
+  uuid: ecb4c47b-e29d-4326-981c-c4e59cb027c4
   network: xhttp
   tls: true
   udp: true
@@ -154,7 +140,34 @@ proxies:
   - http/1.1
   - h3
   client-fingerprint: chrome
-  servername: a10.wufdov.ir
+  servername: a11.wufzax.ir
+- name: 'arista🇮🇷ir #8'
+  type: vless
+  server: tr.ultimatesvc.net
+  port: 2087
+  uuid: d94fec81-4f2c-409f-99a2-e06f5f54a10a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: tr.ultimatesvc.net
+  ws-opts:
+    path: /
+- name: 'arista🇮🇷ir #9'
+  type: vless
+  server: a8.tivqen.ir
+  port: 2087
+  uuid: 82a086c2-a977-4e74-5aed-d024effd93b3
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome…
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -166,12 +179,13 @@ proxy-groups:
   proxies: &id001
   - 'arista🇮🇷ir #1'
   - 'arista🇮🇷ir #2'
-  - 'arista🇺🇸us #3'
+  - 'arista🇮🇷ir #3'
   - 'arista🇮🇷ir #4'
-  - 'arista🇮🇷ir #5'
+  - 'arista🇺🇸us #5'
   - 'arista🇹🇷tr #6'
   - 'arista🇮🇷ir #7'
   - 'arista🇮🇷ir #8'
+  - 'arista🇮🇷ir #9'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
