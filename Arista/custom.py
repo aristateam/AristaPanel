@@ -246,9 +246,9 @@ def _base_config(outbounds):
         "version": {"min": "1.8.0"},
         "remarks": "Arista_Panel",
         "dns": {"servers": [
-            "https://dns.google/dns-query",
-            "https://cloudflare-dns.com/dns-query",
-            {"address": "1.1.1.2", "domains": ["domain:ir", "geosite:category-ir"], "skipFallback": True, "tag": "domestic-dns"}
+            "https://free.shecan.ir/dns-query",
+            "https://dns.403.online/dns-query",
+            {"address": "https://dns.begzar.ir/dns-query", "domains": ["domain:ir", "geosite:category-ir"], "skipFallback": True, "tag": "domestic-dns"}
         ]},
         "fakedns": [{"ipPool": "198.18.0.0/15", "poolSize": 10000}],
         "inbounds": [{
