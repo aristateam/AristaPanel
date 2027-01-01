@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2096
-# Updated: 2027-01-01 13:46:21
-# Count: 6
+# Updated: 2027-01-01 14:13:01
+# Count: 7
 
 mixed-port: 7890
 allow-lan: false
@@ -67,9 +67,9 @@ proxies:
       Host: specialforces.asia
 - name: 'arista🇺🇸us #2'
   type: vless
-  server: 172.66.40.229
+  server: chatgpt.com
   port: 2096
-  uuid: 4574ff5c-01b6-4eb2-a32a-aaaef69a3d62
+  uuid: 686c62d9-17a7-43c9-a40a-f6747df60a9f
   network: ws
   tls: true
   udp: true
@@ -77,12 +77,27 @@ proxies:
   alpn:
   - http/1.1
   client-fingerprint: chrome
-  servername: freenettunneling.sahanwickraramasinghe.tech
+  servername: ca.adobe-connect.top
   ws-opts:
     path: /
     headers:
-      Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'arista🇺🇸us #3'
+      Host: ca.adobe-connect.top
+- name: 'arista🇮🇷ir #3'
+  type: vless
+  server: defender2.polyhydroxy.com
+  port: 2096
+  uuid: 338011f0-0a05-4fba-8445-ad3c2b3674e8
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: defender2.polyhydroxy.com
+  ws-opts:
+    path: /heavy
+    headers:
+      Host: defender2.polyhydroxy.com
+- name: 'arista🇺🇸us #4'
   type: vless
   server: 172.66.40.229
   port: 2096
@@ -99,39 +114,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
     headers:
       Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'arista🇮🇷ir #4'
-  type: vless
-  server: defender2.polyhydroxy.com
-  port: 2096
-  uuid: 338011f0-0a05-4fba-8445-ad3c2b3674e8
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: defender2.polyhydroxy.com
-  ws-opts:
-    path: /heavy
-    headers:
-      Host: defender2.polyhydroxy.com
-- name: 'arista🇺🇸us #5'
-  type: vless
-  server: chatgpt.com
-  port: 2096
-  uuid: 686c62d9-17a7-43c9-a40a-f6747df60a9f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: ca.adobe-connect.top
-  ws-opts:
-    path: /
-    headers:
-      Host: ca.adobe-connect.top
-- name: 'arista🇩🇪de #6'
+- name: 'arista🇩🇪de #5'
   type: vless
   server: sop.fars-remen.ir
   port: 2096
@@ -140,6 +123,39 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
+- name: 'arista🇺🇸us #6'
+  type: vless
+  server: 172.66.40.229
+  port: 2096
+  uuid: 4574ff5c-01b6-4eb2-a32a-aaaef69a3d62
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  ws-opts:
+    path: /
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
+- name: 'arista🇮🇷ir #7'
+  type: vless
+  server: netherland.gameonlinedota.ir
+  port: 2096
+  uuid: c9caf9b8-46f6-4fb6-8b1b-97258a9f0c25
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: netherland.gameonlinedota.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -151,10 +167,11 @@ proxy-groups:
   proxies: &id001
   - 'arista🇺🇸us #1'
   - 'arista🇺🇸us #2'
-  - 'arista🇺🇸us #3'
-  - 'arista🇮🇷ir #4'
-  - 'arista🇺🇸us #5'
-  - 'arista🇩🇪de #6'
+  - 'arista🇮🇷ir #3'
+  - 'arista🇺🇸us #4'
+  - 'arista🇩🇪de #5'
+  - 'arista🇺🇸us #6'
+  - 'arista🇮🇷ir #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

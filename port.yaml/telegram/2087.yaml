@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2027-01-01 13:46:21
-# Count: 5
+# Updated: 2027-01-01 14:13:01
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -52,7 +52,7 @@ proxies:
   type: vmess
   server: tt.soralis.ir
   port: 2087
-  uuid: 2b310b84-64c5-4a59-ba5a-41e2855f4fd7
+  uuid: fe126718-7a00-4297-bbc2-019f0448e5b3
   alterId: 0
   cipher: auto
   network: tcp
@@ -65,7 +65,7 @@ proxies:
   type: vmess
   server: tt.soralis.ir
   port: 2087
-  uuid: fe126718-7a00-4297-bbc2-019f0448e5b3
+  uuid: 2b310b84-64c5-4a59-ba5a-41e2855f4fd7
   alterId: 0
   cipher: auto
   network: tcp
@@ -74,7 +74,20 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: tt.soralis.ir
-- name: 'arista🇺🇸us #3'
+- name: 'arista🇹🇷tr #3'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: be23bcea-3949-4ce7-2711-718d6a5b2ece
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇺🇸us #4'
   type: vless
   server: fu.baiproxy.us.ci
   port: 2087
@@ -89,20 +102,22 @@ proxies:
     path: /?ed=2560
     headers:
       Host: fu.baiproxy.us.ci
-- name: 'arista🇹🇷tr #4'
+- name: 'arista🇮🇷ir #5'
   type: vless
-  server: game.celvixo.ir
+  server: ir.tun.t.godnet20.ir
   port: 2087
-  uuid: be23bcea-3949-4ce7-2711-718d6a5b2ece
-  network: ws
-  tls: false
+  uuid: 05ed7bd3-7331-4b77-93c3-2d32eb521a8a
+  network: tcp
+  tls: true
   udp: true
   skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'arista🇹🇷tr #5'
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.microsoft.com
+  reality-opts:
+    public-key: DQjAwV-qhSwT56yqrQD8a3-70usZunl9kyspldDOtW8
+    short-id: "7cc8d87deb82dba6"
+- name: 'arista🇹🇷tr #6'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -126,9 +141,10 @@ proxy-groups:
   proxies: &id001
   - 'arista🇮🇷ir #1'
   - 'arista🇮🇷ir #2'
-  - 'arista🇺🇸us #3'
-  - 'arista🇹🇷tr #4'
-  - 'arista🇹🇷tr #5'
+  - 'arista🇹🇷tr #3'
+  - 'arista🇺🇸us #4'
+  - 'arista🇮🇷ir #5'
+  - 'arista🇹🇷tr #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

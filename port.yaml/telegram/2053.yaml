@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2053
-# Updated: 2027-01-01 13:46:21
+# Updated: 2027-01-01 14:13:01
 # Count: 12
 
 mixed-port: 7890
@@ -48,22 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇭🇰hk #1'
-  type: vless
-  server: 16.106.48.199
-  port: 2053
-  uuid: 8ab86707-6dc1-43bc-8a90-39000f8ee7c0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: aws.amazon.com
-  reality-opts:
-    public-key: IUwuvwwZB62A-Due0C3vUEWXNmZD1oizU4LjWBA_rkI
-    short-id: "855e3367"
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇺🇸us #1'
   type: vless
   server: 141.193.213.21
   port: 2053
@@ -78,7 +63,41 @@ proxies:
     path: /
     headers:
       Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
-- name: 'arista🇺🇸us #3'
+- name: 'arista🇩🇪de #2'
+  type: vless
+  server: sop.fars-remen.ir
+  port: 2053
+  uuid: dc8dcc6a-f3ff-4dca-9909-581eff8c1b16
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'arista🇮🇷ir #3'
+  type: vless
+  server: 80.244.7.53
+  port: 2053
+  uuid: ef0214cd-47e7-432c-ac82-3051648e1170
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: 80.244.7.53
+- name: 'arista🇸🇪se #4'
+  type: vless
+  server: 144.31.179.135
+  port: 2053
+  uuid: 3be8be9d-5afc-481b-966f-ab683914ce59
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.samsung.com
+  reality-opts:
+    public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
+    short-id: "cc981b746a300649"
+- name: 'arista🇺🇸us #5'
   type: vless
   server: star0.kharabetam.de
   port: 2053
@@ -97,30 +116,6 @@ proxies:
     path: /NoBodyKnowS
     headers:
       Host: cld.kharabetam.de
-- name: 'arista🇩🇪de #4'
-  type: vless
-  server: sop.fars-remen.ir
-  port: 2053
-  uuid: a380be1b-6124-4717-baee-5f39c7a6fecd
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇸🇪se #5'
-  type: vless
-  server: 144.31.179.135
-  port: 2053
-  uuid: 3be8be9d-5afc-481b-966f-ab683914ce59
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: www.samsung.com
-  reality-opts:
-    public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
-    short-id: "cc981b746a300649"
 - name: 'arista🇮🇷ir #6'
   type: vless
   server: nukacola.darkdring.ir
@@ -136,6 +131,46 @@ proxies:
     path: /
 - name: 'arista🇩🇪de #7'
   type: vless
+  server: sop.fars-remen.ir
+  port: 2053
+  uuid: a380be1b-6124-4717-baee-5f39c7a6fecd
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'arista🇭🇰hk #8'
+  type: vless
+  server: 16.106.48.199
+  port: 2053
+  uuid: 8ab86707-6dc1-43bc-8a90-39000f8ee7c0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: aws.amazon.com
+  reality-opts:
+    public-key: IUwuvwwZB62A-Due0C3vUEWXNmZD1oizU4LjWBA_rkI
+    short-id: "855e3367"
+- name: 'arista🇮🇷ir #9'
+  type: vless
+  server: france.gameonlinedota.ir
+  port: 2053
+  uuid: c9caf9b8-46f6-4fb6-8b1b-97258a9f0c25
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  alpn:
+  - h3
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: france.gameonlinedota.ir
+- name: 'arista🇩🇪de #10'
+  type: vless
   server: 178.20.209.45
   port: 2053
   uuid: 323d8ccc-66f3-4db0-b577-be0ff05ecbf0
@@ -149,55 +184,7 @@ proxies:
   reality-opts:
     public-key: he1UeXaphhTG2POp1Enl1nrtpqmKVB4eNJHTeBIQXTE
     short-id: "da"
-- name: 'arista🇩🇪de #8'
-  type: vless
-  server: sop.fars-remen.ir
-  port: 2053
-  uuid: dc8dcc6a-f3ff-4dca-9909-581eff8c1b16
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇮🇷ir #9'
-  type: vless
-  server: 80.244.7.53
-  port: 2053
-  uuid: ef0214cd-47e7-432c-ac82-3051648e1170
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: 80.244.7.53
-- name: 'arista🇺🇸us #10'
-  type: vless
-  server: 104.26.12.37
-  port: 2053
-  uuid: 9f534ac4-3c58-4a16-8b74-13dff09a0cf1
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: d39333476.pages.dev
-  ws-opts:
-    path: /settings/blog
-    headers:
-      Host: d39333476.pages.dev
-- name: 'arista🇮🇷ir #11'
-  type: vless
-  server: 80.244.7.53
-  port: 2053
-  uuid: ef0214cd-47e7-432c-ac82-3051648e1170
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: aparat.com
-  reality-opts:
-    public-key: dyk2zK1Ic5EkuFhXUr7L0dgz7lsJ5H7vCzcBRH9tD04
-    short-id: "2455c70d3c407197"
-- name: 'arista🇩🇪de #12'
+- name: 'arista🇩🇪de #11'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -214,6 +201,14 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+- name: 'arista🇺🇸us #18'
+  type: ss
+  server: 216.167.19.72
+  port: 2053
+  cipher: 2022-blake3-aes-128-gcm
+  password: S2XBOX+y9u4mppJp5CHGkw==
+  udp: true
+  tcp-fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -223,18 +218,18 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇭🇰hk #1'
-  - 'arista🇺🇸us #2'
-  - 'arista🇺🇸us #3'
-  - 'arista🇩🇪de #4'
-  - 'arista🇸🇪se #5'
+  - 'arista🇺🇸us #1'
+  - 'arista🇩🇪de #2'
+  - 'arista🇮🇷ir #3'
+  - 'arista🇸🇪se #4'
+  - 'arista🇺🇸us #5'
   - 'arista🇮🇷ir #6'
   - 'arista🇩🇪de #7'
-  - 'arista🇩🇪de #8'
+  - 'arista🇭🇰hk #8'
   - 'arista🇮🇷ir #9'
-  - 'arista🇺🇸us #10'
-  - 'arista🇮🇷ir #11'
-  - 'arista🇩🇪de #12'
+  - 'arista🇩🇪de #10'
+  - 'arista🇩🇪de #11'
+  - 'arista🇺🇸us #18'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
