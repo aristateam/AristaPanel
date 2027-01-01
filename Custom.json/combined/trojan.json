@@ -1,0 +1,2961 @@
+{
+  "log": {
+    "loglevel": "warning"
+  },
+  "version": {
+    "min": "1.8.0"
+  },
+  "remarks": "Arista_Panel",
+  "dns": {
+    "servers": [
+      "https://dns.google/dns-query",
+      "https://cloudflare-dns.com/dns-query",
+      {
+        "address": "1.1.1.2",
+        "domains": [
+          "domain:ir",
+          "geosite:category-ir"
+        ],
+        "skipFallback": true,
+        "tag": "domestic-dns"
+      }
+    ]
+  },
+  "fakedns": [
+    {
+      "ipPool": "198.18.0.0/15",
+      "poolSize": 10000
+    }
+  ],
+  "inbounds": [
+    {
+      "port": 10808,
+      "protocol": "socks",
+      "settings": {
+        "auth": "noauth",
+        "udp": true,
+        "userLevel": 8
+      },
+      "sniffing": {
+        "destOverride": [
+          "http",
+          "tls",
+          "fakedns"
+        ],
+        "enabled": true,
+        "routeOnly": false
+      },
+      "tag": "socks"
+    }
+  ],
+  "outbounds": [
+    {
+      "protocol": "trojan",
+      "tag": "proxy-ARISTA #3234",
+      "settings": {
+        "servers": [
+          {
+            "address": "31.58.46.233",
+            "port": 443,
+            "password": "YDMXZS3EHN7wJLMC_ZKF6URu9gBpNMbm",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "grpc",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "lv.bloody-vpn.fun",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "grpcSettings": {
+          "serviceName": "reserve"
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-ARISTA #3235",
+      "settings": {
+        "servers": [
+          {
+            "address": "152.175.12.244",
+            "port": 55619,
+            "password": "0bb3b49a-7573-4d28-bf0c-d3f7777d8f9b",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.biliimg.com",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-ARISTA #3236",
+      "settings": {
+        "servers": [
+          {
+            "address": "152.175.12.244",
+            "port": 55619,
+            "password": "9f179b1c-efeb-4b25-8a60-c8f7d777c8f6",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.biliimg.com",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-ARISTA #3237",
+      "settings": {
+        "servers": [
+          {
+            "address": "159.69.25.32",
+            "port": 2053,
+            "password": "790c6741-ea40-4af2-99e5-8eaf193d8acc",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-ARISTA #3238",
+      "settings": {
+        "servers": [
+          {
+            "address": "www.wto.org",
+            "port": 8443,
+            "password": "ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "jiangjc.pages.dev",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "jiangjc.pages.dev"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-ARISTA #3239",
+      "settings": {
+        "servers": [
+          {
+            "address": "ipfast.kingmna.com",
+            "port": 443,
+            "password": "lDU6Jpl4nSXA-x4sWmb1LQ",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "cdn.akamai.steamstatic.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "copy_az_channel_NUFiLTER_17i.global.ssl.fastly.net."
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-ARISTA #3240",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.6",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.calmlunch.com",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.calmlunch.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-ARISTA #3241",
+      "settings": {
+        "servers": [
+          {
+            "address": "141.193.213.172",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.calmlunch.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.calmlunch.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-ARISTA #3242",
+      "settings": {
+        "servers": [
+          {
+            "address": "152.175.12.244",
+            "port": 55619,
+            "password": "ec372a36-5e22-4901-84dc-a1b1f68bcb20",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.biliimg.com",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-ARISTA #3243",
+      "settings": {
+        "servers": [
+          {
+            "address": "152.175.12.244",
+            "port": 55619,
+            "password": "4e9ba37c-f557-4f30-9603-7be27810b617",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.biliimg.com",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-ARISTA #3244",
+      "settings": {
+        "servers": [
+          {
+            "address": "13.143.171.36",
+            "port": 8443,
+            "password": "hgjkkjk66-vpnjantit.com",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "be1.vpnjantit.com",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-ARISTA #3245",
+      "settings": {
+        "servers": [
+          {
+            "address": "45.135.228.80",
+            "port": 443,
+            "password": "UX82473651",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "faithful-lemming.otter826.click",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-ARISTA #3246",
+      "settings": {
+        "servers": [
+          {
+            "address": "172.64.152.23",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.calmlunch.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.calmlunch.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-ARISTA #3247",
+      "settings": {
+        "servers": [
+          {
+            "address": "88.210.10.197",
+            "port": 43485,
+            "password": "ef06425d63b9405fbb3d59e57b053f80",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "download.semiconductor.samsung.com",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3248",
+      "settings": {
+        "servers": [
+          {
+            "address": "138.16.240.74",
+            "port": 15443,
+            "password": "ATz41fjxcH3PdCXLEfYtwLo7QcFK4jrm",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "new.yarhost.org",
+          "fingerprint": "firefox",
+          "alpn": [
+            "h2",
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3249",
+      "settings": {
+        "servers": [
+          {
+            "address": "216.167.38.175",
+            "port": 443,
+            "password": "dc59711e-f5c9-4c4f-a5e7-502a0c785561",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "216-167-38-175.sslip.io",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3250",
+      "settings": {
+        "servers": [
+          {
+            "address": "1d9764t.es14.kettlemoor.icu",
+            "port": 443,
+            "password": "R2tq-CTsivFwFJvl",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "1d9764t.es14.kettlemoor.icu",
+          "fingerprint": "firefox"
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3251",
+      "settings": {
+        "servers": [
+          {
+            "address": "proxy.csctvawtfagent.com",
+            "port": 443,
+            "password": "SvCfTrojanbcdd0a945ddc",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "proxy.csctvawtfagent.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "proxy.csctvawtfagent.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3252",
+      "settings": {
+        "servers": [
+          {
+            "address": "ali-panel-1.terhav.workers.dev",
+            "port": 443,
+            "password": "5ffee9b2-4514-4719-97b3-67810ece038d",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "ali-panel-1.terhav.workers.dev",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "ali-panel-1.terhav.workers.dev"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3253",
+      "settings": {
+        "servers": [
+          {
+            "address": "104.16.72.101",
+            "port": 443,
+            "password": "6c862415-30d2-4813-8e49-42e99a0bd415",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "space.byu.id.yxls.eu.cc",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "space.byu.id.yxls.eu.cc"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3254",
+      "settings": {
+        "servers": [
+          {
+            "address": "199.232.78.160",
+            "port": 443,
+            "password": "MiTiVPN",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "ssl.fastly.com",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "mitivpn---ss--s---mitivpn-44.global.ssl.fastly.net"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3255",
+      "settings": {
+        "servers": [
+          {
+            "address": "66.23.203.21",
+            "port": 59689,
+            "password": "ae7eb4dwyaz25pxwgq59",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "66.23.203.21",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3256",
+      "settings": {
+        "servers": [
+          {
+            "address": "172.66.47.199",
+            "port": 443,
+            "password": "fB+w_VgFFzpA-i_d@XbO",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "UlP3TYoRmvE1zVo8UVtVwEcwg.pAGES.DeV",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "ulp3tyormve1zvo8uvtvwecwg.pages.dev"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3257",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.6",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3258",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.98.0",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3259",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.42.145.180",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "wWw.Volumeroot.cOm.",
+          "fingerprint": "firefox",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumerOot.coM."
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3260",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.42.145.180",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3261",
+      "settings": {
+        "servers": [
+          {
+            "address": "46.62.230.149",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3262",
+      "settings": {
+        "servers": [
+          {
+            "address": "146.75.57.238",
+            "port": 443,
+            "password": "mitivpn",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "google.com",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "mitivpn-s1.global.ssl.fastly.net"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3263",
+      "settings": {
+        "servers": [
+          {
+            "address": "151.101.38.6",
+            "port": 443,
+            "password": "mitivpn",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.firefox.com",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "mitivpn--s3.global.ssl.fastly.net"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3264",
+      "settings": {
+        "servers": [
+          {
+            "address": "167.82.64.46",
+            "port": 443,
+            "password": "mitivpn",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "play.google.com",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "mitivpn-s1.global.ssl.fastly.net"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3265",
+      "settings": {
+        "servers": [
+          {
+            "address": "167.82.64.46",
+            "port": 443,
+            "password": "mitivpn",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "play.google.com",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "mitivpn-s1.global.ssl.fastly.net"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3266",
+      "settings": {
+        "servers": [
+          {
+            "address": "199.232.78.160",
+            "port": 443,
+            "password": "mitivpn",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.google.com",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "mitivpn-s1.global.ssl.fastly.net"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3267",
+      "settings": {
+        "servers": [
+          {
+            "address": "199.232.78.160",
+            "port": 443,
+            "password": "mitivpn",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.google.com",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "mitivpn-s1.global.ssl.fastly.net"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3268",
+      "settings": {
+        "servers": [
+          {
+            "address": "45.135.228.80",
+            "port": 443,
+            "password": "UX82473651",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "faithful-lemming.otter826.click",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3269",
+      "settings": {
+        "servers": [
+          {
+            "address": "lv.bloody-vpn.fun",
+            "port": 443,
+            "password": "YDMXZS3EHN7wJLMC_ZKF6URu9gBpNMbm",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "grpc",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "lv.bloody-vpn.fun",
+          "fingerprint": "chrome",
+          "alpn": [
+            "h2"
+          ]
+        },
+        "grpcSettings": {
+          "serviceName": "reserve"
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3270",
+      "settings": {
+        "servers": [
+          {
+            "address": "www.speedtest.net",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.calmlunch.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.calmlunch.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3271",
+      "settings": {
+        "servers": [
+          {
+            "address": "8.47.69.0",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3272",
+      "settings": {
+        "servers": [
+          {
+            "address": "46.62.204.134",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3273",
+      "settings": {
+        "servers": [
+          {
+            "address": "46.62.204.134",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "wWw.Volumeroot.cOm.",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumerOot.coM."
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3274",
+      "settings": {
+        "servers": [
+          {
+            "address": "46.62.204.134",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3275",
+      "settings": {
+        "servers": [
+          {
+            "address": "46.62.204.134",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3276",
+      "settings": {
+        "servers": [
+          {
+            "address": "219.76.13.177",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3277",
+      "settings": {
+        "servers": [
+          {
+            "address": "219.76.13.177",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "wWw.Volumeroot.cOm.",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumerOot.coM."
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3278",
+      "settings": {
+        "servers": [
+          {
+            "address": "219.76.13.177",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3279",
+      "settings": {
+        "servers": [
+          {
+            "address": "219.76.13.177",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3280",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.42.145.180",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "safari"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3281",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.42.145.180",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3282",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.8",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3283",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.8",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "wWw.Volumeroot.cOm.",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumerOot.coM."
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3284",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.8",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3285",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.8",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3286",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.7",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "wWw.Volumeroot.cOm.",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumerOot.coM."
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3287",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.7",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3288",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.7",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3289",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.7",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "unsafe",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3290",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.6",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.calmlunch.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.calmlunch.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3291",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.5",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3292",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.5",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "wWw.Volumeroot.cOm.",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumerOot.coM."
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3293",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.5",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3294",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.4",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "wWw.Volumeroot.cOm.",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumerOot.coM."
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3295",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.4",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3296",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.4",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3297",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.3",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "wWw.Volumeroot.cOm.",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumerOot.coM."
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3298",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.3",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3299",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.3",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3300",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.3",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3301",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.2",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3302",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.2",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "wWw.Volumeroot.cOm.",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumerOot.coM."
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3303",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.2",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3304",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.2",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3305",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.1",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "wWw.Volumeroot.cOm.",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumerOot.coM."
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3306",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.1",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3307",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.1",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3308",
+      "settings": {
+        "servers": [
+          {
+            "address": "188.114.97.1",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3309",
+      "settings": {
+        "servers": [
+          {
+            "address": "185.22.172.249",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3310",
+      "settings": {
+        "servers": [
+          {
+            "address": "185.22.172.249",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "wWw.Volumeroot.cOm.",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumerOot.coM."
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3311",
+      "settings": {
+        "servers": [
+          {
+            "address": "185.22.172.249",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3312",
+      "settings": {
+        "servers": [
+          {
+            "address": "185.22.172.249",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3313",
+      "settings": {
+        "servers": [
+          {
+            "address": "144.31.205.106",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3314",
+      "settings": {
+        "servers": [
+          {
+            "address": "144.31.205.106",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "wWw.Volumeroot.cOm.",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumerOot.coM."
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3315",
+      "settings": {
+        "servers": [
+          {
+            "address": "144.31.205.106",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3316",
+      "settings": {
+        "servers": [
+          {
+            "address": "144.31.205.106",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3317",
+      "settings": {
+        "servers": [
+          {
+            "address": "131.196.254.151",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3318",
+      "settings": {
+        "servers": [
+          {
+            "address": "131.196.254.151",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "wWw.Volumeroot.cOm.",
+          "fingerprint": "unsafe"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumerOot.coM."
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3319",
+      "settings": {
+        "servers": [
+          {
+            "address": "131.196.254.151",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "unsafe",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3320",
+      "settings": {
+        "servers": [
+          {
+            "address": "104.21.37.56",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3321",
+      "settings": {
+        "servers": [
+          {
+            "address": "104.18.4.5",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.volumeroot.com",
+          "fingerprint": "unsafe",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.volumeroot.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3322",
+      "settings": {
+        "servers": [
+          {
+            "address": "104.18.32.47",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.calmlunch.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.calmlunch.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3323",
+      "settings": {
+        "servers": [
+          {
+            "address": "104.17.44.17",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.pleadcourt.org",
+          "fingerprint": "unsafe",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.pleadcourt.org"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3324",
+      "settings": {
+        "servers": [
+          {
+            "address": "be1.vpnjantit.com",
+            "port": 8443,
+            "password": "hgjkkjk66-vpnjantit.com",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "be1.vpnjantit.com",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3325",
+      "settings": {
+        "servers": [
+          {
+            "address": "216.167.38.175",
+            "port": 443,
+            "password": "dc59711e-f5c9-4c4f-a5e7-502a0c785561",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "tcp",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "216-167-38-175.sslip.io",
+          "fingerprint": "chrome"
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3326",
+      "settings": {
+        "servers": [
+          {
+            "address": "167.68.4.199",
+            "port": 2053,
+            "password": "Aimer",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "epge.muarua.filegear-sg.me",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "epge.muarua.filegear-sg.me"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3327",
+      "settings": {
+        "servers": [
+          {
+            "address": "dl2uf-ivdezilz3e86rk18.hhvt37tjm2xbosql5hxogn-y.workers.dev",
+            "port": 443,
+            "password": "LcICDcp!jD9TFV$NbH",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "dl2uF-iVdeZILZ3E86rK18.Hhvt37tjm2XBOsQL5HXogN-Y.woRKERS.dEv",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "dl2uf-ivdezilz3e86rk18.hhvt37tjm2xbosql5hxogn-y.workers.dev"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3328",
+      "settings": {
+        "servers": [
+          {
+            "address": "waysi.waysi6688.workers.dev",
+            "port": 2087,
+            "password": "eabf1999fefbb7d2",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "WaYSi.wAYsI6688.WOrkeRS.deV",
+          "fingerprint": "ios",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "waysi.waysi6688.workers.dev"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3329",
+      "settings": {
+        "servers": [
+          {
+            "address": "199.232.78.160",
+            "port": 443,
+            "password": "MiTiVPN",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "ssl.fastly.com",
+          "fingerprint": "chrome",
+          "alpn": [
+            "http/1.1"
+          ]
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "mitivpn-mitivpn-mitivpn---mitivpn--mitivpn.global.ssl.fastly.net"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "trojan",
+      "tag": "proxy-T.ME: @aristapanel #3330",
+      "settings": {
+        "servers": [
+          {
+            "address": "104.19.229.21",
+            "port": 443,
+            "password": "humanity",
+            "level": 8
+          }
+        ]
+      },
+      "streamSettings": {
+        "network": "ws",
+        "security": "tls",
+        "tlsSettings": {
+          "allowInsecure": false,
+          "serverName": "www.calmlunch.com",
+          "fingerprint": "chrome"
+        },
+        "wsSettings": {
+          "path": "/",
+          "headers": {
+            "Host": "www.calmlunch.com"
+          }
+        }
+      }
+    },
+    {
+      "protocol": "freedom",
+      "tag": "direct",
+      "settings": {}
+    },
+    {
+      "protocol": "freedom",
+      "tag": "dns-out",
+      "settings": {}
+    }
+  ],
+  "policy": {
+    "levels": {
+      "8": {
+        "connIdle": 300,
+        "downlinkOnly": 1,
+        "handshake": 4,
+        "uplinkOnly": 1
+      }
+    },
+    "system": {
+      "statsOutboundUplink": true,
+      "statsOutboundDownlink": true
+    }
+  },
+  "routing": {
+    "domainStrategy": "AsIs",
+    "rules": [
+      {
+        "inboundTag": [
+          "socks"
+        ],
+        "outboundTag": "dns-out",
+        "port": "53",
+        "type": "field"
+      },
+      {
+        "ip": [
+          "geoip:private"
+        ],
+        "outboundTag": "direct",
+        "type": "field"
+      },
+      {
+        "domain": [
+          "geosite:private"
+        ],
+        "outboundTag": "direct",
+        "type": "field"
+      },
+      {
+        "domain": [
+          "domain:ir",
+          "geosite:category-ir"
+        ],
+        "outboundTag": "direct",
+        "type": "field"
+      },
+      {
+        "ip": [
+          "geoip:ir"
+        ],
+        "outboundTag": "direct",
+        "type": "field"
+      },
+      {
+        "inboundTag": [
+          "domestic-dns"
+        ],
+        "outboundTag": "direct",
+        "type": "field"
+      },
+      {
+        "balancerTag": "proxy-round",
+        "network": "tcp,udp",
+        "type": "field"
+      }
+    ],
+    "balancers": [
+      {
+        "selector": [
+          "proxy-"
+        ],
+        "strategy": {
+          "type": "leastPing"
+        },
+        "tag": "proxy-round"
+      }
+    ]
+  },
+  "observatory": {
+    "enableConcurrency": true,
+    "probeInterval": "3m",
+    "probeUrl": "https://www.gstatic.com/generate_204",
+    "subjectSelector": [
+      "proxy-"
+    ]
+  }
+}
