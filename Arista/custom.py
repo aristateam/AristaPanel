@@ -336,7 +336,7 @@ def _convert_vless(parsed, index, settings):
     network = network_raw if network_raw in NETWORKS else "tcp"
     tls_raw = str(_priority(settings, params, "tls", "security", "tls") or params.get("security") or "").lower()
     reality = bool(parsed.get("security", {}).get("reality")) or tls_raw == "reality"
-    tls = reality or (tls_raw not in {"disabled", "false", "none", "off"} and (tls_raw in {"tls", "true", "on"} or bool(parsed.get("security", {}).get("tls"))))
+    tls = reality or (tls_raw not in {"disabled", "false", "none", "off"} and (tls_raw in {"tls", "true", "on", "enabled"} or bool(parsed.get("security", {}).get("tls"))))
     if not tls:
         return None
     reality_network = {"tcp": "raw", "splithttp": "xhttp"}.get(network, network)
@@ -490,7 +490,7 @@ def _convert_vmess(parsed, index, settings):
     network_raw = str(_priority(settings, data, "network", "net") or data.get("net") or "tcp").lower()
     network = network_raw if network_raw in NETWORKS else "tcp"
     tls_raw = str(_priority(settings, data, "tls", "tls") or data.get("tls") or "").lower()
-    tls = tls_raw in {"tls", "true", "on"} or (tls_raw not in {"disabled", "false", "none", "off"} and str(data.get("tls") or "").lower() == "tls")
+    tls = tls_raw in {"tls", "true", "on", "enabled"} or (tls_raw not in {"disabled", "false", "none", "off"} and str(data.get("tls") or "").lower() == "tls")
     scy = str(data.get("scy") or "auto").lower()
     if scy not in {"auto", "aes-128-gcm", "chacha20-poly1305", "none", "zero"}:
         scy = "auto"
