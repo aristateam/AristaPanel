@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2053
-# Updated: 2027-01-01 04:44:15
+# Updated: 2027-01-01 05:19:55
 # Count: 10
 
 mixed-port: 7890
@@ -48,21 +48,20 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
+- name: 'arista🇮🇷ir #1'
   type: vless
-  server: 141.193.213.21
+  server: es.romapanel.ir
   port: 2053
-  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
-  network: ws
+  uuid: 1af5954b-a2b9-4348-b9e3-0cd33b1c97f9
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
+  servername: google.com
+  reality-opts:
+    public-key: ZKtrno4XcPtoedJBqp_4X-AT3xxNdJmJs0XSXY40tHM
+    short-id: "015bca59b3e7d527"
 - name: 'arista🇺🇸us #2'
   type: vless
   server: login.koolacc.ir
@@ -117,34 +116,20 @@ proxies:
       Host: d39333476.pages.dev
 - name: 'arista🇺🇸us #6'
   type: vless
-  server: fans.liverpool.qzz.io
+  server: 141.193.213.21
   port: 2053
-  uuid: 2b8738de-1af5-4267-b101-c05707769ed4
+  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: fans.liverpool.qzz.io
+  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
   ws-opts:
-    path: /eyJqdW5rIjoiZXlpMnFWRURmWkp5ZCIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
+    path: /
     headers:
-      Host: fans.liverpool.qzz.io
-- name: 'arista🇮🇷ir #7'
-  type: vless
-  server: es.romapanel.ir
-  port: 2053
-  uuid: 1af5954b-a2b9-4348-b9e3-0cd33b1c97f9
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: google.com
-  reality-opts:
-    public-key: ZKtrno4XcPtoedJBqp_4X-AT3xxNdJmJs0XSXY40tHM
-    short-id: "015bca59b3e7d527"
-- name: 'arista🇩🇪de #8'
+      Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
+- name: 'arista🇩🇪de #7'
   type: vless
   server: 178.20.209.45
   port: 2053
@@ -159,6 +144,21 @@ proxies:
   reality-opts:
     public-key: he1UeXaphhTG2POp1Enl1nrtpqmKVB4eNJHTeBIQXTE
     short-id: "da"
+- name: 'arista🇺🇸us #8'
+  type: vless
+  server: fans.liverpool.qzz.io
+  port: 2053
+  uuid: 2b8738de-1af5-4267-b101-c05707769ed4
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: fans.liverpool.qzz.io
+  ws-opts:
+    path: /eyJqdW5rIjoiZXlpMnFWRURmWkp5ZCIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
+    headers:
+      Host: fans.liverpool.qzz.io
 - name: 'arista🇩🇪de #9'
   type: vless
   server: 194.154.24.128
@@ -199,14 +199,14 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
+  - 'arista🇮🇷ir #1'
   - 'arista🇺🇸us #2'
   - 'arista🇩🇪de #3'
   - 'arista🇩🇪de #4'
   - 'arista🇺🇸us #5'
   - 'arista🇺🇸us #6'
-  - 'arista🇮🇷ir #7'
-  - 'arista🇩🇪de #8'
+  - 'arista🇩🇪de #7'
+  - 'arista🇺🇸us #8'
   - 'arista🇩🇪de #9'
   - 'arista🇩🇪de #10'
 - name: 🎬 ARISTA STREAM

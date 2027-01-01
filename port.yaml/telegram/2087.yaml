@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2027-01-01 04:44:15
-# Count: 9
+# Updated: 2027-01-01 05:19:55
+# Count: 10
 
 mixed-port: 7890
 allow-lan: false
@@ -52,7 +52,7 @@ proxies:
   type: vless
   server: game.celvixo.ir
   port: 2087
-  uuid: be23bcea-3949-4ce7-2711-718d6a5b2ece
+  uuid: 63270594-b98a-4e48-2f86-a68d869aaefd
   network: ws
   tls: false
   udp: true
@@ -65,7 +65,7 @@ proxies:
   type: vless
   server: game.celvixo.ir
   port: 2087
-  uuid: 63270594-b98a-4e48-2f86-a68d869aaefd
+  uuid: be23bcea-3949-4ce7-2711-718d6a5b2ece
   network: ws
   tls: false
   udp: true
@@ -74,7 +74,35 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇳🇱nl #3'
+- name: 'arista🇺🇸us #3'
+  type: vless
+  server: fu.baiproxy.us.ci
+  port: 2087
+  uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: qq
+  servername: fu.baiproxy.us.ci
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: fu.baiproxy.us.ci
+- name: 'arista🇹🇷tr #4'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 91d2354f-d2a0-4355-3f2d-191782363f49
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇳🇱nl #5'
   type: vless
   server: 91.84.112.199
   port: 2087
@@ -88,34 +116,6 @@ proxies:
   reality-opts:
     public-key: mbi4BZAuiq_L6pfhG2xxWmtosq0Z1Pzf18fvNSWKMxY
     short-id: "3258252d44113e23"
-- name: 'arista🇺🇸us #4'
-  type: vless
-  server: 104.21.93.170
-  port: 2087
-  uuid: 9f3d27a0-df9a-468d-9889-5dcdcccea6f3
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: worker3.daticah6555.workers.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: worker3.daticah6555.workers.dev
-- name: 'arista🇹🇷tr #5'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: 834c5acf-3e9d-470b-87bd-b1f128a73476
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
 - name: 'arista🇩🇪de #6'
   type: vless
   server: 94.103.168.210
@@ -140,19 +140,19 @@ proxies:
   servername: uuyjnfbv.localip.ir
 - name: 'arista🇺🇸us #8'
   type: vless
-  server: fu.baiproxy.us.ci
+  server: 104.21.93.170
   port: 2087
-  uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
+  uuid: 9f3d27a0-df9a-468d-9889-5dcdcccea6f3
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: qq
-  servername: fu.baiproxy.us.ci
+  client-fingerprint: firefox
+  servername: worker3.daticah6555.workers.dev
   ws-opts:
-    path: /?ed=2560
+    path: /
     headers:
-      Host: fu.baiproxy.us.ci
+      Host: worker3.daticah6555.workers.dev
 - name: 'arista🇫🇷fr #9'
   type: vless
   server: 213.199.57.127
@@ -167,6 +167,19 @@ proxies:
   reality-opts:
     public-key: Y8U3PhV0K8jT4PBHq-rhCA4eUtOXa1CNB9waCvZbZSc
     short-id: "42"
+- name: 'arista🇹🇷tr #10'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: 834c5acf-3e9d-470b-87bd-b1f128a73476
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -178,13 +191,14 @@ proxy-groups:
   proxies: &id001
   - 'arista🇹🇷tr #1'
   - 'arista🇹🇷tr #2'
-  - 'arista🇳🇱nl #3'
-  - 'arista🇺🇸us #4'
-  - 'arista🇹🇷tr #5'
+  - 'arista🇺🇸us #3'
+  - 'arista🇹🇷tr #4'
+  - 'arista🇳🇱nl #5'
   - 'arista🇩🇪de #6'
   - 'arista🇩🇪de #7'
   - 'arista🇺🇸us #8'
   - 'arista🇫🇷fr #9'
+  - 'arista🇹🇷tr #10'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
