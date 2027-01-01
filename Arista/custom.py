@@ -620,7 +620,7 @@ def generateV2RayCustomConfig(configs, settings=None, lineage=None):
     return _base_config(outbounds)
 
 def read_source_configs(source, root="."):
-    base = Path(root) / "configs.txt" / source
+    base = Path(root) / "Security.txt" / source
     configs = []
     for protocol in PROTOCOLS:
         path = base / f"{protocol}.txt"
@@ -633,7 +633,7 @@ def generate_custom_outputs(root="."):
     root = Path(root)
     written = []
     for source in SOURCES:
-        source_dir = root / "configs.txt" / source
+        source_dir = root / "Security.txt" / source
         all_configs = read_source_configs(source, root)
         groups = {
             "All": all_configs,
