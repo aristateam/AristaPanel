@@ -312,7 +312,7 @@ def _tls_settings(sni, fingerprint, alpn):
 
 def _convert_vless(parsed, index, settings):
     params = parsed["params"]
-    user = parsed["user"]
+    user = str(parsed["user"] or "").strip()
     if not UUID_RE.fullmatch(user):
         return None
     cleanips = [item.strip() for item in str(_priority(settings, params, "cleanip", "cleanip") or "").split(",") if item.strip()]
@@ -497,10 +497,8 @@ def _convert_vmess(parsed, index, settings):
     if scy not in {"auto", "aes-128-gcm", "chacha20-poly1305", "none", "zero"}:
         scy = "auto"
     name = data.get("ps") or "VMess"
-    try:
-        alter_id = int(data.get("aid") or 0)
-    except (TypeError, ValueError):
-        alter_id = 0
+    aid_match = re.match(r"^\s*([+-]?\d+)", str(data.get("aid") or ""))
+    alter_id = int(aid_match.group(1), 10) if aid_match else 0
     outbound = {
         "protocol": "vmess", "tag": f"{name} #{index + 1}",
         "settings": {"vnext": [{"address": server, "port": port, "users": [{"id": str(data.get("id") or ""), "alterId": alter_id, "security": scy, "level": 8}]}]}
