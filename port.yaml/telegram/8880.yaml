@@ -1,5 +1,5 @@
 # TELEGRAM - Port 8880
-# Updated: 2027-01-02 03:13:29
+# Updated: 2027-01-02 03:43:26
 # Count: 5
 
 mixed-port: 7890
@@ -48,25 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇩🇪de #1'
-  type: vless
-  server: swe4.mlbaz.ir
-  port: 8880
-  uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇩🇪de #2'
-  type: vless
-  server: swe4.mlbaz.ir
-  port: 8880
-  uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇮🇷ir #3'
+- name: 'arista🇮🇷ir #1'
   type: vless
   server: snapp.ir
   port: 8880
@@ -79,7 +61,7 @@ proxies:
     path: /
     headers:
       Host: lamshop.bexavi.ir
-- name: 'arista🇮🇷ir #4'
+- name: 'arista🇮🇷ir #2'
   type: vless
   server: snapp.ir
   port: 8880
@@ -92,11 +74,29 @@ proxies:
     path: /
     headers:
       Host: a.novatechservices.ir
-- name: 'arista🇺🇸us #5'
+- name: 'arista🇺🇸us #3'
   type: vless
   server: e99e3f90fc60986c.ultradns.space
   port: 8880
   uuid: f8213ff2-758b-48db-8480-01f354d48727
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'arista🇩🇪de #4'
+  type: vless
+  server: swe4.mlbaz.ir
+  port: 8880
+  uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'arista🇩🇪de #5'
+  type: vless
+  server: swe4.mlbaz.ir
+  port: 8880
+  uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
   network: tcp
   tls: false
   udp: true
@@ -110,11 +110,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇩🇪de #1'
-  - 'arista🇩🇪de #2'
-  - 'arista🇮🇷ir #3'
-  - 'arista🇮🇷ir #4'
-  - 'arista🇺🇸us #5'
+  - 'arista🇮🇷ir #1'
+  - 'arista🇮🇷ir #2'
+  - 'arista🇺🇸us #3'
+  - 'arista🇩🇪de #4'
+  - 'arista🇩🇪de #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

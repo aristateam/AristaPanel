@@ -1,6 +1,6 @@
 # TELEGRAM - VMESS - ALL
-# Updated: 2027-01-02 03:13:42
-# Count: 212
+# Updated: 2027-01-02 03:43:37
+# Count: 204
 
 mixed-port: 7890
 allow-lan: false
@@ -48,9 +48,26 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇨🇦ca #1'
+- name: 'arista🇺🇸us #1'
   type: vmess
-  server: 134.195.196.211
+  server: 172.67.156.121
+  port: 443
+  uuid: e70a5b70-f63c-4450-af8b-94990cdf80c0
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.gptcloudai.com
+  ws-opts:
+    path: /truth
+    headers:
+      Host: www.gptcloudai.com
+- name: 'arista🇺🇸us #2'
+  type: vmess
+  server: 67.220.85.46
   port: 18000
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
@@ -60,12 +77,12 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 134.195.196.211
-- name: 'arista🇨🇦ca #2'
+  servername: community.fastly.steamstatic.com
+- name: 'arista🇺🇸us #3'
   type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  server: 107.175.76.215
+  port: 1288
+  uuid: 29a72eac-a4d1-4526-8fa0-d3ecc4e38b44
   alterId: 0
   cipher: auto
   network: tcp
@@ -73,8 +90,8 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 23.162.200.198
-- name: 'arista🇰🇿kz #3'
+  servername: 107.175.76.215
+- name: 'arista🇰🇿kz #4'
   type: vmess
   server: 3h-kazakhstan1.09vpn.com
   port: 80
@@ -91,54 +108,9 @@ proxies:
     path: /vmess/
     headers:
       Host: 3h-kazakhstan1.09vpn.com
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇨🇦ca #5'
   type: vmess
-  server: www.gptcloudai.com
-  port: 443
-  uuid: e70a5b70-f63c-4450-af8b-94990cdf80c0
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.gptcloudai.com
-  ws-opts:
-    path: /truth?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
-- name: 'arista🇦🇹at #5'
-  type: vmess
-  server: 154.47.19.26
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #6'
-  type: vmess
-  server: cf.0sm.com
-  port: 443
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: vmess.lbw666.dpdns.org
-  ws-opts:
-    path: /ws
-    headers:
-      Host: vmess.lbw666.dpdns.org
-- name: 'arista🇺🇸us #7'
-  type: vmess
-  server: 67.220.85.46
+  server: 134.195.196.211
   port: 18000
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
@@ -148,49 +120,8 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: 67.220.85.46
-- name: 'arista🇺🇸us #8'
-  type: vmess
-  server: 67.220.85.46
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 67.220.85.46
-- name: 'arista🇺🇸us #9'
-  type: vmess
-  server: 67.220.85.46
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 67.220.85.46
-- name: 'arista🇨🇦ca #10'
-  type: vmess
-  server: ca.vpn.guardxvpn.com
-  port: 22000
-  uuid: c1742547-b479-4af2-b037-af7756734ca3
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ca.vpn.guardxvpn.com
-  ws-opts:
-    path: /vynox-ca-vmess-86cc9aaf
-- name: 'arista🇩🇪de #11'
+  servername: 134.195.196.211
+- name: 'arista🇩🇪de #6'
   type: vmess
   server: 178.105.180.142
   port: 4443
@@ -203,7 +134,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 178.105.180.142
-- name: 'arista🇬🇧gb #12'
+- name: 'arista🇬🇧gb #7'
   type: vmess
   server: 57.128.164.21
   port: 80
@@ -220,9 +151,41 @@ proxies:
     path: /d3d3LmlyYW5ob3N0LmNvbQ==
     headers:
       Host: https.http.www.net.com.ramseyv2.ir.
-- name: 'arista🇮🇳in #13'
+- name: 'arista🇨🇦ca #8'
   type: vmess
-  server: 155.117.141.6
+  server: ca.vpn.guardxvpn.com
+  port: 22000
+  uuid: c1742547-b479-4af2-b037-af7756734ca3
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: ca.vpn.guardxvpn.com
+  ws-opts:
+    path: /vynox-ca-vmess-86cc9aaf
+- name: 'arista🇰🇿kz #9'
+  type: vmess
+  server: 3h-kazakhstan1.09vpn.com
+  port: 80
+  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 3h-kazakhstan1.09vpn.com
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: 3h-kazakhstan1.09vpn.com
+- name: 'arista🇦🇹at #10'
+  type: vmess
+  server: 154.47.19.26
   port: 11371
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -233,7 +196,992 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇺🇸us #14'
+- name: 'arista🇨🇦ca #11'
+  type: vmess
+  server: 23.162.200.198
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 23.162.200.198
+- name: 'arista🇺🇸us #12'
+  type: vmess
+  server: 169.197.142.22
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 169.197.142.22
+- name: 'arista🇬🇧gb #13'
+  type: vmess
+  server: 57.129.132.223
+  port: 80
+  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 57.129.132.223
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: google.com
+- name: 'arista🇨🇦ca #14'
+  type: vmess
+  server: 134.195.196.211
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 134.195.196.211
+- name: 'arista🇺🇸us #15'
+  type: vmess
+  server: 67.220.85.46
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 67.220.85.46
+- name: 'arista🇺🇸us #16'
+  type: vmess
+  server: 67.220.85.46
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 67.220.85.46
+- name: 'arista🇺🇸us #17'
+  type: vmess
+  server: www.npmjs.com
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: vmess.lbw666.dpdns.org
+  client-fingerprint: chrome
+  ws-opts:
+    path: /ws
+- name: 'arista🇺🇸us #18'
+  type: vmess
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: guanwang.awsno.com
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+- name: 'arista🇺🇸us #19'
+  type: vmess
+  server: 208.110.83.234
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 208.110.83.234
+- name: 'arista🇧🇪be #20'
+  type: vmess
+  server: 158.173.198.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 158.173.198.15
+- name: 'arista🇨🇿cz #21'
+  type: vmess
+  server: 82.152.192.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 82.152.192.6
+- name: 'arista🇨🇿cz #22'
+  type: vmess
+  server: 82.152.192.77
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 82.152.192.77
+- name: 'arista🇺🇸us #23'
+  type: vmess
+  server: 172.111.36.222
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 172.111.36.222
+- name: 'arista🇺🇸us #24'
+  type: vmess
+  server: 216.106.183.18
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 216.106.183.18
+- name: 'arista🇺🇸us #25'
+  type: vmess
+  server: 169.197.141.137
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 169.197.141.137
+- name: 'arista🇺🇸us #26'
+  type: vmess
+  server: 67.220.95.3
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 67.220.95.3
+- name: 'arista🇺🇸us #27'
+  type: vmess
+  server: 173.249.164.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 173.249.164.15
+- name: 'arista🇺🇸us #28'
+  type: vmess
+  server: 169.197.141.231
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇬🇧gb #29'
+  type: vmess
+  server: 185.204.92.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 185.204.92.17
+- name: 'arista🇺🇸us #30'
+  type: vmess
+  server: 38.107.226.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 38.107.226.17
+- name: 'arista🇺🇸us #31'
+  type: vmess
+  server: 38.22.17.112
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 38.22.17.112
+- name: 'arista🇺🇸us #32'
+  type: vmess
+  server: 207.210.125.33
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 207.210.125.33
+- name: 'arista🇧🇪be #33'
+  type: vmess
+  server: 212.60.154.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 212.60.154.17
+- name: 'arista🇬🇧gb #34'
+  type: vmess
+  server: 87.82.61.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 87.82.61.24
+- name: 'arista🇳🇱nl #35'
+  type: vmess
+  server: 95.155.131.132
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #36'
+  type: vmess
+  server: 167.88.62.68
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 167.88.62.68
+- name: 'arista🇸🇰sk #37'
+  type: vmess
+  server: 217.79.119.67
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 217.79.119.67
+- name: 'arista🇺🇸us #38'
+  type: vmess
+  server: 185.222.203.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇳🇴no #39'
+  type: vmess
+  server: 82.47.148.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 82.47.148.24
+- name: 'arista🇦🇹at #40'
+  type: vmess
+  server: 154.47.19.45
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 154.47.19.45
+- name: 'arista🇺🇸us #41'
+  type: vmess
+  server: 151.245.168.3
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 151.245.168.3
+- name: 'arista🇺🇸us #42'
+  type: vmess
+  server: 216.152.149.160
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #43'
+  type: vmess
+  server: 139.64.165.6
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 139.64.165.6
+- name: 'arista🇺🇸us #44'
+  type: vmess
+  server: 207.210.125.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 207.210.125.24
+- name: 'arista🇯🇵jp #45'
+  type: vmess
+  server: 168.138.43.75
+  port: 80
+  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 168.138.43.75
+  ws-opts:
+    path: /cctv13.m3u8
+    headers:
+      Host: None
+- name: 'arista🇭🇰hk #46'
+  type: vmess
+  server: 151.247.78.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 151.247.78.17
+- name: 'arista🇺🇸us #47'
+  type: vmess
+  server: 45.43.192.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 45.43.192.24
+- name: 'arista🇺🇸us #48'
+  type: vmess
+  server: 38.91.100.217
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 38.91.100.217
+- name: 'arista🇭🇰hk #49'
+  type: vmess
+  server: 151.242.20.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #50'
+  type: vmess
+  server: 172.111.38.232
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 172.111.38.232
+- name: 'arista🇺🇸us #51'
+  type: vmess
+  server: 40.27.216.51
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 40.27.216.51
+- name: 'arista🇺🇸us #52'
+  type: vmess
+  server: 202.50.253.96
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 202.50.253.96
+- name: 'arista🇺🇸us #53'
+  type: vmess
+  server: 104.247.222.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.247.222.35
+- name: 'arista🇯🇵jp #54'
+  type: vmess
+  server: 163.8.44.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #55'
+  type: vmess
+  server: 162.251.62.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #56'
+  type: vmess
+  server: 169.197.141.189
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 169.197.141.189
+- name: 'arista🇺🇸us #57'
+  type: vmess
+  server: 69.33.238.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 69.33.238.6
+- name: 'arista🇺🇸us #58'
+  type: vmess
+  server: 162.251.61.16
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #59'
+  type: vmess
+  server: 169.197.140.189
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 169.197.140.189
+- name: 'arista🇺🇸us #60'
+  type: vmess
+  server: 45.43.206.150
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 45.43.206.150
+- name: 'arista🇺🇸us #61'
+  type: vmess
+  server: 142.202.48.98
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 142.202.48.98
+- name: 'arista🇺🇸us #62'
+  type: vmess
+  server: 185.242.5.234
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 185.242.5.234
+- name: 'arista🇧🇪be #63'
+  type: vmess
+  server: 87.83.1.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 87.83.1.6
+- name: 'arista🇨🇭ch #64'
+  type: vmess
+  server: 178.83.209.42
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 178.83.209.42
+- name: 'arista🇬🇧gb #65'
+  type: vmess
+  server: 82.110.60.96
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 82.110.60.96
+- name: 'arista🇫🇷fr #66'
+  type: vmess
+  server: 172.99.189.60
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 172.99.189.60
+- name: 'arista🇭🇰hk #67'
+  type: vmess
+  server: 151.247.78.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇫🇷fr #68'
+  type: vmess
+  server: 79.127.134.243
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 79.127.134.243
+- name: 'arista🇺🇸us #69'
+  type: vmess
+  server: 136.176.68.252
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'arista🇰🇷kr #70'
+  type: vmess
+  server: 31.56.102.33
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇸🇬sg #71'
+  type: vmess
+  server: sg2.spread-dev.com
+  port: 8443
+  uuid: aaaf53ab-27da-4957-b136-ccf2414db0a4
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: sg2.spread-dev.com
+  ws-opts:
+    path: /a596c1dbbd730/
+    headers:
+      Host: sg2.spread-dev.com
+- name: 'arista🇺🇸us #72'
+  type: vmess
+  server: 188.208.51.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 188.208.51.8
+- name: 'arista🇺🇸us #73'
+  type: vmess
+  server: 45.43.206.60
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 45.43.206.60
+- name: 'arista🇺🇸us #74'
+  type: vmess
+  server: 45.43.206.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 45.43.206.17
+- name: 'arista🇺🇸us #75'
+  type: vmess
+  server: 202.50.253.60
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 202.50.253.60
+- name: 'arista🇺🇸us #76'
+  type: vmess
+  server: 188.208.48.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 188.208.48.17
+- name: 'arista🇺🇸us #77'
+  type: vmess
+  server: 202.50.253.87
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 202.50.253.87
+- name: 'arista🇭🇰hk #78'
+  type: vmess
+  server: 47.86.198.75
+  port: 80
+  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 47.86.198.75
+  ws-opts:
+    path: /spn.html
+    headers:
+      Host: realname.chinatelecomhk.com
+- name: 'arista🇺🇸us #79'
+  type: vmess
+  server: 136.176.200.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #80'
+  type: vmess
+  server: 3h-unitedstates3.09vpn.com
+  port: 80
+  uuid: 7f7a1b0a-f643-49f4-b1e1-308bbecad195
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 3h-unitedstates3.09vpn.com
+  ws-opts:
+    path: /vmess/
+- name: 'arista🇺🇸us #81'
+  type: vmess
+  server: 188.114.96.2
+  port: 443
+  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.windowsmsidownloads.com
+  ws-opts:
+    path: /truth
+    headers:
+      Host: www.windowsmsidownloads.com
+- name: 'arista🇺🇸us #82'
+  type: vmess
+  server: 104.21.3.99
+  port: 443
+  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 104.21.3.99
+  ws-opts:
+    path: /truth
+    headers:
+      Host: www.windowsmsidownloads.com
+- name: 'arista🇺🇸us #83'
+  type: vmess
+  server: 188.114.96.1
+  port: 443
+  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.windowsmsidownloads.com
+  ws-opts:
+    path: /truth
+    headers:
+      Host: www.windowsmsidownloads.com
+- name: 'arista🇺🇸us #84'
   type: vmess
   server: 104.21.15.251
   port: 443
@@ -251,386 +1199,7 @@ proxies:
     path: /truth
     headers:
       Host: www.windowssearchtools.com
-- name: 'arista🇺🇸us #15'
-  type: vmess
-  server: 188.114.96.1
-  port: 443
-  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.windowsmsidownloads.com
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.windowsmsidownloads.com
-- name: 'arista🇺🇸us #16'
-  type: vmess
-  server: 172.111.38.232
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 172.111.38.232
-- name: 'arista🇺🇸us #17'
-  type: vmess
-  server: 40.27.216.51
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 40.27.216.51
-- name: 'arista🇺🇸us #18'
-  type: vmess
-  server: 202.50.253.96
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 202.50.253.96
-- name: 'arista🇺🇸us #19'
-  type: vmess
-  server: 104.247.222.35
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 104.247.222.35
-- name: 'arista🇺🇸us #20'
-  type: vmess
-  server: 38.91.107.49
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 38.91.107.49
-- name: 'arista🇭🇰hk #21'
-  type: vmess
-  server: 151.247.78.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 151.247.78.17
-- name: 'arista🇺🇸us #22'
-  type: vmess
-  server: 45.43.192.24
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 45.43.192.24
-- name: 'arista🇺🇸us #23'
-  type: vmess
-  server: 38.91.100.217
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 38.91.100.217
-- name: 'arista🇭🇰hk #24'
-  type: vmess
-  server: 151.242.20.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇳🇱nl #25'
-  type: vmess
-  server: 95.155.131.132
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #26'
-  type: vmess
-  server: 38.91.100.217
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #27'
-  type: vmess
-  server: 45.43.192.24
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇰🇷kr #28'
-  type: vmess
-  server: 31.56.102.33
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #29'
-  type: vmess
-  server: 136.176.68.252
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-  client-fingerprint: chrome
-- name: 'arista🇨🇦ca #30'
-  type: vmess
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: guanwang.awsno.com
-- name: 'arista🇰🇿kz #31'
-  type: vmess
-  server: 38.107.234.57
-  port: 80
-  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: google.com
-  ws-opts:
-    path: /vmess/
-- name: 'arista🇺🇸us #32'
-  type: vmess
-  server: 38.91.107.49
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: guanwang.awsno.com
-- name: 'arista🇸🇬sg #33'
-  type: vmess
-  server: 149.88.23.207
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 149.88.23.207
-- name: 'arista🇺🇸us #34'
-  type: vmess
-  server: 129.146.77.248
-  port: 39495
-  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 129.146.77.248
-  client-fingerprint: chrome
-  ws-opts:
-    path: /cctv13.m3u8
-- name: 'arista🇺🇸us #35'
-  type: vmess
-  server: www.windowssearchtools.com
-  port: 443
-  uuid: ba1116e2-8c2f-4e3d-8e50-c954360cf970
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.windowssearchtools.com
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.windowssearchtools.com
-- name: 'arista🇺🇸us #36'
-  type: vmess
-  server: 67.220.95.3
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: none
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 67.220.95.3
-- name: 'arista🇺🇸us #37'
-  type: vmess
-  server: 172.67.156.121
-  port: 443
-  uuid: e70a5b70-f63c-4450-af8b-94990cdf80c0
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.gptcloudai.com
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.gptcloudai.com
-- name: 'arista🇺🇸us #38'
-  type: vmess
-  server: 3h-unitedstates3.09vpn.com
-  port: 80
-  uuid: 7f7a1b0a-f643-49f4-b1e1-308bbecad195
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 3h-unitedstates3.09vpn.com
-  ws-opts:
-    path: /vmess/
-- name: 'arista🇺🇸us #39'
-  type: vmess
-  server: 188.114.96.2
-  port: 443
-  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.windowsmsidownloads.com
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.windowsmsidownloads.com
-- name: 'arista🇺🇸us #40'
-  type: vmess
-  server: 104.21.3.99
-  port: 443
-  uuid: 80be2deb-3b27-4775-9bd1-7f2a2b9c261b
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 104.21.3.99
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.windowsmsidownloads.com
-- name: 'arista🇺🇸us #41'
-  type: vmess
-  server: 67.220.85.46
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: community.fastly.steamstatic.com
-- name: 'arista🇸🇬sg #42'
+- name: 'arista🇸🇬sg #85'
   type: vmess
   server: 149.88.23.202
   port: 18000
@@ -643,7 +1212,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 149.88.23.202
-- name: 'arista🇺🇸us #43'
+- name: 'arista🇺🇸us #86'
   type: vmess
   server: 38.110.1.246
   port: 18000
@@ -656,1406 +1225,9 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 38.110.1.246
-- name: 'arista🇬🇧gb #44'
+- name: 'arista🇺🇸us #87'
   type: vmess
-  server: 87.86.210.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-  client-fingerprint: chrome
-- name: 'arista🇺🇸us #45'
-  type: vmess
-  server: 23.175.145.21
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #46'
-  type: vmess
-  server: 162.211.120.108
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇨🇿cz #47'
-  type: vmess
-  server: 82.152.192.118
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #48'
-  type: vmess
-  server: 216.167.38.175
-  port: 8443
-  uuid: dc59711e-f5c9-4c4f-a5e7-502a0c785561
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 216-167-38-175.sslip.io
-  ws-opts:
-    path: /vm8ws
-    headers:
-      Host: 216-167-38-175.sslip.io
-- name: 'arista🇬🇧gb #49'
-  type: vmess
-  server: 57.128.164.21
-  port: 80
-  uuid: 256889bd-87f7-4cb5-8842-c4fe42a11829
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 57.128.164.21
-  ws-opts:
-    path: /d3d3LmlyYW5ob3N0LmNvbQ==?ed=2560
-    headers:
-      Host: https.http.www.net.com.ramseyv2.ir.
-- name: 'arista🇺🇸us #50'
-  type: vmess
-  server: 107.175.76.215
-  port: 1288
-  uuid: 29a72eac-a4d1-4526-8fa0-d3ecc4e38b44
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 107.175.76.215
-- name: 'arista🇰🇿kz #51'
-  type: vmess
-  server: 3h-kazakhstan1.09vpn.com
-  port: 80
-  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 3h-kazakhstan1.09vpn.com
-  ws-opts:
-    path: /vmess/
-    headers:
-      Host: 3h-kazakhstan1.09vpn.com
-- name: 'arista🇺🇸us #52'
-  type: vmess
-  server: stretch-nevertheless-still-negotiations.trycloudflare.com
-  port: 443
-  uuid: 2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: stretch-nevertheless-still-negotiations.trycloudflare.com
-  ws-opts:
-    path: /2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm
-    headers:
-      Host: stretch-nevertheless-still-negotiations.trycloudflare.com
-- name: 'arista🇺🇸us #53'
-  type: vmess
-  server: decreased-evaluate-dry-extends.trycloudflare.com
-  port: 443
-  uuid: 430a785b-5eaf-42a8-83c0-7f08aa42639a
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: decreased-evaluate-dry-extends.trycloudflare.com
-  ws-opts:
-    path: /430a785b-5eaf-42a8-83c0-7f08aa42639a-vm
-    headers:
-      Host: decreased-evaluate-dry-extends.trycloudflare.com
-- name: 'arista🇺🇸us #54'
-  type: vmess
-  server: 169.197.141.98
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #55'
-  type: vmess
-  server: 68.233.32.20
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇫🇷fr #56'
-  type: vmess
-  server: 172.99.189.63
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇬🇧gb #57'
-  type: vmess
-  server: 149.7.16.241
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇸🇬sg #58'
-  type: vmess
-  server: sg2.spread-dev.com
-  port: 8443
-  uuid: aaaf53ab-27da-4957-b136-ccf2414db0a4
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: sg2.spread-dev.com
-  ws-opts:
-    path: /a596c1dbbd730/
-    headers:
-      Host: sg2.spread-dev.com
-- name: 'arista🇪🇸es #59'
-  type: vmess
-  server: 185.215.132.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 185.215.132.17
-- name: 'arista🇺🇸us #60'
-  type: vmess
-  server: 68.67.199.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 68.67.199.15
-- name: 'arista🇭🇰hk #61'
-  type: vmess
-  server: 151.247.78.24
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 151.247.78.24
-- name: 'arista🇺🇸us #62'
-  type: vmess
-  server: 208.110.83.234
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 208.110.83.234
-- name: 'arista🇧🇪be #63'
-  type: vmess
-  server: 158.173.198.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 158.173.198.15
-- name: 'arista🇨🇿cz #64'
-  type: vmess
-  server: 82.152.192.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 82.152.192.6
-- name: 'arista🇨🇿cz #65'
-  type: vmess
-  server: 82.152.192.77
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 82.152.192.77
-- name: 'arista🇺🇸us #66'
-  type: vmess
-  server: 172.111.36.222
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 172.111.36.222
-- name: 'arista🇺🇸us #67'
-  type: vmess
-  server: 216.106.183.18
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 216.106.183.18
-- name: 'arista🇺🇸us #68'
-  type: vmess
-  server: 169.197.141.137
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 169.197.141.137
-- name: 'arista🇺🇸us #69'
-  type: vmess
-  server: 173.249.164.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 173.249.164.15
-- name: 'arista🇺🇸us #70'
-  type: vmess
-  server: 169.197.141.231
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇬🇧gb #71'
-  type: vmess
-  server: 185.204.92.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 185.204.92.17
-- name: 'arista🇺🇸us #72'
-  type: vmess
-  server: 38.107.226.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 38.107.226.17
-- name: 'arista🇺🇸us #73'
-  type: vmess
-  server: 38.22.17.112
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 38.22.17.112
-- name: 'arista🇺🇸us #74'
-  type: vmess
-  server: 207.210.125.33
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 207.210.125.33
-- name: 'arista🇧🇪be #75'
-  type: vmess
-  server: 212.60.154.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 212.60.154.17
-- name: 'arista🇬🇧gb #76'
-  type: vmess
-  server: 87.82.61.24
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 87.82.61.24
-- name: 'arista🇺🇸us #77'
-  type: vmess
-  server: 167.88.62.68
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 167.88.62.68
-- name: 'arista🇸🇰sk #78'
-  type: vmess
-  server: 217.79.119.67
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 217.79.119.67
-- name: 'arista🇺🇸us #79'
-  type: vmess
-  server: 185.222.203.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇳🇴no #80'
-  type: vmess
-  server: 82.47.148.24
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 82.47.148.24
-- name: 'arista🇦🇹at #81'
-  type: vmess
-  server: 154.47.19.45
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 154.47.19.45
-- name: 'arista🇺🇸us #82'
-  type: vmess
-  server: 151.245.168.3
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 151.245.168.3
-- name: 'arista🇺🇸us #83'
-  type: vmess
-  server: 216.152.149.160
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #84'
-  type: vmess
-  server: 139.64.165.6
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 139.64.165.6
-- name: 'arista🇺🇸us #85'
-  type: vmess
-  server: 207.210.125.24
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 207.210.125.24
-- name: 'arista🇯🇵jp #86'
-  type: vmess
-  server: 168.138.43.75
-  port: 80
-  uuid: 11c3627f-31e8-4695-dfbd-34076e2f1f5d
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 168.138.43.75
-  ws-opts:
-    path: /cctv13.m3u8
-    headers:
-      Host: None
-- name: 'arista🇯🇵jp #87'
-  type: vmess
-  server: 163.8.44.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #88'
-  type: vmess
-  server: 162.251.62.44
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #89'
-  type: vmess
-  server: 169.197.141.189
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 169.197.141.189
-- name: 'arista🇺🇸us #90'
-  type: vmess
-  server: 69.33.238.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 69.33.238.6
-- name: 'arista🇺🇸us #91'
-  type: vmess
-  server: 162.251.61.16
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #92'
-  type: vmess
-  server: 169.197.140.189
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 169.197.140.189
-- name: 'arista🇺🇸us #93'
-  type: vmess
-  server: 45.43.206.150
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 45.43.206.150
-- name: 'arista🇺🇸us #94'
-  type: vmess
-  server: 142.202.48.98
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 142.202.48.98
-- name: 'arista🇺🇸us #95'
-  type: vmess
-  server: 185.242.5.234
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 185.242.5.234
-- name: 'arista🇧🇪be #96'
-  type: vmess
-  server: 87.83.1.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 87.83.1.6
-- name: 'arista🇨🇭ch #97'
-  type: vmess
-  server: 178.83.209.42
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 178.83.209.42
-- name: 'arista🇬🇧gb #98'
-  type: vmess
-  server: 82.110.60.96
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 82.110.60.96
-- name: 'arista🇫🇷fr #99'
-  type: vmess
-  server: 172.99.189.60
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 172.99.189.60
-- name: 'arista🇭🇰hk #100'
-  type: vmess
-  server: 151.247.78.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇫🇷fr #101'
-  type: vmess
-  server: 79.127.134.243
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 79.127.134.243
-- name: 'arista🇸🇬sg #102'
-  type: vmess
-  server: sg2.spread-dev.com
-  port: 8443
-  uuid: aaaf53ab-27da-4957-b136-ccf2414db0a4
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: sg2.spread-dev.com
-  ws-opts:
-    path: /a596c1dbbd730/
-    headers:
-      Host: sg2.spread-dev.com
-- name: 'arista🇺🇸us #103'
-  type: vmess
-  server: 188.208.51.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 188.208.51.8
-- name: 'arista🇺🇸us #104'
-  type: vmess
-  server: 45.43.206.60
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 45.43.206.60
-- name: 'arista🇺🇸us #105'
-  type: vmess
-  server: 45.43.206.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 45.43.206.17
-- name: 'arista🇺🇸us #106'
-  type: vmess
-  server: 202.50.253.60
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 202.50.253.60
-- name: 'arista🇺🇸us #107'
-  type: vmess
-  server: 188.208.48.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 188.208.48.17
-- name: 'arista🇺🇸us #108'
-  type: vmess
-  server: 202.50.253.87
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 202.50.253.87
-- name: 'arista🇭🇰hk #109'
-  type: vmess
-  server: 47.86.198.75
-  port: 80
-  uuid: f0d3987f-84f5-417d-95ad-2a2f3df2a00c
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 47.86.198.75
-  ws-opts:
-    path: /spn.html
-    headers:
-      Host: realname.chinatelecomhk.com
-- name: 'arista🇺🇸us #110'
-  type: vmess
-  server: 62.169.132.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #111'
-  type: vmess
-  server: 149.22.94.216
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #112'
-  type: vmess
-  server: 23.154.136.117
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #113'
-  type: vmess
-  server: 104.18.19.2
-  port: 8443
-  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: v2ray1.dozapp.xyz
-  ws-opts:
-    path: /lMnsZUN4/
-    headers:
-      Host: v2ray1.dozapp.xyz
-- name: 'arista🇺🇸us #114'
-  type: vmess
-  server: 216.106.178.233
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #115'
-  type: vmess
-  server: 188.208.49.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #116'
-  type: vmess
-  server: 188.208.49.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #117'
-  type: vmess
-  server: 188.208.49.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇬🇧gb #118'
-  type: vmess
-  server: 57.129.132.223
-  port: 80
-  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 57.129.132.223
-  ws-opts:
-    path: /vmess/
-    headers:
-      Host: 57.129.132.223
-- name: 'arista🇩🇪de #119'
-  type: vmess
-  server: x4.topspeedarash.com
-  port: 42188
-  uuid: fe325115-20bf-4d27-959f-83f6204cf767
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: x4.topspeedarash.com
-- name: 'arista🇩🇪de #120'
-  type: vmess
-  server: 79.127.141.120
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 79.127.141.120
-- name: 'arista🇺🇸us #121'
-  type: vmess
-  server: 172.111.36.156
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 172.111.36.156
-- name: 'arista🇺🇦ua #122'
-  type: vmess
-  server: 185.164.175.26
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇬🇧gb #123'
-  type: vmess
-  server: 87.82.61.69
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 87.82.61.69
-- name: 'arista🇺🇸us #124'
-  type: vmess
-  server: 169.197.141.121
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇦🇹at #125'
-  type: vmess
-  server: 95.177.87.58
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #126'
-  type: vmess
-  server: 38.91.100.162
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 38.91.100.162
-- name: 'arista🇺🇸us #127'
-  type: vmess
-  server: 87.249.134.168
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #128'
-  type: vmess
-  server: 38.64.138.241
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 38.64.138.241
-- name: 'arista🇺🇸us #129'
-  type: vmess
-  server: 169.197.141.95
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇬🇧gb #130'
-  type: vmess
-  server: 82.110.60.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 82.110.60.6
-- name: 'arista🇭🇰hk #131'
-  type: vmess
-  server: 151.247.78.35
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 151.247.78.35
-- name: 'arista🇺🇸us #132'
-  type: vmess
-  server: 38.68.134.232
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 38.68.134.232
-- name: 'arista🇺🇸us #133'
-  type: vmess
-  server: 173.232.182.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 173.232.182.8
-- name: 'arista🇺🇸us #134'
-  type: vmess
-  server: 176.116.35.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #135'
-  type: vmess
-  server: 68.67.199.44
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 68.67.199.44
-- name: 'arista🇬🇧gb #136'
-  type: vmess
-  server: 82.110.60.44
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 82.110.60.44
-- name: 'arista🇨🇿cz #137'
-  type: vmess
-  server: 82.152.192.52
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 82.152.192.52
-- name: 'arista🇬🇧gb #138'
-  type: vmess
-  server: 185.176.204.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 185.176.204.17
-- name: 'arista🇩🇪de #139'
-  type: vmess
-  server: 178.208.186.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 178.208.186.8
-- name: 'arista🇺🇦ua #140'
-  type: vmess
-  server: 91.124.168.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #141'
-  type: vmess
-  server: 188.208.48.8
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 188.208.48.8
-- name: 'arista🇲🇽mx #142'
-  type: vmess
-  server: 178.93.231.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 178.93.231.6
-- name: 'arista🇺🇸us #143'
-  type: vmess
-  server: 45.43.192.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 45.43.192.6
-- name: 'arista🇳🇴no #144'
-  type: vmess
-  server: 84.75.165.26
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 84.75.165.26
-- name: 'arista🇬🇧gb #145'
-  type: vmess
-  server: 87.86.208.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 87.86.208.6
-- name: 'arista🇺🇸us #146'
-  type: vmess
-  server: 87.229.48.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 87.229.48.17
-- name: 'arista🇬🇧gb #147'
-  type: vmess
-  server: 82.110.60.60
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 82.110.60.60
-- name: 'arista🇨🇦ca #148'
-  type: vmess
-  server: 23.162.200.198
+  server: 38.91.107.49
   port: 18000
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   alterId: 0
@@ -2065,181 +1237,8 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: avgobeat.org
-- name: 'arista🇺🇸us #149'
-  type: vmess
-  server: 104.21.15.251
-  port: 443
-  uuid: ba1116e2-8c2f-4e3d-8e50-c954360cf970
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 104.21.15.251
-  ws-opts:
-    path: /truth
-    headers:
-      Host: www.windowssearchtools.com
-- name: 'arista🇭🇰hk #150'
-  type: vmess
-  server: 151.242.20.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇭🇰hk #151'
-  type: vmess
-  server: 151.242.20.24
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇭🇰hk #152'
-  type: vmess
-  server: 151.242.20.26
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇭🇰hk #153'
-  type: vmess
-  server: 151.242.20.17
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #154'
-  type: vmess
-  server: 169.197.142.22
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 169.197.142.22
-- name: 'arista🇨🇦ca #155'
-  type: vmess
-  server: 134.195.196.211
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 134.195.196.211
-- name: 'arista🇺🇸us #156'
-  type: vmess
-  server: cf.877771.xyz
-  port: 443
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: vmess.lbw666.dpdns.org
-  ws-opts:
-    path: /ws?ed=2048
-- name: 'arista🇺🇸us #157'
-  type: vmess
-  server: www.npmjs.com
-  port: 443
-  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: vmess.lbw666.dpdns.org
-  client-fingerprint: chrome
-  ws-opts:
-    path: /ws
-- name: 'arista🇺🇸us #158'
-  type: vmess
-  server: 172.67.190.164
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: guanwang.awsno.com
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-- name: 'arista🇺🇸us #159'
-  type: vmess
-  server: guanwang.awsno.com
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: guanwang.awsno.com
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-- name: 'arista🇺🇸us #160'
-  type: vmess
-  server: 172.67.190.164
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: guanwang.awsno.com
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-- name: 'arista🇭🇰hk #161'
+  servername: 38.91.107.49
+- name: 'arista🇭🇰hk #88'
   type: vmess
   server: 156.245.232.239
   port: 35043
@@ -2256,24 +1255,7 @@ proxies:
     path: /
     headers:
       Host: 156.245.232.239
-- name: 'arista🇬🇧gb #162'
-  type: vmess
-  server: 57.129.132.223
-  port: 80
-  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 57.129.132.223
-  ws-opts:
-    path: /vmess/
-    headers:
-      Host: google.com
-- name: 'arista🇧🇪be #163'
+- name: 'arista🇧🇪be #89'
   type: vmess
   server: 158.173.198.15
   port: 11371
@@ -2286,7 +1268,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇧🇪be #164'
+- name: 'arista🇧🇪be #90'
   type: vmess
   server: 212.60.154.17
   port: 1270
@@ -2299,7 +1281,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇧🇪be #165'
+- name: 'arista🇧🇪be #91'
   type: vmess
   server: 87.83.235.6
   port: 11371
@@ -2312,89 +1294,11 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇫🇷fr #166'
+- name: 'arista🇺🇸us #92'
   type: vmess
-  server: 172.99.189.21
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #167'
-  type: vmess
-  server: 38.91.107.49
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 38.91.107.49
-- name: 'arista🇺🇸us #168'
-  type: vmess
-  server: 169.197.140.220
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 169.197.140.220
-- name: 'arista🇺🇸us #169'
-  type: vmess
-  server: 67.220.95.3
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 67.220.95.3
-- name: 'arista🇸🇰sk #170'
-  type: vmess
-  server: 217.79.119.67
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: xmfhlpy.com
-- name: 'arista🇺🇸us #171'
-  type: vmess
-  server: 95.173.217.122
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 95.173.217.122
-- name: 'arista🇺🇸us #172'
-  type: vmess
-  server: www.gptcloudai.com
-  port: 443
-  uuid: e70a5b70-f63c-4450-af8b-94990cdf80c0
+  server: 216.167.38.175
+  port: 8443
+  uuid: dc59711e-f5c9-4c4f-a5e7-502a0c785561
   alterId: 0
   cipher: auto
   network: ws
@@ -2402,14 +1306,31 @@ proxies:
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: www.gptcloudai.com
+  servername: 216-167-38-175.sslip.io
   ws-opts:
-    path: /truth
+    path: /vm8ws
     headers:
-      Host: www.gptcloudai.com
-- name: 'arista🇺🇸us #173'
+      Host: 216-167-38-175.sslip.io
+- name: 'arista🇬🇧gb #93'
   type: vmess
-  server: 149.88.108.123
+  server: 57.128.164.21
+  port: 80
+  uuid: 256889bd-87f7-4cb5-8842-c4fe42a11829
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 57.128.164.21
+  ws-opts:
+    path: /d3d3LmlyYW5ob3N0LmNvbQ==?ed=2560
+    headers:
+      Host: https.http.www.net.com.ramseyv2.ir.
+- name: 'arista🇺🇸us #94'
+  type: vmess
+  server: 169.197.141.98
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
@@ -2420,7 +1341,195 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇺🇸us #174'
+- name: 'arista🇺🇸us #95'
+  type: vmess
+  server: 68.233.32.20
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇫🇷fr #96'
+  type: vmess
+  server: 172.99.189.63
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇬🇧gb #97'
+  type: vmess
+  server: 149.7.16.241
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #98'
+  type: vmess
+  server: 62.169.132.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #99'
+  type: vmess
+  server: 104.18.19.2
+  port: 8443
+  uuid: 60441548-b68e-43b2-8191-e3b884be4b3c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: v2ray1.dozapp.xyz
+  ws-opts:
+    path: /lMnsZUN4/
+    headers:
+      Host: v2ray1.dozapp.xyz
+- name: 'arista🇺🇸us #100'
+  type: vmess
+  server: 149.22.94.216
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #101'
+  type: vmess
+  server: 23.154.136.117
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #102'
+  type: vmess
+  server: 216.106.178.233
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #103'
+  type: vmess
+  server: 67.220.85.46
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 67.220.85.46
+- name: 'arista🇺🇸us #104'
+  type: vmess
+  server: cf.877771.xyz
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: vmess.lbw666.dpdns.org
+  ws-opts:
+    path: /ws?ed=2048
+- name: 'arista🇺🇸us #105'
+  type: vmess
+  server: 67.220.85.46
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 67.220.85.46
+- name: 'arista🇺🇸us #106'
+  type: vmess
+  server: 188.208.49.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #107'
+  type: vmess
+  server: 188.208.49.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #108'
+  type: vmess
+  server: 188.208.49.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #109'
   type: vmess
   server: 104.21.3.99
   port: 443
@@ -2437,7 +1546,765 @@ proxies:
     path: /truth
     headers:
       Host: www.windowsmsidownloads.com
-- name: 'arista🇨🇦ca #175'
+- name: 'arista🇬🇧gb #110'
+  type: vmess
+  server: 57.129.132.223
+  port: 80
+  uuid: a25cbf11-2908-4a1b-a3a8-9a571777dca3
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 57.129.132.223
+  ws-opts:
+    path: /vmess/
+    headers:
+      Host: 57.129.132.223
+- name: 'arista🇩🇪de #111'
+  type: vmess
+  server: x4.topspeedarash.com
+  port: 42188
+  uuid: fe325115-20bf-4d27-959f-83f6204cf767
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: x4.topspeedarash.com
+- name: 'arista🇩🇪de #112'
+  type: vmess
+  server: 178.208.186.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 178.208.186.8
+- name: 'arista🇺🇸us #113'
+  type: vmess
+  server: 45.43.192.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 45.43.192.6
+- name: 'arista🇨🇦ca #114'
+  type: vmess
+  server: 23.162.200.198
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: avgobeat.org
+- name: 'arista🇺🇸us #115'
+  type: vmess
+  server: 45.43.192.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇸🇰sk #116'
+  type: vmess
+  server: 217.79.119.67
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #117'
+  type: vmess
+  server: 95.173.217.122
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 95.173.217.122
+- name: 'arista🇺🇸us #118'
+  type: vmess
+  server: www.gptcloudai.com
+  port: 443
+  uuid: e70a5b70-f63c-4450-af8b-94990cdf80c0
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.gptcloudai.com
+  ws-opts:
+    path: /truth
+    headers:
+      Host: www.gptcloudai.com
+- name: 'arista🇺🇸us #119'
+  type: vmess
+  server: 149.88.108.123
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇦ua #120'
+  type: vmess
+  server: 185.164.175.26
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #121'
+  type: vmess
+  server: 87.229.48.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 87.229.48.17
+- name: 'arista🇺🇸us #122'
+  type: vmess
+  server: 38.91.100.217
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇬🇧gb #123'
+  type: vmess
+  server: 87.86.208.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 87.86.208.6
+- name: 'arista🇺🇸us #124'
+  type: vmess
+  server: www.windowssearchtools.com
+  port: 443
+  uuid: ba1116e2-8c2f-4e3d-8e50-c954360cf970
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.windowssearchtools.com
+  ws-opts:
+    path: /truth
+    headers:
+      Host: www.windowssearchtools.com
+- name: 'arista🇬🇧gb #125'
+  type: vmess
+  server: 82.110.60.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 82.110.60.44
+- name: 'arista🇺🇸us #126'
+  type: vmess
+  server: 38.86.135.127
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇦🇹at #127'
+  type: vmess
+  server: 95.177.87.58
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇨🇿cz #128'
+  type: vmess
+  server: 82.152.192.52
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 82.152.192.52
+- name: 'arista🇮🇳in #129'
+  type: vmess
+  server: 155.117.141.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #130'
+  type: vmess
+  server: 129.146.77.248
+  port: 39495
+  uuid: f836c736-87fc-4fde-aabc-00857ecdff3e
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 129.146.77.248
+  client-fingerprint: chrome
+  ws-opts:
+    path: /cctv13.m3u8
+- name: 'arista🇺🇸us #131'
+  type: vmess
+  server: guanwang.awsno.com
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: guanwang.awsno.com
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+- name: 'arista🇺🇸us #132'
+  type: vmess
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: guanwang.awsno.com
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- name: 'arista🇺🇸us #133'
+  type: vmess
+  server: www.gptcloudai.com
+  port: 443
+  uuid: e70a5b70-f63c-4450-af8b-94990cdf80c0
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: www.gptcloudai.com
+  ws-opts:
+    path: /truth?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+- name: 'arista🇨🇦ca #134'
+  type: vmess
+  server: 23.162.200.198
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: guanwang.awsno.com
+- name: 'arista🇰🇿kz #135'
+  type: vmess
+  server: 38.107.234.57
+  port: 80
+  uuid: 567f4be5-12ab-42e1-b8d9-db6fd1fdd31c
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: google.com
+  ws-opts:
+    path: /vmess/
+- name: 'arista🇺🇸us #136'
+  type: vmess
+  server: 38.91.107.49
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: guanwang.awsno.com
+- name: 'arista🇸🇬sg #137'
+  type: vmess
+  server: 149.88.23.207
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 149.88.23.207
+- name: 'arista🇸🇬sg #138'
+  type: vmess
+  server: sg2.spread-dev.com
+  port: 8443
+  uuid: aaaf53ab-27da-4957-b136-ccf2414db0a4
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: sg2.spread-dev.com
+  ws-opts:
+    path: /a596c1dbbd730/
+    headers:
+      Host: sg2.spread-dev.com
+- name: 'arista🇩🇪de #139'
+  type: vmess
+  server: 79.127.141.120
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 79.127.141.120
+- name: 'arista🇺🇸us #140'
+  type: vmess
+  server: 172.111.36.156
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 172.111.36.156
+- name: 'arista🇬🇧gb #141'
+  type: vmess
+  server: 87.82.61.69
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 87.82.61.69
+- name: 'arista🇺🇸us #142'
+  type: vmess
+  server: 169.197.141.121
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #143'
+  type: vmess
+  server: 38.91.100.162
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 38.91.100.162
+- name: 'arista🇺🇸us #144'
+  type: vmess
+  server: 87.249.134.168
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #145'
+  type: vmess
+  server: 38.64.138.241
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 38.64.138.241
+- name: 'arista🇺🇸us #146'
+  type: vmess
+  server: 169.197.141.95
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇬🇧gb #147'
+  type: vmess
+  server: 82.110.60.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 82.110.60.6
+- name: 'arista🇭🇰hk #148'
+  type: vmess
+  server: 151.247.78.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 151.247.78.35
+- name: 'arista🇺🇸us #149'
+  type: vmess
+  server: 38.68.134.232
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 38.68.134.232
+- name: 'arista🇺🇸us #150'
+  type: vmess
+  server: 173.232.182.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 173.232.182.8
+- name: 'arista🇺🇸us #151'
+  type: vmess
+  server: 176.116.35.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #152'
+  type: vmess
+  server: 68.67.199.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 68.67.199.44
+- name: 'arista🇬🇧gb #153'
+  type: vmess
+  server: 185.176.204.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 185.176.204.17
+- name: 'arista🇺🇦ua #154'
+  type: vmess
+  server: 91.124.168.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #155'
+  type: vmess
+  server: 188.208.48.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 188.208.48.8
+- name: 'arista🇲🇽mx #156'
+  type: vmess
+  server: 178.93.231.6
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 178.93.231.6
+- name: 'arista🇳🇴no #157'
+  type: vmess
+  server: 84.75.165.26
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 84.75.165.26
+- name: 'arista🇬🇧gb #158'
+  type: vmess
+  server: 82.110.60.60
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 82.110.60.60
+- name: 'arista🇪🇸es #159'
+  type: vmess
+  server: 185.215.132.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 185.215.132.17
+- name: 'arista🇺🇸us #160'
+  type: vmess
+  server: 68.67.199.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 68.67.199.15
+- name: 'arista🇭🇰hk #161'
+  type: vmess
+  server: 151.247.78.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 151.247.78.24
+- name: 'arista🇬🇧gb #162'
+  type: vmess
+  server: 87.86.210.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+  client-fingerprint: chrome
+- name: 'arista🇺🇸us #163'
+  type: vmess
+  server: 23.175.145.21
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇺🇸us #164'
+  type: vmess
+  server: 162.211.120.108
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇨🇿cz #165'
+  type: vmess
+  server: 82.152.192.118
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: xmfhlpy.com
+- name: 'arista🇨🇦ca #166'
   type: vmess
   server: ca.vpn.guardxvpn.com
   port: 22000
@@ -2452,7 +2319,58 @@ proxies:
   servername: ca.vpn.guardxvpn.com
   ws-opts:
     path: /vynox-ca-vmess-86cc9aaf
-- name: 'arista🇺🇸us #176'
+- name: 'arista🇺🇸us #167'
+  type: vmess
+  server: stretch-nevertheless-still-negotiations.trycloudflare.com
+  port: 443
+  uuid: 2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: stretch-nevertheless-still-negotiations.trycloudflare.com
+  ws-opts:
+    path: /2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm
+    headers:
+      Host: stretch-nevertheless-still-negotiations.trycloudflare.com
+- name: 'arista🇺🇸us #168'
+  type: vmess
+  server: decreased-evaluate-dry-extends.trycloudflare.com
+  port: 443
+  uuid: 430a785b-5eaf-42a8-83c0-7f08aa42639a
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: decreased-evaluate-dry-extends.trycloudflare.com
+  ws-opts:
+    path: /430a785b-5eaf-42a8-83c0-7f08aa42639a-vm
+    headers:
+      Host: decreased-evaluate-dry-extends.trycloudflare.com
+- name: 'arista🇺🇸us #169'
+  type: vmess
+  server: cf.0sm.com
+  port: 443
+  uuid: 0cf6d970-3f1d-4aae-a989-92a8f76ae3db
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: vmess.lbw666.dpdns.org
+  ws-opts:
+    path: /ws
+    headers:
+      Host: vmess.lbw666.dpdns.org
+- name: 'arista🇺🇸us #170'
   type: vmess
   server: 82.153.62.153
   port: 1270
@@ -2465,7 +2383,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇬🇧gb #177'
+- name: 'arista🇬🇧gb #171'
   type: vmess
   server: 185.122.130.15
   port: 11371
@@ -2478,7 +2396,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇩🇪de #178'
+- name: 'arista🇩🇪de #172'
   type: vmess
   server: 64.204.147.107
   port: 1270
@@ -2491,7 +2409,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇨🇦ca #179'
+- name: 'arista🇨🇦ca #173'
   type: vmess
   server: 178.93.212.96
   port: 11371
@@ -2504,7 +2422,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇺🇸us #180'
+- name: 'arista🇺🇸us #174'
   type: vmess
   server: 82.153.62.162
   port: 1270
@@ -2517,7 +2435,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇸🇬sg #181'
+- name: 'arista🇸🇬sg #175'
   type: vmess
   server: 158.173.142.208
   port: 1270
@@ -2530,7 +2448,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇨🇿cz #182'
+- name: 'arista🇨🇿cz #176'
   type: vmess
   server: 82.152.192.183
   port: 11371
@@ -2543,7 +2461,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇩🇪de #183'
+- name: 'arista🇩🇪de #177'
   type: vmess
   server: 64.204.147.233
   port: 1270
@@ -2556,7 +2474,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇬🇧gb #184'
+- name: 'arista🇬🇧gb #178'
   type: vmess
   server: 185.176.204.6
   port: 11371
@@ -2569,7 +2487,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇨🇿cz #185'
+- name: 'arista🇨🇿cz #179'
   type: vmess
   server: 82.152.192.177
   port: 1270
@@ -2582,7 +2500,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇺🇸us #186'
+- name: 'arista🇺🇸us #180'
   type: vmess
   server: 82.153.62.178
   port: 11371
@@ -2595,7 +2513,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇩🇪de #187'
+- name: 'arista🇩🇪de #181'
   type: vmess
   server: 151.242.31.98
   port: 1270
@@ -2608,7 +2526,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇺🇸us #188'
+- name: 'arista🇺🇸us #182'
   type: vmess
   server: 162.251.62.42
   port: 1270
@@ -2622,7 +2540,7 @@ proxies:
   tcp-fast-open: true
   servername: xmfhlpy.com
   client-fingerprint: chrome
-- name: 'arista🇺🇸us #189'
+- name: 'arista🇺🇸us #183'
   type: vmess
   server: 107.158.254.10
   port: 1270
@@ -2635,7 +2553,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇺🇸us #190'
+- name: 'arista🇺🇸us #184'
   type: vmess
   server: 38.114.121.145
   port: 1270
@@ -2648,7 +2566,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇩🇪de #191'
+- name: 'arista🇩🇪de #185'
   type: vmess
   server: 151.242.31.96
   port: 11371
@@ -2661,7 +2579,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇧🇪be #192'
+- name: 'arista🇧🇪be #186'
   type: vmess
   server: 87.83.1.24
   port: 11371
@@ -2674,7 +2592,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇨🇿cz #193'
+- name: 'arista🇨🇿cz #187'
   type: vmess
   server: 82.152.192.207
   port: 11371
@@ -2687,7 +2605,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇧🇪be #194'
+- name: 'arista🇧🇪be #188'
   type: vmess
   server: 158.173.197.6
   port: 11371
@@ -2700,7 +2618,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇩🇪de #195'
+- name: 'arista🇩🇪de #189'
   type: vmess
   server: 62.41.37.6
   port: 11371
@@ -2713,7 +2631,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇫🇷fr #196'
+- name: 'arista🇫🇷fr #190'
   type: vmess
   server: 46.105.222.153
   port: 1270
@@ -2726,7 +2644,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇩🇪de #197'
+- name: 'arista🇩🇪de #191'
   type: vmess
   server: 95.177.109.36
   port: 1270
@@ -2739,7 +2657,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇬🇧gb #198'
+- name: 'arista🇬🇧gb #192'
   type: vmess
   server: 176.126.194.33
   port: 11371
@@ -2752,7 +2670,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇺🇸us #199'
+- name: 'arista🇺🇸us #193'
   type: vmess
   server: 38.128.66.212
   port: 1270
@@ -2765,7 +2683,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇬🇧gb #200'
+- name: 'arista🇬🇧gb #194'
   type: vmess
   server: 185.204.92.17
   port: 1270
@@ -2778,7 +2696,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇩🇪de #201'
+- name: 'arista🇩🇪de #195'
   type: vmess
   server: 178.208.186.8
   port: 1270
@@ -2791,7 +2709,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇭🇰hk #202'
+- name: 'arista🇭🇰hk #196'
   type: vmess
   server: 151.247.88.42
   port: 11371
@@ -2804,7 +2722,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇺🇸us #203'
+- name: 'arista🇺🇸us #197'
   type: vmess
   server: 169.197.142.22
   port: 18000
@@ -2817,7 +2735,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 169.197.142.22
-- name: 'arista🇩🇪de #204'
+- name: 'arista🇩🇪de #198'
   type: vmess
   server: 151.242.31.134
   port: 1270
@@ -2830,7 +2748,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇺🇸us #205'
+- name: 'arista🇺🇸us #199'
   type: vmess
   server: 176.116.32.17
   port: 1270
@@ -2843,7 +2761,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇬🇧gb #206'
+- name: 'arista🇬🇧gb #200'
   type: vmess
   server: 176.126.192.6
   port: 11371
@@ -2856,7 +2774,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇬🇧gb #207'
+- name: 'arista🇬🇧gb #201'
   type: vmess
   server: 87.82.61.6
   port: 11371
@@ -2869,7 +2787,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇺🇸us #208'
+- name: 'arista🇺🇸us #202'
   type: vmess
   server: 38.64.138.84
   port: 1270
@@ -2882,7 +2800,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇫🇷fr #209'
+- name: 'arista🇫🇷fr #203'
   type: vmess
   server: 79.127.134.243
   port: 1270
@@ -2895,7 +2813,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇨🇿cz #210'
+- name: 'arista🇨🇿cz #204'
   type: vmess
   server: 193.151.161.17
   port: 1270
@@ -2908,32 +2826,6 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: xmfhlpy.com
-- name: 'arista🇺🇸us #211'
-  type: vmess
-  server: 67.220.85.46
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 67.220.85.46
-- name: 'arista🇺🇸us #212'
-  type: vmess
-  server: 38.91.107.49
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 38.91.107.49
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -2943,218 +2835,210 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇨🇦ca #1'
-  - 'arista🇨🇦ca #2'
-  - 'arista🇰🇿kz #3'
-  - 'arista🇺🇸us #4'
-  - 'arista🇦🇹at #5'
-  - 'arista🇺🇸us #6'
-  - 'arista🇺🇸us #7'
-  - 'arista🇺🇸us #8'
-  - 'arista🇺🇸us #9'
-  - 'arista🇨🇦ca #10'
-  - 'arista🇩🇪de #11'
-  - 'arista🇬🇧gb #12'
-  - 'arista🇮🇳in #13'
-  - 'arista🇺🇸us #14'
+  - 'arista🇺🇸us #1'
+  - 'arista🇺🇸us #2'
+  - 'arista🇺🇸us #3'
+  - 'arista🇰🇿kz #4'
+  - 'arista🇨🇦ca #5'
+  - 'arista🇩🇪de #6'
+  - 'arista🇬🇧gb #7'
+  - 'arista🇨🇦ca #8'
+  - 'arista🇰🇿kz #9'
+  - 'arista🇦🇹at #10'
+  - 'arista🇨🇦ca #11'
+  - 'arista🇺🇸us #12'
+  - 'arista🇬🇧gb #13'
+  - 'arista🇨🇦ca #14'
   - 'arista🇺🇸us #15'
   - 'arista🇺🇸us #16'
   - 'arista🇺🇸us #17'
   - 'arista🇺🇸us #18'
   - 'arista🇺🇸us #19'
-  - 'arista🇺🇸us #20'
-  - 'arista🇭🇰hk #21'
-  - 'arista🇺🇸us #22'
+  - 'arista🇧🇪be #20'
+  - 'arista🇨🇿cz #21'
+  - 'arista🇨🇿cz #22'
   - 'arista🇺🇸us #23'
-  - 'arista🇭🇰hk #24'
-  - 'arista🇳🇱nl #25'
+  - 'arista🇺🇸us #24'
+  - 'arista🇺🇸us #25'
   - 'arista🇺🇸us #26'
   - 'arista🇺🇸us #27'
-  - 'arista🇰🇷kr #28'
-  - 'arista🇺🇸us #29'
-  - 'arista🇨🇦ca #30'
-  - 'arista🇰🇿kz #31'
+  - 'arista🇺🇸us #28'
+  - 'arista🇬🇧gb #29'
+  - 'arista🇺🇸us #30'
+  - 'arista🇺🇸us #31'
   - 'arista🇺🇸us #32'
-  - 'arista🇸🇬sg #33'
-  - 'arista🇺🇸us #34'
-  - 'arista🇺🇸us #35'
+  - 'arista🇧🇪be #33'
+  - 'arista🇬🇧gb #34'
+  - 'arista🇳🇱nl #35'
   - 'arista🇺🇸us #36'
-  - 'arista🇺🇸us #37'
+  - 'arista🇸🇰sk #37'
   - 'arista🇺🇸us #38'
-  - 'arista🇺🇸us #39'
-  - 'arista🇺🇸us #40'
+  - 'arista🇳🇴no #39'
+  - 'arista🇦🇹at #40'
   - 'arista🇺🇸us #41'
-  - 'arista🇸🇬sg #42'
+  - 'arista🇺🇸us #42'
   - 'arista🇺🇸us #43'
-  - 'arista🇬🇧gb #44'
-  - 'arista🇺🇸us #45'
-  - 'arista🇺🇸us #46'
-  - 'arista🇨🇿cz #47'
+  - 'arista🇺🇸us #44'
+  - 'arista🇯🇵jp #45'
+  - 'arista🇭🇰hk #46'
+  - 'arista🇺🇸us #47'
   - 'arista🇺🇸us #48'
-  - 'arista🇬🇧gb #49'
+  - 'arista🇭🇰hk #49'
   - 'arista🇺🇸us #50'
-  - 'arista🇰🇿kz #51'
+  - 'arista🇺🇸us #51'
   - 'arista🇺🇸us #52'
   - 'arista🇺🇸us #53'
-  - 'arista🇺🇸us #54'
+  - 'arista🇯🇵jp #54'
   - 'arista🇺🇸us #55'
-  - 'arista🇫🇷fr #56'
-  - 'arista🇬🇧gb #57'
-  - 'arista🇸🇬sg #58'
-  - 'arista🇪🇸es #59'
+  - 'arista🇺🇸us #56'
+  - 'arista🇺🇸us #57'
+  - 'arista🇺🇸us #58'
+  - 'arista🇺🇸us #59'
   - 'arista🇺🇸us #60'
-  - 'arista🇭🇰hk #61'
+  - 'arista🇺🇸us #61'
   - 'arista🇺🇸us #62'
   - 'arista🇧🇪be #63'
-  - 'arista🇨🇿cz #64'
-  - 'arista🇨🇿cz #65'
-  - 'arista🇺🇸us #66'
-  - 'arista🇺🇸us #67'
-  - 'arista🇺🇸us #68'
+  - 'arista🇨🇭ch #64'
+  - 'arista🇬🇧gb #65'
+  - 'arista🇫🇷fr #66'
+  - 'arista🇭🇰hk #67'
+  - 'arista🇫🇷fr #68'
   - 'arista🇺🇸us #69'
-  - 'arista🇺🇸us #70'
-  - 'arista🇬🇧gb #71'
+  - 'arista🇰🇷kr #70'
+  - 'arista🇸🇬sg #71'
   - 'arista🇺🇸us #72'
   - 'arista🇺🇸us #73'
   - 'arista🇺🇸us #74'
-  - 'arista🇧🇪be #75'
-  - 'arista🇬🇧gb #76'
+  - 'arista🇺🇸us #75'
+  - 'arista🇺🇸us #76'
   - 'arista🇺🇸us #77'
-  - 'arista🇸🇰sk #78'
+  - 'arista🇭🇰hk #78'
   - 'arista🇺🇸us #79'
-  - 'arista🇳🇴no #80'
-  - 'arista🇦🇹at #81'
+  - 'arista🇺🇸us #80'
+  - 'arista🇺🇸us #81'
   - 'arista🇺🇸us #82'
   - 'arista🇺🇸us #83'
   - 'arista🇺🇸us #84'
-  - 'arista🇺🇸us #85'
-  - 'arista🇯🇵jp #86'
-  - 'arista🇯🇵jp #87'
-  - 'arista🇺🇸us #88'
-  - 'arista🇺🇸us #89'
-  - 'arista🇺🇸us #90'
-  - 'arista🇺🇸us #91'
+  - 'arista🇸🇬sg #85'
+  - 'arista🇺🇸us #86'
+  - 'arista🇺🇸us #87'
+  - 'arista🇭🇰hk #88'
+  - 'arista🇧🇪be #89'
+  - 'arista🇧🇪be #90'
+  - 'arista🇧🇪be #91'
   - 'arista🇺🇸us #92'
-  - 'arista🇺🇸us #93'
+  - 'arista🇬🇧gb #93'
   - 'arista🇺🇸us #94'
   - 'arista🇺🇸us #95'
-  - 'arista🇧🇪be #96'
-  - 'arista🇨🇭ch #97'
-  - 'arista🇬🇧gb #98'
-  - 'arista🇫🇷fr #99'
-  - 'arista🇭🇰hk #100'
-  - 'arista🇫🇷fr #101'
-  - 'arista🇸🇬sg #102'
+  - 'arista🇫🇷fr #96'
+  - 'arista🇬🇧gb #97'
+  - 'arista🇺🇸us #98'
+  - 'arista🇺🇸us #99'
+  - 'arista🇺🇸us #100'
+  - 'arista🇺🇸us #101'
+  - 'arista🇺🇸us #102'
   - 'arista🇺🇸us #103'
   - 'arista🇺🇸us #104'
   - 'arista🇺🇸us #105'
   - 'arista🇺🇸us #106'
   - 'arista🇺🇸us #107'
   - 'arista🇺🇸us #108'
-  - 'arista🇭🇰hk #109'
-  - 'arista🇺🇸us #110'
-  - 'arista🇺🇸us #111'
-  - 'arista🇺🇸us #112'
+  - 'arista🇺🇸us #109'
+  - 'arista🇬🇧gb #110'
+  - 'arista🇩🇪de #111'
+  - 'arista🇩🇪de #112'
   - 'arista🇺🇸us #113'
-  - 'arista🇺🇸us #114'
+  - 'arista🇨🇦ca #114'
   - 'arista🇺🇸us #115'
-  - 'arista🇺🇸us #116'
+  - 'arista🇸🇰sk #116'
   - 'arista🇺🇸us #117'
-  - 'arista🇬🇧gb #118'
-  - 'arista🇩🇪de #119'
-  - 'arista🇩🇪de #120'
+  - 'arista🇺🇸us #118'
+  - 'arista🇺🇸us #119'
+  - 'arista🇺🇦ua #120'
   - 'arista🇺🇸us #121'
-  - 'arista🇺🇦ua #122'
+  - 'arista🇺🇸us #122'
   - 'arista🇬🇧gb #123'
   - 'arista🇺🇸us #124'
-  - 'arista🇦🇹at #125'
+  - 'arista🇬🇧gb #125'
   - 'arista🇺🇸us #126'
-  - 'arista🇺🇸us #127'
-  - 'arista🇺🇸us #128'
-  - 'arista🇺🇸us #129'
-  - 'arista🇬🇧gb #130'
-  - 'arista🇭🇰hk #131'
+  - 'arista🇦🇹at #127'
+  - 'arista🇨🇿cz #128'
+  - 'arista🇮🇳in #129'
+  - 'arista🇺🇸us #130'
+  - 'arista🇺🇸us #131'
   - 'arista🇺🇸us #132'
   - 'arista🇺🇸us #133'
-  - 'arista🇺🇸us #134'
-  - 'arista🇺🇸us #135'
-  - 'arista🇬🇧gb #136'
-  - 'arista🇨🇿cz #137'
-  - 'arista🇬🇧gb #138'
+  - 'arista🇨🇦ca #134'
+  - 'arista🇰🇿kz #135'
+  - 'arista🇺🇸us #136'
+  - 'arista🇸🇬sg #137'
+  - 'arista🇸🇬sg #138'
   - 'arista🇩🇪de #139'
-  - 'arista🇺🇦ua #140'
-  - 'arista🇺🇸us #141'
-  - 'arista🇲🇽mx #142'
+  - 'arista🇺🇸us #140'
+  - 'arista🇬🇧gb #141'
+  - 'arista🇺🇸us #142'
   - 'arista🇺🇸us #143'
-  - 'arista🇳🇴no #144'
-  - 'arista🇬🇧gb #145'
+  - 'arista🇺🇸us #144'
+  - 'arista🇺🇸us #145'
   - 'arista🇺🇸us #146'
   - 'arista🇬🇧gb #147'
-  - 'arista🇨🇦ca #148'
+  - 'arista🇭🇰hk #148'
   - 'arista🇺🇸us #149'
-  - 'arista🇭🇰hk #150'
-  - 'arista🇭🇰hk #151'
-  - 'arista🇭🇰hk #152'
-  - 'arista🇭🇰hk #153'
-  - 'arista🇺🇸us #154'
-  - 'arista🇨🇦ca #155'
-  - 'arista🇺🇸us #156'
-  - 'arista🇺🇸us #157'
-  - 'arista🇺🇸us #158'
-  - 'arista🇺🇸us #159'
+  - 'arista🇺🇸us #150'
+  - 'arista🇺🇸us #151'
+  - 'arista🇺🇸us #152'
+  - 'arista🇬🇧gb #153'
+  - 'arista🇺🇦ua #154'
+  - 'arista🇺🇸us #155'
+  - 'arista🇲🇽mx #156'
+  - 'arista🇳🇴no #157'
+  - 'arista🇬🇧gb #158'
+  - 'arista🇪🇸es #159'
   - 'arista🇺🇸us #160'
   - 'arista🇭🇰hk #161'
   - 'arista🇬🇧gb #162'
-  - 'arista🇧🇪be #163'
-  - 'arista🇧🇪be #164'
-  - 'arista🇧🇪be #165'
-  - 'arista🇫🇷fr #166'
+  - 'arista🇺🇸us #163'
+  - 'arista🇺🇸us #164'
+  - 'arista🇨🇿cz #165'
+  - 'arista🇨🇦ca #166'
   - 'arista🇺🇸us #167'
   - 'arista🇺🇸us #168'
   - 'arista🇺🇸us #169'
-  - 'arista🇸🇰sk #170'
-  - 'arista🇺🇸us #171'
-  - 'arista🇺🇸us #172'
-  - 'arista🇺🇸us #173'
+  - 'arista🇺🇸us #170'
+  - 'arista🇬🇧gb #171'
+  - 'arista🇩🇪de #172'
+  - 'arista🇨🇦ca #173'
   - 'arista🇺🇸us #174'
-  - 'arista🇨🇦ca #175'
-  - 'arista🇺🇸us #176'
-  - 'arista🇬🇧gb #177'
-  - 'arista🇩🇪de #178'
-  - 'arista🇨🇦ca #179'
+  - 'arista🇸🇬sg #175'
+  - 'arista🇨🇿cz #176'
+  - 'arista🇩🇪de #177'
+  - 'arista🇬🇧gb #178'
+  - 'arista🇨🇿cz #179'
   - 'arista🇺🇸us #180'
-  - 'arista🇸🇬sg #181'
-  - 'arista🇨🇿cz #182'
-  - 'arista🇩🇪de #183'
-  - 'arista🇬🇧gb #184'
-  - 'arista🇨🇿cz #185'
-  - 'arista🇺🇸us #186'
-  - 'arista🇩🇪de #187'
-  - 'arista🇺🇸us #188'
-  - 'arista🇺🇸us #189'
-  - 'arista🇺🇸us #190'
+  - 'arista🇩🇪de #181'
+  - 'arista🇺🇸us #182'
+  - 'arista🇺🇸us #183'
+  - 'arista🇺🇸us #184'
+  - 'arista🇩🇪de #185'
+  - 'arista🇧🇪be #186'
+  - 'arista🇨🇿cz #187'
+  - 'arista🇧🇪be #188'
+  - 'arista🇩🇪de #189'
+  - 'arista🇫🇷fr #190'
   - 'arista🇩🇪de #191'
-  - 'arista🇧🇪be #192'
-  - 'arista🇨🇿cz #193'
-  - 'arista🇧🇪be #194'
+  - 'arista🇬🇧gb #192'
+  - 'arista🇺🇸us #193'
+  - 'arista🇬🇧gb #194'
   - 'arista🇩🇪de #195'
-  - 'arista🇫🇷fr #196'
-  - 'arista🇩🇪de #197'
-  - 'arista🇬🇧gb #198'
+  - 'arista🇭🇰hk #196'
+  - 'arista🇺🇸us #197'
+  - 'arista🇩🇪de #198'
   - 'arista🇺🇸us #199'
   - 'arista🇬🇧gb #200'
-  - 'arista🇩🇪de #201'
-  - 'arista🇭🇰hk #202'
-  - 'arista🇺🇸us #203'
-  - 'arista🇩🇪de #204'
-  - 'arista🇺🇸us #205'
-  - 'arista🇬🇧gb #206'
-  - 'arista🇬🇧gb #207'
-  - 'arista🇺🇸us #208'
-  - 'arista🇫🇷fr #209'
-  - 'arista🇨🇿cz #210'
-  - 'arista🇺🇸us #211'
-  - 'arista🇺🇸us #212'
+  - 'arista🇬🇧gb #201'
+  - 'arista🇺🇸us #202'
+  - 'arista🇫🇷fr #203'
+  - 'arista🇨🇿cz #204'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

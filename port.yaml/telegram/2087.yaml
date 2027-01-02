@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2087
-# Updated: 2027-01-02 03:13:29
+# Updated: 2027-01-02 03:43:26
 # Count: 2
 
 mixed-port: 7890
@@ -48,7 +48,20 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
+- name: 'arista🇹🇷tr #1'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇺🇸us #2'
   type: vless
   server: fu.baiproxy.us.ci
   port: 2087
@@ -63,23 +76,6 @@ proxies:
     path: /?ed=2560
     headers:
       Host: fu.baiproxy.us.ci
-- name: 'arista🇮🇷ir #2'
-  type: vless
-  server: snapp.ir
-  port: 2087
-  uuid: 4c66df42-6c41-4c20-ad3e-d793d2ca80c2
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  servername: ir.velianers.ir
-  ws-opts:
-    path: /assets
-    headers:
-      Host: ir.velianers.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -89,8 +85,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇮🇷ir #2'
+  - 'arista🇹🇷tr #1'
+  - 'arista🇺🇸us #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
