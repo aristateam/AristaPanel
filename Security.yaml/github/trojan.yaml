@@ -1,5 +1,5 @@
 # GITHUB - TROJAN - ALL
-# Updated: 2027-01-02 08:14:35
+# Updated: 2027-01-02 08:54:36
 # Count: 89
 
 mixed-port: 7890
@@ -48,22 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: '@aristapanel🇺🇸us #1'
-  type: trojan
-  server: www.wto.org
-  port: 8443
-  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: jiangjc.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: jiangjc.pages.dev
-- name: '@aristapanel🇫🇮fi #2'
+- name: '@aristapanel🇫🇮fi #1'
   type: trojan
   server: 78.40.209.234
   port: 443
@@ -79,6 +64,21 @@ proxies:
   - h2
   grpc-opts:
     grpc-service-name: ajv
+- name: '@aristapanel🇺🇸us #2'
+  type: trojan
+  server: www.wto.org
+  port: 8443
+  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: jiangjc.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: jiangjc.pages.dev
 - name: '@aristapanel🇺🇸us #3'
   type: trojan
   server: proxy.csctvawtfagent.com
@@ -1483,8 +1483,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - '@aristapanel🇺🇸us #1'
-  - '@aristapanel🇫🇮fi #2'
+  - '@aristapanel🇫🇮fi #1'
+  - '@aristapanel🇺🇸us #2'
   - '@aristapanel🇺🇸us #3'
   - '@aristapanel🇺🇸us #4'
   - '@aristapanel🇺🇸us #5'
