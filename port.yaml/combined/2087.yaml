@@ -1,6 +1,6 @@
 # COMBINED - Port 2087
-# Updated: 2027-01-02 04:44:31
-# Count: 14
+# Updated: 2027-01-02 05:14:34
+# Count: 15
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,22 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇹🇷tr #1'
+- name: 'arista🇮🇷ir #1'
+  type: vless
+  server: 185.143.233.235
+  port: 2087
+  uuid: c70ddc43-3031-4594-b4fc-aa4d4681754a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: de2.faso-gafe.ir
+  ws-opts:
+    path: /
+    headers:
+      Host: de2.faso-gafe.ir
+- name: 'arista🇹🇷tr #2'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -61,7 +76,7 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇹🇷tr #2'
+- name: 'arista🇹🇷tr #3'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -74,7 +89,7 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: '@aristapanel🇩🇪de #3'
+- name: '@aristapanel🇩🇪de #4'
   type: vless
   server: 5.231.240.131
   port: 2087
@@ -89,7 +104,7 @@ proxies:
   reality-opts:
     public-key: 3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4
     short-id: "9f3c71a2b8d4e5f6"
-- name: '@aristapanel🇩🇪de #4'
+- name: '@aristapanel🇩🇪de #5'
   type: vless
   server: 144.31.12.137
   port: 2087
@@ -104,7 +119,7 @@ proxies:
   servername: archive.southbay-notes.com
   grpc-opts:
     grpc-service-name: wsqxc75-flbtx0xnzf2w
-- name: '@aristapanel🇺🇸us #5'
+- name: '@aristapanel🇺🇸us #6'
   type: vless
   server: 104.21.1.150
   port: 2087
@@ -119,7 +134,7 @@ proxies:
     path: /?ed=2560
     headers:
       Host: fu.baiproxy.us.ci
-- name: '@aristapanel🇺🇸us #6'
+- name: '@aristapanel🇺🇸us #7'
   type: vless
   server: 104.19.214.98
   port: 2087
@@ -134,7 +149,7 @@ proxies:
     path: /?TELEGRAM-MARAMBASHI_MARAMBASHI?ed=512
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #7'
+- name: '@aristapanel🇺🇸us #8'
   type: vless
   server: 172.64.52.230
   port: 2087
@@ -149,7 +164,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #8'
+- name: '@aristapanel🇺🇸us #9'
   type: vless
   server: 8.6.112.6
   port: 2087
@@ -164,7 +179,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #9'
+- name: '@aristapanel🇺🇸us #10'
   type: vless
   server: cf.9999669.xyz
   port: 2087
@@ -179,7 +194,7 @@ proxies:
     path: /
     headers:
       Host: faxf32gkfzoxqv.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #10'
+- name: '@aristapanel🇺🇸us #11'
   type: vless
   server: www.shopify.com
   port: 2087
@@ -194,7 +209,7 @@ proxies:
     path: /
     headers:
       Host: fx3h2kf8xn.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇺🇸us #11'
+- name: '@aristapanel🇺🇸us #12'
   type: vless
   server: mfa.gov.ua
   port: 2087
@@ -209,7 +224,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇨🇦ca #12'
+- name: '@aristapanel🇨🇦ca #13'
   type: trojan
   server: 23.227.38.74
   port: 2087
@@ -225,7 +240,7 @@ proxies:
     path: /
     headers:
       Host: rayaN58-17Ab5mUz-t3.rAyan-58.workErs.dEv
-- name: '@aristapanel🇺🇸us #13'
+- name: '@aristapanel🇺🇸us #14'
   type: trojan
   server: 141.193.213.21
   port: 2087
@@ -240,7 +255,7 @@ proxies:
     path: /
     headers:
       Host: rAyAn52-rBySo4sY-T3.rAyAn-52.WoRkErS.DeV
-- name: '@aristapanel🇺🇸us #14'
+- name: '@aristapanel🇺🇸us #15'
   type: trojan
   server: waysi.waysi6688.workers.dev
   port: 2087
@@ -267,20 +282,21 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇹🇷tr #1'
+  - 'arista🇮🇷ir #1'
   - 'arista🇹🇷tr #2'
-  - '@aristapanel🇩🇪de #3'
+  - 'arista🇹🇷tr #3'
   - '@aristapanel🇩🇪de #4'
-  - '@aristapanel🇺🇸us #5'
+  - '@aristapanel🇩🇪de #5'
   - '@aristapanel🇺🇸us #6'
   - '@aristapanel🇺🇸us #7'
   - '@aristapanel🇺🇸us #8'
   - '@aristapanel🇺🇸us #9'
   - '@aristapanel🇺🇸us #10'
   - '@aristapanel🇺🇸us #11'
-  - '@aristapanel🇨🇦ca #12'
-  - '@aristapanel🇺🇸us #13'
+  - '@aristapanel🇺🇸us #12'
+  - '@aristapanel🇨🇦ca #13'
   - '@aristapanel🇺🇸us #14'
+  - '@aristapanel🇺🇸us #15'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

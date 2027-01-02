@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2027-01-02 04:44:34
-# Count: 2
+# Updated: 2027-01-02 05:14:37
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,22 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇹🇷tr #1'
+- name: 'arista🇮🇷ir #1'
+  type: vless
+  server: 185.143.233.235
+  port: 2087
+  uuid: c70ddc43-3031-4594-b4fc-aa4d4681754a
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: de2.faso-gafe.ir
+  ws-opts:
+    path: /
+    headers:
+      Host: de2.faso-gafe.ir
+- name: 'arista🇹🇷tr #2'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -61,7 +76,7 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇹🇷tr #2'
+- name: 'arista🇹🇷tr #3'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -83,8 +98,9 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇹🇷tr #1'
+  - 'arista🇮🇷ir #1'
   - 'arista🇹🇷tr #2'
+  - 'arista🇹🇷tr #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

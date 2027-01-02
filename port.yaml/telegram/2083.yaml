@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2083
-# Updated: 2027-01-02 04:44:34
-# Count: 8
+# Updated: 2027-01-02 05:14:37
+# Count: 12
 
 mixed-port: 7890
 allow-lan: false
@@ -57,6 +57,9 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
   servername: site.check-looks.space
   ws-opts:
     path: /
@@ -71,27 +74,25 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: firefox
+  client-fingerprint: chrome
   servername: speedtestmark.com
   ws-opts:
     path: /vless-ws
-- name: 'arista🇺🇸us #3'
+- name: 'arista🇨🇿cz #3'
   type: vless
-  server: 172.67.187.188
+  server: 153.76.190.31
   port: 2083
-  uuid: 73e61d86-b9ae-4691-8769-3e7676bc42ba
+  uuid: d65fb384-5029-4edf-bdc7-0f5960600e3d
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   alpn:
   - http/1.1
-  client-fingerprint: edge
-  servername: de.mhrnet.com
+  client-fingerprint: chrome
+  servername: speedtestmark.com
   ws-opts:
-    path: /speedtest
-    headers:
-      Host: de.mhrnet.com
+    path: /vless-ws
 - name: 'arista🇺🇸us #4'
   type: vless
   server: 172.67.247.113
@@ -139,6 +140,23 @@ proxies:
       Host: mizan.testupload.ir
 - name: 'arista🇺🇸us #7'
   type: vless
+  server: 172.67.187.188
+  port: 2083
+  uuid: 73e61d86-b9ae-4691-8769-3e7676bc42ba
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: edge
+  servername: de.mhrnet.com
+  ws-opts:
+    path: /speedtest
+    headers:
+      Host: de.mhrnet.com
+- name: 'arista🇺🇸us #8'
+  type: vless
   server: time.is
   port: 2083
   uuid: 273d36ef-63e1-495a-a4d6-a249bd47a169
@@ -152,15 +170,72 @@ proxies:
   - h3
   client-fingerprint: chrome
   servername: rnus1.466688.xyz
-- name: 'arista🇩🇪de #8'
+- name: 'arista🇩🇪de #9'
   type: vless
-  server: sop.fars-remen.ir
+  server: 140.225.208.50
   port: 2083
-  uuid: a380be1b-6124-4717-baee-5f39c7a6fecd
-  network: tcp
-  tls: false
+  uuid: e3c3b722-1264-4cdc-a97c-b0a1bb73cd67
+  network: ws
+  tls: true
   udp: true
   skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: random
+  servername: speedtestmark.com
+  ws-opts:
+    path: /vless-ws
+- name: 'arista🇬🇧gb #10'
+  type: vless
+  server: 192.144.19.51
+  port: 2083
+  uuid: telegram-chaNNEL-probabblynot
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: Ovhgermany.faZeleXtremEisreaL.coM
+  ws-opts:
+    path: /@probabblynot
+    headers:
+      Host: ovhgermany.fazelextremeisreal.com
+- name: 'arista🇩🇪de #11'
+  type: vless
+  server: 155.212.240.34
+  port: 2083
+  uuid: telegram-chaNNEL-probabblynot
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: Ovhgermany.faZeleXtremEisreaL.coM
+  ws-opts:
+    path: /@probabblynot
+    headers:
+      Host: ovhgermany.fazelextremeisreal.com
+- name: 'arista🇩🇪de #12'
+  type: vless
+  server: 155.212.240.131
+  port: 2083
+  uuid: telegram-chaNNEL-probabblynot
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: Ovhgermany.faZeleXtremEisreaL.coM
+  ws-opts:
+    path: /@probabblynot
+    headers:
+      Host: ovhgermany.fazelextremeisreal.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -172,12 +247,16 @@ proxy-groups:
   proxies: &id001
   - 'arista🇺🇸us #1'
   - 'arista🇬🇧gb #2'
-  - 'arista🇺🇸us #3'
+  - 'arista🇨🇿cz #3'
   - 'arista🇺🇸us #4'
   - 'arista🇺🇸us #5'
   - 'arista🇺🇸us #6'
   - 'arista🇺🇸us #7'
-  - 'arista🇩🇪de #8'
+  - 'arista🇺🇸us #8'
+  - 'arista🇩🇪de #9'
+  - 'arista🇬🇧gb #10'
+  - 'arista🇩🇪de #11'
+  - 'arista🇩🇪de #12'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
