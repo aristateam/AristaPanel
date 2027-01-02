@@ -1,6 +1,6 @@
 # COMBINED - Port 2083
-# Updated: 2027-01-02 11:16:07
-# Count: 74
+# Updated: 2027-01-02 11:47:38
+# Count: 75
 
 mixed-port: 7890
 allow-lan: false
@@ -70,10 +70,43 @@ proxies:
   tls: true
   udp: true
   skip-cert-verify: true
+  client-fingerprint: chrome
   servername: speedtestmark.com
   ws-opts:
     path: /vless-ws
-- name: 'arista🇩🇪de #3'
+- name: 'arista🇨🇿cz #3'
+  type: vless
+  server: 153.76.190.31
+  port: 2083
+  uuid: d65fb384-5029-4edf-bdc7-0f5960600e3d
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: speedtestmark.com
+  ws-opts:
+    path: /vless-ws
+- name: 'arista🇩🇪de #4'
+  type: vless
+  server: 140.225.208.60
+  port: 2083
+  uuid: e3c3b722-1264-4cdc-a97c-b0a1bb73cd67
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: safari
+  servername: speedtestmark.com
+  ws-opts:
+    path: /vless-ws
+    headers:
+      Host: speedtestmark.com
+- name: 'arista🇩🇪de #5'
   type: vless
   server: 91.107.247.173
   port: 2083
@@ -85,7 +118,37 @@ proxies:
   servername: sino.bestsellers1.site
   ws-opts:
     path: /
-- name: 'arista🇺🇸us #4'
+- name: 'arista🇺🇸us #6'
+  type: vless
+  server: 172.67.247.113
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇺🇸us #7'
+  type: vless
+  server: 188.114.97.6
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
+    headers:
+      Host: site.check-looks.space
+- name: 'arista🇺🇸us #8'
   type: vless
   server: 188.114.97.6
   port: 2083
@@ -99,7 +162,22 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: 'arista🇬🇧gb #5'
+- name: 'arista🇺🇸us #9'
+  type: vless
+  server: time.is
+  port: 2083
+  uuid: 273d36ef-63e1-495a-a4d6-a249bd47a169
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  - h3
+  client-fingerprint: chrome
+  servername: rnus1.466688.xyz
+- name: 'arista🇬🇧gb #10'
   type: vless
   server: 192.144.19.51
   port: 2083
@@ -116,7 +194,7 @@ proxies:
     path: /@probabblynot
     headers:
       Host: ovhgermany.fazelextremeisreal.com
-- name: 'arista🇩🇪de #6'
+- name: 'arista🇩🇪de #11'
   type: vless
   server: 155.212.240.131
   port: 2083
@@ -133,7 +211,7 @@ proxies:
     path: /@probabblynot
     headers:
       Host: ovhgermany.fazelextremeisreal.com
-- name: 'arista🇺🇸us #7'
+- name: 'arista🇺🇸us #12'
   type: vless
   server: 188.114.97.6
   port: 2083
@@ -148,67 +226,7 @@ proxies:
     path: /?
     headers:
       Host: site.check-looks.space
-- name: 'arista🇺🇸us #8'
-  type: vless
-  server: time.is
-  port: 2083
-  uuid: 273d36ef-63e1-495a-a4d6-a249bd47a169
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  - h3
-  client-fingerprint: chrome
-  servername: rnus1.466688.xyz
-- name: 'arista🇺🇸us #9'
-  type: vless
-  server: 188.114.97.6
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #10'
-  type: vless
-  server: 172.67.247.113
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
-    headers:
-      Host: site.check-looks.space
-- name: 'arista🇺🇸us #11'
-  type: vless
-  server: openai.com
-  port: 2083
-  uuid: 2ca3acb7-7528-45ab-b1f6-ecf27a3f5ed5
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: unsafe
-  servername: mizan.testupload.ir
-  ws-opts:
-    path: /ghortangooleh
-    headers:
-      Host: mizan.testupload.ir
-- name: '@aristapanel🇳🇱nl #12'
+- name: '@aristapanel🇳🇱nl #13'
   type: vless
   server: 62.238.72.25
   port: 2083
@@ -220,7 +238,7 @@ proxies:
   flow: xtls-rprx-vision
   client-fingerprint: firefox
   servername: static.164.192.31.2.clients.your-server.de
-- name: '@aristapanel🇺🇸us #13'
+- name: '@aristapanel🇺🇸us #14'
   type: vless
   server: 162.159.152.118
   port: 2083
@@ -235,7 +253,7 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #14'
+- name: '@aristapanel🇺🇸us #15'
   type: vless
   server: 172.67.74.177
   port: 2083
@@ -250,7 +268,7 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #15'
+- name: '@aristapanel🇺🇸us #16'
   type: vless
   server: 172.64.150.205
   port: 2083
@@ -265,24 +283,9 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #16'
-  type: vless
-  server: 104.17.145.145
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: edge
-  servername: site.check-looks.space
-  ws-opts:
-    path: /
-    headers:
-      Host: site.check-looks.space
 - name: '@aristapanel🇺🇸us #17'
   type: vless
-  server: 104.17.145.43
+  server: 104.17.145.145
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
   network: ws
@@ -297,6 +300,21 @@ proxies:
       Host: site.check-looks.space
 - name: '@aristapanel🇺🇸us #18'
   type: vless
+  server: 104.17.145.43
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: edge
+  servername: site.check-looks.space
+  ws-opts:
+    path: /
+    headers:
+      Host: site.check-looks.space
+- name: '@aristapanel🇺🇸us #19'
+  type: vless
   server: 104.17.145.145
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
@@ -310,7 +328,7 @@ proxies:
     path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #19'
+- name: '@aristapanel🇺🇸us #20'
   type: vless
   server: 104.26.14.111
   port: 2083
@@ -322,21 +340,6 @@ proxies:
   servername: site.check-looks.space
   ws-opts:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
-    headers:
-      Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #20'
-  type: vless
-  server: 172.64.150.205
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: ios
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: site.check-looks.space
 - name: '@aristapanel🇺🇸us #21'
@@ -351,10 +354,25 @@ proxies:
   client-fingerprint: ios
   servername: site.check-looks.space
   ws-opts:
-    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: site.check-looks.space
 - name: '@aristapanel🇺🇸us #22'
+  type: vless
+  server: 172.64.150.205
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: ios
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
+    headers:
+      Host: site.check-looks.space
+- name: '@aristapanel🇺🇸us #23'
   type: vless
   server: 104.17.145.145
   port: 2083
@@ -369,7 +387,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #23'
+- name: '@aristapanel🇺🇸us #24'
   type: vless
   server: 104.24.9.103
   port: 2083
@@ -383,7 +401,7 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #24'
+- name: '@aristapanel🇺🇸us #25'
   type: vless
   server: 172.64.150.13
   port: 2083
@@ -398,7 +416,7 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #25'
+- name: '@aristapanel🇺🇸us #26'
   type: vless
   server: 104.17.145.43
   port: 2083
@@ -412,7 +430,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #26'
+- name: '@aristapanel🇺🇸us #27'
   type: vless
   server: 104.26.14.111
   port: 2083
@@ -427,7 +445,7 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #27'
+- name: '@aristapanel🇺🇸us #28'
   type: vless
   server: 104.16.7.70
   port: 2083
@@ -441,7 +459,7 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #28'
+- name: '@aristapanel🇺🇸us #29'
   type: vless
   server: 104.17.3.81
   port: 2083
@@ -456,7 +474,7 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #29'
+- name: '@aristapanel🇺🇸us #30'
   type: vless
   server: 104.17.139.193
   port: 2083
@@ -471,24 +489,9 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #30'
-  type: vless
-  server: 104.16.117.43
-  port: 2083
-  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: site.check-looks.space
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI
-    headers:
-      Host: site.check-looks.space
 - name: '@aristapanel🇺🇸us #31'
   type: vless
-  server: 104.17.145.145
+  server: 104.16.117.43
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
   network: ws
@@ -503,6 +506,21 @@ proxies:
       Host: site.check-looks.space
 - name: '@aristapanel🇺🇸us #32'
   type: vless
+  server: 104.17.145.145
+  port: 2083
+  uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: site.check-looks.space
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI
+    headers:
+      Host: site.check-looks.space
+- name: '@aristapanel🇺🇸us #33'
+  type: vless
   server: 104.17.157.48
   port: 2083
   uuid: bd6c11e0-0233-4fb1-ba97-8d5f16d7155f
@@ -516,7 +534,7 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #33'
+- name: '@aristapanel🇺🇸us #34'
   type: vless
   server: cf.meiqiu816.top
   port: 2083
@@ -528,7 +546,7 @@ proxies:
   servername: cf.meiqiu816.top
   ws-opts:
     path: /cfws
-- name: '@aristapanel🇺🇸us #34'
+- name: '@aristapanel🇺🇸us #35'
   type: vless
   server: 104.17.145.43
   port: 2083
@@ -542,7 +560,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #35'
+- name: '@aristapanel🇺🇸us #36'
   type: vless
   server: 104.26.14.111
   port: 2083
@@ -556,7 +574,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #36'
+- name: '@aristapanel🇺🇸us #37'
   type: vless
   server: 172.64.150.205
   port: 2083
@@ -571,7 +589,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #37'
+- name: '@aristapanel🇺🇸us #38'
   type: vless
   server: cf.meiqiu816.top
   port: 2083
@@ -586,7 +604,7 @@ proxies:
     path: /cfws
     headers:
       Host: cf.meiqiu816.top
-- name: '@aristapanel🇺🇸us #38'
+- name: '@aristapanel🇺🇸us #39'
   type: vless
   server: 159.112.235.52
   port: 2083
@@ -601,7 +619,7 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #39'
+- name: '@aristapanel🇺🇸us #40'
   type: vless
   server: 104.17.145.145
   port: 2083
@@ -616,7 +634,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2048
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #40'
+- name: '@aristapanel🇺🇸us #41'
   type: vless
   server: 104.17.145.145
   port: 2083
@@ -631,7 +649,7 @@ proxies:
     path: /?TELEGRAM--MTMVPN--MTMVPN--MTMVPN--mtmvpn?ed=2560
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #41'
+- name: '@aristapanel🇺🇸us #42'
   type: vless
   server: 104.16.117.43
   port: 2083
@@ -646,7 +664,7 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #42'
+- name: '@aristapanel🇺🇸us #43'
   type: vless
   server: 104.17.145.145
   port: 2083
@@ -661,7 +679,7 @@ proxies:
     path: /?Telegram---mtmvpn---mtmvpn---mtmvpn---mtmvpn
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #43'
+- name: '@aristapanel🇺🇸us #44'
   type: vless
   server: 104.17.138.33
   port: 2083
@@ -675,7 +693,7 @@ proxies:
     path: /
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #44'
+- name: '@aristapanel🇺🇸us #45'
   type: vless
   server: 104.16.117.43
   port: 2083
@@ -690,7 +708,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇧🇿bz #45'
+- name: '@aristapanel🇧🇿bz #46'
   type: vless
   server: 45.131.4.255
   port: 2083
@@ -707,7 +725,7 @@ proxies:
     path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #46'
+- name: '@aristapanel🇺🇸us #47'
   type: vless
   server: 104.17.145.43
   port: 2083
@@ -721,7 +739,7 @@ proxies:
     path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #47'
+- name: '@aristapanel🇺🇸us #48'
   type: vless
   server: 104.16.117.43
   port: 2083
@@ -736,7 +754,7 @@ proxies:
     path: /?TELEGRAM--MTMVPN--mtmvpn--MTMVPN--mtmvpn?ed=2560
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #48'
+- name: '@aristapanel🇺🇸us #49'
   type: vless
   server: 104.17.145.145
   port: 2083
@@ -751,7 +769,7 @@ proxies:
     path: /??ed=2048
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #49'
+- name: '@aristapanel🇺🇸us #50'
   type: vless
   server: 104.17.145.145
   port: 2083
@@ -766,7 +784,7 @@ proxies:
     path: /?TELEGRAM--@MTMVPN--@MTMVPN--@MTMVPN--@mtmvpn?ed=2560
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #50'
+- name: '@aristapanel🇺🇸us #51'
   type: vless
   server: 104.17.145.145
   port: 2083
@@ -781,7 +799,7 @@ proxies:
     path: /?Telegram---MTMVPN---MTMVPN---MTMVPN---MTMVPN
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #51'
+- name: '@aristapanel🇺🇸us #52'
   type: vless
   server: 104.17.145.43
   port: 2083
@@ -795,7 +813,7 @@ proxies:
     path: /?Telegram---@MTMVPN---@MTMVPN---@MTMVPN---@MTMVPN
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #52'
+- name: '@aristapanel🇺🇸us #53'
   type: vless
   server: 104.17.145.43
   port: 2083
@@ -809,7 +827,7 @@ proxies:
     path: /?TELEGRAM--MTMVPN--mtmvpn--mtmvpn--MTMVPn?ed=2560
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #53'
+- name: '@aristapanel🇺🇸us #54'
   type: vless
   server: 104.17.157.48
   port: 2083
@@ -824,7 +842,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560a
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #54'
+- name: '@aristapanel🇺🇸us #55'
   type: vless
   server: 172.64.150.205
   port: 2083
@@ -839,7 +857,7 @@ proxies:
     path: /?TELEGRAM--mtmvpn--MTMVPN--mtmvpn--MTMVPN?ed=2560
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #55'
+- name: '@aristapanel🇺🇸us #56'
   type: vless
   server: 104.17.3.81
   port: 2083
@@ -854,7 +872,7 @@ proxies:
     path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #56'
+- name: '@aristapanel🇺🇸us #57'
   type: vless
   server: 172.64.150.13
   port: 2083
@@ -869,7 +887,7 @@ proxies:
     path: /?Telegram---@MTMVPN---@MTMVPN---@MTMVPN---@MTMVPN
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #57'
+- name: '@aristapanel🇺🇸us #58'
   type: vless
   server: 104.26.14.111
   port: 2083
@@ -883,7 +901,7 @@ proxies:
     path: /?TELEGRAM--@MTMVPN--@MTMVPN--@mtmvpn--@MTMVPN?ed=512
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #58'
+- name: '@aristapanel🇺🇸us #59'
   type: vless
   server: 104.16.117.43
   port: 2083
@@ -898,7 +916,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #59'
+- name: '@aristapanel🇺🇸us #60'
   type: vless
   server: 104.17.145.145
   port: 2083
@@ -913,7 +931,7 @@ proxies:
     path: /??ed=2048#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #60'
+- name: '@aristapanel🇺🇸us #61'
   type: vless
   server: 104.17.145.43
   port: 2083
@@ -927,7 +945,7 @@ proxies:
     path: /?TELEGRAM--@MTMVPN--@MTMVPN--@MTMVPN--@MTMVPN?ed=2560
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #61'
+- name: '@aristapanel🇺🇸us #62'
   type: vless
   server: 172.64.150.205
   port: 2083
@@ -942,7 +960,7 @@ proxies:
     path: /?Telegram---MTMVPN---MTMVPN---MTMVPN---MTMVPN
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #62'
+- name: '@aristapanel🇺🇸us #63'
   type: vless
   server: 104.17.138.33
   port: 2083
@@ -957,7 +975,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #63'
+- name: '@aristapanel🇺🇸us #64'
   type: vless
   server: 104.17.145.145
   port: 2083
@@ -972,7 +990,7 @@ proxies:
     path: /?Telegram------------
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #64'
+- name: '@aristapanel🇺🇸us #65'
   type: vless
   server: 104.17.139.193
   port: 2083
@@ -987,7 +1005,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #65'
+- name: '@aristapanel🇺🇸us #66'
   type: vless
   server: 104.17.145.43
   port: 2083
@@ -1001,7 +1019,7 @@ proxies:
     path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #66'
+- name: '@aristapanel🇺🇸us #67'
   type: vless
   server: 104.26.14.111
   port: 2083
@@ -1015,7 +1033,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2048
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #67'
+- name: '@aristapanel🇺🇸us #68'
   type: vless
   server: 104.17.145.43
   port: 2083
@@ -1029,7 +1047,7 @@ proxies:
     path: /?Telegram---MTMVPN---MTMVPN---MTMVPN---MTMVPN
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #68'
+- name: '@aristapanel🇺🇸us #69'
   type: vless
   server: 104.16.117.43
   port: 2083
@@ -1044,7 +1062,7 @@ proxies:
     path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #69'
+- name: '@aristapanel🇺🇸us #70'
   type: vless
   server: 104.17.145.43
   port: 2083
@@ -1058,7 +1076,7 @@ proxies:
     path: /?Telegram---Npv_iR---Npv_iR---Npv_iR---Npv_iR
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #70'
+- name: '@aristapanel🇺🇸us #71'
   type: vless
   server: 104.17.157.48
   port: 2083
@@ -1073,7 +1091,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #71'
+- name: '@aristapanel🇺🇸us #72'
   type: vless
   server: 172.64.150.13
   port: 2083
@@ -1088,7 +1106,7 @@ proxies:
     path: /?Telegram------------
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #72'
+- name: '@aristapanel🇺🇸us #73'
   type: vless
   server: 104.17.157.48
   port: 2083
@@ -1103,7 +1121,7 @@ proxies:
     path: /?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: site.check-looks.space
-- name: '@aristapanel🇺🇸us #73'
+- name: '@aristapanel🇺🇸us #74'
   type: vless
   server: download.yasinyones.ir
   port: 2083
@@ -1120,7 +1138,7 @@ proxies:
     path: /my-panel
     headers:
       Host: download.yasinyones.ir
-- name: '@aristapanel🇺🇸us #74'
+- name: '@aristapanel🇺🇸us #75'
   type: vless
   server: 188.114.97.6
   port: 2083
@@ -1146,17 +1164,17 @@ proxy-groups:
   proxies: &id001
   - '@aristapanel🇨🇦ca #1'
   - 'arista🇬🇧gb #2'
-  - 'arista🇩🇪de #3'
-  - 'arista🇺🇸us #4'
-  - 'arista🇬🇧gb #5'
-  - 'arista🇩🇪de #6'
+  - 'arista🇨🇿cz #3'
+  - 'arista🇩🇪de #4'
+  - 'arista🇩🇪de #5'
+  - 'arista🇺🇸us #6'
   - 'arista🇺🇸us #7'
   - 'arista🇺🇸us #8'
   - 'arista🇺🇸us #9'
-  - 'arista🇺🇸us #10'
-  - 'arista🇺🇸us #11'
-  - '@aristapanel🇳🇱nl #12'
-  - '@aristapanel🇺🇸us #13'
+  - 'arista🇬🇧gb #10'
+  - 'arista🇩🇪de #11'
+  - 'arista🇺🇸us #12'
+  - '@aristapanel🇳🇱nl #13'
   - '@aristapanel🇺🇸us #14'
   - '@aristapanel🇺🇸us #15'
   - '@aristapanel🇺🇸us #16'
@@ -1188,8 +1206,8 @@ proxy-groups:
   - '@aristapanel🇺🇸us #42'
   - '@aristapanel🇺🇸us #43'
   - '@aristapanel🇺🇸us #44'
-  - '@aristapanel🇧🇿bz #45'
-  - '@aristapanel🇺🇸us #46'
+  - '@aristapanel🇺🇸us #45'
+  - '@aristapanel🇧🇿bz #46'
   - '@aristapanel🇺🇸us #47'
   - '@aristapanel🇺🇸us #48'
   - '@aristapanel🇺🇸us #49'
@@ -1218,6 +1236,7 @@ proxy-groups:
   - '@aristapanel🇺🇸us #72'
   - '@aristapanel🇺🇸us #73'
   - '@aristapanel🇺🇸us #74'
+  - '@aristapanel🇺🇸us #75'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

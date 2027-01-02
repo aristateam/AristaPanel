@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2027-01-02 11:16:11
-# Count: 3
+# Updated: 2027-01-02 11:47:41
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -59,7 +59,21 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
   servername: s.vnexjet.ir
-- name: 'arista🇬🇧gb #2'
+- name: 'arista🇮🇷ir #2'
+  type: vless
+  server: host.lavazemi3.co.uk
+  port: 9443
+  uuid: df90ccf8-fc84-4f9b-8be2-3e2ce8bbeac9
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: host.lavazemi3.co.uk
+- name: 'arista🇬🇧gb #3'
   type: vless
   server: 194.150.166.228
   port: 9443
@@ -74,7 +88,7 @@ proxies:
   reality-opts:
     public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
     short-id: "ad20d2ba"
-- name: 'arista🇷🇺ru #3'
+- name: 'arista🇷🇺ru #4'
   type: vless
   server: anycast-download.msemse.ru
   port: 9443
@@ -99,8 +113,9 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇫🇮fi #1'
-  - 'arista🇬🇧gb #2'
-  - 'arista🇷🇺ru #3'
+  - 'arista🇮🇷ir #2'
+  - 'arista🇬🇧gb #3'
+  - 'arista🇷🇺ru #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
