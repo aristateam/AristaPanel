@@ -1,5 +1,5 @@
 # COMBINED - TROJAN - ALL
-# Updated: 2027-01-02 05:14:46
+# Updated: 2027-01-02 05:45:55
 # Count: 107
 
 mixed-port: 7890
@@ -90,29 +90,22 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: la14.freeguard.org
-- name: 'arista🇹🇼tw #4'
+- name: 'arista🇺🇸us #4'
   type: trojan
-  server: official.taipeicitygovernment.net.ua
+  server: www.wto.org
   port: 8443
-  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
-  network: tcp
+  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: official.taipeicitygovernment.net.ua
-- name: 'arista🇺🇸us #5'
-  type: trojan
-  server: 66.163.112.13
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: blog.unlockyourfuturefindyourperfectcareer.com
-- name: 'arista🇺🇦ua #6'
+  servername: jiangjc.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: jiangjc.pages.dev
+- name: 'arista🇺🇦ua #5'
   type: trojan
   server: 13.143.171.36
   port: 8443
@@ -123,6 +116,18 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: be1.vpnjantit.com
+- name: 'arista🇸🇬sg #6'
+  type: trojan
+  server: 45.135.228.80
+  port: 443
+  password: UX82473651
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: faithful-lemming.otter826.click
+  client-fingerprint: chrome
 - name: 'arista🇺🇸us #7'
   type: trojan
   server: 216.167.38.175
@@ -154,45 +159,18 @@ proxies:
     path: /45763/mitivpn
     headers:
       Host: www.deepseek.lifestyle
-- name: 'arista🇺🇸us #9'
+- name: 'arista🇹🇼tw #9'
   type: trojan
-  server: www.wto.org
+  server: official.taipeicitygovernment.net.ua
   port: 8443
-  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
-  network: ws
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: jiangjc.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: jiangjc.pages.dev
+  servername: official.taipeicitygovernment.net.ua
 - name: 'arista🇺🇸us #10'
-  type: trojan
-  server: 170.101.101.53
-  port: 443
-  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: www.explorecreativejobsandenhanceyourcareerportfolio.com
-- name: 'arista🇸🇬sg #11'
-  type: trojan
-  server: 45.135.228.80
-  port: 443
-  password: UX82473651
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: faithful-lemming.otter826.click
-  client-fingerprint: chrome
-- name: 'arista🇺🇸us #12'
   type: trojan
   server: 216.167.38.175
   port: 443
@@ -203,22 +181,44 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 216-167-38-175.sslip.io
-- name: '@aristapanel🇨🇦ca #13'
+- name: 'arista🇺🇸us #11'
   type: trojan
-  server: 23.227.38.74
-  port: 2087
-  password: jmxzRdZGnYBS
-  network: ws
+  server: 170.101.101.53
+  port: 443
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: rayaN58-17Ab5mUz-t3.rAyan-58.workErs.dEv
-  client-fingerprint: chrome
-  ws-opts:
-    path: /
-    headers:
-      Host: rayaN58-17Ab5mUz-t3.rAyan-58.workErs.dEv
+  servername: www.explorecreativejobsandenhanceyourcareerportfolio.com
+- name: 'arista🇺🇸us #12'
+  type: trojan
+  server: 66.163.112.13
+  port: 443
+  password: 0ab6c98dae3b48e8b9c4a776b6c9c19a
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: blog.unlockyourfuturefindyourperfectcareer.com
+- name: '@aristapanel🇫🇮fi #13'
+  type: trojan
+  server: 78.40.209.234
+  port: 443
+  password: AH5ooSWrR_MBFh2gedqx8c0QrxnMF74J
+  network: grpc
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: fl.global-cdn.org
+  client-fingerprint: firefox
+  alpn:
+  - h2
+  grpc-opts:
+    grpc-service-name: ajv
 - name: '@aristapanel🇺🇸us #14'
   type: trojan
   server: 141.193.213.21
@@ -250,39 +250,7 @@ proxies:
   - h2
   grpc-opts:
     grpc-service-name: ajv
-- name: '@aristapanel🇵🇹pt #16'
-  type: trojan
-  server: 194.9.62.42
-  port: 8443
-  password: f426d3c9-fb43-43c0-868b-898dfa451a74
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: likejennie.pages.dev
-  client-fingerprint: firefox
-  ws-opts:
-    path: /
-    headers:
-      Host: likejennie.pages.dev
-- name: '@aristapanel🇳🇴no #17'
-  type: trojan
-  server: 194.5.98.83
-  port: 8443
-  password: f426d3c9-fb43-43c0-868b-898dfa451a74
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: likejennie.pages.dev
-  client-fingerprint: firefox
-  ws-opts:
-    path: /
-    headers:
-      Host: likejennie.pages.dev
-- name: '@aristapanel🇮🇹it #18'
+- name: '@aristapanel🇮🇹it #16'
   type: trojan
   server: 1d9764t.es14.kettlemoor.icu
   port: 443
@@ -294,7 +262,7 @@ proxies:
   tcp-fast-open: true
   servername: 1d9764t.es14.kettlemoor.icu
   client-fingerprint: firefox
-- name: '@aristapanel🇵🇹pt #19'
+- name: '@aristapanel🇵🇹pt #17'
   type: trojan
   server: 194.9.62.42
   port: 8443
@@ -305,6 +273,38 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: likejennie.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: likejennie.pages.dev
+- name: '@aristapanel🇵🇹pt #18'
+  type: trojan
+  server: 194.9.62.42
+  port: 8443
+  password: f426d3c9-fb43-43c0-868b-898dfa451a74
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: likejennie.pages.dev
+  client-fingerprint: firefox
+  ws-opts:
+    path: /
+    headers:
+      Host: likejennie.pages.dev
+- name: '@aristapanel🇳🇴no #19'
+  type: trojan
+  server: 194.5.98.83
+  port: 8443
+  password: f426d3c9-fb43-43c0-868b-898dfa451a74
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: likejennie.pages.dev
+  client-fingerprint: firefox
   ws-opts:
     path: /
     headers:
@@ -325,22 +325,22 @@ proxies:
     path: /
     headers:
       Host: likejennie.pages.dev
-- name: '@aristapanel🇫🇮fi #21'
+- name: '@aristapanel🇨🇦ca #21'
   type: trojan
-  server: 78.40.209.234
-  port: 443
-  password: AH5ooSWrR_MBFh2gedqx8c0QrxnMF74J
-  network: grpc
+  server: 23.227.38.74
+  port: 2087
+  password: jmxzRdZGnYBS
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: fl.global-cdn.org
-  client-fingerprint: firefox
-  alpn:
-  - h2
-  grpc-opts:
-    grpc-service-name: ajv
+  servername: rayaN58-17Ab5mUz-t3.rAyan-58.workErs.dEv
+  client-fingerprint: chrome
+  ws-opts:
+    path: /
+    headers:
+      Host: rayaN58-17Ab5mUz-t3.rAyan-58.workErs.dEv
 - name: '@aristapanel🇺🇸us #22'
   type: trojan
   server: proxy.csctvawtfagent.com
@@ -1071,7 +1071,7 @@ proxies:
     path: /assignment?ed#Telegram---MTMVPN---MTMVPN---MTMVPN---MTMVPN
     headers:
       Host: www.calmlunch.com
-- name: '@aristapanel🇨🇦ca #68'
+- name: '@aristapanel🇺🇸us #68'
   type: trojan
   server: 188.114.97.5
   port: 443
@@ -1087,7 +1087,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumeroot.com
-- name: '@aristapanel🇨🇦ca #69'
+- name: '@aristapanel🇺🇸us #69'
   type: trojan
   server: 188.114.97.5
   port: 443
@@ -1103,7 +1103,7 @@ proxies:
     path: /assignment
     headers:
       Host: www.volumerOot.coM.
-- name: '@aristapanel🇨🇦ca #70'
+- name: '@aristapanel🇺🇸us #70'
   type: trojan
   server: 188.114.97.5
   port: 443
@@ -1731,24 +1731,24 @@ proxy-groups:
   - 'arista🇺🇸us #1'
   - 'arista🇺🇸us #2'
   - 'arista🇺🇸us #3'
-  - 'arista🇹🇼tw #4'
-  - 'arista🇺🇸us #5'
-  - 'arista🇺🇦ua #6'
+  - 'arista🇺🇸us #4'
+  - 'arista🇺🇦ua #5'
+  - 'arista🇸🇬sg #6'
   - 'arista🇺🇸us #7'
   - 'arista🇺🇸us #8'
-  - 'arista🇺🇸us #9'
+  - 'arista🇹🇼tw #9'
   - 'arista🇺🇸us #10'
-  - 'arista🇸🇬sg #11'
+  - 'arista🇺🇸us #11'
   - 'arista🇺🇸us #12'
-  - '@aristapanel🇨🇦ca #13'
+  - '@aristapanel🇫🇮fi #13'
   - '@aristapanel🇺🇸us #14'
   - '@aristapanel🇫🇮fi #15'
-  - '@aristapanel🇵🇹pt #16'
-  - '@aristapanel🇳🇴no #17'
-  - '@aristapanel🇮🇹it #18'
-  - '@aristapanel🇵🇹pt #19'
+  - '@aristapanel🇮🇹it #16'
+  - '@aristapanel🇵🇹pt #17'
+  - '@aristapanel🇵🇹pt #18'
+  - '@aristapanel🇳🇴no #19'
   - '@aristapanel🇮🇱il #20'
-  - '@aristapanel🇫🇮fi #21'
+  - '@aristapanel🇨🇦ca #21'
   - '@aristapanel🇺🇸us #22'
   - '@aristapanel🇺🇸us #23'
   - '@aristapanel🇺🇸us #24'
@@ -1795,9 +1795,9 @@ proxy-groups:
   - '@aristapanel🇺🇸us #65'
   - '@aristapanel🇺🇸us #66'
   - '@aristapanel🇺🇸us #67'
-  - '@aristapanel🇨🇦ca #68'
-  - '@aristapanel🇨🇦ca #69'
-  - '@aristapanel🇨🇦ca #70'
+  - '@aristapanel🇺🇸us #68'
+  - '@aristapanel🇺🇸us #69'
+  - '@aristapanel🇺🇸us #70'
   - '@aristapanel🇺🇸us #71'
   - '@aristapanel🇺🇸us #72'
   - '@aristapanel🇺🇸us #73'
