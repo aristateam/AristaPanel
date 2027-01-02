@@ -1,6 +1,6 @@
 // COMBINED - Port 9443
-// Updated: 2027-01-02 05:46:08
-// Count: 6
+// Updated: 2027-01-02 06:22:13
+// Count: 5
 
 {
   "log": {
@@ -57,6 +57,27 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
+      "server": "host.lavazemi3.co.uk",
+      "server_port": 9443,
+      "uuid": "b4c14ff8-e356-41f0-9b26-9c3c4c02750f",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "host.lavazemi3.co.uk",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #3",
       "server": "194.150.166.228",
       "server_port": 9443,
       "uuid": "ff6d2dda-7b90-404e-9951-34b3124bfdfa",
@@ -73,29 +94,6 @@
           "enabled": true,
           "public_key": "M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc",
           "short_id": "ad20d2ba"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #3",
-      "server": "anycast-download.msemse.ru",
-      "server_port": 9443,
-      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "anycast-download.msemse.ru",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY",
-          "short_id": "089727d3"
         }
       },
       "flow": "xtls-rprx-vision"

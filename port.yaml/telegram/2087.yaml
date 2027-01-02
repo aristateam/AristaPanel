@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2027-01-02 05:45:46
-# Count: 3
+# Updated: 2027-01-02 06:21:54
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -50,6 +50,17 @@ rules:
 proxies:
 - name: 'arista🇮🇷ir #1'
   type: vless
+  server: zo.xorfuno.ir
+  port: 2087
+  uuid: 38a0a782-8ca1-49c8-a00f-3fe2a55ffde6
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: irsil1.wannexo.ir
+- name: 'arista🇮🇷ir #2'
+  type: vless
   server: 185.143.233.235
   port: 2087
   uuid: c70ddc43-3031-4594-b4fc-aa4d4681754a
@@ -63,11 +74,37 @@ proxies:
     path: /
     headers:
       Host: de2.faso-gafe.ir
-- name: 'arista🇹🇷tr #2'
+- name: 'arista🇮🇷ir #3'
+  type: vless
+  server: ir4.pptel.ir
+  port: 2087
+  uuid: 753f569c-2df2-447d-b535-18943673fefa
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ger3.rosess.ir
+  ws-opts:
+    path: /
+    headers:
+      Host: snapp.ir
+- name: 'arista🇮🇷ir #4'
+  type: vless
+  server: zo.xorfuno.ir
+  port: 2087
+  uuid: 5d785463-373f-468c-a479-eeaad63e3c57
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: irsil1.wannexo.ir
+- name: 'arista🇹🇷tr #5'
   type: vless
   server: game.celvixo.ir
   port: 2087
-  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
+  uuid: d4a59601-fc78-4690-df2d-3243a23607b4
   network: ws
   tls: false
   udp: true
@@ -76,11 +113,11 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇹🇷tr #3'
+- name: 'arista🇹🇷tr #6'
   type: vless
   server: game.celvixo.ir
   port: 2087
-  uuid: d4a59601-fc78-4690-df2d-3243a23607b4
+  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
   network: ws
   tls: false
   udp: true
@@ -99,8 +136,11 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇮🇷ir #1'
-  - 'arista🇹🇷tr #2'
-  - 'arista🇹🇷tr #3'
+  - 'arista🇮🇷ir #2'
+  - 'arista🇮🇷ir #3'
+  - 'arista🇮🇷ir #4'
+  - 'arista🇹🇷tr #5'
+  - 'arista🇹🇷tr #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

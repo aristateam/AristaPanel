@@ -1,5 +1,5 @@
 # COMBINED - Port 8880
-# Updated: 2027-01-02 05:45:44
+# Updated: 2027-01-02 06:21:51
 # Count: 17
 
 mixed-port: 7890
@@ -48,16 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇩🇪de #1'
-  type: vless
-  server: swe4.mlbaz.ir
-  port: 8880
-  uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇮🇷ir #2'
+- name: 'arista🇮🇷ir #1'
   type: vless
   server: snapp.ir
   port: 8880
@@ -70,6 +61,15 @@ proxies:
     path: /
     headers:
       Host: a.novatechservices.ir
+- name: 'arista🇩🇪de #2'
+  type: vless
+  server: swe4.mlbaz.ir
+  port: 8880
+  uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: 'arista🇺🇸us #3'
   type: vless
   server: e99e3f90fc60986c.ultradns.space
@@ -274,8 +274,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇩🇪de #1'
-  - 'arista🇮🇷ir #2'
+  - 'arista🇮🇷ir #1'
+  - 'arista🇩🇪de #2'
   - 'arista🇺🇸us #3'
   - '@aristapanel🇺🇸us #4'
   - '@aristapanel🇺🇸us #5'

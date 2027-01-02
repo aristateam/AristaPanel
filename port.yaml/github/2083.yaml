@@ -1,6 +1,6 @@
 # GITHUB - Port 2083
-# Updated: 2027-01-02 05:45:49
-# Count: 69
+# Updated: 2027-01-02 06:21:56
+# Count: 67
 
 mixed-port: 7890
 allow-lan: false
@@ -61,22 +61,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: 66.154.101.91
-- name: '@aristapanel🇨🇦ca #2'
-  type: vless
-  server: 23.227.38.74
-  port: 2083
-  uuid: f06b7460-1371-4dfa-a37d-be983ae74827
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: q27h5LVb4y.E6hg6rfynS.WoRkERS.dEv
-  ws-opts:
-    path: /
-    headers:
-      Host: q27h5LVb4y.E6hg6rfynS.WoRkERS.dEv
-- name: '@aristapanel🇺🇸us #3'
+- name: '@aristapanel🇺🇸us #2'
   type: vless
   server: 141.193.213.21
   port: 2083
@@ -91,6 +76,21 @@ proxies:
     path: /
     headers:
       Host: k56661xblufoayumm.0mjtrgoaxo.workers.dev
+- name: '@aristapanel🇨🇦ca #3'
+  type: vless
+  server: 23.227.38.74
+  port: 2083
+  uuid: f06b7460-1371-4dfa-a37d-be983ae74827
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: q27h5LVb4y.E6hg6rfynS.WoRkERS.dEv
+  ws-opts:
+    path: /
+    headers:
+      Host: q27h5LVb4y.E6hg6rfynS.WoRkERS.dEv
 - name: '@aristapanel🇺🇸us #4'
   type: vless
   server: 162.159.152.118
@@ -1034,27 +1034,6 @@ proxies:
     path: /
     headers:
       Host: vlso5.1d.mom
-- name: '@aristapanel🇬🇧gb #68'
-  type: vless
-  server: 141.0.187.228
-  port: 2083
-  uuid: 71b9b927-f2bd-4443-bd61-85518410be69
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: speedtestmark.com
-  ws-opts:
-    path: /vless-ws
-- name: '@aristapanel🇭🇰hk #70'
-  type: ss
-  server: 189.24.64.89
-  port: 2083
-  cipher: chacha20-ietf-poly1305
-  password: BlVvk95dnon/ucoERBhqow==
-  udp: true
-  tcp-fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -1065,8 +1044,8 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇨🇦ca #1'
-  - '@aristapanel🇨🇦ca #2'
-  - '@aristapanel🇺🇸us #3'
+  - '@aristapanel🇺🇸us #2'
+  - '@aristapanel🇨🇦ca #3'
   - '@aristapanel🇺🇸us #4'
   - '@aristapanel🇺🇸us #5'
   - '@aristapanel🇺🇸us #6'
@@ -1131,8 +1110,6 @@ proxy-groups:
   - '@aristapanel🇺🇸us #65'
   - '@aristapanel🇩🇪de #66'
   - '@aristapanel🇺🇸us #67'
-  - '@aristapanel🇬🇧gb #68'
-  - '@aristapanel🇭🇰hk #70'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
