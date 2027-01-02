@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2053
-# Updated: 2027-01-02 02:43:09
+# Updated: 2027-01-02 03:13:29
 # Count: 6
 
 mixed-port: 7890
@@ -50,50 +50,6 @@ rules:
 proxies:
 - name: 'arista🇺🇸us #1'
   type: vless
-  server: 141.193.213.21
-  port: 2053
-  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
-- name: 'arista🇨🇦ca #2'
-  type: vless
-  server: 66.70.179.198
-  port: 2053
-  uuid: dc620cd6-a9d8-4a0f-8f18-006b895db77e
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: k4l6TxwkBbx9DhZAFpByq5rfCWFSgyOex3f_eFe9CWU
-    short-id: "83f8317a948bb769"
-- name: 'arista🇯🇵jp #3'
-  type: vless
-  server: 217.156.49.65
-  port: 2053
-  uuid: 0fa4488b-6ab4-479f-affa-4c44fc768ddd
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: www.amazon.com
-  reality-opts:
-    public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
-    short-id: "bdb78459"
-- name: 'arista🇺🇸us #4'
-  type: vless
   server: star0.kharabetam.de
   port: 2053
   uuid: 3afeca27-8f56-4573-aa5d-1b6739586e54
@@ -111,6 +67,50 @@ proxies:
     path: /NoBodyKnowS
     headers:
       Host: cld.kharabetam.de
+- name: 'arista🇯🇵jp #2'
+  type: vless
+  server: 217.156.49.65
+  port: 2053
+  uuid: 0fa4488b-6ab4-479f-affa-4c44fc768ddd
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: www.amazon.com
+  reality-opts:
+    public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
+    short-id: "bdb78459"
+- name: 'arista🇨🇦ca #3'
+  type: vless
+  server: 66.70.179.198
+  port: 2053
+  uuid: dc620cd6-a9d8-4a0f-8f18-006b895db77e
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: k4l6TxwkBbx9DhZAFpByq5rfCWFSgyOex3f_eFe9CWU
+    short-id: "83f8317a948bb769"
+- name: 'arista🇺🇸us #4'
+  type: vless
+  server: 141.193.213.21
+  port: 2053
+  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
 - name: 'arista🇸🇪se #5'
   type: vless
   server: 144.31.179.135
@@ -144,8 +144,8 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇺🇸us #1'
-  - 'arista🇨🇦ca #2'
-  - 'arista🇯🇵jp #3'
+  - 'arista🇯🇵jp #2'
+  - 'arista🇨🇦ca #3'
   - 'arista🇺🇸us #4'
   - 'arista🇸🇪se #5'
   - 'arista🇺🇸us #6'
