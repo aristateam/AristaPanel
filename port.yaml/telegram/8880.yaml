@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2027-01-02 10:47:55
-# Count: 2
+# Updated: 2027-01-02 11:16:11
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -48,15 +48,17 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇩🇪de #1'
+- name: 'arista🇮🇷ir #1'
   type: vless
-  server: swe4.mlbaz.ir
+  server: ww.legionlord3.ir
   port: 8880
-  uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
-  network: tcp
+  uuid: c4783e64-9275-4d97-b366-48b4c5531254
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
+  ws-opts:
+    path: /
 - name: 'arista🇮🇷ir #2'
   type: vless
   server: snapp.ir
@@ -70,6 +72,15 @@ proxies:
     path: /
     headers:
       Host: a.novatechservices.ir
+- name: 'arista🇩🇪de #3'
+  type: vless
+  server: swe4.mlbaz.ir
+  port: 8880
+  uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -79,8 +90,9 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇩🇪de #1'
+  - 'arista🇮🇷ir #1'
   - 'arista🇮🇷ir #2'
+  - 'arista🇩🇪de #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

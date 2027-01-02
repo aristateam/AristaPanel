@@ -1,5 +1,5 @@
 // TELEGRAM - Port 2053
-// Updated: 2027-01-02 10:48:30
+// Updated: 2027-01-02 11:16:45
 // Count: 5
 
 {
@@ -40,31 +40,25 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "star0.kharabetam.de",
+      "server": "144.31.179.135",
       "server_port": 2053,
-      "uuid": "3afeca27-8f56-4573-aa5d-1b6739586e54",
+      "uuid": "3be8be9d-5afc-481b-966f-ab683914ce59",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "cld.kharabetam.de",
+        "server_name": "www.samsung.com",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         },
-        "alpn": [
-          "h3",
-          "h2",
-          "http/1.1"
-        ]
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/NoBodyKnowS",
-        "headers": {
-          "Host": "cld.kharabetam.de"
+        "reality": {
+          "enabled": true,
+          "public_key": "f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y",
+          "short_id": "cc981b746a300649"
         }
-      }
+      },
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "vless",
@@ -92,25 +86,31 @@
     {
       "type": "vless",
       "tag": "ARISTA #3",
-      "server": "144.31.179.135",
+      "server": "star0.kharabetam.de",
       "server_port": 2053,
-      "uuid": "3be8be9d-5afc-481b-966f-ab683914ce59",
+      "uuid": "3afeca27-8f56-4573-aa5d-1b6739586e54",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "www.samsung.com",
+        "server_name": "cld.kharabetam.de",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "chrome"
         },
-        "reality": {
-          "enabled": true,
-          "public_key": "f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y",
-          "short_id": "cc981b746a300649"
-        }
+        "alpn": [
+          "h3",
+          "h2",
+          "http/1.1"
+        ]
       },
-      "flow": "xtls-rprx-vision"
+      "transport": {
+        "type": "ws",
+        "path": "/NoBodyKnowS",
+        "headers": {
+          "Host": "cld.kharabetam.de"
+        }
+      }
     },
     {
       "type": "trojan",
