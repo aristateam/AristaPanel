@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2052
-# Updated: 2027-01-02 08:54:19
-# Count: 3
+# Updated: 2027-01-02 09:12:32
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -48,19 +48,19 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
+- name: 'arista🇮🇷ir #1'
   type: vless
-  server: 104.18.109.147
+  server: anten.ir
   port: 2052
-  uuid: c29d39bd-92a4-45db-bb61-56013998617c
+  uuid: 297f9ef7-41f9-432a-925d-44a94ea2f65d
   network: ws
   tls: false
   udp: true
   skip-cert-verify: true
   ws-opts:
-    path: /Telegram-XV2ry2?ed=2048
+    path: /
     headers:
-      Host: www.speedtest.net.www.1google.com.bing.com.visa.com.tls.xv98.ip-ddns.com
+      Host: grs.yiyl.ir
 - name: 'arista🇮🇷ir #2'
   type: vless
   server: anten.ir
@@ -75,6 +75,19 @@ proxies:
     headers:
       Host: grs.yiyl.ir
 - name: 'arista🇺🇸us #3'
+  type: vless
+  server: 104.18.109.147
+  port: 2052
+  uuid: c29d39bd-92a4-45db-bb61-56013998617c
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /Telegram-XV2ry2?ed=2048
+    headers:
+      Host: www.speedtest.net.www.1google.com.bing.com.visa.com.tls.xv98.ip-ddns.com
+- name: 'arista🇺🇸us #4'
   type: vless
   server: 172.64.150.43
   port: 2052
@@ -96,9 +109,10 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
+  - 'arista🇮🇷ir #1'
   - 'arista🇮🇷ir #2'
   - 'arista🇺🇸us #3'
+  - 'arista🇺🇸us #4'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

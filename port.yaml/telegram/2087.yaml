@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2027-01-02 08:54:19
-# Count: 5
+# Updated: 2027-01-02 09:12:32
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,33 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇮🇷ir #1'
+- name: 'arista🇹🇷tr #1'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: d4a59601-fc78-4690-df2d-3243a23607b4
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇹🇷tr #2'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇮🇷ir #3'
   type: vless
   server: 185.143.233.235
   port: 2087
@@ -63,58 +89,6 @@ proxies:
     path: /
     headers:
       Host: de2.faso-gafe.ir
-- name: 'arista🇮🇷ir #2'
-  type: vless
-  server: ir4.pptel.ir
-  port: 2087
-  uuid: 753f569c-2df2-447d-b535-18943673fefa
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ger3.rosess.ir
-  ws-opts:
-    path: /
-    headers:
-      Host: snapp.ir
-- name: 'arista🇮🇷ir #3'
-  type: vless
-  server: zo.xorfuno.ir
-  port: 2087
-  uuid: 5d785463-373f-468c-a479-eeaad63e3c57
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: irsil1.wannexo.ir
-- name: 'arista🇹🇷tr #4'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: d4a59601-fc78-4690-df2d-3243a23607b4
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'arista🇹🇷tr #5'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -124,11 +98,9 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇮🇷ir #1'
-  - 'arista🇮🇷ir #2'
+  - 'arista🇹🇷tr #1'
+  - 'arista🇹🇷tr #2'
   - 'arista🇮🇷ir #3'
-  - 'arista🇹🇷tr #4'
-  - 'arista🇹🇷tr #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

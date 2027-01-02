@@ -1,5 +1,5 @@
 # COMBINED - Port 2053
-# Updated: 2027-01-02 08:54:17
+# Updated: 2027-01-02 09:12:30
 # Count: 10
 
 mixed-port: 7890
@@ -64,22 +64,7 @@ proxies:
   alpn:
   - h2
   - http/1.1
-- name: 'arista🇯🇵jp #2'
-  type: vless
-  server: 217.156.49.65
-  port: 2053
-  uuid: 0fa4488b-6ab4-479f-affa-4c44fc768ddd
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: www.amazon.com
-  reality-opts:
-    public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
-    short-id: "bdb78459"
-- name: 'arista🇺🇸us #3'
+- name: 'arista🇺🇸us #2'
   type: vless
   server: star0.kharabetam.de
   port: 2053
@@ -98,7 +83,7 @@ proxies:
     path: /NoBodyKnowS
     headers:
       Host: cld.kharabetam.de
-- name: 'arista🇸🇪se #4'
+- name: 'arista🇸🇪se #3'
   type: vless
   server: 144.31.179.135
   port: 2053
@@ -113,6 +98,21 @@ proxies:
   reality-opts:
     public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
     short-id: "cc981b746a300649"
+- name: 'arista🇯🇵jp #4'
+  type: vless
+  server: 217.156.49.65
+  port: 2053
+  uuid: 0fa4488b-6ab4-479f-affa-4c44fc768ddd
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: www.amazon.com
+  reality-opts:
+    public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
+    short-id: "bdb78459"
 - name: '@aristapanel🇩🇪de #5'
   type: vless
   server: 5.75.197.4
@@ -192,7 +192,7 @@ proxies:
     path: /?proxyip=ts.hpc.tw
     headers:
       Host: epge.muarua.filegear-sg.me
-- name: '@aristapanel🇺🇸us #15'
+- name: 'arista🇺🇸us #10'
   type: ss
   server: 216.167.19.72
   port: 2053
@@ -210,15 +210,15 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - '@aristapanel🇫🇷fr #1'
-  - 'arista🇯🇵jp #2'
-  - 'arista🇺🇸us #3'
-  - 'arista🇸🇪se #4'
+  - 'arista🇺🇸us #2'
+  - 'arista🇸🇪se #3'
+  - 'arista🇯🇵jp #4'
   - '@aristapanel🇩🇪de #5'
   - '@aristapanel🇳🇱nl #6'
   - '@aristapanel🇭🇰hk #7'
   - 'arista🇩🇪de #8'
   - '@aristapanel🇺🇸us #9'
-  - '@aristapanel🇺🇸us #15'
+  - 'arista🇺🇸us #10'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
