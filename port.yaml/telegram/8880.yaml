@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8880
-# Updated: 2027-01-02 01:16:57
-# Count: 4
+# Updated: 2027-01-02 02:10:49
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -57,7 +57,16 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'arista🇮🇷ir #2'
+- name: 'arista🇩🇪de #2'
+  type: vless
+  server: swe4.mlbaz.ir
+  port: 8880
+  uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'arista🇮🇷ir #3'
   type: vless
   server: snapp.ir
   port: 8880
@@ -70,15 +79,6 @@ proxies:
     path: /
     headers:
       Host: lamshop.bexavi.ir
-- name: 'arista🇩🇪de #3'
-  type: vless
-  server: swe4.mlbaz.ir
-  port: 8880
-  uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
 - name: 'arista🇺🇸us #4'
   type: vless
   server: e99e3f90fc60986c.ultradns.space
@@ -88,6 +88,19 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
+- name: 'arista🇮🇷ir #5'
+  type: vless
+  server: snapp.ir
+  port: 8880
+  uuid: 7359c5d9-072f-4173-9556-c87f02acc4a1
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: a.novatechservices.ir
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -98,9 +111,10 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇩🇪de #1'
-  - 'arista🇮🇷ir #2'
-  - 'arista🇩🇪de #3'
+  - 'arista🇩🇪de #2'
+  - 'arista🇮🇷ir #3'
   - 'arista🇺🇸us #4'
+  - 'arista🇮🇷ir #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

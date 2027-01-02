@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2027-01-02 01:16:57
-# Count: 9
+# Updated: 2027-01-02 02:10:49
+# Count: 8
 
 mixed-port: 7890
 allow-lan: false
@@ -48,34 +48,22 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇮🇷ir #1'
+- name: 'arista🇯🇵jp #1'
   type: vless
-  server: runner3.panelsaz.com
+  server: 217.156.49.65
   port: 2053
-  uuid: e03fdd3d-7644-4384-82db-991e7e772327
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /free
-    headers:
-      Host: iran.panelsaz.com
-- name: 'arista🇨🇦ca #2'
-  type: vless
-  server: 66.70.179.198
-  port: 2053
-  uuid: dc620cd6-a9d8-4a0f-8f18-006b895db77e
+  uuid: 0fa4488b-6ab4-479f-affa-4c44fc768ddd
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: www.cloudflare.com
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: www.amazon.com
   reality-opts:
-    public-key: k4l6TxwkBbx9DhZAFpByq5rfCWFSgyOex3f_eFe9CWU
-    short-id: "83f8317a948bb769"
-- name: 'arista🇺🇸us #3'
+    public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
+    short-id: "bdb78459"
+- name: 'arista🇺🇸us #2'
   type: vless
   server: star0.kharabetam.de
   port: 2053
@@ -94,37 +82,7 @@ proxies:
     path: /NoBodyKnowS
     headers:
       Host: cld.kharabetam.de
-- name: 'arista🇯🇵jp #4'
-  type: vless
-  server: 217.156.49.65
-  port: 2053
-  uuid: 0fa4488b-6ab4-479f-affa-4c44fc768ddd
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: www.amazon.com
-  reality-opts:
-    public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
-    short-id: "bdb78459"
-- name: 'arista🇮🇷ir #5'
-  type: vless
-  server: cache.loyalsmile.net
-  port: 2053
-  uuid: cb5a2b85-eef0-4c67-937f-cf2ed7960720
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: cache.loyalsmile.net
-  ws-opts:
-    path: /cache
-    headers:
-      Host: cache.loyalsmile.net
-- name: 'arista🇺🇸us #6'
+- name: 'arista🇺🇸us #3'
   type: vless
   server: 141.193.213.21
   port: 2053
@@ -139,7 +97,7 @@ proxies:
     path: /
     headers:
       Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
-- name: 'arista🇸🇪se #7'
+- name: 'arista🇸🇪se #4'
   type: vless
   server: 144.31.179.135
   port: 2053
@@ -154,7 +112,34 @@ proxies:
   reality-opts:
     public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
     short-id: "cc981b746a300649"
-- name: 'arista🇩🇪de #8'
+- name: 'arista🇨🇦ca #5'
+  type: vless
+  server: 66.70.179.198
+  port: 2053
+  uuid: dc620cd6-a9d8-4a0f-8f18-006b895db77e
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: k4l6TxwkBbx9DhZAFpByq5rfCWFSgyOex3f_eFe9CWU
+    short-id: "83f8317a948bb769"
+- name: 'arista🇮🇷ir #6'
+  type: vless
+  server: runner3.panelsaz.com
+  port: 2053
+  uuid: e03fdd3d-7644-4384-82db-991e7e772327
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /free
+    headers:
+      Host: iran.panelsaz.com
+- name: 'arista🇩🇪de #7'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -171,7 +156,7 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'arista🇺🇸us #16'
+- name: 'arista🇺🇸us #10'
   type: ss
   server: 216.167.19.72
   port: 2053
@@ -188,15 +173,14 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇮🇷ir #1'
-  - 'arista🇨🇦ca #2'
+  - 'arista🇯🇵jp #1'
+  - 'arista🇺🇸us #2'
   - 'arista🇺🇸us #3'
-  - 'arista🇯🇵jp #4'
-  - 'arista🇮🇷ir #5'
-  - 'arista🇺🇸us #6'
-  - 'arista🇸🇪se #7'
-  - 'arista🇩🇪de #8'
-  - 'arista🇺🇸us #16'
+  - 'arista🇸🇪se #4'
+  - 'arista🇨🇦ca #5'
+  - 'arista🇮🇷ir #6'
+  - 'arista🇩🇪de #7'
+  - 'arista🇺🇸us #10'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

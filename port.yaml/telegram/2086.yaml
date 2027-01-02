@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2086
-# Updated: 2027-01-02 01:16:57
-# Count: 2
+# Updated: 2027-01-02 02:10:49
+# Count: 1
 
 mixed-port: 7890
 allow-lan: false
@@ -49,19 +49,6 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'arista🇮🇷ir #1'
-  type: vmess
-  server: tt.soralis.ir
-  port: 2086
-  uuid: fe126718-7a00-4297-bbc2-019f0448e5b3
-  alterId: 0
-  cipher: auto
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: tt.soralis.ir
-- name: 'arista🇮🇷ir #2'
   type: vless
   server: irpanellink.vipnetx.ir
   port: 2086
@@ -80,7 +67,6 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇮🇷ir #1'
-  - 'arista🇮🇷ir #2'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

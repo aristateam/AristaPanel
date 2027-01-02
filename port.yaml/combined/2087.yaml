@@ -1,6 +1,6 @@
 # COMBINED - Port 2087
-# Updated: 2027-01-02 01:16:54
-# Count: 22
+# Updated: 2027-01-02 02:10:47
+# Count: 20
 
 mixed-port: 7890
 allow-lan: false
@@ -48,20 +48,56 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇮🇷ir #1'
-  type: vmess
-  server: tt.soralis.ir
+- name: 'arista🇺🇸us #1'
+  type: vless
+  server: fu.baiproxy.us.ci
   port: 2087
-  uuid: fe126718-7a00-4297-bbc2-019f0448e5b3
-  alterId: 0
-  cipher: auto
-  network: tcp
+  uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: qq
+  servername: fu.baiproxy.us.ci
+  ws-opts:
+    path: /?ed=2560
+    headers:
+      Host: fu.baiproxy.us.ci
+- name: 'arista🇹🇷tr #2'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
+  network: ws
   tls: false
   udp: true
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: tt.soralis.ir
-- name: 'arista🇮🇷ir #2'
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇮🇷ir #3'
+  type: vless
+  server: zo.xorfuno.ir
+  port: 2087
+  uuid: 38a0a782-8ca1-49c8-a00f-3fe2a55ffde6
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: irsil1.wannexo.ir
+- name: 'arista🇮🇷ir #4'
+  type: vless
+  server: zo.xorfuno.ir
+  port: 2087
+  uuid: 38a0a782-8ca1-49c8-a00f-3fe2a55ffde6
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: zo.xorfuno.ir
+- name: 'arista🇮🇷ir #5'
   type: vless
   server: snapp.ir
   port: 2087
@@ -78,45 +114,6 @@ proxies:
     path: /assets
     headers:
       Host: ir.velianers.ir
-- name: 'arista🇮🇷ir #3'
-  type: vless
-  server: zo.xorfuno.ir
-  port: 2087
-  uuid: 38a0a782-8ca1-49c8-a00f-3fe2a55ffde6
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: irsil1.wannexo.ir
-- name: 'arista🇹🇷tr #4'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
-- name: 'arista🇺🇸us #5'
-  type: vless
-  server: fu.baiproxy.us.ci
-  port: 2087
-  uuid: 55d9ec38-1b8a-454b-981a-6acfe8f56d8c
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: qq
-  servername: fu.baiproxy.us.ci
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: fu.baiproxy.us.ci
 - name: '@aristapanel🇩🇪de #6'
   type: vless
   server: 5.231.240.131
@@ -326,29 +323,7 @@ proxies:
     path: /
     headers:
       Host: fx3l5i2wdfxln0.fx6hsv0.ccwu.cc
-- name: '@aristapanel🇸🇬sg #20'
-  type: trojan
-  server: 86.38.247.109
-  port: 2087
-  password: sshs8_6481354771
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ul-singapore1.09vpn.com
-- name: '@aristapanel🇸🇬sg #21'
-  type: trojan
-  server: 86.38.247.109
-  port: 2087
-  password: sshs8_6481354771
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ul-singapore1.09vpn.com
-- name: '@aristapanel🇺🇸us #22'
+- name: '@aristapanel🇺🇸us #20'
   type: trojan
   server: waysi.waysi6688.workers.dev
   port: 2087
@@ -375,11 +350,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇮🇷ir #1'
-  - 'arista🇮🇷ir #2'
+  - 'arista🇺🇸us #1'
+  - 'arista🇹🇷tr #2'
   - 'arista🇮🇷ir #3'
-  - 'arista🇹🇷tr #4'
-  - 'arista🇺🇸us #5'
+  - 'arista🇮🇷ir #4'
+  - 'arista🇮🇷ir #5'
   - '@aristapanel🇩🇪de #6'
   - '@aristapanel🇺🇸us #7'
   - '@aristapanel🇺🇸us #8'
@@ -394,9 +369,7 @@ proxy-groups:
   - '@aristapanel🇺🇸us #17'
   - '@aristapanel🇺🇸us #18'
   - '@aristapanel🇺🇸us #19'
-  - '@aristapanel🇸🇬sg #20'
-  - '@aristapanel🇸🇬sg #21'
-  - '@aristapanel🇺🇸us #22'
+  - '@aristapanel🇺🇸us #20'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
