@@ -1,6 +1,6 @@
 # COMBINED - Port 8443
-# Updated: 2027-01-02 10:18:43
-# Count: 204
+# Updated: 2027-01-02 10:47:52
+# Count: 201
 
 mixed-port: 7890
 allow-lan: false
@@ -48,24 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
-  type: vmess
-  server: 216.167.38.175
-  port: 8443
-  uuid: dc59711e-f5c9-4c4f-a5e7-502a0c785561
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: 216-167-38-175.sslip.io
-  ws-opts:
-    path: /vm8ws
-    headers:
-      Host: 216-167-38-175.sslip.io
-- name: 'arista🇸🇬sg #2'
+- name: 'arista🇸🇬sg #1'
   type: vmess
   server: sg2.spread-dev.com
   port: 8443
@@ -82,6 +65,23 @@ proxies:
     path: /a596c1dbbd730/
     headers:
       Host: sg2.spread-dev.com
+- name: 'arista🇺🇸us #2'
+  type: vmess
+  server: 216.167.38.175
+  port: 8443
+  uuid: dc59711e-f5c9-4c4f-a5e7-502a0c785561
+  alterId: 0
+  cipher: auto
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: 216-167-38-175.sslip.io
+  ws-opts:
+    path: /vm8ws
+    headers:
+      Host: 216-167-38-175.sslip.io
 - name: '@aristapanel🇺🇸us #3'
   type: vmess
   server: 38.175.217.73
@@ -1132,7 +1132,71 @@ proxies:
     path: /vm8ws
     headers:
       Host: 216-167-38-175.sslip.io
-- name: 'arista🇩🇪de #66'
+- name: 'arista🇸🇪se #66'
+  type: vless
+  server: 144.31.235.60
+  port: 8443
+  uuid: f4826dca-0f6a-4441-9a04-ec25b016eab5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: sw3.abyssguard.online
+- name: 'arista🇹🇷tr #67'
+  type: vless
+  server: tr.subscriptionservice.ir
+  port: 8443
+  uuid: bec1ae7f-b329-4eec-98d2-7b53f36c1d4a
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'arista🇩🇪de #68'
+  type: vless
+  server: host.taghvimtime.ir
+  port: 8443
+  uuid: 501dd094-eb7e-4c52-9457-04333cc04744
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: host.taghvimtime.ir
+- name: 'arista🇺🇸us #69'
+  type: vless
+  server: 104.17.70.206
+  port: 8443
+  uuid: bb92a111-892e-48a9-ab64-18e263edd643
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: "360"
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
+- name: 'arista🇯🇵jp #70'
+  type: vless
+  server: 43.167.222.161
+  port: 8443
+  uuid: cc3e05f7-7971-4e82-bf03-f02feee5bb56
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: mXhU1DPXD32ff2fenSVr87c-SvWcbXgdaPNVoNMT8AY
+    short-id: "0123456789abcdef"
+- name: 'arista🇩🇪de #71'
   type: vless
   server: 31.76.27.151
   port: 8443
@@ -1147,16 +1211,80 @@ proxies:
   reality-opts:
     public-key: fzaq3JkJ6ULM9l1hlzzUFylSiUEmhMJTCIPujyF4_jY
     short-id: "4c127fd284c9fc"
-- name: 'arista🇹🇷tr #67'
+- name: 'arista🇫🇷fr #72'
+  type: vless
+  server: 178.251.204.22
+  port: 8443
+  uuid: d685033d-1bc9-443a-ba10-e4b1ce9c3bd0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: i.s-microsoft.com
+  reality-opts:
+    public-key: qTD5n8GkCYcA1bk4iUfstQvpIQKmfkGQB5o5Aq5RDD4
+    short-id: "a301b593"
+- name: 'arista🇧🇻bv #73'
+  type: vless
+  server: 31.77.30.236
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: ee3.relayhub.icu
+- name: 'arista🇹🇷tr #74'
   type: vless
   server: tr.subscriptionservice.ir
   port: 8443
-  uuid: bec1ae7f-b329-4eec-98d2-7b53f36c1d4a
+  uuid: 8fe8e9d1-0767-42ad-8a9f-829954eaffe5
   network: tcp
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'arista🇵🇱pl #68'
+- name: 'arista🇰🇷kr #75'
+  type: vless
+  server: 108.165.140.148
+  port: 8443
+  uuid: e7765aef-85f4-4462-a599-a07bbe3919b5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: w0n2t.anitama.net
+  reality-opts:
+    public-key: KQMDDdGj3hem9JcqiXUvnaWMI27W3VHUyXwPhR3B_CM
+    short-id: "a0"
+- name: 'arista🇸🇪se #76'
+  type: vless
+  server: sw3.abyssguard.online
+  port: 8443
+  uuid: f4826dca-0f6a-4441-9a04-ec25b016eab5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: qq
+  servername: sw3.abyssguard.online
+- name: 'arista🇳🇱nl #77'
+  type: vless
+  server: gcgliii.figlimigli.ink
+  port: 8443
+  uuid: 65844f14-b9b4-4c2f-9565-66bda6266ff7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  servername: gcgliii.figlimigli.ink
+- name: 'arista🇵🇱pl #78'
   type: vless
   server: 31.77.56.177
   port: 8443
@@ -1167,46 +1295,63 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: firefox
   servername: pl2.relaysurf.icu
-- name: 'arista🇸🇪se #69'
+- name: 'arista🇩🇪de #79'
   type: vless
-  server: 144.31.235.60
+  server: 5.75.197.4
   port: 8443
-  uuid: f4826dca-0f6a-4441-9a04-ec25b016eab5
+  uuid: 8c72a578-562a-4c83-b82b-b4b02b409a36
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: sw3.abyssguard.online
-- name: 'arista🇩🇪de #70'
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: arvancloud.ir.xn--djro27apvcpub0z0c72ao8tz0ap1qyn2b.com
+- name: 'arista🇺🇸us #80'
   type: vless
-  server: host.taghvimtime.ir
+  server: 104.17.70.206
   port: 8443
-  uuid: 501dd094-eb7e-4c52-9457-04333cc04744
+  uuid: bb92a111-892e-48a9-ab64-18e263edd643
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: "360"
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  ws-opts:
+    path: /
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
+- name: 'arista🇪🇪ee #81'
+  type: vless
+  server: 132.243.65.76
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
   alpn:
   - h2
+  - http/1.1
   client-fingerprint: chrome
-  servername: host.taghvimtime.ir
-- name: 'arista🇺🇸us #71'
+  servername: ee2.relaysurf.icu
+- name: 'arista🇪🇪ee #82'
   type: vless
-  server: 107.158.254.10
+  server: 132.243.65.76
   port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  flow: xtls-rprx-vision
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: 'arista🇬🇧gb #72'
+  servername: ee2.relaysurf.icu
+- name: 'arista🇬🇧gb #83'
   type: vless
   server: 80.47.13.5
   port: 8443
@@ -1223,7 +1368,7 @@ proxies:
     path: /api/v2/stream?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: pl01.importmsk.org
-- name: 'arista🇫🇷fr #73'
+- name: 'arista🇫🇷fr #84'
   type: vless
   server: 172.99.189.151
   port: 8443
@@ -1238,191 +1383,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'arista🇫🇷fr #74'
-  type: vless
-  server: 178.251.204.22
-  port: 8443
-  uuid: d685033d-1bc9-443a-ba10-e4b1ce9c3bd0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: i.s-microsoft.com
-  reality-opts:
-    public-key: qTD5n8GkCYcA1bk4iUfstQvpIQKmfkGQB5o5Aq5RDD4
-    short-id: "a301b593"
-- name: 'arista🇰🇿kz #75'
-  type: vless
-  server: 38.107.234.57
-  port: 8443
-  uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: 3h-kazakhstan1.09vpn.com
-  ws-opts:
-    path: /vless/
-- name: 'arista🇩🇪de #76'
-  type: vless
-  server: 103.27.157.217
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  servername: de2.relayhub.icu
-- name: 'arista🇧🇻bv #77'
-  type: vless
-  server: 31.77.30.236
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ee3.relayhub.icu
-- name: 'arista🇪🇪ee #78'
-  type: vless
-  server: 132.243.65.76
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: ee2.relaysurf.icu
-- name: 'arista🇯🇵jp #79'
-  type: vless
-  server: 43.167.222.161
-  port: 8443
-  uuid: cc3e05f7-7971-4e82-bf03-f02feee5bb56
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: mXhU1DPXD32ff2fenSVr87c-SvWcbXgdaPNVoNMT8AY
-    short-id: "0123456789abcdef"
-- name: 'arista🇹🇷tr #80'
-  type: vless
-  server: tr.subscriptionservice.ir
-  port: 8443
-  uuid: 8fe8e9d1-0767-42ad-8a9f-829954eaffe5
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇰🇷kr #81'
-  type: vless
-  server: 108.165.140.148
-  port: 8443
-  uuid: e7765aef-85f4-4462-a599-a07bbe3919b5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: w0n2t.anitama.net
-  reality-opts:
-    public-key: KQMDDdGj3hem9JcqiXUvnaWMI27W3VHUyXwPhR3B_CM
-    short-id: "a0"
-- name: 'arista🇩🇪de #82'
-  type: vless
-  server: 5.75.197.4
-  port: 8443
-  uuid: 8c72a578-562a-4c83-b82b-b4b02b409a36
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  servername: arvancloud.ir.xn--djro27apvcpub0z0c72ao8tz0ap1qyn2b.com
-- name: 'arista🇺🇸us #83'
-  type: vless
-  server: 104.17.70.206
-  port: 8443
-  uuid: bb92a111-892e-48a9-ab64-18e263edd643
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - http/1.1
-  client-fingerprint: "360"
-  servername: freenettunneling.sahanwickraramasinghe.tech
-  ws-opts:
-    path: /
-    headers:
-      Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'arista🇪🇪ee #84'
-  type: vless
-  server: 132.243.65.76
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: ee2.relaysurf.icu
-- name: 'arista🇳🇱nl #85'
-  type: vless
-  server: gcgliii.figlimigli.ink
-  port: 8443
-  uuid: 65844f14-b9b4-4c2f-9565-66bda6266ff7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  servername: gcgliii.figlimigli.ink
-- name: 'arista🇸🇪se #86'
-  type: vless
-  server: sw3.abyssguard.online
-  port: 8443
-  uuid: f4826dca-0f6a-4441-9a04-ec25b016eab5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: qq
-  servername: sw3.abyssguard.online
-- name: 'arista🇺🇸us #87'
-  type: vless
-  server: 104.17.70.206
-  port: 8443
-  uuid: bb92a111-892e-48a9-ab64-18e263edd643
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: "360"
-  servername: freenettunneling.sahanwickraramasinghe.tech
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
-    headers:
-      Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'arista🇪🇪ee #88'
+- name: 'arista🇪🇪ee #85'
   type: vless
   server: 132.243.65.220
   port: 8443
@@ -1436,7 +1397,32 @@ proxies:
   - http/1.1
   client-fingerprint: chrome
   servername: ee3.relayhub.icu
-- name: '@aristapanel🇺🇸us #89'
+- name: 'arista🇰🇿kz #86'
+  type: vless
+  server: 38.107.234.57
+  port: 8443
+  uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: 3h-kazakhstan1.09vpn.com
+  ws-opts:
+    path: /vless/
+- name: 'arista🇩🇪de #87'
+  type: vless
+  server: 103.27.157.217
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  servername: de2.relayhub.icu
+- name: '@aristapanel🇺🇸us #88'
   type: vless
   server: 79.110.54.6
   port: 8443
@@ -1451,7 +1437,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇺🇸us #90'
+- name: '@aristapanel🇺🇸us #89'
   type: vless
   server: 23.157.40.70
   port: 8443
@@ -1466,7 +1452,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇺🇸us #91'
+- name: '@aristapanel🇺🇸us #90'
   type: vless
   server: 66.163.125.120
   port: 8443
@@ -1481,22 +1467,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #92'
-  type: vless
-  server: 167.17.64.16
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #93'
+- name: '@aristapanel🇫🇷fr #91'
   type: vless
   server: 172.99.189.129
   port: 8443
@@ -1511,7 +1482,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #94'
+- name: '@aristapanel🇫🇷fr #92'
   type: vless
   server: 167.17.64.182
   port: 8443
@@ -1526,7 +1497,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #95'
+- name: '@aristapanel🇫🇷fr #93'
   type: vless
   server: 167.17.64.91
   port: 8443
@@ -1541,7 +1512,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #96'
+- name: '@aristapanel🇫🇷fr #94'
   type: vless
   server: 172.99.189.239
   port: 8443
@@ -1556,7 +1527,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #97'
+- name: '@aristapanel🇫🇷fr #95'
   type: vless
   server: 167.17.64.218
   port: 8443
@@ -1571,7 +1542,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #98'
+- name: '@aristapanel🇫🇷fr #96'
   type: vless
   server: 172.99.189.110
   port: 8443
@@ -1586,7 +1557,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #99'
+- name: '@aristapanel🇫🇷fr #97'
   type: vless
   server: 167.17.64.154
   port: 8443
@@ -1601,7 +1572,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇺🇸us #100'
+- name: '@aristapanel🇺🇸us #98'
   type: vless
   server: 38.86.135.158
   port: 8443
@@ -1616,7 +1587,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #101'
+- name: '@aristapanel🇫🇷fr #99'
   type: vless
   server: 167.17.64.19
   port: 8443
@@ -1631,7 +1602,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #102'
+- name: '@aristapanel🇫🇷fr #100'
   type: vless
   server: 172.99.189.142
   port: 8443
@@ -1646,7 +1617,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #103'
+- name: '@aristapanel🇫🇷fr #101'
   type: vless
   server: 172.99.189.219
   port: 8443
@@ -1661,7 +1632,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #104'
+- name: '@aristapanel🇫🇷fr #102'
   type: vless
   server: 172.99.189.192
   port: 8443
@@ -1676,7 +1647,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #105'
+- name: '@aristapanel🇫🇷fr #103'
   type: vless
   server: 172.99.189.113
   port: 8443
@@ -1691,7 +1662,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #106'
+- name: '@aristapanel🇫🇷fr #104'
   type: vless
   server: 172.99.189.167
   port: 8443
@@ -1706,7 +1677,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #107'
+- name: '@aristapanel🇫🇷fr #105'
   type: vless
   server: 172.99.189.174
   port: 8443
@@ -1721,7 +1692,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #108'
+- name: '@aristapanel🇫🇷fr #106'
   type: vless
   server: 23.162.152.214
   port: 8443
@@ -1736,7 +1707,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #109'
+- name: '@aristapanel🇫🇷fr #107'
   type: vless
   server: 23.162.152.26
   port: 8443
@@ -1751,7 +1722,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #110'
+- name: '@aristapanel🇫🇷fr #108'
   type: vless
   server: 172.99.189.175
   port: 8443
@@ -1766,7 +1737,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #111'
+- name: '@aristapanel🇫🇷fr #109'
   type: vless
   server: 167.17.64.132
   port: 8443
@@ -1781,7 +1752,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #112'
+- name: '@aristapanel🇫🇷fr #110'
   type: vless
   server: 141.94.154.95
   port: 8443
@@ -1796,7 +1767,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #113'
+- name: '@aristapanel🇫🇷fr #111'
   type: vless
   server: 167.17.64.14
   port: 8443
@@ -1811,7 +1782,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #114'
+- name: '@aristapanel🇫🇷fr #112'
   type: vless
   server: 172.99.189.212
   port: 8443
@@ -1826,7 +1797,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #115'
+- name: '@aristapanel🇫🇷fr #113'
   type: vless
   server: 46.105.222.153
   port: 8443
@@ -1841,7 +1812,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #116'
+- name: '@aristapanel🇫🇷fr #114'
   type: vless
   server: 172.99.189.184
   port: 8443
@@ -1856,7 +1827,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇩🇪de #117'
+- name: '@aristapanel🇩🇪de #115'
   type: vless
   server: 5.231.240.131
   port: 8443
@@ -1871,7 +1842,7 @@ proxies:
   reality-opts:
     public-key: 3RUgfhmxVJRfeVCXTaS2wsCR1mkAQoMUP_2_rXktYX4
     short-id: "9f3c71a2b8d4e5f6"
-- name: '@aristapanel🇫🇷fr #118'
+- name: '@aristapanel🇫🇷fr #116'
   type: vless
   server: 167.17.64.122
   port: 8443
@@ -1886,7 +1857,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇩🇪de #119'
+- name: '@aristapanel🇩🇪de #117'
   type: vless
   server: 57.129.76.106
   port: 8443
@@ -1901,7 +1872,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇩🇪de #120'
+- name: '@aristapanel🇩🇪de #118'
   type: vless
   server: 85.239.144.85
   port: 8443
@@ -1916,349 +1887,7 @@ proxies:
   reality-opts:
     public-key: mqJslwUXTgDz6e3pWHGHiZ6PnJpyJML78qIe8ufH_hw
     short-id: "4da0173f24cd6ff7"
-- name: 'T.ME: @aristapanel #121'
-  type: vless
-  server: 143.203.216.2
-  port: 8443
-  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: qq
-  servername: max.ru
-  reality-opts:
-    public-key: EVrXNyxaF7gfm8gWVr8UtMOAluOn3nmZfKxPQn-5Fj0
-    short-id: "ddb96e4b4dc953d5"
-- name: '@aristapanel🇺🇸us #122'
-  type: vless
-  server: 67.219.151.14
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #123'
-  type: vless
-  server: 167.17.64.42
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇩🇪de #124'
-  type: vless
-  server: 5.75.197.4
-  port: 8443
-  uuid: 8c72a578-562a-4c83-b82b-b4b02b409a36
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  servername: arvancloud.ir.xn--djro27apvcpub0z0c72ao8tz0ap1qyn2b.com
-- name: '@aristapanel🇫🇷fr #125'
-  type: vless
-  server: 172.99.189.184
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇺🇸us #126'
-  type: vless
-  server: 142.214.215.218
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇺🇸us #127'
-  type: vless
-  server: 79.110.54.6
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #128'
-  type: vless
-  server: 167.17.64.182
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇸🇬sg #129'
-  type: vless
-  server: 149.88.107.37
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇵🇱pl #130'
-  type: vless
-  server: 82.40.62.137
-  port: 8443
-  uuid: d7111544-b755-5ee9-9e1e-97faf99bc6a0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: pl.illusion-vpn.ru
-  reality-opts:
-    public-key: CrczD7yTgleZrusuQSxwWtW9UB6xdwLbz-36XUsIf3A
-    short-id: "52c92aac1925af3b"
-- name: '@aristapanel🇿🇦za #131'
-  type: vless
-  server: 129.232.175.90
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #132'
-  type: vless
-  server: 172.99.189.212
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇷🇺ru #133'
-  type: vless
-  server: 62.113.98.113
-  port: 8443
-  uuid: 7140910a-214d-4381-a258-6cee91703f7d
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  alpn:
-  - http/1.1
-  client-fingerprint: firefox
-  servername: e3bf4e19.barboskin.shop
-- name: '@aristapanel🇺🇸us #134'
-  type: vless
-  server: 38.107.226.5
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇺🇸us #135'
-  type: vless
-  server: 209.133.221.242
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇷🇺ru #136'
-  type: vless
-  server: 104.171.139.195
-  port: 8443
-  uuid: fa035506-9345-4462-a6be-005f77964364
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: firefox
-  servername: lm.centermass.net
-- name: '@aristapanel🇫🇷fr #137'
-  type: vless
-  server: 172.99.189.87
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇸🇬sg #138'
-  type: vless
-  server: 149.88.106.69
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇺🇸us #139'
-  type: vless
-  server: 67.220.95.49
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #140'
-  type: vless
-  server: 172.99.189.190
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #141'
-  type: vless
-  server: 167.17.64.91
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇸🇬sg #142'
-  type: vless
-  server: 149.88.106.67
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇺🇸us #143'
-  type: vless
-  server: 216.106.178.169
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇰🇷kr #144'
+- name: '@aristapanel🇰🇷kr #119'
   type: vless
   server: 141.164.34.105
   port: 8443
@@ -2273,9 +1902,9 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇮🇹it #145'
+- name: '@aristapanel🇺🇸us #120'
   type: vless
-  server: 149.22.91.238
+  server: 209.133.221.242
   port: 8443
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   network: tcp
@@ -2288,7 +1917,52 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇺🇸us #146'
+- name: '@aristapanel🇺🇸us #121'
+  type: vless
+  server: 216.106.178.169
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇫🇷fr #122'
+  type: vless
+  server: 172.99.189.87
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇫🇷fr #123'
+  type: vless
+  server: 167.17.64.91
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇺🇸us #124'
   type: vless
   server: 38.107.226.172
   port: 8443
@@ -2303,91 +1977,22 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇺🇸us #147'
+- name: '@aristapanel🇵🇱pl #125'
   type: vless
-  server: api24-normal-alisg.tiktokv.com
+  server: 82.40.62.137
   port: 8443
-  uuid: 1d0e8e53-6999-4752-ac21-c0c54ff5bc09
-  network: xhttp
+  uuid: d7111544-b755-5ee9-9e1e-97faf99bc6a0
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: hktk.210z.dev
-- name: '@aristapanel🇷🇺ru #148'
-  type: vless
-  server: 185.147.26.218
-  port: 8443
-  uuid: e14ada0a-75a3-561e-b714-2d53022f7bfa
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
+  flow: xtls-rprx-vision
   client-fingerprint: firefox
-  servername: sso.illusion-id.ru
+  servername: pl.illusion-vpn.ru
   reality-opts:
-    public-key: L44ElLSfe-KeR0VgNkBIscg3PpU4a3RMWDyrufazv3M
-    short-id: "b10536b04c51294d"
-- name: '@aristapanel🇷🇺ru #149'
-  type: vless
-  server: 185.147.26.219
-  port: 8443
-  uuid: f9664d9d-cdea-5da9-b857-14e1575729a8
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: sso.illusion-id.ru
-  reality-opts:
-    public-key: L44ElLSfe-KeR0VgNkBIscg3PpU4a3RMWDyrufazv3M
-    short-id: "b10536b04c51294d"
-- name: '@aristapanel🇩🇪de #150'
-  type: vless
-  server: 57.129.76.107
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇺🇸us #151'
-  type: vless
-  server: 152.233.5.178
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #152'
-  type: vless
-  server: 172.99.189.142
-  port: 8443
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: random
-  servername: adfstat.yandex.ru
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇫🇷fr #153'
+    public-key: CrczD7yTgleZrusuQSxwWtW9UB6xdwLbz-36XUsIf3A
+    short-id: "52c92aac1925af3b"
+- name: '@aristapanel🇫🇷fr #126'
   type: vless
   server: 167.17.64.176
   port: 8443
@@ -2402,7 +2007,374 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: '@aristapanel🇺🇸us #154'
+- name: '@aristapanel🇸🇬sg #127'
+  type: vless
+  server: 149.88.106.69
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇸🇬sg #128'
+  type: vless
+  server: 149.88.107.37
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇺🇸us #129'
+  type: vless
+  server: 107.158.254.10
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇷🇺ru #130'
+  type: vless
+  server: 185.147.26.218
+  port: 8443
+  uuid: e14ada0a-75a3-561e-b714-2d53022f7bfa
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: sso.illusion-id.ru
+  reality-opts:
+    public-key: L44ElLSfe-KeR0VgNkBIscg3PpU4a3RMWDyrufazv3M
+    short-id: "b10536b04c51294d"
+- name: '@aristapanel🇺🇸us #131'
+  type: vless
+  server: 142.214.215.218
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇺🇸us #132'
+  type: vless
+  server: 38.107.226.5
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇺🇸us #133'
+  type: vless
+  server: api24-normal-alisg.tiktokv.com
+  port: 8443
+  uuid: 1d0e8e53-6999-4752-ac21-c0c54ff5bc09
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: hktk.210z.dev
+- name: '@aristapanel🇷🇺ru #134'
+  type: vless
+  server: 104.171.139.195
+  port: 8443
+  uuid: fa035506-9345-4462-a6be-005f77964364
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: firefox
+  servername: lm.centermass.net
+- name: '@aristapanel🇫🇷fr #135'
+  type: vless
+  server: 167.17.64.42
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇩🇪de #136'
+  type: vless
+  server: 5.75.197.4
+  port: 8443
+  uuid: 8c72a578-562a-4c83-b82b-b4b02b409a36
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: firefox
+  servername: arvancloud.ir.xn--djro27apvcpub0z0c72ao8tz0ap1qyn2b.com
+- name: '@aristapanel🇺🇸us #137'
+  type: vless
+  server: 67.220.95.49
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇫🇷fr #138'
+  type: vless
+  server: 172.99.189.212
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇫🇷fr #139'
+  type: vless
+  server: 167.17.64.182
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇮🇹it #140'
+  type: vless
+  server: 149.22.91.238
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇿🇦za #141'
+  type: vless
+  server: 129.232.175.90
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇩🇪de #142'
+  type: vless
+  server: 57.129.76.107
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: 'T.ME: @aristapanel #143'
+  type: vless
+  server: 143.203.216.2
+  port: 8443
+  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: qq
+  servername: max.ru
+  reality-opts:
+    public-key: EVrXNyxaF7gfm8gWVr8UtMOAluOn3nmZfKxPQn-5Fj0
+    short-id: "ddb96e4b4dc953d5"
+- name: '@aristapanel🇸🇬sg #144'
+  type: vless
+  server: 149.88.106.67
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇫🇷fr #145'
+  type: vless
+  server: 172.99.189.142
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇷🇺ru #146'
+  type: vless
+  server: 185.147.26.219
+  port: 8443
+  uuid: f9664d9d-cdea-5da9-b857-14e1575729a8
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: sso.illusion-id.ru
+  reality-opts:
+    public-key: L44ElLSfe-KeR0VgNkBIscg3PpU4a3RMWDyrufazv3M
+    short-id: "b10536b04c51294d"
+- name: '@aristapanel🇺🇸us #147'
+  type: vless
+  server: 79.110.54.6
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇺🇸us #148'
+  type: vless
+  server: 152.233.5.178
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇫🇷fr #149'
+  type: vless
+  server: 172.99.189.184
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇺🇸us #150'
+  type: vless
+  server: 67.219.151.14
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: random
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇫🇷fr #151'
+  type: vless
+  server: 172.99.189.190
+  port: 8443
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: adfstat.yandex.ru
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: "d4b7e8c1a9f2b3e5"
+- name: '@aristapanel🇺🇸us #152'
   type: vless
   server: 154.12.53.59
   port: 8443
@@ -2417,7 +2389,7 @@ proxies:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: '@aristapanel🇺🇸us #155'
+- name: '@aristapanel🇺🇸us #153'
   type: vless
   server: 154.12.53.59
   port: 8443
@@ -2432,7 +2404,7 @@ proxies:
     path: tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: '@aristapanel🇳🇱nl #156'
+- name: '@aristapanel🇳🇱nl #154'
   type: vless
   server: xinnusvpn.duckdns.org
   port: 8443
@@ -2444,7 +2416,7 @@ proxies:
   servername: xinnusvpn.duckdns.org
   ws-opts:
     path: /wsnl
-- name: '@aristapanel🇳🇱nl #157'
+- name: '@aristapanel🇳🇱nl #155'
   type: vless
   server: xinnusvpn.duckdns.org
   port: 8443
@@ -2459,7 +2431,7 @@ proxies:
     path: /wsnl
     headers:
       Host: xinnusvpn.duckdns.org
-- name: '@aristapanel🇺🇸us #158'
+- name: '@aristapanel🇺🇸us #156'
   type: vless
   server: 104.24.181.93
   port: 8443
@@ -2474,7 +2446,7 @@ proxies:
     path: /stream/PANEL_ZEUS/02f655f579ee
     headers:
       Host: swzwi9e2ucjs.ofkqzf-g24wjgkhd31.workers.dev
-- name: '@aristapanel🇺🇸us #159'
+- name: '@aristapanel🇺🇸us #157'
   type: vless
   server: 172.67.177.146
   port: 8443
@@ -2489,7 +2461,7 @@ proxies:
     path: /stream/PANEL_ZEUS/02f655f579ee
     headers:
       Host: swzwi9e2ucjs.ofkqzf-g24wjgkhd31.workers.dev
-- name: '@aristapanel🇺🇸us #160'
+- name: '@aristapanel🇺🇸us #158'
   type: vless
   server: www.speedtest.net
   port: 8443
@@ -2504,7 +2476,7 @@ proxies:
     path: /sg-melbi?ed#TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560
     headers:
       Host: ng1.talanetwork.eu.org
-- name: '@aristapanel🇩🇪de #161'
+- name: '@aristapanel🇩🇪de #159'
   type: vless
   server: host.taghvimtime.ir
   port: 8443
@@ -2517,7 +2489,7 @@ proxies:
   - h2
   client-fingerprint: chrome
   servername: host.taghvimtime.ir
-- name: '@aristapanel🇺🇸us #162'
+- name: '@aristapanel🇺🇸us #160'
   type: vless
   server: 31.76.71.159
   port: 8443
@@ -2531,7 +2503,7 @@ proxies:
   reality-opts:
     public-key: 7T9ZSCdUh4IUlx17R1Vbzk8kjiopA3j5mI7-inh6aQU
     short-id: "187eea0acfb7f778"
-- name: '@aristapanel🇺🇸us #163'
+- name: '@aristapanel🇺🇸us #161'
   type: vless
   server: 172.67.155.65
   port: 8443
@@ -2545,7 +2517,7 @@ proxies:
     path: /cart/docs/www/proxyip
     headers:
       Host: lucasjow.us.ci
-- name: '@aristapanel🇺🇸us #164'
+- name: '@aristapanel🇺🇸us #162'
   type: vless
   server: api24-normal-alisg.tiktokv.com
   port: 8443
@@ -2557,7 +2529,7 @@ proxies:
   alpn:
   - h3
   - h2
-- name: '@aristapanel🇳🇱nl #165'
+- name: '@aristapanel🇳🇱nl #163'
   type: vless
   server: 185.62.58.37
   port: 8443
@@ -2572,7 +2544,7 @@ proxies:
   reality-opts:
     public-key: XwaezAKw_APVi8TnZZK5awWzIQolSuXU_lChaXdY1yQ
     short-id: "fa4d4384c8965775"
-- name: '@aristapanel🇩🇪de #166'
+- name: '@aristapanel🇩🇪de #164'
   type: vless
   server: 31.76.27.151
   port: 8443
@@ -2587,7 +2559,7 @@ proxies:
   reality-opts:
     public-key: fzaq3JkJ6ULM9l1hlzzUFylSiUEmhMJTCIPujyF4_jY
     short-id: "4c127fd284c9fc"
-- name: '@aristapanel🇯🇵jp #167'
+- name: '@aristapanel🇯🇵jp #165'
   type: vless
   server: 35.213.73.162
   port: 8443
@@ -2602,7 +2574,7 @@ proxies:
   reality-opts:
     public-key: 6UNSN4hLXOl_meGB4VbOLvV8MdrJex-UqTrfQ2iT2xY
     short-id: "a93c74ba2bd41e5f"
-- name: '@aristapanel🇩🇪de #168'
+- name: '@aristapanel🇩🇪de #166'
   type: vless
   server: 43.165.5.26
   port: 8443
@@ -2616,7 +2588,7 @@ proxies:
   reality-opts:
     public-key: PazJ-i3AKotXVHr9rXwoh2Yb6oBUNED5AlVJi7ZwuGA
     short-id: "3a6b5256"
-- name: '@aristapanel🇭🇰hk #169'
+- name: '@aristapanel🇭🇰hk #167'
   type: vless
   server: 8.217.1.203
   port: 8443
@@ -2631,7 +2603,7 @@ proxies:
   reality-opts:
     public-key: 74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38
     short-id: "0bf55f64"
-- name: '@aristapanel🇺🇸us #170'
+- name: '@aristapanel🇺🇸us #168'
   type: vless
   server: 104.21.74.214
   port: 8443
@@ -2643,7 +2615,7 @@ proxies:
   servername: maike-tison.briqivo.ir
   ws-opts:
     path: /
-- name: '@aristapanel🇺🇸us #171'
+- name: '@aristapanel🇺🇸us #169'
   type: vless
   server: 188.114.97.8
   port: 8443
@@ -2658,7 +2630,7 @@ proxies:
     path: /eyJqdW5rIjoiODgwQ1AwWDV0MnFTRWE1cCIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0=
     headers:
       Host: crimson-leaf-7e45.hzhduuebfjdcb.workers.dev
-- name: '@aristapanel🇰🇷kr #172'
+- name: '@aristapanel🇰🇷kr #170'
   type: vless
   server: 108.165.140.148
   port: 8443
@@ -2673,7 +2645,7 @@ proxies:
   reality-opts:
     public-key: KQMDDdGj3hem9JcqiXUvnaWMI27W3VHUyXwPhR3B_CM
     short-id: "a0"
-- name: '@aristapanel🇸🇪se #173'
+- name: '@aristapanel🇸🇪se #171'
   type: vless
   server: sw3.abyssguard.online
   port: 8443
@@ -2685,7 +2657,22 @@ proxies:
   flow: xtls-rprx-vision
   client-fingerprint: chrome
   servername: sw3.abyssguard.online
-- name: 'arista🇺🇸us #174'
+- name: 'arista🇺🇸us #172'
+  type: trojan
+  server: www.wto.org
+  port: 8443
+  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: jiangjc.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: jiangjc.pages.dev
+- name: 'arista🇺🇸us #173'
   type: trojan
   server: ip.feywebsite.ir
   port: 8443
@@ -2699,47 +2686,54 @@ proxies:
   client-fingerprint: chrome
   alpn:
   - h2
-- name: 'arista🇹🇼tw #175'
+- name: '@aristapanel🇺🇸us #174'
   type: trojan
-  server: official.taipeicitygovernment.net.ua
+  server: www.wto.org
   port: 8443
-  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: jiangjc.pages.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: jiangjc.pages.dev
+- name: '@aristapanel🇺🇦ua #175'
+  type: trojan
+  server: 13.143.171.36
+  port: 8443
+  password: hgjkkjk66-vpnjantit.com
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: official.taipeicitygovernment.net.ua
-- name: 'arista🇺🇸us #176'
+  servername: be1.vpnjantit.com
+- name: '@aristapanel🇺🇦ua #176'
   type: trojan
-  server: www.wto.org
+  server: be1.vpnjantit.com
   port: 8443
-  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
-  network: ws
+  password: hgjkkjk66-vpnjantit.com
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: jiangjc.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: jiangjc.pages.dev
-- name: '@aristapanel🇺🇸us #177'
+  servername: be1.vpnjantit.com
+- name: '@aristapanel🇺🇦ua #177'
   type: trojan
-  server: www.wto.org
+  server: be1.vpnjantit.com
   port: 8443
-  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
-  network: ws
+  password: hgjkkjk66-vpnjantit.com
+  network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   tcp-fast-open: true
-  servername: jiangjc.pages.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: jiangjc.pages.dev
+  servername: be1.vpnjantit.com
 - name: '@aristapanel🇺🇦ua #178'
   type: trojan
   server: 13.143.171.36
@@ -2751,40 +2745,7 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: be1.vpnjantit.com
-- name: '@aristapanel🇺🇦ua #179'
-  type: trojan
-  server: be1.vpnjantit.com
-  port: 8443
-  password: hgjkkjk66-vpnjantit.com
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: be1.vpnjantit.com
-- name: '@aristapanel🇺🇦ua #180'
-  type: trojan
-  server: be1.vpnjantit.com
-  port: 8443
-  password: hgjkkjk66-vpnjantit.com
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: be1.vpnjantit.com
-- name: '@aristapanel🇺🇦ua #181'
-  type: trojan
-  server: 13.143.171.36
-  port: 8443
-  password: hgjkkjk66-vpnjantit.com
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: be1.vpnjantit.com
-- name: 'arista🇺🇸us #200'
+- name: 'arista🇺🇸us #194'
   type: ss
   server: 146.235.237.121
   port: 8443
@@ -2792,7 +2753,7 @@ proxies:
   password: lYutIulo4X7YAcYDGLgl
   udp: true
   tcp-fast-open: true
-- name: '@aristapanel🇺🇸us #274'
+- name: '@aristapanel🇺🇸us #269'
   type: ss
   server: 137.175.71.203
   port: 8443
@@ -2800,7 +2761,7 @@ proxies:
   password: 7eJB00qC6hgdXKBTPstfzA
   udp: true
   tcp-fast-open: true
-- name: 'arista🇺🇸us #277'
+- name: 'arista🇺🇸us #272'
   type: hysteria2
   server: 64.83.31.233
   port: 8443
@@ -2808,7 +2769,7 @@ proxies:
   sni: 64.83.31.233
   skip-cert-verify: true
   fast-open: true
-- name: 'arista🇳🇱nl #278'
+- name: 'arista🇳🇱nl #273'
   type: hysteria2
   server: 147.45.149.88
   port: 8443
@@ -2818,7 +2779,7 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: SalamanderNL2026
-- name: '@aristapanel🇺🇸us #279'
+- name: '@aristapanel🇺🇸us #274'
   type: hysteria2
   server: 16.216.65.131
   port: 8443
@@ -2826,7 +2787,7 @@ proxies:
   sni: video131.dxpros.space
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇺🇸us #280'
+- name: '@aristapanel🇺🇸us #275'
   type: hysteria2
   server: 47.89.232.46
   port: 8443
@@ -2834,7 +2795,7 @@ proxies:
   sni: 47.89.232.46%2cus
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇮🇹it #281'
+- name: '@aristapanel🇮🇹it #276'
   type: hysteria2
   server: 205.237.109.162
   port: 8443
@@ -2842,7 +2803,7 @@ proxies:
   sni: hopp-netherland-new.dynuddns.net
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇮🇹it #282'
+- name: '@aristapanel🇮🇹it #277'
   type: hysteria2
   server: 205.237.109.163
   port: 8443
@@ -2850,7 +2811,7 @@ proxies:
   sni: hopp-netherland-new.dynuddns.net
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇺🇸us #283'
+- name: '@aristapanel🇺🇸us #278'
   type: hysteria2
   server: 82.38.60.15
   port: 8443
@@ -2858,7 +2819,7 @@ proxies:
   sni: hopp-us.yyuyy.com
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇫🇮fi #284'
+- name: '@aristapanel🇫🇮fi #279'
   type: hysteria2
   server: 222.167.212.81
   port: 8443
@@ -2866,7 +2827,7 @@ proxies:
   sni: hopp-legend-se.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇫🇮fi #285'
+- name: '@aristapanel🇫🇮fi #280'
   type: hysteria2
   server: 222.167.212.82
   port: 8443
@@ -2874,7 +2835,7 @@ proxies:
   sni: hopp-legend-se.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇯🇵jp #286'
+- name: '@aristapanel🇯🇵jp #281'
   type: hysteria2
   server: 129.225.181.46
   port: 8443
@@ -2882,7 +2843,7 @@ proxies:
   sni: off%252525252cjp
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇳🇱nl #287'
+- name: '@aristapanel🇳🇱nl #282'
   type: hysteria2
   server: 46.229.243.131
   port: 8443
@@ -2890,7 +2851,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇳🇱nl #288'
+- name: '@aristapanel🇳🇱nl #283'
   type: hysteria2
   server: 46.229.243.132
   port: 8443
@@ -2898,7 +2859,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇳🇱nl #289'
+- name: '@aristapanel🇳🇱nl #284'
   type: hysteria2
   server: 46.229.243.133
   port: 8443
@@ -2906,7 +2867,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇳🇱nl #290'
+- name: '@aristapanel🇳🇱nl #285'
   type: hysteria2
   server: 46.229.243.137
   port: 8443
@@ -2914,7 +2875,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇳🇱nl #291'
+- name: '@aristapanel🇳🇱nl #286'
   type: hysteria2
   server: 46.229.243.138
   port: 8443
@@ -2922,7 +2883,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇳🇱nl #292'
+- name: '@aristapanel🇳🇱nl #287'
   type: hysteria2
   server: 46.229.243.139
   port: 8443
@@ -2930,7 +2891,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇳🇱nl #293'
+- name: '@aristapanel🇳🇱nl #288'
   type: hysteria2
   server: 46.229.243.140
   port: 8443
@@ -2938,7 +2899,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇳🇱nl #294'
+- name: '@aristapanel🇳🇱nl #289'
   type: hysteria2
   server: 46.229.243.142
   port: 8443
@@ -2946,7 +2907,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇳🇱nl #295'
+- name: '@aristapanel🇳🇱nl #290'
   type: hysteria2
   server: 46.229.243.147
   port: 8443
@@ -2954,7 +2915,7 @@ proxies:
   sni: grape-turbo-fr.roxa.org
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇺🇸us #296'
+- name: '@aristapanel🇺🇸us #291'
   type: hysteria2
   server: 159.223.157.129
   port: 8443
@@ -2962,7 +2923,7 @@ proxies:
   sni: 159.223.157.129
   skip-cert-verify: true
   fast-open: true
-- name: '@aristapanel🇯🇵jp #297'
+- name: '@aristapanel🇯🇵jp #292'
   type: hysteria2
   server: 8.211.175.236
   port: 8443
@@ -2979,8 +2940,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇸🇬sg #2'
+  - 'arista🇸🇬sg #1'
+  - 'arista🇺🇸us #2'
   - '@aristapanel🇺🇸us #3'
   - '@aristapanel🇺🇸us #4'
   - '@aristapanel🇺🇸us #5'
@@ -3044,41 +3005,41 @@ proxy-groups:
   - '@aristapanel🇺🇸us #63'
   - '@aristapanel🇸🇬sg #64'
   - '@aristapanel🇺🇸us #65'
-  - 'arista🇩🇪de #66'
+  - 'arista🇸🇪se #66'
   - 'arista🇹🇷tr #67'
-  - 'arista🇵🇱pl #68'
-  - 'arista🇸🇪se #69'
-  - 'arista🇩🇪de #70'
-  - 'arista🇺🇸us #71'
-  - 'arista🇬🇧gb #72'
-  - 'arista🇫🇷fr #73'
-  - 'arista🇫🇷fr #74'
-  - 'arista🇰🇿kz #75'
-  - 'arista🇩🇪de #76'
-  - 'arista🇧🇻bv #77'
-  - 'arista🇪🇪ee #78'
-  - 'arista🇯🇵jp #79'
-  - 'arista🇹🇷tr #80'
-  - 'arista🇰🇷kr #81'
-  - 'arista🇩🇪de #82'
-  - 'arista🇺🇸us #83'
-  - 'arista🇪🇪ee #84'
-  - 'arista🇳🇱nl #85'
-  - 'arista🇸🇪se #86'
-  - 'arista🇺🇸us #87'
-  - 'arista🇪🇪ee #88'
+  - 'arista🇩🇪de #68'
+  - 'arista🇺🇸us #69'
+  - 'arista🇯🇵jp #70'
+  - 'arista🇩🇪de #71'
+  - 'arista🇫🇷fr #72'
+  - 'arista🇧🇻bv #73'
+  - 'arista🇹🇷tr #74'
+  - 'arista🇰🇷kr #75'
+  - 'arista🇸🇪se #76'
+  - 'arista🇳🇱nl #77'
+  - 'arista🇵🇱pl #78'
+  - 'arista🇩🇪de #79'
+  - 'arista🇺🇸us #80'
+  - 'arista🇪🇪ee #81'
+  - 'arista🇪🇪ee #82'
+  - 'arista🇬🇧gb #83'
+  - 'arista🇫🇷fr #84'
+  - 'arista🇪🇪ee #85'
+  - 'arista🇰🇿kz #86'
+  - 'arista🇩🇪de #87'
+  - '@aristapanel🇺🇸us #88'
   - '@aristapanel🇺🇸us #89'
   - '@aristapanel🇺🇸us #90'
-  - '@aristapanel🇺🇸us #91'
+  - '@aristapanel🇫🇷fr #91'
   - '@aristapanel🇫🇷fr #92'
   - '@aristapanel🇫🇷fr #93'
   - '@aristapanel🇫🇷fr #94'
   - '@aristapanel🇫🇷fr #95'
   - '@aristapanel🇫🇷fr #96'
   - '@aristapanel🇫🇷fr #97'
-  - '@aristapanel🇫🇷fr #98'
+  - '@aristapanel🇺🇸us #98'
   - '@aristapanel🇫🇷fr #99'
-  - '@aristapanel🇺🇸us #100'
+  - '@aristapanel🇫🇷fr #100'
   - '@aristapanel🇫🇷fr #101'
   - '@aristapanel🇫🇷fr #102'
   - '@aristapanel🇫🇷fr #103'
@@ -3093,96 +3054,93 @@ proxy-groups:
   - '@aristapanel🇫🇷fr #112'
   - '@aristapanel🇫🇷fr #113'
   - '@aristapanel🇫🇷fr #114'
-  - '@aristapanel🇫🇷fr #115'
+  - '@aristapanel🇩🇪de #115'
   - '@aristapanel🇫🇷fr #116'
   - '@aristapanel🇩🇪de #117'
-  - '@aristapanel🇫🇷fr #118'
-  - '@aristapanel🇩🇪de #119'
-  - '@aristapanel🇩🇪de #120'
-  - 'T.ME: @aristapanel #121'
-  - '@aristapanel🇺🇸us #122'
+  - '@aristapanel🇩🇪de #118'
+  - '@aristapanel🇰🇷kr #119'
+  - '@aristapanel🇺🇸us #120'
+  - '@aristapanel🇺🇸us #121'
+  - '@aristapanel🇫🇷fr #122'
   - '@aristapanel🇫🇷fr #123'
-  - '@aristapanel🇩🇪de #124'
-  - '@aristapanel🇫🇷fr #125'
-  - '@aristapanel🇺🇸us #126'
-  - '@aristapanel🇺🇸us #127'
-  - '@aristapanel🇫🇷fr #128'
-  - '@aristapanel🇸🇬sg #129'
-  - '@aristapanel🇵🇱pl #130'
-  - '@aristapanel🇿🇦za #131'
-  - '@aristapanel🇫🇷fr #132'
-  - '@aristapanel🇷🇺ru #133'
-  - '@aristapanel🇺🇸us #134'
-  - '@aristapanel🇺🇸us #135'
-  - '@aristapanel🇷🇺ru #136'
-  - '@aristapanel🇫🇷fr #137'
-  - '@aristapanel🇸🇬sg #138'
-  - '@aristapanel🇺🇸us #139'
-  - '@aristapanel🇫🇷fr #140'
-  - '@aristapanel🇫🇷fr #141'
-  - '@aristapanel🇸🇬sg #142'
-  - '@aristapanel🇺🇸us #143'
-  - '@aristapanel🇰🇷kr #144'
-  - '@aristapanel🇮🇹it #145'
-  - '@aristapanel🇺🇸us #146'
+  - '@aristapanel🇺🇸us #124'
+  - '@aristapanel🇵🇱pl #125'
+  - '@aristapanel🇫🇷fr #126'
+  - '@aristapanel🇸🇬sg #127'
+  - '@aristapanel🇸🇬sg #128'
+  - '@aristapanel🇺🇸us #129'
+  - '@aristapanel🇷🇺ru #130'
+  - '@aristapanel🇺🇸us #131'
+  - '@aristapanel🇺🇸us #132'
+  - '@aristapanel🇺🇸us #133'
+  - '@aristapanel🇷🇺ru #134'
+  - '@aristapanel🇫🇷fr #135'
+  - '@aristapanel🇩🇪de #136'
+  - '@aristapanel🇺🇸us #137'
+  - '@aristapanel🇫🇷fr #138'
+  - '@aristapanel🇫🇷fr #139'
+  - '@aristapanel🇮🇹it #140'
+  - '@aristapanel🇿🇦za #141'
+  - '@aristapanel🇩🇪de #142'
+  - 'T.ME: @aristapanel #143'
+  - '@aristapanel🇸🇬sg #144'
+  - '@aristapanel🇫🇷fr #145'
+  - '@aristapanel🇷🇺ru #146'
   - '@aristapanel🇺🇸us #147'
-  - '@aristapanel🇷🇺ru #148'
-  - '@aristapanel🇷🇺ru #149'
-  - '@aristapanel🇩🇪de #150'
-  - '@aristapanel🇺🇸us #151'
-  - '@aristapanel🇫🇷fr #152'
-  - '@aristapanel🇫🇷fr #153'
-  - '@aristapanel🇺🇸us #154'
-  - '@aristapanel🇺🇸us #155'
-  - '@aristapanel🇳🇱nl #156'
-  - '@aristapanel🇳🇱nl #157'
+  - '@aristapanel🇺🇸us #148'
+  - '@aristapanel🇫🇷fr #149'
+  - '@aristapanel🇺🇸us #150'
+  - '@aristapanel🇫🇷fr #151'
+  - '@aristapanel🇺🇸us #152'
+  - '@aristapanel🇺🇸us #153'
+  - '@aristapanel🇳🇱nl #154'
+  - '@aristapanel🇳🇱nl #155'
+  - '@aristapanel🇺🇸us #156'
+  - '@aristapanel🇺🇸us #157'
   - '@aristapanel🇺🇸us #158'
-  - '@aristapanel🇺🇸us #159'
+  - '@aristapanel🇩🇪de #159'
   - '@aristapanel🇺🇸us #160'
-  - '@aristapanel🇩🇪de #161'
+  - '@aristapanel🇺🇸us #161'
   - '@aristapanel🇺🇸us #162'
-  - '@aristapanel🇺🇸us #163'
-  - '@aristapanel🇺🇸us #164'
-  - '@aristapanel🇳🇱nl #165'
+  - '@aristapanel🇳🇱nl #163'
+  - '@aristapanel🇩🇪de #164'
+  - '@aristapanel🇯🇵jp #165'
   - '@aristapanel🇩🇪de #166'
-  - '@aristapanel🇯🇵jp #167'
-  - '@aristapanel🇩🇪de #168'
-  - '@aristapanel🇭🇰hk #169'
-  - '@aristapanel🇺🇸us #170'
-  - '@aristapanel🇺🇸us #171'
-  - '@aristapanel🇰🇷kr #172'
-  - '@aristapanel🇸🇪se #173'
-  - 'arista🇺🇸us #174'
-  - 'arista🇹🇼tw #175'
-  - 'arista🇺🇸us #176'
-  - '@aristapanel🇺🇸us #177'
+  - '@aristapanel🇭🇰hk #167'
+  - '@aristapanel🇺🇸us #168'
+  - '@aristapanel🇺🇸us #169'
+  - '@aristapanel🇰🇷kr #170'
+  - '@aristapanel🇸🇪se #171'
+  - 'arista🇺🇸us #172'
+  - 'arista🇺🇸us #173'
+  - '@aristapanel🇺🇸us #174'
+  - '@aristapanel🇺🇦ua #175'
+  - '@aristapanel🇺🇦ua #176'
+  - '@aristapanel🇺🇦ua #177'
   - '@aristapanel🇺🇦ua #178'
-  - '@aristapanel🇺🇦ua #179'
-  - '@aristapanel🇺🇦ua #180'
-  - '@aristapanel🇺🇦ua #181'
-  - 'arista🇺🇸us #200'
+  - 'arista🇺🇸us #194'
+  - '@aristapanel🇺🇸us #269'
+  - 'arista🇺🇸us #272'
+  - 'arista🇳🇱nl #273'
   - '@aristapanel🇺🇸us #274'
-  - 'arista🇺🇸us #277'
-  - 'arista🇳🇱nl #278'
-  - '@aristapanel🇺🇸us #279'
-  - '@aristapanel🇺🇸us #280'
-  - '@aristapanel🇮🇹it #281'
-  - '@aristapanel🇮🇹it #282'
-  - '@aristapanel🇺🇸us #283'
-  - '@aristapanel🇫🇮fi #284'
-  - '@aristapanel🇫🇮fi #285'
-  - '@aristapanel🇯🇵jp #286'
+  - '@aristapanel🇺🇸us #275'
+  - '@aristapanel🇮🇹it #276'
+  - '@aristapanel🇮🇹it #277'
+  - '@aristapanel🇺🇸us #278'
+  - '@aristapanel🇫🇮fi #279'
+  - '@aristapanel🇫🇮fi #280'
+  - '@aristapanel🇯🇵jp #281'
+  - '@aristapanel🇳🇱nl #282'
+  - '@aristapanel🇳🇱nl #283'
+  - '@aristapanel🇳🇱nl #284'
+  - '@aristapanel🇳🇱nl #285'
+  - '@aristapanel🇳🇱nl #286'
   - '@aristapanel🇳🇱nl #287'
   - '@aristapanel🇳🇱nl #288'
   - '@aristapanel🇳🇱nl #289'
   - '@aristapanel🇳🇱nl #290'
-  - '@aristapanel🇳🇱nl #291'
-  - '@aristapanel🇳🇱nl #292'
-  - '@aristapanel🇳🇱nl #293'
-  - '@aristapanel🇳🇱nl #294'
-  - '@aristapanel🇳🇱nl #295'
-  - '@aristapanel🇺🇸us #296'
-  - '@aristapanel🇯🇵jp #297'
+  - '@aristapanel🇺🇸us #291'
+  - '@aristapanel🇯🇵jp #292'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

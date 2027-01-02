@@ -1,6 +1,6 @@
 // TELEGRAM - Port 2053
-// Updated: 2027-01-02 10:19:17
-// Count: 4
+// Updated: 2027-01-02 10:48:30
+// Count: 5
 
 {
   "log": {
@@ -40,29 +40,6 @@
     {
       "type": "vless",
       "tag": "ARISTA #1",
-      "server": "217.156.49.65",
-      "server_port": 2053,
-      "uuid": "0fa4488b-6ab4-479f-affa-4c44fc768ddd",
-      "domain_resolver": "google",
-      "tls": {
-        "enabled": true,
-        "server_name": "www.amazon.com",
-        "insecure": true,
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw",
-          "short_id": "bdb78459"
-        }
-      },
-      "flow": "xtls-rprx-vision"
-    },
-    {
-      "type": "vless",
-      "tag": "ARISTA #2",
       "server": "star0.kharabetam.de",
       "server_port": 2053,
       "uuid": "3afeca27-8f56-4573-aa5d-1b6739586e54",
@@ -88,6 +65,29 @@
           "Host": "cld.kharabetam.de"
         }
       }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #2",
+      "server": "217.156.49.65",
+      "server_port": 2053,
+      "uuid": "0fa4488b-6ab4-479f-affa-4c44fc768ddd",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.amazon.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw",
+          "short_id": "bdb78459"
+        }
+      },
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "vless",
@@ -128,6 +128,15 @@
       }
     },
     {
+      "type": "shadowsocks",
+      "tag": "ARISTA #5",
+      "server": "216.167.19.72",
+      "server_port": 2053,
+      "method": "2022-blake3-aes-128-gcm",
+      "password": "S2XBOX+y9u4mppJp5CHGkw==",
+      "domain_resolver": "google"
+    },
+    {
       "type": "direct",
       "tag": "direct"
     },
@@ -142,7 +151,8 @@
         "ARISTA #1",
         "ARISTA #2",
         "ARISTA #3",
-        "ARISTA #4"
+        "ARISTA #4",
+        "ARISTA #5"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",

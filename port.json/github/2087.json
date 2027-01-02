@@ -1,5 +1,5 @@
 // GITHUB - Port 2087
-// Updated: 2027-01-02 10:19:18
+// Updated: 2027-01-02 10:48:30
 // Count: 11
 
 {
@@ -63,24 +63,26 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
-      "server": "5.222.247.189",
+      "server": "fu.baiproxy.us.ci",
       "server_port": 2087,
-      "uuid": "7acfbdc8-7065-475a-8320-955f39e0a3c4",
+      "uuid": "55d9ec38-1b8a-454b-981a-6acfe8f56d8c",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "static.238.0.217.95.clients.your-server.de",
+        "server_name": "fu.baiproxy.us.ci",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "alpn": [
-          "h2",
-          "http/1.1"
-        ]
+          "fingerprint": "chrome"
+        }
       },
-      "flow": "xtls-rprx-vision"
+      "transport": {
+        "type": "ws",
+        "path": "/?ed=2560",
+        "headers": {
+          "Host": "fu.baiproxy.us.ci"
+        }
+      }
     },
     {
       "type": "vless",
@@ -109,26 +111,24 @@
     {
       "type": "vless",
       "tag": "ARISTA #4",
-      "server": "fu.baiproxy.us.ci",
+      "server": "5.222.247.189",
       "server_port": 2087,
-      "uuid": "55d9ec38-1b8a-454b-981a-6acfe8f56d8c",
+      "uuid": "7acfbdc8-7065-475a-8320-955f39e0a3c4",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "fu.baiproxy.us.ci",
+        "server_name": "static.238.0.217.95.clients.your-server.de",
         "insecure": true,
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
-        }
+          "fingerprint": "firefox"
+        },
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ]
       },
-      "transport": {
-        "type": "ws",
-        "path": "/?ed=2560",
-        "headers": {
-          "Host": "fu.baiproxy.us.ci"
-        }
-      }
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "vless",
