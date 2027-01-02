@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2027-01-02 07:17:47
-# Count: 5
+# Updated: 2027-01-02 07:46:12
+# Count: 4
 
 mixed-port: 7890
 allow-lan: false
@@ -67,22 +67,7 @@ proxies:
     path: /NoBodyKnowS
     headers:
       Host: cld.kharabetam.de
-- name: 'arista🇯🇵jp #2'
-  type: vless
-  server: 217.156.49.65
-  port: 2053
-  uuid: 0fa4488b-6ab4-479f-affa-4c44fc768ddd
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: www.amazon.com
-  reality-opts:
-    public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
-    short-id: "bdb78459"
-- name: 'arista🇸🇪se #3'
+- name: 'arista🇸🇪se #2'
   type: vless
   server: 144.31.179.135
   port: 2053
@@ -97,6 +82,21 @@ proxies:
   reality-opts:
     public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
     short-id: "cc981b746a300649"
+- name: 'arista🇯🇵jp #3'
+  type: vless
+  server: 217.156.49.65
+  port: 2053
+  uuid: 0fa4488b-6ab4-479f-affa-4c44fc768ddd
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: www.amazon.com
+  reality-opts:
+    public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
+    short-id: "bdb78459"
 - name: 'arista🇩🇪de #4'
   type: trojan
   server: 159.69.25.32
@@ -114,14 +114,6 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'arista🇺🇸us #7'
-  type: ss
-  server: 216.167.19.72
-  port: 2053
-  cipher: 2022-blake3-aes-128-gcm
-  password: S2XBOX+y9u4mppJp5CHGkw==
-  udp: true
-  tcp-fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -132,10 +124,9 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇺🇸us #1'
-  - 'arista🇯🇵jp #2'
-  - 'arista🇸🇪se #3'
+  - 'arista🇸🇪se #2'
+  - 'arista🇯🇵jp #3'
   - 'arista🇩🇪de #4'
-  - 'arista🇺🇸us #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

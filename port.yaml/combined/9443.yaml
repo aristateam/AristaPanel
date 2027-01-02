@@ -1,5 +1,5 @@
 # COMBINED - Port 9443
-# Updated: 2027-01-02 07:17:44
+# Updated: 2027-01-02 07:46:09
 # Count: 6
 
 mixed-port: 7890
@@ -48,7 +48,18 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇬🇧gb #1'
+- name: 'arista🇫🇮fi #1'
+  type: vless
+  server: 65.109.209.69
+  port: 9443
+  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: s.vnexjet.ir
+- name: 'arista🇬🇧gb #2'
   type: vless
   server: 194.150.166.228
   port: 9443
@@ -63,7 +74,7 @@ proxies:
   reality-opts:
     public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
     short-id: "ad20d2ba"
-- name: 'arista🇷🇺ru #2'
+- name: 'arista🇷🇺ru #3'
   type: vless
   server: anycast-download.msemse.ru
   port: 9443
@@ -78,17 +89,6 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
-- name: 'arista🇫🇮fi #3'
-  type: vless
-  server: 65.109.209.69
-  port: 9443
-  uuid: 88e0912f-a80d-5781-b0a4-62bc8d664258
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: s.vnexjet.ir
 - name: '@aristapanel🇷🇺ru #4'
   type: vless
   server: anycast-download.msemse.ru
@@ -136,9 +136,9 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇬🇧gb #1'
-  - 'arista🇷🇺ru #2'
-  - 'arista🇫🇮fi #3'
+  - 'arista🇫🇮fi #1'
+  - 'arista🇬🇧gb #2'
+  - 'arista🇷🇺ru #3'
   - '@aristapanel🇷🇺ru #4'
   - '@aristapanel🇷🇺ru #5'
   - '@aristapanel🇸🇬sg #10'
