@@ -1,6 +1,6 @@
 # TELEGRAM - Port 8443
-# Updated: 2027-01-02 09:44:22
-# Count: 30
+# Updated: 2027-01-02 10:18:46
+# Count: 31
 
 mixed-port: 7890
 allow-lan: false
@@ -48,24 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇸🇬sg #1'
-  type: vmess
-  server: sg2.spread-dev.com
-  port: 8443
-  uuid: aaaf53ab-27da-4957-b136-ccf2414db0a4
-  alterId: 0
-  cipher: auto
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: sg2.spread-dev.com
-  ws-opts:
-    path: /a596c1dbbd730/
-    headers:
-      Host: sg2.spread-dev.com
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇺🇸us #1'
   type: vmess
   server: 216.167.38.175
   port: 8443
@@ -82,18 +65,24 @@ proxies:
     path: /vm8ws
     headers:
       Host: 216-167-38-175.sslip.io
-- name: 'arista🇧🇻bv #3'
-  type: vless
-  server: 31.77.30.236
+- name: 'arista🇸🇬sg #2'
+  type: vmess
+  server: sg2.spread-dev.com
   port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
+  uuid: aaaf53ab-27da-4957-b136-ccf2414db0a4
+  alterId: 0
+  cipher: auto
+  network: ws
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ee3.relayhub.icu
-- name: 'arista🇩🇪de #4'
+  tcp-fast-open: true
+  servername: sg2.spread-dev.com
+  ws-opts:
+    path: /a596c1dbbd730/
+    headers:
+      Host: sg2.spread-dev.com
+- name: 'arista🇩🇪de #3'
   type: vless
   server: 31.76.27.151
   port: 8443
@@ -108,7 +97,52 @@ proxies:
   reality-opts:
     public-key: fzaq3JkJ6ULM9l1hlzzUFylSiUEmhMJTCIPujyF4_jY
     short-id: "4c127fd284c9fc"
-- name: 'arista🇺🇸us #5'
+- name: 'arista🇹🇷tr #4'
+  type: vless
+  server: tr.subscriptionservice.ir
+  port: 8443
+  uuid: bec1ae7f-b329-4eec-98d2-7b53f36c1d4a
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'arista🇵🇱pl #5'
+  type: vless
+  server: 31.77.56.177
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: firefox
+  servername: pl2.relaysurf.icu
+- name: 'arista🇸🇪se #6'
+  type: vless
+  server: 144.31.235.60
+  port: 8443
+  uuid: f4826dca-0f6a-4441-9a04-ec25b016eab5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: sw3.abyssguard.online
+- name: 'arista🇩🇪de #7'
+  type: vless
+  server: host.taghvimtime.ir
+  port: 8443
+  uuid: 501dd094-eb7e-4c52-9457-04333cc04744
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  client-fingerprint: chrome
+  servername: host.taghvimtime.ir
+- name: 'arista🇺🇸us #8'
   type: vless
   server: 107.158.254.10
   port: 8443
@@ -122,7 +156,7 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'arista🇬🇧gb #6'
+- name: 'arista🇬🇧gb #9'
   type: vless
   server: 80.47.13.5
   port: 8443
@@ -139,7 +173,7 @@ proxies:
     path: /api/v2/stream?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET
     headers:
       Host: pl01.importmsk.org
-- name: 'arista🇫🇷fr #7'
+- name: 'arista🇫🇷fr #10'
   type: vless
   server: 172.99.189.151
   port: 8443
@@ -154,30 +188,67 @@ proxies:
   reality-opts:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: "d4b7e8c1a9f2b3e5"
-- name: 'arista🇵🇱pl #8'
+- name: 'arista🇫🇷fr #11'
   type: vless
-  server: 31.77.56.177
+  server: 178.251.204.22
+  port: 8443
+  uuid: d685033d-1bc9-443a-ba10-e4b1ce9c3bd0
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: i.s-microsoft.com
+  reality-opts:
+    public-key: qTD5n8GkCYcA1bk4iUfstQvpIQKmfkGQB5o5Aq5RDD4
+    short-id: "a301b593"
+- name: 'arista🇰🇿kz #12'
+  type: vless
+  server: 38.107.234.57
+  port: 8443
+  uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: 3h-kazakhstan1.09vpn.com
+  ws-opts:
+    path: /vless/
+- name: 'arista🇩🇪de #13'
+  type: vless
+  server: 103.27.157.217
   port: 8443
   uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: firefox
-  servername: pl2.relaysurf.icu
-- name: 'arista🇳🇱nl #9'
+  alpn:
+  - h2
+  - http/1.1
+  servername: de2.relayhub.icu
+- name: 'arista🇧🇻bv #14'
   type: vless
-  server: gcgliii.figlimigli.ink
+  server: 31.77.30.236
   port: 8443
-  uuid: 65844f14-b9b4-4c2f-9565-66bda6266ff7
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
   network: xhttp
   tls: true
   udp: true
   skip-cert-verify: true
-  alpn:
-  - h2
-  servername: gcgliii.figlimigli.ink
-- name: 'arista🇯🇵jp #10'
+  client-fingerprint: chrome
+  servername: ee3.relayhub.icu
+- name: 'arista🇪🇪ee #15'
+  type: vless
+  server: 132.243.65.76
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  servername: ee2.relaysurf.icu
+- name: 'arista🇯🇵jp #16'
   type: vless
   server: 43.167.222.161
   port: 8443
@@ -192,92 +263,7 @@ proxies:
   reality-opts:
     public-key: mXhU1DPXD32ff2fenSVr87c-SvWcbXgdaPNVoNMT8AY
     short-id: "0123456789abcdef"
-- name: 'arista🇺🇸us #11'
-  type: vless
-  server: 104.17.70.206
-  port: 8443
-  uuid: bb92a111-892e-48a9-ab64-18e263edd643
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: "360"
-  servername: freenettunneling.sahanwickraramasinghe.tech
-  ws-opts:
-    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
-    headers:
-      Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'arista🇫🇷fr #12'
-  type: vless
-  server: 178.251.204.22
-  port: 8443
-  uuid: d685033d-1bc9-443a-ba10-e4b1ce9c3bd0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: i.s-microsoft.com
-  reality-opts:
-    public-key: qTD5n8GkCYcA1bk4iUfstQvpIQKmfkGQB5o5Aq5RDD4
-    short-id: "a301b593"
-- name: 'arista🇪🇪ee #13'
-  type: vless
-  server: 132.243.65.76
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: ee2.relaysurf.icu
-- name: 'arista🇸🇪se #14'
-  type: vless
-  server: 144.31.235.60
-  port: 8443
-  uuid: f4826dca-0f6a-4441-9a04-ec25b016eab5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: sw3.abyssguard.online
-- name: 'arista🇹🇷tr #15'
-  type: vless
-  server: tr.subscriptionservice.ir
-  port: 8443
-  uuid: bec1ae7f-b329-4eec-98d2-7b53f36c1d4a
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇩🇪de #16'
-  type: vless
-  server: host.taghvimtime.ir
-  port: 8443
-  uuid: 501dd094-eb7e-4c52-9457-04333cc04744
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  client-fingerprint: chrome
-  servername: host.taghvimtime.ir
-- name: 'arista🇰🇿kz #17'
-  type: vless
-  server: 38.107.234.57
-  port: 8443
-  uuid: 2424febb-43cb-488d-bdd1-401e923c8e48
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  servername: 3h-kazakhstan1.09vpn.com
-  ws-opts:
-    path: /vless/
-- name: 'arista🇹🇷tr #18'
+- name: 'arista🇹🇷tr #17'
   type: vless
   server: tr.subscriptionservice.ir
   port: 8443
@@ -286,45 +272,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'arista🇪🇪ee #19'
-  type: vless
-  server: 132.243.65.220
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: ee3.relayhub.icu
-- name: 'arista🇪🇪ee #20'
-  type: vless
-  server: 132.243.65.76
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: ee2.relaysurf.icu
-- name: 'arista🇩🇪de #21'
-  type: vless
-  server: 103.27.157.217
-  port: 8443
-  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  servername: de2.relayhub.icu
-- name: 'arista🇰🇷kr #22'
+- name: 'arista🇰🇷kr #18'
   type: vless
   server: 108.165.140.148
   port: 8443
@@ -339,19 +287,7 @@ proxies:
   reality-opts:
     public-key: KQMDDdGj3hem9JcqiXUvnaWMI27W3VHUyXwPhR3B_CM
     short-id: "a0"
-- name: 'arista🇸🇪se #23'
-  type: vless
-  server: sw3.abyssguard.online
-  port: 8443
-  uuid: f4826dca-0f6a-4441-9a04-ec25b016eab5
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: qq
-  servername: sw3.abyssguard.online
-- name: 'arista🇩🇪de #24'
+- name: 'arista🇩🇪de #19'
   type: vless
   server: 5.75.197.4
   port: 8443
@@ -366,7 +302,7 @@ proxies:
   - http/1.1
   client-fingerprint: firefox
   servername: arvancloud.ir.xn--djro27apvcpub0z0c72ao8tz0ap1qyn2b.com
-- name: 'arista🇺🇸us #25'
+- name: 'arista🇺🇸us #20'
   type: vless
   server: 104.17.70.206
   port: 8443
@@ -383,7 +319,99 @@ proxies:
     path: /
     headers:
       Host: freenettunneling.sahanwickraramasinghe.tech
+- name: 'arista🇪🇪ee #21'
+  type: vless
+  server: 132.243.65.76
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: ee2.relaysurf.icu
+- name: 'arista🇳🇱nl #22'
+  type: vless
+  server: gcgliii.figlimigli.ink
+  port: 8443
+  uuid: 65844f14-b9b4-4c2f-9565-66bda6266ff7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  servername: gcgliii.figlimigli.ink
+- name: 'arista🇸🇪se #23'
+  type: vless
+  server: sw3.abyssguard.online
+  port: 8443
+  uuid: f4826dca-0f6a-4441-9a04-ec25b016eab5
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: qq
+  servername: sw3.abyssguard.online
+- name: 'arista🇺🇸us #24'
+  type: vless
+  server: 104.17.70.206
+  port: 8443
+  uuid: bb92a111-892e-48a9-ab64-18e263edd643
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: "360"
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  ws-opts:
+    path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
+- name: 'arista🇪🇪ee #25'
+  type: vless
+  server: 132.243.65.220
+  port: 8443
+  uuid: 7f2d908f-9773-42fd-be7d-7c7ccc6682d7
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - h2
+  - http/1.1
+  client-fingerprint: chrome
+  servername: ee3.relayhub.icu
 - name: 'arista🇺🇸us #26'
+  type: trojan
+  server: ip.feywebsite.ir
+  port: 8443
+  password: "d603e37661ee2d1"
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: sn3.asukasimp.com
+  client-fingerprint: chrome
+  alpn:
+  - h2
+- name: 'arista🇹🇼tw #27'
+  type: trojan
+  server: official.taipeicitygovernment.net.ua
+  port: 8443
+  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: official.taipeicitygovernment.net.ua
+- name: 'arista🇺🇸us #28'
   type: trojan
   server: www.wto.org
   port: 8443
@@ -398,32 +426,23 @@ proxies:
     path: /
     headers:
       Host: jiangjc.pages.dev
-- name: 'arista🇹🇼tw #27'
-  type: trojan
-  server: official.taipeicitygovernment.net.ua
+- name: 'arista🇺🇸us #47'
+  type: ss
+  server: 146.235.237.121
   port: 8443
-  password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
-  network: tcp
-  tls: true
+  cipher: chacha20-ietf-poly1305
+  password: lYutIulo4X7YAcYDGLgl
   udp: true
-  skip-cert-verify: true
   tcp-fast-open: true
-  servername: official.taipeicitygovernment.net.ua
-- name: 'arista🇺🇸us #28'
-  type: trojan
-  server: ip.feywebsite.ir
+- name: 'arista🇺🇸us #51'
+  type: hysteria2
+  server: 64.83.31.233
   port: 8443
-  password: "d603e37661ee2d1"
-  network: xhttp
-  tls: true
-  udp: true
+  password: 35a9ecb40902c0046d5e3288fdd209a6
+  sni: 64.83.31.233
   skip-cert-verify: true
-  tcp-fast-open: true
-  servername: sn3.asukasimp.com
-  client-fingerprint: chrome
-  alpn:
-  - h2
-- name: 'arista🇳🇱nl #50'
+  fast-open: true
+- name: 'arista🇳🇱nl #52'
   type: hysteria2
   server: 147.45.149.88
   port: 8443
@@ -433,14 +452,6 @@ proxies:
   fast-open: true
   obfs: salamander
   obfs-password: SalamanderNL2026
-- name: 'arista🇺🇸us #51'
-  type: hysteria2
-  server: 64.83.31.233
-  port: 8443
-  password: 35a9ecb40902c0046d5e3288fdd209a6
-  sni: 64.83.31.233
-  skip-cert-verify: true
-  fast-open: true
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -450,36 +461,37 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇸🇬sg #1'
-  - 'arista🇺🇸us #2'
-  - 'arista🇧🇻bv #3'
-  - 'arista🇩🇪de #4'
-  - 'arista🇺🇸us #5'
-  - 'arista🇬🇧gb #6'
-  - 'arista🇫🇷fr #7'
-  - 'arista🇵🇱pl #8'
-  - 'arista🇳🇱nl #9'
-  - 'arista🇯🇵jp #10'
-  - 'arista🇺🇸us #11'
-  - 'arista🇫🇷fr #12'
-  - 'arista🇪🇪ee #13'
-  - 'arista🇸🇪se #14'
-  - 'arista🇹🇷tr #15'
-  - 'arista🇩🇪de #16'
-  - 'arista🇰🇿kz #17'
-  - 'arista🇹🇷tr #18'
-  - 'arista🇪🇪ee #19'
-  - 'arista🇪🇪ee #20'
-  - 'arista🇩🇪de #21'
-  - 'arista🇰🇷kr #22'
+  - 'arista🇺🇸us #1'
+  - 'arista🇸🇬sg #2'
+  - 'arista🇩🇪de #3'
+  - 'arista🇹🇷tr #4'
+  - 'arista🇵🇱pl #5'
+  - 'arista🇸🇪se #6'
+  - 'arista🇩🇪de #7'
+  - 'arista🇺🇸us #8'
+  - 'arista🇬🇧gb #9'
+  - 'arista🇫🇷fr #10'
+  - 'arista🇫🇷fr #11'
+  - 'arista🇰🇿kz #12'
+  - 'arista🇩🇪de #13'
+  - 'arista🇧🇻bv #14'
+  - 'arista🇪🇪ee #15'
+  - 'arista🇯🇵jp #16'
+  - 'arista🇹🇷tr #17'
+  - 'arista🇰🇷kr #18'
+  - 'arista🇩🇪de #19'
+  - 'arista🇺🇸us #20'
+  - 'arista🇪🇪ee #21'
+  - 'arista🇳🇱nl #22'
   - 'arista🇸🇪se #23'
-  - 'arista🇩🇪de #24'
-  - 'arista🇺🇸us #25'
+  - 'arista🇺🇸us #24'
+  - 'arista🇪🇪ee #25'
   - 'arista🇺🇸us #26'
   - 'arista🇹🇼tw #27'
   - 'arista🇺🇸us #28'
-  - 'arista🇳🇱nl #50'
+  - 'arista🇺🇸us #47'
   - 'arista🇺🇸us #51'
+  - 'arista🇳🇱nl #52'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

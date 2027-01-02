@@ -1,6 +1,6 @@
 # COMBINED - Port 2096
-# Updated: 2027-01-02 09:44:20
-# Count: 10
+# Updated: 2027-01-02 10:18:43
+# Count: 11
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,22 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
+- name: 'arista🇬🇧gb #1'
+  type: vless
+  server: 217.163.76.206
+  port: 2096
+  uuid: a3ad3c98-cb1c-4eda-bf74-455ed7723dc3
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: sub-tkhhahae2-rubika.maniyadg7shard.ir
+  ws-opts:
+    path: /
+    headers:
+      Host: sub-tkhhahae2-rubika.maniyadg7shard.ir
+- name: 'arista🇺🇸us #2'
   type: vless
   server: 172.66.40.229
   port: 2096
@@ -65,7 +80,7 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
     headers:
       Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇺🇸us #3'
   type: vless
   server: 188.114.99.137
   port: 2096
@@ -82,26 +97,11 @@ proxies:
     path: /?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512
     headers:
       Host: freenettunneling.sahanwickraramasinghe.tech
-- name: 'arista🇬🇧gb #3'
-  type: vless
-  server: 217.163.76.206
-  port: 2096
-  uuid: a3ad3c98-cb1c-4eda-bf74-455ed7723dc3
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: sub-tkhhahae2-rubika.maniyadg7shard.ir
-  ws-opts:
-    path: /
-    headers:
-      Host: sub-tkhhahae2-rubika.maniyadg7shard.ir
 - name: 'arista🇺🇸us #4'
   type: vless
-  server: 188.114.99.137
+  server: chatgpt.com
   port: 2096
-  uuid: 4574ff5c-01b6-4eb2-a32a-aaaef69a3d62
+  uuid: 686c62d9-17a7-43c9-a40a-f6747df60a9f
   network: ws
   tls: true
   udp: true
@@ -109,11 +109,11 @@ proxies:
   alpn:
   - http/1.1
   client-fingerprint: chrome
-  servername: freenettunneling.sahanwickraramasinghe.tech
+  servername: ca.adobe-connect.top
   ws-opts:
     path: /
     headers:
-      Host: freenettunneling.sahanwickraramasinghe.tech
+      Host: ca.adobe-connect.top
 - name: 'arista🇺🇸us #5'
   type: vless
   server: 141.193.213.20
@@ -159,7 +159,24 @@ proxies:
     path: /
     headers:
       Host: specialforces.asia
-- name: '@aristapanel🇺🇸us #8'
+- name: 'arista🇺🇸us #8'
+  type: vless
+  server: 188.114.99.137
+  port: 2096
+  uuid: 4574ff5c-01b6-4eb2-a32a-aaaef69a3d62
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: chrome
+  servername: freenettunneling.sahanwickraramasinghe.tech
+  ws-opts:
+    path: /
+    headers:
+      Host: freenettunneling.sahanwickraramasinghe.tech
+- name: '@aristapanel🇺🇸us #9'
   type: vless
   server: 8.39.125.92
   port: 2096
@@ -174,7 +191,7 @@ proxies:
     path: /7f0776a02fac
     headers:
       Host: frosty-clover-b8ea-df1f0206.pages.dev
-- name: '@aristapanel🇺🇸us #9'
+- name: '@aristapanel🇺🇸us #10'
   type: vless
   server: 172.66.40.229
   port: 2096
@@ -191,7 +208,7 @@ proxies:
     path: /
     headers:
       Host: freenettunneling.sahanwickraramasinghe.tech
-- name: '@aristapanel🇺🇸us #10'
+- name: '@aristapanel🇺🇸us #11'
   type: vless
   server: 172.67.143.56
   port: 2096
@@ -217,16 +234,17 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
+  - 'arista🇬🇧gb #1'
   - 'arista🇺🇸us #2'
-  - 'arista🇬🇧gb #3'
+  - 'arista🇺🇸us #3'
   - 'arista🇺🇸us #4'
   - 'arista🇺🇸us #5'
   - 'arista🇺🇸us #6'
   - 'arista🇺🇸us #7'
-  - '@aristapanel🇺🇸us #8'
+  - 'arista🇺🇸us #8'
   - '@aristapanel🇺🇸us #9'
   - '@aristapanel🇺🇸us #10'
+  - '@aristapanel🇺🇸us #11'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
