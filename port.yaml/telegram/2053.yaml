@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2027-01-02 02:10:49
-# Count: 8
+# Updated: 2027-01-02 02:43:09
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,36 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇯🇵jp #1'
+- name: 'arista🇺🇸us #1'
+  type: vless
+  server: 141.193.213.21
+  port: 2053
+  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
+- name: 'arista🇨🇦ca #2'
+  type: vless
+  server: 66.70.179.198
+  port: 2053
+  uuid: dc620cd6-a9d8-4a0f-8f18-006b895db77e
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: k4l6TxwkBbx9DhZAFpByq5rfCWFSgyOex3f_eFe9CWU
+    short-id: "83f8317a948bb769"
+- name: 'arista🇯🇵jp #3'
   type: vless
   server: 217.156.49.65
   port: 2053
@@ -63,7 +92,7 @@ proxies:
   reality-opts:
     public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
     short-id: "bdb78459"
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇺🇸us #4'
   type: vless
   server: star0.kharabetam.de
   port: 2053
@@ -82,22 +111,7 @@ proxies:
     path: /NoBodyKnowS
     headers:
       Host: cld.kharabetam.de
-- name: 'arista🇺🇸us #3'
-  type: vless
-  server: 141.193.213.21
-  port: 2053
-  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
-- name: 'arista🇸🇪se #4'
+- name: 'arista🇸🇪se #5'
   type: vless
   server: 144.31.179.135
   port: 2053
@@ -112,51 +126,7 @@ proxies:
   reality-opts:
     public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
     short-id: "cc981b746a300649"
-- name: 'arista🇨🇦ca #5'
-  type: vless
-  server: 66.70.179.198
-  port: 2053
-  uuid: dc620cd6-a9d8-4a0f-8f18-006b895db77e
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: k4l6TxwkBbx9DhZAFpByq5rfCWFSgyOex3f_eFe9CWU
-    short-id: "83f8317a948bb769"
-- name: 'arista🇮🇷ir #6'
-  type: vless
-  server: runner3.panelsaz.com
-  port: 2053
-  uuid: e03fdd3d-7644-4384-82db-991e7e772327
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /free
-    headers:
-      Host: iran.panelsaz.com
-- name: 'arista🇩🇪de #7'
-  type: trojan
-  server: 159.69.25.32
-  port: 2053
-  password: 790c6741-ea40-4af2-99e5-8eaf193d8acc
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-  alpn:
-  - http/1.1
-  ws-opts:
-    path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
-    headers:
-      Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'arista🇺🇸us #10'
+- name: 'arista🇺🇸us #6'
   type: ss
   server: 216.167.19.72
   port: 2053
@@ -173,14 +143,12 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇯🇵jp #1'
-  - 'arista🇺🇸us #2'
-  - 'arista🇺🇸us #3'
-  - 'arista🇸🇪se #4'
-  - 'arista🇨🇦ca #5'
-  - 'arista🇮🇷ir #6'
-  - 'arista🇩🇪de #7'
-  - 'arista🇺🇸us #10'
+  - 'arista🇺🇸us #1'
+  - 'arista🇨🇦ca #2'
+  - 'arista🇯🇵jp #3'
+  - 'arista🇺🇸us #4'
+  - 'arista🇸🇪se #5'
+  - 'arista🇺🇸us #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

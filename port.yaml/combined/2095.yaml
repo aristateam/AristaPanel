@@ -1,6 +1,6 @@
 # COMBINED - Port 2095
-# Updated: 2027-01-02 02:10:47
-# Count: 3
+# Updated: 2027-01-02 02:43:07
+# Count: 2
 
 mixed-port: 7890
 allow-lan: false
@@ -48,21 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇮🇷ir #1'
-  type: vless
-  server: meli1.lucypro.ir
-  port: 2095
-  uuid: c63c87e8-c8b6-4bd3-b37b-12ede5e1d7e0
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: play.google.com
-  reality-opts:
-    public-key: eGg_7SC2NC0GR37wg9fpuZWCrQ127c3T2RkrpuBgbwc
-    short-id: "2211466c12000ee4"
-- name: '@aristapanel🇺🇸us #2'
+- name: '@aristapanel🇺🇸us #1'
   type: vless
   server: 188.114.98.6
   port: 2095
@@ -71,7 +57,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: '@aristapanel🇺🇸us #3'
+- name: '@aristapanel🇺🇸us #2'
   type: vless
   server: 108.162.198.178
   port: 2095
@@ -93,9 +79,8 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇮🇷ir #1'
+  - '@aristapanel🇺🇸us #1'
   - '@aristapanel🇺🇸us #2'
-  - '@aristapanel🇺🇸us #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
