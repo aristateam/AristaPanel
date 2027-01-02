@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2027-01-02 06:21:54
-# Count: 4
+# Updated: 2027-01-02 06:45:42
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -48,21 +48,21 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇯🇵jp #1'
+- name: 'arista🇸🇪se #1'
   type: vless
-  server: 217.156.49.65
+  server: 144.31.179.135
   port: 2053
-  uuid: 0fa4488b-6ab4-479f-affa-4c44fc768ddd
+  uuid: 3be8be9d-5afc-481b-966f-ab683914ce59
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: www.amazon.com
+  client-fingerprint: chrome
+  servername: www.samsung.com
   reality-opts:
-    public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
-    short-id: "bdb78459"
+    public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
+    short-id: "cc981b746a300649"
 - name: 'arista🇺🇸us #2'
   type: vless
   server: star0.kharabetam.de
@@ -82,22 +82,39 @@ proxies:
     path: /NoBodyKnowS
     headers:
       Host: cld.kharabetam.de
-- name: 'arista🇸🇪se #3'
+- name: 'arista🇯🇵jp #3'
   type: vless
-  server: 144.31.179.135
+  server: 217.156.49.65
   port: 2053
-  uuid: 3be8be9d-5afc-481b-966f-ab683914ce59
+  uuid: 0fa4488b-6ab4-479f-affa-4c44fc768ddd
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
   flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: www.samsung.com
+  client-fingerprint: firefox
+  servername: www.amazon.com
   reality-opts:
-    public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
-    short-id: "cc981b746a300649"
-- name: 'arista🇺🇸us #4'
+    public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
+    short-id: "bdb78459"
+- name: 'arista🇩🇪de #4'
+  type: trojan
+  server: 159.69.25.32
+  port: 2053
+  password: 790c6741-ea40-4af2-99e5-8eaf193d8acc
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+  alpn:
+  - http/1.1
+  ws-opts:
+    path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
+    headers:
+      Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
+- name: 'arista🇺🇸us #7'
   type: ss
   server: 216.167.19.72
   port: 2053
@@ -114,10 +131,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇯🇵jp #1'
+  - 'arista🇸🇪se #1'
   - 'arista🇺🇸us #2'
-  - 'arista🇸🇪se #3'
-  - 'arista🇺🇸us #4'
+  - 'arista🇯🇵jp #3'
+  - 'arista🇩🇪de #4'
+  - 'arista🇺🇸us #7'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
