@@ -1,5 +1,5 @@
 # TELEGRAM - Port 2053
-# Updated: 2027-01-02 00:43:47
+# Updated: 2027-01-02 01:16:57
 # Count: 9
 
 mixed-port: 7890
@@ -48,22 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
-  type: vless
-  server: 141.193.213.21
-  port: 2053
-  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
-  ws-opts:
-    path: /
-    headers:
-      Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
-- name: 'arista🇮🇷ir #2'
+- name: 'arista🇮🇷ir #1'
   type: vless
   server: runner3.panelsaz.com
   port: 2053
@@ -76,7 +61,7 @@ proxies:
     path: /free
     headers:
       Host: iran.panelsaz.com
-- name: 'arista🇨🇦ca #3'
+- name: 'arista🇨🇦ca #2'
   type: vless
   server: 66.70.179.198
   port: 2053
@@ -90,22 +75,7 @@ proxies:
   reality-opts:
     public-key: k4l6TxwkBbx9DhZAFpByq5rfCWFSgyOex3f_eFe9CWU
     short-id: "83f8317a948bb769"
-- name: 'arista🇮🇷ir #4'
-  type: vless
-  server: cache.loyalsmile.net
-  port: 2053
-  uuid: cb5a2b85-eef0-4c67-937f-cf2ed7960720
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: cache.loyalsmile.net
-  ws-opts:
-    path: /cache
-    headers:
-      Host: cache.loyalsmile.net
-- name: 'arista🇺🇸us #5'
+- name: 'arista🇺🇸us #3'
   type: vless
   server: star0.kharabetam.de
   port: 2053
@@ -124,22 +94,7 @@ proxies:
     path: /NoBodyKnowS
     headers:
       Host: cld.kharabetam.de
-- name: 'arista🇸🇪se #6'
-  type: vless
-  server: 144.31.179.135
-  port: 2053
-  uuid: 3be8be9d-5afc-481b-966f-ab683914ce59
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: www.samsung.com
-  reality-opts:
-    public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
-    short-id: "cc981b746a300649"
-- name: 'arista🇯🇵jp #7'
+- name: 'arista🇯🇵jp #4'
   type: vless
   server: 217.156.49.65
   port: 2053
@@ -154,6 +109,51 @@ proxies:
   reality-opts:
     public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
     short-id: "bdb78459"
+- name: 'arista🇮🇷ir #5'
+  type: vless
+  server: cache.loyalsmile.net
+  port: 2053
+  uuid: cb5a2b85-eef0-4c67-937f-cf2ed7960720
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: cache.loyalsmile.net
+  ws-opts:
+    path: /cache
+    headers:
+      Host: cache.loyalsmile.net
+- name: 'arista🇺🇸us #6'
+  type: vless
+  server: 141.193.213.21
+  port: 2053
+  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
+- name: 'arista🇸🇪se #7'
+  type: vless
+  server: 144.31.179.135
+  port: 2053
+  uuid: 3be8be9d-5afc-481b-966f-ab683914ce59
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.samsung.com
+  reality-opts:
+    public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
+    short-id: "cc981b746a300649"
 - name: 'arista🇩🇪de #8'
   type: trojan
   server: 159.69.25.32
@@ -171,7 +171,7 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'arista🇺🇸us #15'
+- name: 'arista🇺🇸us #16'
   type: ss
   server: 216.167.19.72
   port: 2053
@@ -188,15 +188,15 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇮🇷ir #2'
-  - 'arista🇨🇦ca #3'
-  - 'arista🇮🇷ir #4'
-  - 'arista🇺🇸us #5'
-  - 'arista🇸🇪se #6'
-  - 'arista🇯🇵jp #7'
+  - 'arista🇮🇷ir #1'
+  - 'arista🇨🇦ca #2'
+  - 'arista🇺🇸us #3'
+  - 'arista🇯🇵jp #4'
+  - 'arista🇮🇷ir #5'
+  - 'arista🇺🇸us #6'
+  - 'arista🇸🇪se #7'
   - 'arista🇩🇪de #8'
-  - 'arista🇺🇸us #15'
+  - 'arista🇺🇸us #16'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2087
-# Updated: 2027-01-02 00:43:47
-# Count: 3
+# Updated: 2027-01-02 01:16:57
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -49,6 +49,19 @@ rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
 - name: 'arista🇮🇷ir #1'
+  type: vmess
+  server: tt.soralis.ir
+  port: 2087
+  uuid: fe126718-7a00-4297-bbc2-019f0448e5b3
+  alterId: 0
+  cipher: auto
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: tt.soralis.ir
+- name: 'arista🇮🇷ir #2'
   type: vless
   server: snapp.ir
   port: 2087
@@ -65,7 +78,18 @@ proxies:
     path: /assets
     headers:
       Host: ir.velianers.ir
-- name: 'arista🇹🇷tr #2'
+- name: 'arista🇮🇷ir #3'
+  type: vless
+  server: zo.xorfuno.ir
+  port: 2087
+  uuid: 38a0a782-8ca1-49c8-a00f-3fe2a55ffde6
+  network: xhttp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: irsil1.wannexo.ir
+- name: 'arista🇹🇷tr #4'
   type: vless
   server: game.celvixo.ir
   port: 2087
@@ -78,7 +102,7 @@ proxies:
     path: /
     headers:
       Host: cp.xelzano.ir
-- name: 'arista🇺🇸us #3'
+- name: 'arista🇺🇸us #5'
   type: vless
   server: fu.baiproxy.us.ci
   port: 2087
@@ -103,8 +127,10 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇮🇷ir #1'
-  - 'arista🇹🇷tr #2'
-  - 'arista🇺🇸us #3'
+  - 'arista🇮🇷ir #2'
+  - 'arista🇮🇷ir #3'
+  - 'arista🇹🇷tr #4'
+  - 'arista🇺🇸us #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
