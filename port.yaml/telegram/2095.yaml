@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2095
-# Updated: 2027-01-02 02:10:49
-# Count: 1
+# Updated: 2027-01-02 04:15:22
+# Count: 5
 
 mixed-port: 7890
 allow-lan: false
@@ -48,20 +48,81 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇮🇷ir #1'
+- name: 'arista🇺🇸us #1'
   type: vless
-  server: meli1.lucypro.ir
+  server: 206.15.53.236
   port: 2095
-  uuid: c63c87e8-c8b6-4bd3-b37b-12ede5e1d7e0
+  uuid: 5ac79cb0-5154-4184-face-1fac77064713
   network: tcp
   tls: true
   udp: true
   skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: play.google.com
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: www.apple.com
   reality-opts:
-    public-key: eGg_7SC2NC0GR37wg9fpuZWCrQ127c3T2RkrpuBgbwc
-    short-id: "2211466c12000ee4"
+    public-key: OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI
+    short-id: "3869d49a9a79e06a"
+- name: 'arista🇺🇸us #2'
+  type: vless
+  server: 206.15.53.145
+  port: 2095
+  uuid: 5ac79cb0-5154-4184-face-1fac77064713
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: www.apple.com
+  reality-opts:
+    public-key: OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI
+    short-id: "3869d49a9a79e06a"
+- name: 'arista🇺🇸us #3'
+  type: vless
+  server: 206.15.53.20
+  port: 2095
+  uuid: 5ac79cb0-5154-4184-face-1fac77064713
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: www.apple.com
+  reality-opts:
+    public-key: OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI
+    short-id: "3869d49a9a79e06a"
+- name: 'arista🇺🇸us #4'
+  type: vless
+  server: 153.70.224.62
+  port: 2095
+  uuid: 5ac79cb0-5154-4184-face-1fac77064713
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: www.apple.com
+  reality-opts:
+    public-key: OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI
+    short-id: "3869d49a9a79e06a"
+- name: 'arista🇺🇸us #5'
+  type: vless
+  server: 206.15.53.97
+  port: 2095
+  uuid: 5ac79cb0-5154-4184-face-1fac77064713
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: edge
+  servername: www.apple.com
+  reality-opts:
+    public-key: OKksVHWL5JepTv7if7Ta_L_7vn8OxW0INwV71HJM1jI
+    short-id: "3869d49a9a79e06a"
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -71,7 +132,11 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇮🇷ir #1'
+  - 'arista🇺🇸us #1'
+  - 'arista🇺🇸us #2'
+  - 'arista🇺🇸us #3'
+  - 'arista🇺🇸us #4'
+  - 'arista🇺🇸us #5'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
