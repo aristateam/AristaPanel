@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2027-01-01 23:45:40
-# Count: 9
+# Updated: 2027-01-02 00:14:16
+# Count: 10
 
 mixed-port: 7890
 allow-lan: false
@@ -50,33 +50,20 @@ rules:
 proxies:
 - name: 'arista🇮🇷ir #1'
   type: vless
-  server: runner3.panelsaz.com
+  server: cache.loyalsmile.net
   port: 2053
-  uuid: e03fdd3d-7644-4384-82db-991e7e772327
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /free
-    headers:
-      Host: iran.panelsaz.com
-- name: 'arista🇺🇸us #2'
-  type: vless
-  server: 141.193.213.21
-  port: 2053
-  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
+  uuid: cb5a2b85-eef0-4c67-937f-cf2ed7960720
   network: ws
   tls: true
   udp: true
   skip-cert-verify: true
   client-fingerprint: chrome
-  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
+  servername: cache.loyalsmile.net
   ws-opts:
-    path: /
+    path: /cache
     headers:
-      Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
-- name: 'arista🇯🇵jp #3'
+      Host: cache.loyalsmile.net
+- name: 'arista🇯🇵jp #2'
   type: vless
   server: 217.156.49.65
   port: 2053
@@ -91,7 +78,39 @@ proxies:
   reality-opts:
     public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
     short-id: "bdb78459"
-- name: 'arista🇸🇪se #4'
+- name: 'arista🇺🇸us #3'
+  type: vless
+  server: 141.193.213.21
+  port: 2053
+  uuid: 8ccfaee8-d991-4218-8062-63c7a13c45e4
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: F9BSvu236EAzej6BZd.O54BrF3D6U.wOrkerS.dev
+  ws-opts:
+    path: /
+    headers:
+      Host: /?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI
+- name: 'arista🇺🇸us #4'
+  type: vless
+  server: 188.114.97.183
+  port: 2053
+  uuid: eb568786-bb3f-4f02-a25c-7183e800a0ba
+  network: ws
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  alpn:
+  - http/1.1
+  client-fingerprint: randomized
+  servername: nOCTYq.pAGES.DEV
+  ws-opts:
+    path: /bPJ4mgkJbA7CnY7q?ed=2560
+    headers:
+      Host: nOCTYq.pAGES.DEV
+- name: 'arista🇸🇪se #5'
   type: vless
   server: 144.31.179.135
   port: 2053
@@ -106,7 +125,34 @@ proxies:
   reality-opts:
     public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
     short-id: "cc981b746a300649"
-- name: 'arista🇺🇸us #5'
+- name: 'arista🇮🇷ir #6'
+  type: vless
+  server: runner3.panelsaz.com
+  port: 2053
+  uuid: e03fdd3d-7644-4384-82db-991e7e772327
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /free
+    headers:
+      Host: iran.panelsaz.com
+- name: 'arista🇨🇦ca #7'
+  type: vless
+  server: 66.70.179.198
+  port: 2053
+  uuid: dc620cd6-a9d8-4a0f-8f18-006b895db77e
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  client-fingerprint: chrome
+  servername: www.cloudflare.com
+  reality-opts:
+    public-key: k4l6TxwkBbx9DhZAFpByq5rfCWFSgyOex3f_eFe9CWU
+    short-id: "83f8317a948bb769"
+- name: 'arista🇺🇸us #8'
   type: vless
   server: star0.kharabetam.de
   port: 2053
@@ -125,37 +171,7 @@ proxies:
     path: /NoBodyKnowS
     headers:
       Host: cld.kharabetam.de
-- name: 'arista🇮🇷ir #6'
-  type: vless
-  server: cache.loyalsmile.net
-  port: 2053
-  uuid: cb5a2b85-eef0-4c67-937f-cf2ed7960720
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: cache.loyalsmile.net
-  ws-opts:
-    path: /cache
-    headers:
-      Host: cache.loyalsmile.net
-- name: 'arista🇮🇷ir #7'
-  type: vless
-  server: cache.loyalsmile.net
-  port: 2053
-  uuid: cb5a2b85-eef0-4c67-937f-cf2ed7960720
-  network: ws
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  client-fingerprint: chrome
-  servername: cache.loyalsmile.net
-  ws-opts:
-    path: '%2'
-    headers:
-      Host: cache.loyalsmile.net
-- name: 'arista🇩🇪de #8'
+- name: 'arista🇩🇪de #9'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -172,7 +188,7 @@ proxies:
     path: /tr/xgIpW572ghv1vWk0aW9?ed=2560
     headers:
       Host: wEb-50b051-Fd1a77.KInGneT7dMN.Biz.id
-- name: 'arista🇺🇸us #11'
+- name: 'arista🇺🇸us #18'
   type: ss
   server: 216.167.19.72
   port: 2053
@@ -190,14 +206,15 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇮🇷ir #1'
-  - 'arista🇺🇸us #2'
-  - 'arista🇯🇵jp #3'
-  - 'arista🇸🇪se #4'
-  - 'arista🇺🇸us #5'
+  - 'arista🇯🇵jp #2'
+  - 'arista🇺🇸us #3'
+  - 'arista🇺🇸us #4'
+  - 'arista🇸🇪se #5'
   - 'arista🇮🇷ir #6'
-  - 'arista🇮🇷ir #7'
-  - 'arista🇩🇪de #8'
-  - 'arista🇺🇸us #11'
+  - 'arista🇨🇦ca #7'
+  - 'arista🇺🇸us #8'
+  - 'arista🇩🇪de #9'
+  - 'arista🇺🇸us #18'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

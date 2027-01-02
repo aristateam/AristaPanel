@@ -1,5 +1,5 @@
 # COMBINED - Port 2087
-# Updated: 2027-01-01 23:45:38
+# Updated: 2027-01-02 00:14:14
 # Count: 13
 
 mixed-port: 7890
@@ -65,7 +65,20 @@ proxies:
     path: /assets
     headers:
       Host: ir.velianers.ir
-- name: 'arista🇺🇸us #2'
+- name: 'arista🇹🇷tr #2'
+  type: vless
+  server: game.celvixo.ir
+  port: 2087
+  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
+  network: ws
+  tls: false
+  udp: true
+  skip-cert-verify: true
+  ws-opts:
+    path: /
+    headers:
+      Host: cp.xelzano.ir
+- name: 'arista🇺🇸us #3'
   type: vless
   server: fu.baiproxy.us.ci
   port: 2087
@@ -80,19 +93,6 @@ proxies:
     path: /?ed=2560
     headers:
       Host: fu.baiproxy.us.ci
-- name: 'arista🇹🇷tr #3'
-  type: vless
-  server: game.celvixo.ir
-  port: 2087
-  uuid: cfaa7248-0715-40e2-ea63-28b433043a92
-  network: ws
-  tls: false
-  udp: true
-  skip-cert-verify: true
-  ws-opts:
-    path: /
-    headers:
-      Host: cp.xelzano.ir
 - name: '@aristapanel🇩🇪de #4'
   type: vless
   server: 5.231.240.131
@@ -209,7 +209,18 @@ proxies:
   skip-cert-verify: true
   tcp-fast-open: true
   servername: ul-singapore1.09vpn.com
-- name: '@aristapanel🇺🇸us #12'
+- name: '@aristapanel🇸🇬sg #12'
+  type: trojan
+  server: 86.38.247.109
+  port: 2087
+  password: sshs8_6481354771
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  tcp-fast-open: true
+  servername: ul-singapore1.09vpn.com
+- name: '@aristapanel🇺🇸us #13'
   type: trojan
   server: waysi.waysi6688.workers.dev
   port: 2087
@@ -227,17 +238,6 @@ proxies:
     path: /tr/sMpzOZ0eWEt6jbZ1jjN3BaM7LLoQ
     headers:
       Host: waysi.waysi6688.workers.dev
-- name: '@aristapanel🇸🇬sg #13'
-  type: trojan
-  server: 86.38.247.109
-  port: 2087
-  password: sshs8_6481354771
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  tcp-fast-open: true
-  servername: ul-singapore1.09vpn.com
 proxy-groups:
 - name: 🚀 ARISTA LOW LATENCY
   type: url-test
@@ -248,8 +248,8 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇮🇷ir #1'
-  - 'arista🇺🇸us #2'
-  - 'arista🇹🇷tr #3'
+  - 'arista🇹🇷tr #2'
+  - 'arista🇺🇸us #3'
   - '@aristapanel🇩🇪de #4'
   - '@aristapanel🇺🇸us #5'
   - '@aristapanel🇺🇸us #6'
@@ -258,8 +258,8 @@ proxy-groups:
   - '@aristapanel🇺🇸us #9'
   - '@aristapanel🇺🇸us #10'
   - '@aristapanel🇸🇬sg #11'
-  - '@aristapanel🇺🇸us #12'
-  - '@aristapanel🇸🇬sg #13'
+  - '@aristapanel🇸🇬sg #12'
+  - '@aristapanel🇺🇸us #13'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
