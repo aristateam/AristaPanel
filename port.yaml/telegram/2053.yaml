@@ -1,6 +1,6 @@
 # TELEGRAM - Port 2053
-# Updated: 2027-01-02 07:46:12
-# Count: 4
+# Updated: 2027-01-02 08:14:11
+# Count: 6
 
 mixed-port: 7890
 allow-lan: false
@@ -48,7 +48,67 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇺🇸us #1'
+- name: 'arista🇯🇵jp #1'
+  type: vless
+  server: 217.156.49.65
+  port: 2053
+  uuid: 0fa4488b-6ab4-479f-affa-4c44fc768ddd
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  servername: www.amazon.com
+  reality-opts:
+    public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
+    short-id: "bdb78459"
+- name: 'arista🇳🇱nl #2'
+  type: vless
+  server: 144.31.172.189
+  port: 2053
+  uuid: 7f63117a-68e3-4b99-b027-b22d8dc06324
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: max.ru
+  reality-opts:
+    public-key: hT_ZPTzdPkeJtPJydFDiU8eJzoZR1whDs58lfm5o2Ak
+    short-id: "ee4da0fb730a7652"
+- name: 'arista🇷🇺ru #3'
+  type: vless
+  server: 178.20.46.61
+  port: 2053
+  uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: qq
+  servername: spbu.ru
+  reality-opts:
+    public-key: e-PWE_TTSNjorZpA48yifjGLdzNnlo04IVDOzVHKNnQ
+    short-id: "be6f7f3b9e3a816c"
+- name: 'arista🇸🇪se #4'
+  type: vless
+  server: 144.31.179.135
+  port: 2053
+  uuid: 3be8be9d-5afc-481b-966f-ab683914ce59
+  network: tcp
+  tls: true
+  udp: true
+  skip-cert-verify: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  servername: www.samsung.com
+  reality-opts:
+    public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
+    short-id: "cc981b746a300649"
+- name: 'arista🇺🇸us #5'
   type: vless
   server: star0.kharabetam.de
   port: 2053
@@ -67,37 +127,7 @@ proxies:
     path: /NoBodyKnowS
     headers:
       Host: cld.kharabetam.de
-- name: 'arista🇸🇪se #2'
-  type: vless
-  server: 144.31.179.135
-  port: 2053
-  uuid: 3be8be9d-5afc-481b-966f-ab683914ce59
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  servername: www.samsung.com
-  reality-opts:
-    public-key: f3Ooz7Yxw4QqQNxddxYG0zOewK8zullgKVTBZxR1a0Y
-    short-id: "cc981b746a300649"
-- name: 'arista🇯🇵jp #3'
-  type: vless
-  server: 217.156.49.65
-  port: 2053
-  uuid: 0fa4488b-6ab4-479f-affa-4c44fc768ddd
-  network: tcp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  flow: xtls-rprx-vision
-  client-fingerprint: firefox
-  servername: www.amazon.com
-  reality-opts:
-    public-key: sRl2ihqJifTgR03Y8sFuP3ZFSeYUKKJ_m5wOv38p9xw
-    short-id: "bdb78459"
-- name: 'arista🇩🇪de #4'
+- name: 'arista🇩🇪de #6'
   type: trojan
   server: 159.69.25.32
   port: 2053
@@ -123,10 +153,12 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇺🇸us #1'
-  - 'arista🇸🇪se #2'
-  - 'arista🇯🇵jp #3'
-  - 'arista🇩🇪de #4'
+  - 'arista🇯🇵jp #1'
+  - 'arista🇳🇱nl #2'
+  - 'arista🇷🇺ru #3'
+  - 'arista🇸🇪se #4'
+  - 'arista🇺🇸us #5'
+  - 'arista🇩🇪de #6'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204

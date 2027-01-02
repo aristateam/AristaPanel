@@ -1,5 +1,5 @@
 # COMBINED - Port 8880
-# Updated: 2027-01-02 07:46:09
+# Updated: 2027-01-02 08:14:08
 # Count: 18
 
 mixed-port: 7890
@@ -50,24 +50,6 @@ rules:
 proxies:
 - name: 'arista🇺🇸us #1'
   type: vless
-  server: lord.ehsanazizi-speed-server.com
-  port: 8880
-  uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
-  network: httpupgrade
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇩🇪de #2'
-  type: vless
-  server: swe4.mlbaz.ir
-  port: 8880
-  uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
-  network: tcp
-  tls: false
-  udp: true
-  skip-cert-verify: true
-- name: 'arista🇺🇸us #3'
-  type: vless
   server: e99e3f90fc60986c.ultradns.space
   port: 8880
   uuid: f8213ff2-758b-48db-8480-01f354d48727
@@ -75,7 +57,7 @@ proxies:
   tls: false
   udp: true
   skip-cert-verify: true
-- name: 'arista🇮🇷ir #4'
+- name: 'arista🇮🇷ir #2'
   type: vless
   server: snapp.ir
   port: 8880
@@ -88,6 +70,24 @@ proxies:
     path: /
     headers:
       Host: a.novatechservices.ir
+- name: 'arista🇺🇸us #3'
+  type: vless
+  server: lord.ehsanazizi-speed-server.com
+  port: 8880
+  uuid: dd75a6e1-940b-466c-a5a1-a5dfd0bca5b4
+  network: httpupgrade
+  tls: false
+  udp: true
+  skip-cert-verify: true
+- name: 'arista🇩🇪de #4'
+  type: vless
+  server: swe4.mlbaz.ir
+  port: 8880
+  uuid: 3925387f-a3d3-4509-984e-f7afe3adea59
+  network: tcp
+  tls: false
+  udp: true
+  skip-cert-verify: true
 - name: '@aristapanel🇺🇸us #5'
   type: vless
   server: 172.66.140.62
@@ -284,9 +284,9 @@ proxy-groups:
   timeout: 3000
   proxies: &id001
   - 'arista🇺🇸us #1'
-  - 'arista🇩🇪de #2'
+  - 'arista🇮🇷ir #2'
   - 'arista🇺🇸us #3'
-  - 'arista🇮🇷ir #4'
+  - 'arista🇩🇪de #4'
   - '@aristapanel🇺🇸us #5'
   - '@aristapanel🇺🇸us #6'
   - '@aristapanel🇺🇸us #7'

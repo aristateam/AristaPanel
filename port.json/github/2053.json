@@ -1,6 +1,6 @@
 // GITHUB - Port 2053
-// Updated: 2027-01-02 07:46:38
-// Count: 5
+// Updated: 2027-01-02 08:14:39
+// Count: 7
 
 {
   "log": {
@@ -62,29 +62,24 @@
     {
       "type": "vless",
       "tag": "ARISTA #2",
-      "server": "5.75.197.4",
+      "server": "178.83.193.21",
       "server_port": 2053,
-      "uuid": "a57d28f4-108a-4aa3-9051-12486986aae8",
+      "uuid": "7533f4da-b686-4f63-90c8-c14c43eec056",
       "domain_resolver": "google",
       "tls": {
         "enabled": true,
-        "server_name": "arvancloud.ir.xn--djro27apvcpub0z0c72ao8tz0ap1qyn2b.com",
+        "server_name": "fin.vernavpn.ru",
         "insecure": true,
         "utls": {
           "enabled": true,
           "fingerprint": "firefox"
         },
-        "alpn": [
-          "http/1.1"
-        ]
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/live/2d6897b870",
-        "headers": {
-          "Host": "arvancloud.ir.xn--djro27apvcpub0z0c72ao8tz0ap1qyn2b.com"
+        "reality": {
+          "enabled": true,
+          "public_key": "CO1cX5I7eLh6PuGuQ--wx-SRgc5pEiBgBbZLiZXKyXk"
         }
-      }
+      },
+      "flow": "xtls-rprx-vision"
     },
     {
       "type": "vless",
@@ -112,6 +107,33 @@
     {
       "type": "vless",
       "tag": "ARISTA #4",
+      "server": "5.75.197.4",
+      "server_port": 2053,
+      "uuid": "a57d28f4-108a-4aa3-9051-12486986aae8",
+      "domain_resolver": "google",
+      "tls": {
+        "enabled": true,
+        "server_name": "arvancloud.ir.xn--djro27apvcpub0z0c72ao8tz0ap1qyn2b.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "alpn": [
+          "http/1.1"
+        ]
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/live/2d6897b870",
+        "headers": {
+          "Host": "arvancloud.ir.xn--djro27apvcpub0z0c72ao8tz0ap1qyn2b.com"
+        }
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "ARISTA #5",
       "server": "16.106.48.199",
       "server_port": 2053,
       "uuid": "8ab86707-6dc1-43bc-8a90-39000f8ee7c0",
@@ -134,7 +156,7 @@
     },
     {
       "type": "trojan",
-      "tag": "ARISTA #5",
+      "tag": "ARISTA #6",
       "server": "167.68.4.199",
       "server_port": 2053,
       "password": "Aimer",
@@ -146,6 +168,15 @@
           "Host": "epge.muarua.filegear-sg.me"
         }
       }
+    },
+    {
+      "type": "shadowsocks",
+      "tag": "ARISTA #7",
+      "server": "216.167.19.72",
+      "server_port": 2053,
+      "method": "2022-blake3-aes-128-gcm",
+      "password": "S2XBOX+y9u4mppJp5CHGkw==",
+      "domain_resolver": "google"
     },
     {
       "type": "direct",
@@ -163,7 +194,9 @@
         "ARISTA #2",
         "ARISTA #3",
         "ARISTA #4",
-        "ARISTA #5"
+        "ARISTA #5",
+        "ARISTA #6",
+        "ARISTA #7"
       ],
       "url": "http://www.gstatic.com/generate_204",
       "interval": "2m",
