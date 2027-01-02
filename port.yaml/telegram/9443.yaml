@@ -1,6 +1,6 @@
 # TELEGRAM - Port 9443
-# Updated: 2027-01-02 06:45:42
-# Count: 4
+# Updated: 2027-01-02 07:17:47
+# Count: 3
 
 mixed-port: 7890
 allow-lan: false
@@ -48,21 +48,7 @@ sniffer:
 rules:
 - MATCH,🎯 ARISTA CORE
 proxies:
-- name: 'arista🇮🇷ir #1'
-  type: vless
-  server: host.lavazemi3.co.uk
-  port: 9443
-  uuid: b4c14ff8-e356-41f0-9b26-9c3c4c02750f
-  network: xhttp
-  tls: true
-  udp: true
-  skip-cert-verify: true
-  alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: chrome
-  servername: host.lavazemi3.co.uk
-- name: 'arista🇬🇧gb #2'
+- name: 'arista🇬🇧gb #1'
   type: vless
   server: 194.150.166.228
   port: 9443
@@ -77,7 +63,7 @@ proxies:
   reality-opts:
     public-key: M6Ck7wUfOLhQl4582CBnaXwscPEP6SCpdEkUDzoj4Fc
     short-id: "ad20d2ba"
-- name: 'arista🇷🇺ru #3'
+- name: 'arista🇷🇺ru #2'
   type: vless
   server: anycast-download.msemse.ru
   port: 9443
@@ -92,7 +78,7 @@ proxies:
   reality-opts:
     public-key: HfpiduQNQra-tG0600hSq2zybaoEqoRa64chL_xxzHY
     short-id: "089727d3"
-- name: 'arista🇫🇮fi #4'
+- name: 'arista🇫🇮fi #3'
   type: vless
   server: 65.109.209.69
   port: 9443
@@ -112,10 +98,9 @@ proxy-groups:
   lazy: true
   timeout: 3000
   proxies: &id001
-  - 'arista🇮🇷ir #1'
-  - 'arista🇬🇧gb #2'
-  - 'arista🇷🇺ru #3'
-  - 'arista🇫🇮fi #4'
+  - 'arista🇬🇧gb #1'
+  - 'arista🇷🇺ru #2'
+  - 'arista🇫🇮fi #3'
 - name: 🎬 ARISTA STREAM
   type: fallback
   url: http://www.gstatic.com/generate_204
